@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>나우다 관리자 화면설계서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/screens.css">
+<script src="assets/screens.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="page">
+
+<header class="doc-head">
+  <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
+  <span class="doc-head-sep">/</span>
+  <span class="doc-head-group">목차</span>
+  <span class="doc-head-meta">v0.1 · 2026-11-30</span>
+</header>
+
+<div class="doc-layout">
+
+<nav class="toc" aria-label="이 페이지 목차" data-toc>
+  <p class="toc-title">목차</p>
+  <ul>
+    <li><a href="#cover">표지·문서 정보</a></li>
+    <li><a href="#structure">문서 구성</a></li>
+    <li><a href="#legend">범례</a></li>
+    <li><a href="#screens">전체 화면 목록</a></li>
+    <li><a href="#ia">정보구조</a></li>
+    <li><a href="#flow">화면 흐름 개요</a></li>
+    <li><a href="#history">변경 이력</a></li>
+  </ul>
+  <p class="toc-title">그룹 페이지</p>
+  <ul>
+    <li><a href="cmn.html">공통 (CMN)</a></li>
+    <li><a href="main-evt.html">메인페이지·이벤트</a></li>
+    <li><a href="mem.html">회원 관리</a></li>
+    <li><a href="ptn.html">제휴처 관리</a></li>
+    <li><a href="bdg.html">배지 관리</a></li>
+    <li><a href="sys.html">시스템 관리</a></li>
+  </ul>
+</nav>
+
+<main id="main" class="doc-main">
+
+<!-- ===================== 표지 ===================== -->
+<section id="cover" class="cover">
+  <p class="eyebrow">나우다(디지털 관광증) 전용 관리자 · 2027 고도화 분리</p>
+  <h1>나우다 관리자 화면설계서</h1>
+  <p class="lead">비짓제주 통합 CMS 안의 '나우다 관리'를 전용 관리자로 분리한 화면을 화면 단위로 정리한 문서입니다. 화면마다 화면 정보, 와이어프레임, 번호별 설명, 상태·예외를 두고, 기획서에 없거나 해석이 갈리는 부분은 각 그룹 페이지 끝 '확인 필요'에 모았습니다.</p>
+
+  <div class="table-scroll">
+  <table class="tbl">
+    <tbody>
+      <tr><th scope="row" class="nowrap">문서명</th><td>나우다 관리자 화면설계서</td></tr>
+      <tr><th scope="row">버전</th><td>0.1 <span class="badge badge--todo">작성 중 — 1단계: 공통(CMN)</span></td></tr>
+      <tr><th scope="row">작성일</th><td>2026-11-30</td></tr>
+      <tr><th scope="row">기준 문서</th><td><code>docs/02_기획서.md</code>(4장 공통 레이아웃, 5장 화면 목록, 6장 화면별 명세, 7장 데이터 구조), <code>docs/01_현행기능정리.md</code></td></tr>
+      <tr><th scope="row">함께 보는 문서</th><td><code>docs/tasks/T01~T15</code>(구현 작업 단위), <code>docs/screens/README.md</code>(이 문서의 작성 가이드)</td></tr>
+      <tr><th scope="row">독자</th><td>2027 고도화 개발사, 프로토타입 구현 담당, 검증 담당</td></tr>
+      <tr><th scope="row">범위</th><td>화면·팝업 33개(기획서 5.3절). 이번 판은 공통(CMN) 7개를 작성했고 나머지 26개는 작성 예정입니다.
+        <div class="progress mt-6"><span class="progress-bar" aria-hidden="true"><i style="width: 21.2%"></i></span>작성 7 / 33</div></td></tr>
+      <tr><th scope="row">기준 환경</th><td>내부망 기준. 개인정보 화면까지 모두 포함하며, 화면의 개인정보는 가상의 더미 값을 마스킹해 보여 줍니다.</td></tr>
+      <tr><th scope="row">화면 ID</th><td>기획서 5.2절 체계(<code>{그룹}-{두 자리}</code>, 팝업 <code>-P{두 자리}</code>). 작업 단위·검증 보고서와 같은 값을 씁니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="after-table">작성 상태는 '문서 구성'과 '전체 화면 목록'에서 화면별로 볼 수 있습니다.</p>
+</section>
+
+<!-- ===================== 문서 구성 ===================== -->
+<section id="structure" class="sec">
+  <h2>문서 구성</h2>
+  <p>이 목차 페이지와 메뉴 그룹별 페이지 6개로 나눕니다. 화면 ID를 누르면 해당 그룹 페이지의 그 화면 위치로 이동합니다.</p>
+  <div class="table-scroll">
+  <table class="tbl tbl--wide">
+    <thead>
+      <tr><th>파일</th><th>그룹</th><th>화면 ID</th><th>화면 수</th><th>상태</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><a href="cmn.html"><code>cmn.html</code></a></td><td>공통 — 로그인, 공통 레이아웃, 첫 화면, 공통 팝업 4개 + 공통 규칙·공통 부품 표기</td><td class="mono nowrap">CMN-01~03, CMN-P01~P04</td><td>7</td><td><span class="badge badge--done">작성 0.1</span></td></tr>
+      <tr><td><a href="main-evt.html"><code>main-evt.html</code></a></td><td>메인페이지 관리, 나우다 이벤트 관리</td><td class="mono nowrap">MAIN-01~02, EVT-01~02, EVT-01-P01</td><td>5</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td><a href="mem.html"><code>mem.html</code></a></td><td>회원 관리</td><td class="mono nowrap">MEM-01~03, MEM-03-P01</td><td>4</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td><a href="ptn.html"><code>ptn.html</code></a></td><td>제휴처 관리</td><td class="mono nowrap">PTN-01~05, PTN-02-P01</td><td>6</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td><a href="bdg.html"><code>bdg.html</code></a></td><td>배지 관리</td><td class="mono nowrap">BDG-01~03</td><td>3</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td><a href="sys.html"><code>sys.html</code></a></td><td>시스템 관리(프로토타입 전용 화면 포함)</td><td class="mono nowrap">SYS-01~08</td><td>8</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===================== 범례 ===================== -->
+<section id="legend" class="sec">
+  <h2>범례</h2>
+
+  <h3>화면 한 개의 구성</h3>
+  <p>모든 그룹 페이지에서 화면(팝업 포함)마다 아래 순서로 씁니다.</p>
+  <div class="table-scroll">
+  <table class="tbl tbl--wide">
+    <thead><tr><th>구성</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" class="nowrap">화면 정보</th><td>화면 ID, 화면명, 종류(화면·팝업·틀), 메뉴 경로, 진입 경로, 개인정보 여부, 권한 칸(조회·수정·다운로드), 관련 테이블, 기획서 절, 구현 작업(Txx)</td></tr>
+      <tr><th scope="row">와이어프레임</th><td>실제 관리자 화면 배치를 상자로 그린 저충실도 화면. 주요 요소에 번호 주석을 붙입니다. 이미지 파일이 아니라 HTML·CSS로 그렸고, 넓은 그림은 상자 안에서 가로로 밀어 봅니다.</td></tr>
+      <tr><th scope="row">번호별 설명</th><td>번호 · 영역·항목 · 설명(입력 방식·필수·글자 수·기본값) · 동작·메시지(버튼 결과, 검증 문구, 권한별 차이) · 데이터(테이블.컬럼)</td></tr>
+      <tr><th scope="row">상태·예외</th><td>빈 목록, 검증 실패, 권한 없음(조회만 있을 때 읽기 전용), 개인정보 마스킹, 확인 창 등 그 화면에 필요한 경우</td></tr>
+      <tr><th scope="row">확인 필요</th><td>기획서에 없거나 해석이 갈리는 부분. 지어내지 않고 페이지 끝 목록에 <code>Q-그룹-번호</code>로 모읍니다. 화면 설명에서는 그 번호로 가리킵니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="legend-grid">
+    <div class="legend-card">
+      <h3>표기 태그</h3>
+      <ul class="legend-list">
+        <li><span><span class="badge badge--privacy">내부망 전용 · 개인정보</span></span><span>개인정보 화면·팝업. 메뉴에는 자물쇠와 '내부망' 표시가 붙습니다.</span></li>
+        <li><span><span class="badge badge--assume">가정 A-07</span></span><span>근거가 부족해 기획서가 임시로 정한 값(기획서 1.3절).</span></li>
+        <li><span><span class="badge badge--proto">프로토타입 전용</span></span><span>검증·시연을 위해서만 두는 화면·기능. 2027 개발 범위가 아닙니다.</span></li>
+        <li><span><span class="badge badge--q">확인 필요</span></span><span>페이지 끝 '확인 필요' 목록의 항목.</span></li>
+        <li><span><span class="badge badge--kind">화면</span> <span class="badge badge--kind">팝업</span> <span class="badge badge--kind">틀</span></span><span>종류. '틀'은 다른 화면을 감싸는 공통 레이아웃(CMN-02)입니다.</span></li>
+      </ul>
+      <p class="card-note">현행에 없던 기능이라도 기획서에서 확정된 사양(D-07·D-12⑤⑥·D-14·D-15 포함)은 따로 표시하지 않고 그대로 그립니다. 출처가 필요한 곳에만 <code>(D-15①)</code>처럼 결정 번호를 적습니다.</p>
+    </div>
+
+    <div class="legend-card">
+      <h3>번호 주석</h3>
+      <ul class="legend-list">
+        <li><span><span class="mk">1</span> <span class="mk">2</span> <span class="mk">3</span></span><span>와이어프레임의 번호와 바로 아래 '번호별 설명' 표의 번호가 같습니다.</span></li>
+        <li><span>번호 순서</span><span>화면 안에서 위에서 아래로, 같은 줄은 왼쪽에서 오른쪽으로 매깁니다. 펼침 메뉴·대체 상태처럼 따로 그린 그림은 이어지는 번호를 씁니다.</span></li>
+        <li><span>다른 화면 참조</span><span><code>MEM-01</code>처럼 화면 ID로 적고, 다른 페이지 화면은 링크를 겁니다.</span></li>
+      </ul>
+    </div>
+
+    <div class="legend-card">
+      <h3>권한 칸 표기</h3>
+      <ul class="legend-list">
+        <li><span><span class="perm"><span>조회 <b class="on">●</b></span></span></span><span>그 화면에 이 기능이 있어 권한 관리(SYS-04)에서 칸을 켜고 끌 수 있음</span></li>
+        <li><span><span class="perm"><span>수정 <b>–</b></span></span></span><span>그 화면에 기능이 없음(권한 표에서 '-', 값은 'n')</span></li>
+        <li><span>띄운 화면을 따름</span><span>공통 팝업은 팝업을 띄운 화면의 메뉴 권한을 따릅니다.</span></li>
+        <li><span>해당 없음</span><span>로그인·공통 레이아웃·첫 화면은 권한 대상이 아닙니다.</span></li>
+      </ul>
+      <p class="card-note">조회 = 메뉴가 보이고 화면을 엶(읽기 전용). 수정 = 데이터를 바꾸는 모든 동작. 다운로드 = 엑셀 다운로드. 자세한 규칙은 <a href="cmn.html#CR-01">공통 규칙 CR-01</a>.</p>
+    </div>
+
+    <div class="legend-card">
+      <h3>더미 값</h3>
+      <ul class="legend-list">
+        <li><span>이름·연락처</span><span>모두 가상 값이며 화면처럼 마스킹해 적습니다(예: 홍*동, 010-****-1234, E**** C*****).</span></li>
+        <li><span>ID·코드</span><span>기획서 7.3절 형식의 가상 값(예: <code>PTN000012</code>, <code>CNTS_000000000010231</code>).</span></li>
+        <li><span>상호·주소</span><span>'지역어 + 업종어' 가상 이름과 '예시로' 주소만 씁니다. 실제 상호·실명·관리자명은 쓰지 않습니다.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>와이어프레임 표기</h3>
+  <p class="small muted">회색 계열 저충실도입니다. 파란색은 현행 CMS 강조색(선택된 메뉴·탭, 패널 제목줄, 링크, 주요 버튼), 초록은 기획서가 초록으로 정한 버튼(엑셀 다운로드, 고향사랑 처리 [확인]), 빨강은 오류 표시에만 씁니다. 그 밖의 버튼 색 구분은 표기용이며 사양이 아닙니다.</p>
+  <figure class="wf-frame">
+    <figcaption><b>표기 견본</b> — 각 부품의 이름은 <a href="cmn.html#parts">공통 부품 표기</a>에서 기획서 4.6절 컴포넌트와 연결합니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="와이어프레임 표기 견본">
+      <div class="wf wf--free">
+        <div class="wf-legend">
+          <div><span class="wf-input w-120"></span><span class="cap">글자 입력</span></div>
+          <div><span class="wf-input w-120 wf-ph">입력 전 안내 글자</span><span class="cap">안내 글자(흐린 글자)</span></div>
+          <div><span class="wf-select w-100">전체</span><span class="cap">선택 상자</span></div>
+          <div><span class="wf-input w-120 is-readonly">CNTS_…</span><span class="cap">읽기 전용·비활성</span></div>
+          <div><span class="wf-input w-120 is-error">홍길동</span><span class="wf-error">오류 문구</span><span class="cap">검증 실패</span></div>
+          <div><span class="wf-h"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></span><span class="cap">라디오</span></div>
+          <div><span class="wf-h"><span class="wf-check is-on">선택</span><span class="wf-check">미선택</span></span><span class="cap">체크 상자</span></div>
+          <div><span class="wf-h"><span class="wf-btn">기본 버튼</span><span class="wf-btn wf-btn--primary">주요 버튼</span></span><span class="cap">버튼</span></div>
+          <div><span class="wf-btn wf-btn--excel">엑셀 다운로드</span><span class="cap">초록 버튼(기획서 지정)</span></div>
+          <div><span class="wf-btn is-disabled">비활성</span><span class="cap">비활성 버튼</span></div>
+          <div><span class="wf-link">홍*동</span><span class="cap">링크(누르면 팝업 등)</span></div>
+          <div><span class="wf-h"><span class="wf-tag wf-tag--y">Y</span><span class="wf-tag wf-tag--n">N</span><span class="wf-tag">기타</span></span><span class="cap">태그</span></div>
+          <div><span class="wf-img wf-img--48">이미지</span><span class="cap">이미지 자리</span></div>
+          <div><span class="wf-th wf-req" style="padding:4px 8px">배너명</span><span class="cap">필수 항목(*)</span></div>
+          <div><span class="wf-notice">모의 번역 결과입니다…</span><span class="cap">노란 안내</span></div>
+          <div><span class="wf-annot">열 일부 생략</span><span class="cap">그림 설명(화면에 없음)</span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<!-- ===================== 전체 화면 목록 ===================== -->
+<section id="screens" class="sec">
+  <h2>전체 화면 목록</h2>
+  <p>기획서 5.3절의 33개 화면·팝업입니다. 화면 ID를 누르면 그 그룹 페이지의 화면 위치(<code>#화면ID</code>)로 갑니다. 공통코드 관리의 입력 팝업 SYS-05-P01·P02는 SYS-05 절 안에서 함께 다룹니다. 권한 칸은 메뉴(화면) 단위이며, 한 메뉴 안의 하위 화면·팝업은 그 메뉴의 권한을 따릅니다.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="전체 화면 목록">
+  <table class="tbl tbl--list">
+    <thead>
+      <tr><th>화면 ID</th><th>화면명</th><th>종류</th><th>메뉴 경로 (메뉴 ID)</th><th>개인정보</th><th>권한 칸</th><th>주요 테이블</th><th>기획서</th><th>작업</th><th>상태</th></tr>
+    </thead>
+    <tbody>
+      <tr class="grp"><td colspan="10">공통 (CMN) — <a href="cmn.html">cmn.html</a></td></tr>
+      <tr><td class="mono nowrap"><a href="cmn.html#CMN-01">CMN-01</a></td><td>로그인</td><td>화면</td><td>-</td><td>-</td><td>-</td><td>NWD_ADMIN</td><td>4.1</td><td>T01</td><td><span class="badge badge--done">작성</span></td></tr>
+      <tr><td class="mono nowrap"><a href="cmn.html#CMN-02">CMN-02</a></td><td>공통 레이아웃(헤더·상단 메뉴·좌측 메뉴·탭 바·브레드크럼)</td><td>틀</td><td>-</td><td>-</td><td>-</td><td>NWD_ROLE, NWD_ROLE_MENU</td><td>4.2</td><td>T01</td><td><span class="badge badge--done">작성</span></td></tr>
+      <tr><td class="mono nowrap"><a href="cmn.html#CMN-03">CMN-03</a></td><td>첫 화면(자리표시)</td><td>화면</td><td>탭 바 '메인' (home)</td><td>-</td><td>-</td><td>-</td><td>4.3</td><td>T01</td><td><span class="badge badge--done">작성</span></td></tr>
+      <tr><td class="mono nowrap"><a href="cmn.html#CMN-P01">CMN-P01</a></td><td>비짓제주 콘텐츠 검색 팝업</td><td>팝업</td><td>(MAIN-02, PTN-02)</td><td>-</td><td>띄운 화면을 따름</td><td>MOCK_VJ_CONTENTS</td><td>4.7</td><td>T04</td><td><span class="badge badge--done">작성</span></td></tr>
+      <tr><td class="mono nowrap"><a href="cmn.html#CMN-P02">CMN-P02</a></td><td>제휴처 검색 팝업(1건·여러 건)</td><td>팝업</td><td>(PTN-04, BDG-02)</td><td>-</td><td>띄운 화면을 따름</td><td>VJ_DGT_PARTNERS</td><td>4.7</td><td>T04</td><td><span class="badge badge--done">작성</span></td></tr>
+      <tr><td class="mono nowrap"><a href="cmn.html#CMN-P03">CMN-P03</a></td><td>회원 개인정보 팝업(마스킹)</td><td>팝업</td><td>(MEM-01, MEM-03, MEM-03-P01, PTN-05)</td><td>예</td><td>띄운 화면을 따름</td><td>VJ_DGT_RGD_ID</td><td>4.7</td><td>T03</td><td><span class="badge badge--done">작성</span></td></tr>
+      <tr><td class="mono nowrap"><a href="cmn.html#CMN-P04">CMN-P04</a></td><td>개인정보 엑셀 다운로드 사유 입력 팝업</td><td>팝업</td><td>(MEM-01, MEM-02, PTN-05, BDG-03)</td><td>예</td><td>다운로드</td><td>NWD_PRIVACY_LOG</td><td>4.7</td><td>T03</td><td><span class="badge badge--done">작성</span></td></tr>
+
+      <tr class="grp"><td colspan="10">메인페이지 관리 (MAIN) · 나우다 이벤트 관리 (EVT) — <a href="main-evt.html">main-evt.html</a></td></tr>
+      <tr><td class="mono nowrap"><a href="main-evt.html#MAIN-01">MAIN-01</a></td><td>메인 배너 관리(좌측 목록 + 우측 상세)</td><td>화면</td><td>나우다 관리 › 메인페이지 관리 › 메인 배너 관리 (banner)</td><td>-</td><td>조회·수정</td><td>VJ_DGT_BANNER</td><td>6.1</td><td>T07</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="main-evt.html#MAIN-02">MAIN-02</a></td><td>테마여행 관리(좌측 목록 + 우측 상세)</td><td>화면</td><td>나우다 관리 › 메인페이지 관리 › 테마여행 관리 (theme)</td><td>-</td><td>조회·수정</td><td>VJ_DGT_THEME_TRAVEL</td><td>6.2</td><td>T07</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="main-evt.html#EVT-01">EVT-01</a></td><td>나우다 이벤트 목록</td><td>화면</td><td>나우다 관리 › 나우다 이벤트 관리 (event)</td><td>-</td><td>조회·수정</td><td>VJ_DGT_EVENT</td><td>6.3</td><td>T08</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="main-evt.html#EVT-01-P01">EVT-01-P01</a></td><td>이벤트 순서 변경 팝업</td><td>팝업</td><td>나우다 관리 › 나우다 이벤트 관리 (event)</td><td>-</td><td>수정</td><td>VJ_DGT_EVENT</td><td>6.3</td><td>T08</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="main-evt.html#EVT-02">EVT-02</a></td><td>나우다 이벤트 등록·수정</td><td>화면</td><td>나우다 관리 › 나우다 이벤트 관리 (event)</td><td>-</td><td>조회·수정</td><td>VJ_DGT_EVENT</td><td>6.3</td><td>T08</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+
+      <tr class="grp"><td colspan="10">회원 관리 (MEM) — <a href="mem.html">mem.html</a></td></tr>
+      <tr><td class="mono nowrap"><a href="mem.html#MEM-01">MEM-01</a></td><td>발급 회원 관리</td><td>화면</td><td>나우다 관리 › 회원 관리 › 발급 회원 관리 (member)</td><td>예</td><td>조회·다운로드</td><td>VJ_DGT_RGD_ID</td><td>6.4</td><td>T03</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="mem.html#MEM-02">MEM-02</a></td><td>회원 인증 관리(디지털 관광증 인증 목록)</td><td>화면</td><td>나우다 관리 › 회원 관리 › 회원 인증 관리 (verification)</td><td>예</td><td>조회·다운로드</td><td>VJ_DGT_RGD_ID_VERIFICATE</td><td>6.5</td><td>T03</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="mem.html#MEM-03">MEM-03</a></td><td>고향사랑 기부 포인트 신청관리</td><td>화면</td><td>나우다 관리 › 회원 관리 › 고향사랑 기부 포인트 신청관리 (aprvReq)</td><td>예</td><td>조회·수정</td><td>VJ_DGT_RGD_ID_APRV_REQ</td><td>6.6</td><td>T09</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="mem.html#MEM-03-P01">MEM-03-P01</a></td><td>승인/거절 처리 팝업</td><td>팝업</td><td>나우다 관리 › 회원 관리 › 고향사랑 기부 포인트 신청관리 (aprvReq)</td><td>예</td><td>조회(버튼은 수정)</td><td>VJ_DGT_RGD_ID_APRV_REQ, VJ_DGT_RGD_ID</td><td>6.6</td><td>T09</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+
+      <tr class="grp"><td colspan="10">제휴처 관리 (PTN) — <a href="ptn.html">ptn.html</a></td></tr>
+      <tr><td class="mono nowrap"><a href="ptn.html#PTN-01">PTN-01</a></td><td>제휴처 목록</td><td>화면</td><td>나우다 관리 › 제휴처 관리 › 제휴처 정보/혜택 관리 (partner)</td><td>-</td><td>조회·수정</td><td>VJ_DGT_PARTNERS</td><td>6.7</td><td>T10</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="ptn.html#PTN-02">PTN-02</a></td><td>제휴처 등록·수정</td><td>화면</td><td>나우다 관리 › 제휴처 관리 › 제휴처 정보/혜택 관리 (partner)</td><td>-</td><td>조회·수정</td><td>VJ_DGT_PARTNERS, VJ_DGT_RGD_ID_STORE</td><td>6.7</td><td>T10, T11</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="ptn.html#PTN-02-P01">PTN-02-P01</a></td><td>태그표(스팟 분류 선택) 팝업</td><td>팝업</td><td>나우다 관리 › 제휴처 관리 › 제휴처 정보/혜택 관리 (partner)</td><td>-</td><td>수정</td><td>NWD_CODE</td><td>6.7</td><td>T10</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="ptn.html#PTN-03">PTN-03</a></td><td>제휴처 쿠폰 목록</td><td>화면</td><td>나우다 관리 › 제휴처 관리 › 제휴처 쿠폰 관리 (coupon)</td><td>예</td><td>조회·수정·다운로드</td><td>VJ_DGT_COUPON, VJ_DGT_COUPON_CODE</td><td>6.8</td><td>T12</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="ptn.html#PTN-04">PTN-04</a></td><td>제휴처 쿠폰 등록·수정</td><td>화면</td><td>나우다 관리 › 제휴처 관리 › 제휴처 쿠폰 관리 (coupon)</td><td>예</td><td>조회·수정</td><td>VJ_DGT_COUPON, VJ_DGT_COUPON_CODE</td><td>6.8</td><td>T12</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="ptn.html#PTN-05">PTN-05</a></td><td>업체 제공 코드 관리 [로그]</td><td>화면</td><td>나우다 관리 › 제휴처 관리 › 제휴처 쿠폰 관리 (coupon)</td><td>예</td><td>조회·다운로드</td><td>VJ_DGT_COUPON_CODE</td><td>6.8</td><td>T13</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+
+      <tr class="grp"><td colspan="10">배지 관리 (BDG) — <a href="bdg.html">bdg.html</a></td></tr>
+      <tr><td class="mono nowrap"><a href="bdg.html#BDG-01">BDG-01</a></td><td>배지 정책 목록</td><td>화면</td><td>나우다 관리 › 배지 관리 › 배지 정책 관리 (badge)</td><td>-</td><td>조회·수정</td><td>VJ_DGT_BADGE_POLICY</td><td>6.9</td><td>T14</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="bdg.html#BDG-02">BDG-02</a></td><td>배지 정책 등록·수정</td><td>화면</td><td>나우다 관리 › 배지 관리 › 배지 정책 관리 (badge)</td><td>-</td><td>조회·수정</td><td>VJ_DGT_BADGE_POLICY</td><td>6.9</td><td>T14</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="bdg.html#BDG-03">BDG-03</a></td><td>배지 획득 통계</td><td>화면</td><td>나우다 관리 › 배지 관리 › 배지 획득 통계 (badgeAcquire)</td><td>예</td><td>조회·수정·다운로드</td><td>VJ_DGT_BADGE_ACQUIRE</td><td>6.10</td><td>T15</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+
+      <tr class="grp"><td colspan="10">시스템 관리 (SYS) — <a href="sys.html">sys.html</a></td></tr>
+      <tr><td class="mono nowrap"><a href="sys.html#SYS-01">SYS-01</a></td><td>관리자 계정 목록</td><td>화면</td><td>시스템 관리 › 관리자 계정 관리 (admin)</td><td>-</td><td>조회·수정</td><td>NWD_ADMIN</td><td>6.11</td><td>T05</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="sys.html#SYS-02">SYS-02</a></td><td>관리자 계정 등록·수정</td><td>화면</td><td>시스템 관리 › 관리자 계정 관리 (admin)</td><td>-</td><td>조회·수정</td><td>NWD_ADMIN</td><td>6.11</td><td>T05</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="sys.html#SYS-03">SYS-03</a></td><td>권한 목록</td><td>화면</td><td>시스템 관리 › 권한 관리 (role)</td><td>-</td><td>조회·수정</td><td>NWD_ROLE</td><td>6.12</td><td>T05</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="sys.html#SYS-04">SYS-04</a></td><td>권한 등록·수정(화면별 권한 설정)</td><td>화면</td><td>시스템 관리 › 권한 관리 (role)</td><td>-</td><td>조회·수정</td><td>NWD_ROLE, NWD_ROLE_MENU</td><td>6.12</td><td>T05</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="sys.html#SYS-05">SYS-05</a></td><td>공통코드 관리(입력 팝업 SYS-05-P01 그룹, SYS-05-P02 코드)</td><td>화면</td><td>시스템 관리 › 공통코드 관리 (code)</td><td>-</td><td>조회·수정</td><td>NWD_CODE_GROUP, NWD_CODE</td><td>6.13</td><td>T06</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="sys.html#SYS-06">SYS-06</a></td><td>개인정보 다운로드 이력</td><td>화면</td><td>시스템 관리 › 개인정보 다운로드 이력 (privacyLog)</td><td>-</td><td>조회</td><td>NWD_PRIVACY_LOG</td><td>6.14</td><td>T06</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="sys.html#SYS-07">SYS-07</a></td><td>더미 데이터 관리 <span class="badge badge--proto">프로토타입 전용</span></td><td>화면</td><td>시스템 관리 › 프로토타입 전용 › 더미 데이터 관리 (dummyData)</td><td>-</td><td>조회·수정(초기화)</td><td>전체</td><td>6.15</td><td>T02</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+      <tr><td class="mono nowrap"><a href="sys.html#SYS-08">SYS-08</a></td><td>공통 컴포넌트 견본 <span class="badge badge--proto">프로토타입 전용</span></td><td>화면</td><td>시스템 관리 › 프로토타입 전용 › 공통 컴포넌트 견본 (showcase)</td><td>-</td><td>조회</td><td>-</td><td>6.16</td><td>T04</td><td><span class="badge badge--todo">작성 예정</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===================== 정보구조 ===================== -->
+<section id="ia" class="sec">
+  <h2>정보구조</h2>
+  <p>상단 메뉴 '나우다 관리'와 '시스템 관리'가 나란히 있고(D-13), 좌측 메뉴는 고른 상단 메뉴의 그룹을 보여 줍니다. 두 상단 메뉴가 같은 탭 바를 씁니다. 괄호 안 영문은 메뉴 ID(권한 키·탭 ID·주소 해시 <code>#/메뉴ID</code>)입니다. 메뉴 이름과 순서는 기획서 5.1절 메뉴 레지스트리 표 그대로입니다.</p>
+
+  <div class="note">
+    <p><b>로그인</b> <a href="cmn.html#CMN-01" class="mono">CMN-01</a> → <b>공통 레이아웃</b> <a href="cmn.html#CMN-02" class="mono">CMN-02</a>. 탭 바의 '메인' 탭 <a href="cmn.html#CMN-03" class="mono">CMN-03</a>은 항상 첫 자리에 있고 닫을 수 없으며, 상단 메뉴·권한과 관계없이 모두 볼 수 있습니다.</p>
+  </div>
+
+  <div class="ia-grid">
+    <div class="ia-card">
+      <h3>나우다 관리 <span class="faint small">상단 메뉴</span></h3>
+      <ul class="tree">
+        <li><span class="grpnode">메인페이지 관리</span>
+          <ul>
+            <li><span class="node">메인 배너 관리</span> <a class="sid" href="main-evt.html#MAIN-01">MAIN-01</a> <span class="mid">banner</span></li>
+            <li><span class="node">테마여행 관리</span> <a class="sid" href="main-evt.html#MAIN-02">MAIN-02</a> <span class="mid">theme</span></li>
+          </ul>
+        </li>
+        <li><span class="grpnode">나우다 이벤트 관리</span> <span class="faint small">(하위 없음)</span> <a class="sid" href="main-evt.html#EVT-01">EVT-01</a><span class="sid">/</span><a class="sid" href="main-evt.html#EVT-02">EVT-02</a> <span class="mid">event</span></li>
+        <li><span class="grpnode">회원 관리</span>
+          <ul>
+            <li><span class="node">발급 회원 관리</span> <span class="badge badge--privacy">내부망</span> <a class="sid" href="mem.html#MEM-01">MEM-01</a> <span class="mid">member</span></li>
+            <li><span class="node">회원 인증 관리</span> <span class="badge badge--privacy">내부망</span> <a class="sid" href="mem.html#MEM-02">MEM-02</a> <span class="mid">verification</span></li>
+            <li><span class="node">고향사랑 기부 포인트 신청관리</span> <span class="badge badge--privacy">내부망</span> <a class="sid" href="mem.html#MEM-03">MEM-03</a> <span class="mid">aprvReq</span></li>
+          </ul>
+        </li>
+        <li><span class="grpnode">제휴처 관리</span>
+          <ul>
+            <li><span class="node">제휴처 정보/혜택 관리</span> <a class="sid" href="ptn.html#PTN-01">PTN-01</a><span class="sid">/</span><a class="sid" href="ptn.html#PTN-02">PTN-02</a> <span class="mid">partner</span></li>
+            <li><span class="node">제휴처 쿠폰 관리</span> <span class="badge badge--privacy">내부망</span> <a class="sid" href="ptn.html#PTN-03">PTN-03</a><span class="sid">/</span><a class="sid" href="ptn.html#PTN-04">PTN-04</a><span class="sid">/</span><a class="sid" href="ptn.html#PTN-05">PTN-05</a> <span class="mid">coupon</span></li>
+          </ul>
+        </li>
+        <li><span class="grpnode">배지 관리</span>
+          <ul>
+            <li><span class="node">배지 정책 관리</span> <a class="sid" href="bdg.html#BDG-01">BDG-01</a><span class="sid">/</span><a class="sid" href="bdg.html#BDG-02">BDG-02</a> <span class="mid">badge</span></li>
+            <li><span class="node">배지 획득 통계</span> <span class="badge badge--privacy">내부망</span> <a class="sid" href="bdg.html#BDG-03">BDG-03</a> <span class="mid">badgeAcquire</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ia-card">
+      <h3>시스템 관리 <span class="faint small">상단 메뉴</span></h3>
+      <ul class="tree">
+        <li><span class="grpnode">관리자 계정 관리</span> <span class="faint small">(하위 없음)</span> <a class="sid" href="sys.html#SYS-01">SYS-01</a><span class="sid">/</span><a class="sid" href="sys.html#SYS-02">SYS-02</a> <span class="mid">admin</span></li>
+        <li><span class="grpnode">권한 관리</span> <span class="faint small">(하위 없음)</span> <a class="sid" href="sys.html#SYS-03">SYS-03</a><span class="sid">/</span><a class="sid" href="sys.html#SYS-04">SYS-04</a> <span class="mid">role</span></li>
+        <li><span class="grpnode">공통코드 관리</span> <span class="faint small">(하위 없음)</span> <a class="sid" href="sys.html#SYS-05">SYS-05</a> <span class="mid">code</span></li>
+        <li><span class="grpnode">개인정보 다운로드 이력</span> <span class="faint small">(하위 없음)</span> <a class="sid" href="sys.html#SYS-06">SYS-06</a> <span class="mid">privacyLog</span></li>
+        <li><span class="grpnode">프로토타입 전용</span> <span class="badge badge--proto">프로토타입 전용</span>
+          <ul>
+            <li><span class="node">더미 데이터 관리</span> <a class="sid" href="sys.html#SYS-07">SYS-07</a> <span class="mid">dummyData</span></li>
+            <li><span class="node">공통 컴포넌트 견본</span> <a class="sid" href="sys.html#SYS-08">SYS-08</a> <span class="mid">showcase</span></li>
+          </ul>
+        </li>
+      </ul>
+      <p class="card-note">'(하위 없음)' 그룹은 그룹 줄 자체가 메뉴입니다. 조회 권한이 있는 화면이 하나도 없는 상단 메뉴·그룹은 보이지 않습니다(예: 운영자 권한이면 '시스템 관리'가 없음).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 화면 흐름 개요 ===================== -->
+<section id="flow" class="sec">
+  <h2>화면 흐름 개요</h2>
+
+  <h3>접속에서 화면까지</h3>
+  <ol class="flow">
+    <li><div class="flow-step"><span class="flow-no">1</span><div><b>접속</b><p>로그인 세션(sessionStorage)이 있으면 3으로 바로 갑니다. 새로고침해도 세션과 열린 탭이 유지됩니다.</p></div></div></li>
+    <li class="flow-arrow">세션 없음</li>
+    <li><div class="flow-step"><span class="flow-no">2</span><div><b>로그인 <a href="cmn.html#CMN-01" class="mono">CMN-01</a></b><p>아이디·비밀번호 확인, 사용 중지 계정 차단.</p></div></div></li>
+    <li class="flow-arrow">로그인 성공</li>
+    <li><div class="flow-step"><span class="flow-no">3</span><div><b>공통 레이아웃 <a href="cmn.html#CMN-02" class="mono">CMN-02</a> + 첫 화면 <a href="cmn.html#CMN-03" class="mono">CMN-03</a></b><p>상단 메뉴 기본값 '나우다 관리', 탭은 '메인'.</p></div></div></li>
+    <li class="flow-arrow">상단 메뉴로 업무 영역을 고르고, 좌측 메뉴로 화면을 고름</li>
+    <li><div class="flow-step"><span class="flow-no">4</span><div><b>화면 탭</b><p>메뉴마다 탭 1개. 탭을 바꿔도 입력·검색 상태가 유지됩니다. 조회 권한이 없으면 메뉴가 보이지 않고, 주소로 들어오면 권한 없음 안내가 나옵니다.</p></div></div></li>
+    <li class="flow-arrow">목록 ↔ 등록·수정 폼 ↔ 로그 화면은 같은 탭 안에서 바뀜 / 팝업은 화면 위에 열림</li>
+    <li><div class="flow-step"><span class="flow-no">5</span><div><b>로그아웃</b><p>헤더 관리자 메뉴의 [로그아웃] → 세션·열린 탭 삭제 → 로그인 화면.</p></div></div></li>
+  </ol>
+
+  <h3>메뉴별 화면 전환</h3>
+  <p class="small muted">기획서 6장에 적힌 전환만 옮겼습니다. 폼의 [취소]와 로그의 [닫기]는 목록으로 돌아가며 검색 조건·페이지가 유지됩니다(공통 규칙 CR-09).</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="메뉴별 화면 전환">
+  <table class="tbl tbl--wide">
+    <thead><tr><th>메뉴 (ID)</th><th>시작 화면</th><th>동작</th><th>다음 화면·팝업</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2">메인 배너 관리 (banner)</td><td rowspan="2" class="mono">MAIN-01</td><td>[추가] / 카드의 [상세정보]</td><td>같은 화면 우측 등록·수정 폼</td></tr>
+      <tr><td>[순서적용]·[삭제]</td><td>확인·안내 후 같은 화면(삭제는 확인 창)</td></tr>
+      <tr><td rowspan="2">테마여행 관리 (theme)</td><td rowspan="2" class="mono">MAIN-02</td><td>[추가]</td><td><span class="mono">CMN-P01</span> → 고르면 우측 신규 폼</td></tr>
+      <tr><td>카드의 [상세정보]</td><td>같은 화면 우측 수정 폼</td></tr>
+      <tr><td rowspan="2">나우다 이벤트 관리 (event)</td><td rowspan="2" class="mono">EVT-01</td><td>[등록] / 행 클릭</td><td><span class="mono">EVT-02</span> 등록·수정</td></tr>
+      <tr><td>[순서 변경]</td><td><span class="mono">EVT-01-P01</span></td></tr>
+      <tr><td>발급 회원 관리 (member)</td><td class="mono">MEM-01</td><td>이름 링크 / [엑셀 다운로드]</td><td><span class="mono">CMN-P03</span> / <span class="mono">CMN-P04</span></td></tr>
+      <tr><td>회원 인증 관리 (verification)</td><td class="mono">MEM-02</td><td>[엑셀 다운로드]</td><td><span class="mono">CMN-P04</span></td></tr>
+      <tr><td rowspan="2">고향사랑 기부 포인트 신청관리 (aprvReq)</td><td rowspan="2" class="mono">MEM-03</td><td>행의 [확인]</td><td><span class="mono">MEM-03-P01</span>(그 안의 신청자 링크 → <span class="mono">CMN-P03</span>)</td></tr>
+      <tr><td>신청자 링크</td><td><span class="mono">CMN-P03</span></td></tr>
+      <tr><td rowspan="2">제휴처 정보/혜택 관리 (partner)</td><td class="mono">PTN-01</td><td>[등록] / 행 클릭</td><td><span class="mono">PTN-02</span> 등록·수정</td></tr>
+      <tr><td class="mono">PTN-02</td><td>[장소 검색] / [태그표]</td><td><span class="mono">CMN-P01</span> / <span class="mono">PTN-02-P01</span></td></tr>
+      <tr><td rowspan="4">제휴처 쿠폰 관리 (coupon)</td><td rowspan="2" class="mono">PTN-03</td><td>[등록] / 쿠폰명 링크</td><td><span class="mono">PTN-04</span> 등록·수정</td></tr>
+      <tr><td>행의 [로그]</td><td><span class="mono">PTN-05</span></td></tr>
+      <tr><td class="mono">PTN-04</td><td>[제휴처 검색] / 요약의 [로그]</td><td><span class="mono">CMN-P02</span>(1건) / <span class="mono">PTN-05</span></td></tr>
+      <tr><td class="mono">PTN-05</td><td>발급 사용자명 링크 / [엑셀 다운로드] / [닫기]</td><td><span class="mono">CMN-P03</span> / <span class="mono">CMN-P04</span> / <span class="mono">PTN-03</span></td></tr>
+      <tr><td rowspan="2">배지 정책 관리 (badge)</td><td class="mono">BDG-01</td><td>[등록] / 행 클릭</td><td><span class="mono">BDG-02</span> 등록·수정</td></tr>
+      <tr><td class="mono">BDG-02</td><td>[제휴처 검색]</td><td><span class="mono">CMN-P02</span>(여러 건)</td></tr>
+      <tr><td>배지 획득 통계 (badgeAcquire)</td><td class="mono">BDG-03</td><td>[엑셀 다운로드]</td><td><span class="mono">CMN-P04</span></td></tr>
+      <tr><td>관리자 계정 관리 (admin)</td><td class="mono">SYS-01</td><td>[등록] / 행 클릭</td><td><span class="mono">SYS-02</span> 등록·수정</td></tr>
+      <tr><td>권한 관리 (role)</td><td class="mono">SYS-03</td><td>[등록] / 행 클릭</td><td><span class="mono">SYS-04</span> 등록·수정</td></tr>
+      <tr><td>공통코드 관리 (code)</td><td class="mono">SYS-05</td><td>[그룹 추가] / [코드 추가]·[수정]</td><td><span class="mono">SYS-05-P01</span> / <span class="mono">SYS-05-P02</span></td></tr>
+      <tr><td>개인정보 다운로드 이력 (privacyLog)</td><td class="mono">SYS-06</td><td>조회만</td><td>-</td></tr>
+      <tr><td>더미 데이터 관리 (dummyData)</td><td class="mono">SYS-07</td><td>[정합성 점검] / [더미 데이터 초기화]</td><td>같은 화면 결과 표 / 확인 창</td></tr>
+      <tr><td>공통 컴포넌트 견본 (showcase)</td><td class="mono">SYS-08</td><td>팝업 열기 버튼</td><td><span class="mono">CMN-P01</span>, <span class="mono">CMN-P02</span>(1건·여러 건)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>공통 팝업 사용처</h3>
+  <div class="table-scroll">
+  <table class="tbl tbl--wide">
+    <thead><tr><th>팝업</th><th>띄우는 화면과 버튼</th><th>권한</th></tr></thead>
+    <tbody>
+      <tr><td><a href="cmn.html#CMN-P01" class="mono">CMN-P01</a> 비짓제주 콘텐츠 검색</td><td>MAIN-02 [추가], PTN-02 [장소 검색], SYS-08 견본</td><td>띄운 화면을 따름</td></tr>
+      <tr><td><a href="cmn.html#CMN-P02" class="mono">CMN-P02</a> 제휴처 검색</td><td>PTN-04 [제휴처 검색](1건), BDG-02 [제휴처 검색](여러 건), SYS-08 견본</td><td>띄운 화면을 따름</td></tr>
+      <tr><td><a href="cmn.html#CMN-P03" class="mono">CMN-P03</a> 회원 개인정보(마스킹)</td><td>MEM-01 이름, MEM-03 신청자, MEM-03-P01 신청자, PTN-05 발급 사용자명</td><td>띄운 화면을 따름</td></tr>
+      <tr><td><a href="cmn.html#CMN-P04" class="mono">CMN-P04</a> 개인정보 다운로드 사유</td><td>MEM-01, MEM-02, PTN-05, BDG-03의 [엑셀 다운로드]</td><td>다운로드</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===================== 변경 이력 ===================== -->
+<section id="history" class="sec">
+  <h2>변경 이력</h2>
+  <div class="table-scroll">
+  <table class="tbl tbl--wide">
+    <thead><tr><th>버전</th><th>날짜</th><th>내용</th><th>작성</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="mono">0.1</td>
+        <td class="nowrap">2026-11-30</td>
+        <td>최초 작성. 표지·문서 정보, 범례, 전체 화면 목록(33개), 정보구조, 화면 흐름 개요. 공통(CMN) 7개 화면·팝업과 공통 규칙·공통 부품 표기(<a href="cmn.html">cmn.html</a>). 작성 가이드(<code>README.md</code>). 기획서의 확정 결정(D-07·D-12⑤⑥·D-14·D-15)과 운영 코드값(A-01 스팟 분류, A-02 언어)을 반영.</td>
+        <td class="nowrap">기획 담당</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="doc-foot">
+  나우다 관리자 화면설계서 v0.1 · 2026-11-30 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+</footer>
+
+</div>
+</body>
+</html>

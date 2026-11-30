@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>화면설계서 · 공통</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/screens.css">
+<script src="assets/screens.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="page">
+
+<header class="doc-head">
+  <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
+  <span class="doc-head-sep">/</span>
+  <span class="doc-head-group">공통 (CMN)</span>
+  <span class="doc-head-meta">v0.1 · 2026-11-30</span>
+</header>
+
+<div class="doc-layout">
+
+<nav class="toc" aria-label="이 페이지 목차" data-toc>
+  <p class="toc-title">화면</p>
+  <ul>
+    <li><a href="#CMN-01"><span class="toc-id">CMN-01</span>로그인</a></li>
+    <li><a href="#CMN-02"><span class="toc-id">CMN-02</span>공통 레이아웃</a></li>
+    <li><a href="#CMN-03"><span class="toc-id">CMN-03</span>첫 화면</a></li>
+    <li><a href="#CMN-P01"><span class="toc-id">CMN-P01</span>콘텐츠 검색</a></li>
+    <li><a href="#CMN-P02"><span class="toc-id">CMN-P02</span>제휴처 검색</a></li>
+    <li><a href="#CMN-P03"><span class="toc-id">CMN-P03</span>회원 개인정보</a></li>
+    <li><a href="#CMN-P04"><span class="toc-id">CMN-P04</span>다운로드 사유</a></li>
+  </ul>
+  <p class="toc-title">공통 기준</p>
+  <ul>
+    <li><a href="#rules">공통 규칙</a></li>
+    <li><a href="#parts">공통 부품 표기</a></li>
+    <li><a href="#questions">확인 필요</a></li>
+  </ul>
+  <p class="toc-title">문서</p>
+  <ul>
+    <li><a href="index.html">목차로</a></li>
+    <li><a href="index.html#screens">전체 화면 목록</a></li>
+  </ul>
+</nav>
+
+<main id="main" class="doc-main">
+
+<section class="group-intro" id="top">
+  <p class="eyebrow">그룹 페이지 · CMN</p>
+  <h1>공통 (CMN)</h1>
+  <p class="lead">로그인, 모든 화면을 감싸는 공통 레이아웃, 첫 화면, 그리고 여러 화면이 함께 쓰는 팝업 4개입니다. 뒤쪽의 '공통 규칙'과 '공통 부품 표기'는 다른 그룹 페이지가 화면마다 반복하지 않고 참조합니다.</p>
+  <div class="table-scroll">
+  <table class="tbl">
+    <thead><tr><th>화면 ID</th><th>화면명</th><th>종류</th><th>개인정보</th><th>구현 작업</th></tr></thead>
+    <tbody>
+      <tr><td class="mono"><a href="#CMN-01">CMN-01</a></td><td>로그인</td><td>화면</td><td>-</td><td>T01</td></tr>
+      <tr><td class="mono"><a href="#CMN-02">CMN-02</a></td><td>공통 레이아웃(헤더·상단 메뉴·좌측 메뉴·탭 바·브레드크럼)</td><td>틀</td><td>-</td><td>T01</td></tr>
+      <tr><td class="mono"><a href="#CMN-03">CMN-03</a></td><td>첫 화면(자리표시)</td><td>화면</td><td>-</td><td>T01</td></tr>
+      <tr><td class="mono"><a href="#CMN-P01">CMN-P01</a></td><td>비짓제주 콘텐츠 검색 팝업</td><td>팝업</td><td>-</td><td>T04</td></tr>
+      <tr><td class="mono"><a href="#CMN-P02">CMN-P02</a></td><td>제휴처 검색 팝업(1건·여러 건)</td><td>팝업</td><td>-</td><td>T04</td></tr>
+      <tr><td class="mono"><a href="#CMN-P03">CMN-P03</a></td><td>회원 개인정보 팝업(마스킹)</td><td>팝업</td><td>예</td><td>T03</td></tr>
+      <tr><td class="mono"><a href="#CMN-P04">CMN-P04</a></td><td>개인정보 엑셀 다운로드 사유 입력 팝업</td><td>팝업</td><td>예</td><td>T03</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CMN-01 로그인
+     ===================================================================== -->
+<section class="screen" id="CMN-01" aria-labelledby="CMN-01-t">
+  <header class="screen-head">
+    <p class="screen-id">CMN-01</p>
+    <h2 id="CMN-01-t">로그인</h2>
+    <span class="badge badge--kind">화면</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">CMN-01</td><th scope="row">화면명</th><td>로그인</td></tr>
+      <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>없음(로그인 전 화면)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>로그인 세션이 없을 때 어느 주소로 들어와도 이 화면 · 헤더 [로그아웃] 뒤 · 주소 <code>?reset=1</code> 초기화 뒤</td><th scope="row">개인정보</th><td>아니오</td></tr>
+      <tr><th scope="row">권한 칸</th><td>해당 없음(로그인 전)</td><th scope="row">관련 테이블</th><td><code>NWD_ADMIN</code></td></tr>
+      <tr><th scope="row">기획서 절</th><td>4.1, 3.5(더미 계정), 9장</td><th scope="row">구현 작업</th><td>T01</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>CMN-01</b> · 아이디·비밀번호를 넣고 [로그인]을 눌러 실패한 상태</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="CMN-01 로그인 와이어프레임">
+      <div class="wf wf--center wf--h440">
+        <div class="wf-box wf-v w-320" style="padding:24px">
+          <p class="wf-title"><span class="mk mk--l">1</span><b>NOWDA</b> 나우다 관리자</p>
+          <div class="wf-field"><span class="mk mk--l">2</span><span class="wf-label">아이디</span><span class="wf-input wf-input--block">admin</span></div>
+          <div class="wf-field"><span class="mk mk--l">3</span><span class="wf-label">비밀번호</span><span class="wf-input wf-input--block">●●●●●●●●</span></div>
+          <p class="wf-error"><span class="mk mk--l">4</span>아이디 또는 비밀번호가 맞지 않습니다.</p>
+          <span class="wf-btn wf-btn--primary wf-btn--block"><span class="mk mk--l">5</span>로그인</span>
+        </div>
+        <p class="wf-help"><span class="mk mk--l">6</span>나우다 관리자 프로토타입 · 더미 데이터로 동작합니다(실제 개인정보 없음).</p>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="CMN-01 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>제목</td><td>글자 로고 'NOWDA 나우다 관리자'(헤더와 같은 글자, 로고 이미지 없음). 기획서 4.1에는 제목 규정이 없어 헤더 로고를 옮겨 그림 → <a href="#Q-CMN-01">Q-CMN-01</a></td><td>동작 없음</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>아이디</td><td>글자 입력, <b>필수</b>. 기본값 없음</td><td>비운 채 [로그인]을 누를 때의 문구는 정해지지 않음 → <a href="#Q-CMN-02">Q-CMN-02</a></td><td><code>NWD_ADMIN.ADMIN_ID</code></td></tr>
+      <tr><td><span class="mk">3</span></td><td>비밀번호</td><td>비밀번호 입력(글자 가림), <b>필수</b></td><td>이 칸에서 Enter = [로그인]. 프로토타입은 저장된 값과 그대로 비교(실제 개발은 해시 저장·실패 잠금, 기획서 9장)</td><td><code>NWD_ADMIN.PASSWORD</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>오류 안내</td><td>로그인에 실패했을 때만 보임. 표시 위치는 정해지지 않아 [로그인] 위에 그림 → <a href="#Q-CMN-03">Q-CMN-03</a></td><td>
+        <ul>
+          <li>아이디가 없거나 비밀번호가 틀림 → <span class="msg">아이디 또는 비밀번호가 맞지 않습니다.</span></li>
+          <li>아이디·비밀번호는 맞지만 계정 사용여부 N → <span class="msg">사용이 중지된 계정입니다.</span></li>
+        </ul></td><td><code>NWD_ADMIN.USEYN</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>[로그인]</td><td>주요 버튼</td><td>아이디·비밀번호가 맞고 사용여부 Y이면 로그인: 최근 로그인 시각을 지금으로 바꾸고, 세션(sessionStorage <code>nowda-admin-session</code>: ADMIN_ID·로그인 시각)을 저장한 뒤 <a href="#CMN-02">CMN-02</a>로(상단 메뉴 '나우다 관리', '메인' 탭 <a href="#CMN-03">CMN-03</a>)</td><td><code>NWD_ADMIN.LAST_LOGIN_AT</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>하단 안내 <span class="badge badge--proto">프로토타입 전용</span></td><td>고정 글자 <span class="msg">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다(실제 개인정보 없음).</span></td><td>동작 없음</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>처음 접속(세션 없음)</td><td>로그인 화면만 보입니다. 주소에 <code>#/메뉴ID</code>가 있어도 로그인부터 합니다(로그인 뒤 그 탭을 열지는 <a href="#Q-CMN-04">Q-CMN-04</a>).</td></tr>
+      <tr><td>필수 입력 누락</td><td>아이디·비밀번호는 필수입니다. 안내 문구는 <a href="#Q-CMN-02">Q-CMN-02</a>.</td></tr>
+      <tr><td>아이디·비밀번호 불일치</td><td><span class="msg">아이디 또는 비밀번호가 맞지 않습니다.</span> 로그인되지 않습니다.</td></tr>
+      <tr><td>사용 중지 계정</td><td>시드의 <code>retired</code>처럼 사용여부 N인 계정은 비밀번호가 맞아도 <span class="msg">사용이 중지된 계정입니다.</span></td></tr>
+      <tr><td>세션이 있음</td><td>로그인 화면을 건너뛰고 공통 레이아웃이 나옵니다. 새로고침해도 로그인이 유지됩니다.</td></tr>
+      <tr><td>브라우저 창을 닫음</td><td>세션이 사라져 다음 접속 때 로그인 화면이 나옵니다.</td></tr>
+      <tr><td>저장소 준비 중</td><td>더미 데이터를 불러오기 전에는 '불러오는 중'을 표시합니다(T01).</td></tr>
+      <tr><td>주소 <code>?reset=1</code> <span class="badge badge--proto">프로토타입 전용</span></td><td>확인 없이 더미 데이터를 초기화하고 세션을 지운 뒤 주소에서 <code>?reset=1</code>을 지우고 로그인 화면을 보여 줍니다(기획서 3.4).</td></tr>
+      <tr><td>시험용 계정 <span class="badge badge--proto">프로토타입 전용</span></td><td>admin·operator·content·viewer·retired 5개, 비밀번호 공통(기획서 3.5절, 프로토타입 README). 모두 가상 계정입니다.</td></tr>
+      <tr><td>실제 개발(2027)</td><td>비밀번호 해시, 로그인 실패 잠금, 세션 만료, 접속 기록이 필요합니다(기획서 9장).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-CMN-01">Q-CMN-01</a> · <a href="#Q-CMN-02">Q-CMN-02</a> · <a href="#Q-CMN-03">Q-CMN-03</a> · <a href="#Q-CMN-04">Q-CMN-04</a></p>
+</section>
+
+<!-- =====================================================================
+     CMN-02 공통 레이아웃
+     ===================================================================== -->
+<section class="screen" id="CMN-02" aria-labelledby="CMN-02-t">
+  <header class="screen-head">
+    <p class="screen-id">CMN-02</p>
+    <h2 id="CMN-02-t">공통 레이아웃</h2>
+    <span class="badge badge--kind">틀</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">CMN-02</td><th scope="row">화면명</th><td>공통 레이아웃(헤더·상단 메뉴·좌측 메뉴·탭 바·브레드크럼)</td></tr>
+      <tr><th scope="row">종류</th><td>틀(모든 화면을 감쌈)</td><th scope="row">메뉴 경로</th><td>없음</td></tr>
+      <tr><th scope="row">진입 경로</th><td><a href="#CMN-01">CMN-01</a> 로그인 성공 · 세션이 있는 상태로 접속(새로고침 포함)</td><th scope="row">개인정보</th><td>아니오(개인정보 메뉴 표시 규칙 포함)</td></tr>
+      <tr><th scope="row">권한 칸</th><td>해당 없음. 메뉴·탭 표시는 각 화면의 조회 권한으로 정함(<a href="#CR-01">CR-01</a>)</td><th scope="row">관련 테이블</th><td><code>NWD_ADMIN</code>, <code>NWD_ROLE</code>, <code>NWD_ROLE_MENU</code>, 메뉴 레지스트리(<code>app/menu.tsx</code>)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>4.2, 4.4, 3.4, 3.6, 5.1</td><th scope="row">구현 작업</th><td>T01(패널·검색·표 부품은 T03)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>CMN-02 · 기본 배치</b> — 최고관리자로 로그인해 탭 4개를 연 상태. 본문은 '발급 회원 관리'(MEM-01) 예시이며 열 일부를 줄여 그렸습니다. 실제 본문 최소 너비는 1280px입니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="CMN-02 공통 레이아웃 와이어프레임">
+      <div class="wf wf--w1120">
+        <div class="wf-app">
+          <div class="wf-header">
+            <span class="wf-iconbtn"><span class="mk mk--tl">1</span>≡</span>
+            <span class="wf-logo"><span class="mk mk--tl">2</span><b>NOWDA</b>나우다 관리자</span>
+            <span class="wf-topmenu"><span class="mk mk--tl">3</span><span class="is-active">나우다 관리</span><span>시스템 관리</span></span>
+            <span class="wf-spacer"></span>
+            <span class="wf-tag"><span class="mk mk--tl">4</span>내부망 · 프로토타입</span>
+            <span class="wf-user"><span class="mk mk--tl">5</span>시스템관리자(최고관리자) ▾</span>
+          </div>
+          <div class="wf-body">
+            <div class="wf-side"><span class="mk mk--tl">6</span>
+              <p class="wf-side-title">NAVIGATION</p>
+              <ul class="wf-nav">
+                <li class="wf-nav-group">메인페이지 관리</li>
+                <li class="wf-nav-group is-leaf"><span class="mk mk--tl">7</span>나우다 이벤트 관리</li>
+                <li class="wf-nav-group is-open">회원 관리</li>
+                <li class="wf-nav-item is-active"><span class="mk mk--tl">8</span>발급 회원 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">회원 인증 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">고향사랑 기부 포인트 신청관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-group">제휴처 관리</li>
+                <li class="wf-nav-group">배지 관리</li>
+              </ul>
+            </div>
+            <div class="wf-main">
+              <div class="wf-tabs">
+                <span class="wf-tab"><span class="mk mk--tl">9</span>메인</span>
+                <span class="wf-tab">메인 배너 관리 <span class="wf-x">×</span></span>
+                <span class="wf-tab is-active"><span class="mk mk--tl">10</span>발급 회원 관리 <span class="wf-x">×</span></span>
+                <span class="wf-tab">권한 관리 <span class="wf-x">×</span></span>
+                <span class="wf-spacer"></span>
+                <span class="wf-tabs-tools"><span class="mk mk--tl">11</span><span class="wf-btn wf-btn--sm">‹</span><span class="wf-btn wf-btn--sm">›</span><span class="wf-btn wf-btn--sm">탭 ▾</span></span>
+              </div>
+              <div class="wf-crumb"><span class="mk mk--tl">12</span><b>⌂ 홈</b> / 나우다 관리 / 회원 관리 / 발급 회원 관리</div>
+              <div class="wf-content">
+                <div class="wf-panel">
+                  <div class="wf-panel-title"><span class="mk mk--tl">13</span>발급 회원 관리 <span class="wf-tag wf-tag--on-accent">내부망 전용 · 개인정보</span></div>
+                  <div class="wf-panel-body">
+                    <div class="wf-search"><span class="mk mk--tl">14</span>
+                      <div class="wf-search-item"><span class="wf-label">등록일</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="wf-label">회원 구분</span><span class="wf-select w-80">전체</span></div>
+                      <div class="wf-search-item"><span class="wf-label">마케팅 동의</span><span class="wf-select w-80">전체</span></div>
+                      <div class="wf-search-item"><span class="wf-select w-80">이름</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
+                    </div>
+                    <div class="wf-h wf-end"><span class="wf-btn wf-btn--excel"><span class="mk mk--tl">15</span>엑셀 다운로드</span></div>
+                    <p class="wf-total"><span class="mk mk--in">16</span>총 <b>300</b>건</p>
+                    <div><span class="mk mk--tl">17</span>
+                      <table class="wf-table">
+                        <thead><tr><th>번호</th><th>이름</th><th>생년</th><th>성별</th><th>연락처</th><th>국가</th><th>지역</th><th>레벨</th><th>인증회차</th><th>제주사랑포인트</th><th>⋯</th><th>등록일자 ▼</th><th>회원키</th></tr></thead>
+                        <tbody>
+                          <tr><td>300</td><td><span class="wf-link">홍*동</span></td><td>1988</td><td>남</td><td>010-****-5821</td><td>-</td><td>제주</td><td>4</td><td>13</td><td class="r">4,600</td><td>⋯</td><td>2026-11-30 10:12</td><td class="mono">7c2e…b3e6</td></tr>
+                          <tr><td>299</td><td><span class="wf-link">김*수</span></td><td>1995</td><td>여</td><td>010-****-0937</td><td>-</td><td>서울</td><td>1</td><td>4</td><td class="r">800</td><td>⋯</td><td>2026-11-30 08:47</td><td class="mono">1a9d…04fc</td></tr>
+                          <tr><td>298</td><td><span class="wf-link">E**** C*****</span></td><td>1991</td><td>여</td><td>-</td><td>미국(US)</td><td>해외</td><td>0</td><td>2</td><td class="r">400</td><td>⋯</td><td>2026-11-29 21:03</td><td class="mono">e51b…9a27</td></tr>
+                          <tr><td>297</td><td><span class="wf-link">이*영</span></td><td>1979</td><td>남</td><td>010-****-4410</td><td>-</td><td>경기</td><td>2</td><td>7</td><td class="r">3,400</td><td>⋯</td><td>2026-11-29 16:25</td><td class="mono">6f30…c81d</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="wf-pager">
+                      <span class="wf-h"><span class="mk mk--in">18</span><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+                      <span class="wf-pages"><span class="mk mk--tl">19</span><span>‹</span><span class="is-active">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>…</span><span>30</span><span>›</span></span>
+                    </div>
+                    <p class="wf-help"><span class="wf-annot">⋯ = 그림에서 줄인 열(유입경로·마케팅 동의·마케팅 동의 변경일). 전체 열은 MEM-01</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer"><span class="mk mk--tl">20</span>나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>CMN-02 · 펼침 메뉴와 대체 본문</b> — 위 그림의 일부를 따로 그렸습니다(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="CMN-02 펼침 메뉴와 대체 본문 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid">
+          <div>
+            <p class="wf-mini-cap">관리자 이름(⑤)을 누른 상태</p>
+            <div class="wf-menu">
+              <div class="wf-menu-info"><span class="mk mk--tl">21</span>최근 로그인 2026-11-30 09:12</div>
+              <div class="is-hover"><span class="mk mk--tl">22</span>더미 데이터 초기화</div>
+              <div><span class="mk mk--tl">23</span>로그아웃</div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">[탭 ▾] 또는 탭 오른쪽 클릭 메뉴</p>
+            <div class="wf-menu"><span class="mk mk--tl">24</span>
+              <div>다른 탭 닫기</div>
+              <div>전체 탭 닫기</div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">상단 메뉴 '시스템 관리'를 고른 좌측 메뉴</p>
+            <div class="wf-side" style="border:1px solid var(--wf-line)"><span class="mk mk--tl">25</span>
+              <p class="wf-side-title">NAVIGATION</p>
+              <ul class="wf-nav">
+                <li class="wf-nav-group is-leaf">관리자 계정 관리</li>
+                <li class="wf-nav-group is-leaf">권한 관리</li>
+                <li class="wf-nav-group is-leaf">공통코드 관리</li>
+                <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
+                <li class="wf-nav-group is-open">프로토타입 전용</li>
+                <li class="wf-nav-item">더미 데이터 관리</li>
+                <li class="wf-nav-item">공통 컴포넌트 견본</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">조회 권한이 없는 화면을 주소로 연 탭 본문</p>
+            <div class="wf-box"><span class="mk mk--tl">26</span>이 화면에 접근할 권한이 없습니다.</div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">아직 구현하지 않은 메뉴의 탭 본문(프로토타입 전용)</p>
+            <div class="wf-box"><span class="mk mk--tl">27</span>MAIN-01 메인 배너 관리 — 작업 단위 T07에서 구현됩니다.</div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">[더미 데이터 초기화](㉒) 확인 창</p>
+            <div class="wf-modal wf-modal--xs"><span class="mk mk--tl">28</span>
+              <div class="wf-modal-body">모든 변경 내용과 업로드 파일이 지워지고 처음 더미 데이터로 돌아갑니다. 초기화할까요?</div>
+              <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="CMN-02 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>메뉴 접기 [≡]</td><td>헤더 맨 왼쪽 아이콘 버튼(aria-label '메뉴 접기')</td><td>누를 때마다 좌측 메뉴를 접고 폅니다. 접었을 때 모양과 유지 여부 → <a href="#Q-CMN-06">Q-CMN-06</a></td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>글자 로고</td><td>'NOWDA 나우다 관리자'. 로고 이미지 없음</td><td>누를 때 동작은 정해지지 않음 → <a href="#Q-CMN-07">Q-CMN-07</a></td><td>-</td></tr>
+      <tr><td><span class="mk">3</span></td><td>상단 메뉴</td><td>'나우다 관리' '시스템 관리' 두 개, 가로 메뉴. 고른 메뉴를 강조. 로그인 직후 기본 '나우다 관리'</td><td>누르면 좌측 메뉴만 그 상단 메뉴의 그룹으로 바뀝니다(탭은 열리지 않음). 조회 권한이 있는 화면이 하나도 없는 상단 메뉴는 보이지 않습니다(예: 운영자 권한 → '시스템 관리' 없음). 탭을 고르면 그 화면의 상단 메뉴가 강조됩니다</td><td><code>NWD_ROLE_MENU.READ_YN</code>, <code>NWD_ROLE.SYSTEM_YN</code>, sessionStorage <code>nowda-admin-tabs</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>'내부망 · 프로토타입' 태그</td><td>고정 표시. 프로토타입은 내부망으로 간주해 개인정보 화면까지 모두 동작합니다</td><td>동작 없음. 외부망 모드 전환은 범위 밖(기획서 2.2)</td><td>-</td></tr>
+      <tr><td><span class="mk">5</span></td><td>관리자 이름(권한명) ▾</td><td><code>{관리자 이름}({권한명})</code>, 예: 시스템관리자(최고관리자). 관리자 이름은 마스킹하지 않음</td><td>누르면 펼침 메뉴(㉑~㉓)</td><td><code>NWD_ADMIN.ADMIN_NAME</code>, <code>NWD_ROLE.ROLE_NAME</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>좌측 메뉴</td><td>제목 'NAVIGATION'. 고른 상단 메뉴의 그룹을 메뉴 레지스트리 순서로 보여 줌(나우다 관리: 메인페이지 관리 · 나우다 이벤트 관리 · 회원 관리 · 제휴처 관리 · 배지 관리)</td><td>그룹을 누르면 펼침·접힘, 하위 메뉴를 누르면 그 탭을 열거나 이미 있으면 그 탭으로 이동. 조회 권한이 없는 메뉴는 숨기고, 하위가 모두 숨으면 그룹도 숨김. 활성 메뉴 강조·자동 펼침 규칙 → <a href="#Q-CMN-08">Q-CMN-08</a></td><td>메뉴 레지스트리, <code>NWD_ROLE_MENU.READ_YN</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>하위 없는 그룹</td><td>그룹 줄 자체가 메뉴(예: 나우다 이벤트 관리, 시스템 관리의 관리자 계정 관리·권한 관리·공통코드 관리·개인정보 다운로드 이력)</td><td>누르면 탭을 엶</td><td><code>MenuGroup.leaf</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>개인정보 메뉴 표시</td><td>메뉴명 옆 자물쇠 아이콘 + 작은 '내부망' 태그. 대상 5개: 발급 회원 관리, 회원 인증 관리, 고향사랑 기부 포인트 신청관리, 제휴처 쿠폰 관리, 배지 획득 통계</td><td>표시만 함. 접근은 화면별 권한으로 막음(별도 '개인정보 접근' 설정 없음, <a href="#CR-01">CR-01</a>)</td><td><code>MenuItem.privacy</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>'메인' 탭</td><td>탭 바 첫 자리 고정, × 없음</td><td>누르면 <a href="#CMN-03">CMN-03</a>. '전체 탭 닫기' 뒤에도 남음. 권한과 관계없이 모두 봄</td><td>(메뉴 ID <code>home</code>, 권한 대상 아님)</td></tr>
+      <tr><td><span class="mk">10</span></td><td>화면 탭</td><td>탭 이름 = 메뉴명. 같은 메뉴는 탭 1개. 두 상단 메뉴가 같은 탭 바를 씀(예: '권한 관리' 탭이 함께 있음)</td><td>
+        <ul>
+          <li>누르면 그 화면으로 바뀌고, 그 화면의 상단 메뉴 강조와 좌측 메뉴도 바뀜</li>
+          <li>× → 닫힘. 활성 탭을 닫으면 바로 왼쪽 탭이 활성</li>
+          <li>오른쪽 클릭 → ㉔ 메뉴</li>
+          <li>탭을 바꿔도 각 화면의 입력·검색 상태 유지(비활성 탭을 언마운트하지 않음)</li>
+          <li>열린 탭·활성 탭·선택된 상단 메뉴를 새로고침 뒤 복원하고, 활성 탭을 주소 해시 <code>#/{메뉴ID}</code>에 반영. 주소로 들어오면 그 탭을 엶(권한 확인)</li>
+          <li>입력 중 닫기 경고 → <a href="#Q-CMN-10">Q-CMN-10</a>, 하위 화면 전환 시 탭 이름 → <a href="#Q-CMN-11">Q-CMN-11</a></li>
+        </ul></td><td>sessionStorage <code>nowda-admin-tabs</code>, 주소 해시</td></tr>
+      <tr><td><span class="mk">11</span></td><td>탭 이동·[탭 ▾]</td><td>탭이 넘치면 좌우 이동 화살표 ‹ ›. 탭 바 오른쪽 [탭 ▾]</td><td>[탭 ▾] → ㉔ 메뉴</td><td>-</td></tr>
+      <tr><td><span class="mk">12</span></td><td>브레드크럼</td><td><code>홈 / {상단 메뉴} / {그룹} / {화면}</code>. 하위 없는 그룹은 그룹을 뺌(예: 홈 / 나우다 관리 / 나우다 이벤트 관리)</td><td>홈 아이콘을 누르면 '메인' 탭. 기획서에 정한 동작은 홈 아이콘뿐</td><td>메뉴 레지스트리</td></tr>
+      <tr><td><span class="mk">13</span></td><td>패널 제목줄</td><td>파란 제목줄(현행 CMS #2d8fd5, 흰 글자)에 화면 제목. 개인정보 화면은 제목 옆 '내부망 전용 · 개인정보' 태그. 오른쪽에 화면별 요소를 둘 수 있음</td><td>-</td><td><code>MenuItem.privacy</code></td></tr>
+      <tr><td><span class="mk">14</span></td><td>검색 영역</td><td>오른쪽 정렬, 항목 사이 세로 구분선, 넘치면 줄바꿈. 항목명은 굵게. 항목은 화면 명세를 따름</td><td>선택 상자·날짜·라디오는 바꾸는 즉시, 키워드는 Enter·[검색], [×]는 지우고 바로 반영(<a href="#CR-06">CR-06</a>). 기간 빠른 선택(<a href="#CR-07">CR-07</a>). 조건이 바뀌면 1페이지로</td><td>화면별</td></tr>
+      <tr><td><span class="mk">15</span></td><td>[엑셀 다운로드]</td><td>초록 버튼, 검색 영역 아래 오른쪽. 엑셀이 있는 화면에만</td><td>다운로드 권한이 없으면 버튼이 없음. 0건이면 <span class="msg">내려받을 데이터가 없습니다.</span> 개인정보 화면은 <a href="#CMN-P04">CMN-P04</a> 사유 입력 → 이력 저장 → 다운로드(<a href="#CR-15">CR-15</a>)</td><td><code>NWD_PRIVACY_LOG</code></td></tr>
+      <tr><td><span class="mk">16</span></td><td>총 n건</td><td>표 위 왼쪽, 검색 결과 건수(천 단위 쉼표) (D-15①)</td><td>검색 조건에 따라 바뀜</td><td>-</td></tr>
+      <tr><td><span class="mk">17</span></td><td>목록 표</td><td>번호 열은 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 정렬할 수 있는 열은 머리글에 ▼(내림차순)·▲. 개인정보는 마스킹(<a href="#CR-14">CR-14</a>), 이름 링크는 <a href="#CMN-P03">CMN-P03</a></td><td>누를 수 있는 행은 손가락 커서이고 누르면 수정 화면(화면별). 결과가 없으면 <span class="msg">표시할 데이터가 없습니다</span></td><td>화면별</td></tr>
+      <tr><td><span class="mk">18</span></td><td>목록개수</td><td>표 아래 왼쪽. 10·20·30·40·50·100, 기본 10</td><td>바꾸면 한 페이지 행 수가 바뀜</td><td>-</td></tr>
+      <tr><td><span class="mk">19</span></td><td>페이지 이동</td><td>표 아래 오른쪽</td><td>페이지 이동</td><td>-</td></tr>
+      <tr><td><span class="mk">20</span></td><td>꼬리말 <span class="badge badge--proto">프로토타입 전용</span></td><td><span class="msg">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</span></td><td>동작 없음</td><td>-</td></tr>
+      <tr><td><span class="mk">21</span></td><td>최근 로그인 시각</td><td>펼침 메뉴 맨 위, <code>YYYY-MM-DD HH:mm</code>. 이번 로그인 시각인지 직전 시각인지 → <a href="#Q-CMN-05">Q-CMN-05</a></td><td>표시만</td><td><code>NWD_ADMIN.LAST_LOGIN_AT</code></td></tr>
+      <tr><td><span class="mk">22</span></td><td>[더미 데이터 초기화] <span class="badge badge--proto">프로토타입 전용</span></td><td>펼침 메뉴 항목. 권한 조건 → <a href="#Q-CMN-12">Q-CMN-12</a></td><td>확인 창(㉘) → 모든 테이블·업로드 파일·열린 탭을 지우고 시드로 되돌림 → <span class="msg">더미 데이터를 초기화했습니다.</span> 로그인은 유지, 탭은 '메인'만</td><td>IndexedDB <code>nowda-admin-db</code>, <code>file:{FILEID}</code></td></tr>
+      <tr><td><span class="mk">23</span></td><td>[로그아웃]</td><td>펼침 메뉴 항목</td><td>세션·열린 탭을 지우고 로그인 화면(<a href="#CMN-01">CMN-01</a>)</td><td>sessionStorage <code>nowda-admin-session</code>, <code>nowda-admin-tabs</code></td></tr>
+      <tr><td><span class="mk">24</span></td><td>탭 메뉴</td><td>'다른 탭 닫기', '전체 탭 닫기'</td><td>'전체 탭 닫기' = '메인'만 남김. '다른 탭 닫기' = 기준 탭과 '메인'만 남김. 오른쪽 클릭으로 열었을 때 기준 탭 → <a href="#Q-CMN-09">Q-CMN-09</a></td><td>-</td></tr>
+      <tr><td><span class="mk">25</span></td><td>시스템 관리 좌측 메뉴</td><td>관리자 계정 관리 · 권한 관리 · 공통코드 관리 · 개인정보 다운로드 이력(하위 없음) · 프로토타입 전용(더미 데이터 관리 · 공통 컴포넌트 견본)</td><td>⑥과 같음</td><td>메뉴 레지스트리</td></tr>
+      <tr><td><span class="mk">26</span></td><td>권한 없음 본문</td><td><span class="msg">이 화면에 접근할 권한이 없습니다.</span></td><td>조회 권한이 없는 메뉴가 주소 해시·복원된 탭으로 열렸을 때, 또는 열려 있던 탭의 조회 권한이 없어졌을 때 탭 본문이 이 안내로 바뀜</td><td><code>NWD_ROLE_MENU.READ_YN</code></td></tr>
+      <tr><td><span class="mk">27</span></td><td>미구현 자리표시 <span class="badge badge--proto">프로토타입 전용</span></td><td><code>{화면 ID} {화면명} — 작업 단위 {Txx}에서 구현됩니다.</code></td><td>아직 구현하지 않은 메뉴를 열면 표시</td><td>메뉴 레지스트리</td></tr>
+      <tr><td><span class="mk">28</span></td><td>초기화 확인 창</td><td><span class="msg">모든 변경 내용과 업로드 파일이 지워지고 처음 더미 데이터로 돌아갑니다. 초기화할까요?</span> 버튼 글자·순서는 <a href="#Q-CMN-14">Q-CMN-14</a></td><td>[확인] → ㉒ 동작. [취소] → 아무것도 바뀌지 않음</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>조회 권한 없음</td><td>그 메뉴가 보이지 않습니다. 하위 메뉴가 모두 숨은 그룹, 볼 화면이 없는 상단 메뉴도 숨깁니다. 주소로 들어오면 ㉖ 안내.</td></tr>
+      <tr><td>조회만 있음(읽기 전용)</td><td>[등록]·[추가]·[저장]·[삭제]·[순서적용]·[순서 변경]·[승인]·[거절]·[초기화] 같은 버튼을 숨기고, 폼은 읽기 전용, 표 안 선택 상자는 비활성(<a href="#CR-01">CR-01</a>). 예: 조회 전용 권한(viewer).</td></tr>
+      <tr><td>다운로드 권한 없음</td><td>[엑셀 다운로드](⑮)를 그리지 않습니다.</td></tr>
+      <tr><td>권한 변경 즉시 반영</td><td>권한 관리(SYS-04)에서 저장하면 로그인한 관리자에게도 바로 적용됩니다. 열려 있던 탭에 조회 권한이 없어지면 탭 본문이 ㉖로 바뀝니다.</td></tr>
+      <tr><td>시드 권한별 모습</td><td>최고관리자: 모든 메뉴. 운영자: '시스템 관리' 없음. 콘텐츠 관리자: 회원 관리 그룹·제휴처 쿠폰 관리·배지 획득 통계가 보이지 않음. 조회 전용: 개인정보 화면 없음, 모든 화면 읽기 전용(기획서 7.6).</td></tr>
+      <tr><td>새로고침</td><td>세션·열린 탭·활성 탭·선택된 상단 메뉴를 복원합니다.</td></tr>
+      <tr><td>주소 해시 직접 입력</td><td><code>#/coupon</code>처럼 넣으면 그 탭을 엽니다(권한 확인). 레지스트리에 없는 ID는 <a href="#Q-CMN-13">Q-CMN-13</a>.</td></tr>
+      <tr><td>데이터 구조 변경 <span class="badge badge--proto">프로토타입 전용</span></td><td>저장된 시드 버전이 다르면 자동으로 초기화하고 <span class="msg">더미 데이터 구조가 바뀌어 초기화했습니다.</span> 안내(기획서 3.4).</td></tr>
+      <tr><td>화면 폭</td><td>본문 최소 너비 1280px. 모바일 대응은 하지 않습니다(좁으면 가로 스크롤).</td></tr>
+      <tr><td>개인정보 화면 접근</td><td>프로토타입은 내부망으로 간주해 모두 동작합니다. 실제 개발은 개인정보 화면 내부망 접근 통제·서버 측 권한 검사가 필요합니다(기획서 9장).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-CMN-04">Q-CMN-04</a> · <a href="#Q-CMN-05">Q-CMN-05</a> · <a href="#Q-CMN-06">Q-CMN-06</a> · <a href="#Q-CMN-07">Q-CMN-07</a> · <a href="#Q-CMN-08">Q-CMN-08</a> · <a href="#Q-CMN-09">Q-CMN-09</a> · <a href="#Q-CMN-10">Q-CMN-10</a> · <a href="#Q-CMN-11">Q-CMN-11</a> · <a href="#Q-CMN-12">Q-CMN-12</a> · <a href="#Q-CMN-13">Q-CMN-13</a> · <a href="#Q-CMN-14">Q-CMN-14</a></p>
+</section>
+
+<!-- =====================================================================
+     CMN-03 첫 화면
+     ===================================================================== -->
+<section class="screen" id="CMN-03" aria-labelledby="CMN-03-t">
+  <header class="screen-head">
+    <p class="screen-id">CMN-03</p>
+    <h2 id="CMN-03-t">첫 화면(자리표시)</h2>
+    <span class="badge badge--kind">화면</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">CMN-03</td><th scope="row">화면명</th><td>첫 화면(자리표시)</td></tr>
+      <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>탭 바 '메인'(메뉴 ID <code>home</code>, 상단 메뉴와 무관)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>로그인 직후 · '메인' 탭 · 브레드크럼 홈 아이콘 · '전체 탭 닫기' 뒤 · [더미 데이터 초기화] 뒤</td><th scope="row">개인정보</th><td>아니오</td></tr>
+      <tr><th scope="row">권한 칸</th><td>해당 없음(모든 관리자가 봄)</td><th scope="row">관련 테이블</th><td><code>NWD_ADMIN</code>, <code>NWD_ROLE</code>, <code>NWD_ROLE_MENU</code>(dummyData 조회 여부)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>4.3, 3.6(대시보드로 교체)</td><th scope="row">구현 작업</th><td>T01</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>CMN-03</b> · 최고관리자로 로그인한 직후. 헤더·좌측 메뉴는 <a href="#CMN-02">CMN-02</a>와 같아 간단히 그렸습니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="CMN-03 첫 화면 와이어프레임">
+      <div class="wf">
+        <div class="wf-app">
+          <div class="wf-header">
+            <span class="wf-iconbtn">≡</span>
+            <span class="wf-logo"><b>NOWDA</b>나우다 관리자</span>
+            <span class="wf-topmenu"><span class="is-active">나우다 관리</span><span>시스템 관리</span></span>
+            <span class="wf-spacer"></span>
+            <span class="wf-tag">내부망 · 프로토타입</span>
+            <span class="wf-user">시스템관리자(최고관리자) ▾</span>
+          </div>
+          <div class="wf-body">
+            <div class="wf-side">
+              <p class="wf-side-title">NAVIGATION</p>
+              <ul class="wf-nav">
+                <li class="wf-nav-group">메인페이지 관리</li>
+                <li class="wf-nav-group is-leaf">나우다 이벤트 관리</li>
+                <li class="wf-nav-group">회원 관리</li>
+                <li class="wf-nav-group">제휴처 관리</li>
+                <li class="wf-nav-group">배지 관리</li>
+              </ul>
+            </div>
+            <div class="wf-main">
+              <div class="wf-tabs"><span class="wf-tab is-active"><span class="mk mk--tl">1</span>메인</span></div>
+              <div class="wf-crumb"><span class="mk mk--tl">2</span><b>⌂ 홈</b></div>
+              <div class="wf-content">
+                <div class="wf-box wf-v" style="padding:20px 22px">
+                  <p class="wf-title"><span class="mk mk--l">3</span>나우다 관리자</p>
+                  <div><span class="mk mk--l">4</span>
+                    <ul class="wf-v" style="gap:3px">
+                      <li>위쪽 메뉴에서 업무 영역을, 왼쪽 메뉴에서 화면을 고르세요.</li>
+                      <li>대시보드·통계는 이후 추가될 예정입니다.</li>
+                      <li>데이터는 이 브라우저에 저장된 더미 데이터입니다.</li>
+                    </ul>
+                  </div>
+                  <div class="w-320"><span class="mk mk--l">5</span>
+                    <dl class="wf-desc wf-desc--1">
+                      <dt>관리자</dt><dd>시스템관리자</dd>
+                      <dt>권한</dt><dd>최고관리자</dd>
+                      <dt>최근 로그인</dt><dd>2026-11-30 09:12</dd>
+                    </dl>
+                  </div>
+                  <div><span class="wf-btn"><span class="mk mk--l">6</span>더미 데이터 관리 열기</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="CMN-03 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>'메인' 탭</td><td>탭 바 첫 자리, × 없음</td><td>누르면 이 화면</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>브레드크럼</td><td>'메인' 탭일 때의 표기는 정해지지 않아 '홈'만 그림 → <a href="#Q-CMN-15">Q-CMN-15</a></td><td>홈 아이콘 = 이 화면</td><td>-</td></tr>
+      <tr><td><span class="mk">3</span></td><td>제목</td><td>'나우다 관리자'</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">4</span></td><td>안내 3줄</td><td><span class="msg">위쪽 메뉴에서 업무 영역을, 왼쪽 메뉴에서 화면을 고르세요.</span><br><span class="msg">대시보드·통계는 이후 추가될 예정입니다.</span><br><span class="msg">데이터는 이 브라우저에 저장된 더미 데이터입니다.</span> <span class="badge badge--proto">프로토타입 전용</span>(셋째 줄)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">5</span></td><td>로그인 관리자 정보</td><td>관리자 이름, 권한명, 최근 로그인 시각(<code>YYYY-MM-DD HH:mm</code>). 관리자 이름은 마스킹하지 않음. 배치는 정해지지 않아 세 줄 표로 그림</td><td>표시만. 최근 로그인 시각의 의미 → <a href="#Q-CMN-05">Q-CMN-05</a></td><td><code>NWD_ADMIN.ADMIN_NAME</code>, <code>NWD_ROLE.ROLE_NAME</code>, <code>NWD_ADMIN.LAST_LOGIN_AT</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>[더미 데이터 관리 열기] <span class="badge badge--proto">프로토타입 전용</span></td><td>SYS-07 더미 데이터 관리(<code>dummyData</code>)의 조회 권한이 있을 때만 보임</td><td>누르면 '더미 데이터 관리' 탭을 열고(있으면 이동) 상단 메뉴 강조·좌측 메뉴가 '시스템 관리'로 바뀜</td><td><code>NWD_ROLE_MENU.READ_YN</code>(dummyData)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>SYS-07 조회 권한 있음</td><td>⑥이 보입니다(시드에서는 최고관리자만).</td></tr>
+      <tr><td>SYS-07 조회 권한 없음</td><td>⑥이 없습니다(시드의 운영자·콘텐츠 관리자·조회 전용).</td></tr>
+      <tr><td>탭 닫기</td><td>닫을 수 없습니다. '전체 탭 닫기' 뒤에도 남습니다.</td></tr>
+      <tr><td>그래프·지표</td><td>넣지 않습니다. 대시보드는 나중에 이 화면 컴포넌트만 바꿔 붙입니다(기획서 3.6).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-CMN-05">Q-CMN-05</a> · <a href="#Q-CMN-15">Q-CMN-15</a></p>
+</section>
+
+<!-- =====================================================================
+     CMN-P01 비짓제주 콘텐츠 검색 팝업
+     ===================================================================== -->
+<section class="screen" id="CMN-P01" aria-labelledby="CMN-P01-t">
+  <header class="screen-head">
+    <p class="screen-id">CMN-P01</p>
+    <h2 id="CMN-P01-t">비짓제주 콘텐츠 검색 팝업</h2>
+    <span class="badge badge--kind">팝업</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">CMN-P01</td><th scope="row">화면명</th><td>비짓제주 콘텐츠 검색 팝업</td></tr>
+      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MAIN-02, PTN-02, SYS-08</td></tr>
+      <tr><th scope="row">진입 경로</th><td><a href="main-evt.html#MAIN-02">MAIN-02</a> 좌측 목록 위 [추가] · <a href="ptn.html#PTN-02">PTN-02</a> '장소 / 기본'의 [장소 검색] · <a href="sys.html#SYS-08">SYS-08</a> 견본의 열기 버튼</td><th scope="row">개인정보</th><td>아니오</td></tr>
+      <tr><th scope="row">권한 칸</th><td>띄운 화면을 따름</td><th scope="row">관련 테이블</th><td><code>MOCK_VJ_CONTENTS</code> <span class="badge badge--proto">프로토타입 전용</span>(실제는 비짓제주 콘텐츠 API)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>4.7, 4.6(ContentSearchModal), 7.4, 7.6, 9장</td><th scope="row">구현 작업</th><td>T04</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>CMN-P01</b> · 처음 연 상태(분류 전체, 1페이지)</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="CMN-P01 와이어프레임">
+      <div class="wf wf--dim">
+        <p class="wf-dim-note">띄운 화면 위에 표시</p>
+        <div class="wf-modal">
+          <div class="wf-modal-head"><span class="mk mk--tl">1</span>비짓제주 콘텐츠 검색<span class="wf-modal-x">×</span></div>
+          <div class="wf-modal-body">
+            <div class="wf-search">
+              <div class="wf-search-item"><span class="mk mk--tl">2</span><span class="wf-label">분류</span><span class="wf-select w-100">전체</span></div>
+              <div class="wf-search-item"><span class="mk mk--tl">3</span><span class="wf-select w-100">콘텐츠명</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
+            </div>
+            <p class="wf-total"><span class="mk mk--in">4</span>총 <b>80</b>건</p>
+            <div><span class="mk mk--tl">5</span>
+              <table class="wf-table">
+                <thead><tr><th>사진</th><th>콘텐츠ID</th><th class="l">콘텐츠명</th><th>분류</th><th class="l">주소</th><th>선택</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="wf-img wf-img--48"></span></td><td class="mono">CNTS_000000000010231</td><td class="l">협재 귤빛카페</td><td>카페</td><td class="l">제주시 한림읍 예시로 12</td><td><span class="wf-btn wf-btn--sm"><span class="mk mk--tl">6</span>선택</span></td></tr>
+                  <tr><td><span class="wf-img wf-img--48"></span></td><td class="mono">CNTS_000000000010458</td><td class="l">성산 오름체험장</td><td>관광지</td><td class="l">서귀포시 성산읍 예시로 45</td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
+                  <tr><td><span class="wf-img wf-img--48"></span></td><td class="mono">CNTS_000000000010602</td><td class="l">애월 바닷가식당</td><td>음식점</td><td class="l">제주시 애월읍 예시로 7</td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
+                  <tr><td><span class="wf-img wf-img--48"></span></td><td class="mono">CNTS_000000000010777</td><td class="l">표선 소품가게</td><td>쇼핑</td><td class="l">서귀포시 표선면 예시로 3</td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
+                  <tr><td colspan="6"><span class="wf-annot">10행 중 4행만 그림</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="wf-pager">
+              <span class="wf-h"><span class="mk mk--in">7</span><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+              <span class="wf-pages"><span>‹</span><span class="is-active">1</span><span>2</span><span>3</span><span>…</span><span>8</span><span>›</span></span>
+            </div>
+          </div>
+          <div class="wf-modal-foot"><span class="wf-btn"><span class="mk mk--tl">8</span>닫기</span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="CMN-P01 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>팝업 제목</td><td>'비짓제주 콘텐츠 검색'. 오른쪽 위 ×</td><td>× = [닫기]</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>분류</td><td>선택 상자: 전체 · 관광지 · 음식점 · 카페 · 쇼핑 · 숙박 · 테마여행. 기본 전체</td><td>바꾸면 바로 반영(<a href="#CR-06">CR-06</a>)</td><td><code>MOCK_VJ_CONTENTS.CONTENTS_TYPE</code></td></tr>
+      <tr><td><span class="mk">3</span></td><td>키워드</td><td>필드 선택(콘텐츠명 / 콘텐츠ID) + 입력 + [×] + [검색]</td><td>Enter·[검색]으로 반영, [×]는 글자를 지우고 바로 반영. 검색 방식(포함·일치) → <a href="#Q-CMN-16">Q-CMN-16</a></td><td><code>TITLE_KR</code> / <code>CONTENTSID</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>총 n건</td><td>검색 결과 건수 (D-15①)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">5</span></td><td>콘텐츠 목록</td><td>열: 사진(작은 썸네일), 콘텐츠ID, 콘텐츠명, 분류, 주소, [선택]. 10건씩. 사진이 없으면 회색 '이미지 없음' 자리</td><td>결과가 없으면 <span class="msg">표시할 데이터가 없습니다</span>. 기본 정렬 → <a href="#Q-CMN-16">Q-CMN-16</a></td><td><code>CONTENTSID</code>, <code>TITLE_KR</code>, <code>CONTENTS_TYPE</code>, <code>ADDRESS</code>, <code>THUMBNAIL</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>[선택]</td><td>행마다 하나</td><td>누르면 그 콘텐츠를 띄운 화면에 넘기고 팝업이 닫힘.
+        <ul>
+          <li>MAIN-02: 우측에 신규 폼이 열리고 콘텐츠 ID와 미리보기(대표사진·콘텐츠명·분류)가 채워짐</li>
+          <li>PTN-02: 썸네일·콘텐츠명·ID·주소와 [연결 해제]가 보이고, 위치 정보에 연결 콘텐츠 좌표가 안내됨</li>
+          <li>SYS-08: 고른 콘텐츠 ID·이름을 표시</li>
+        </ul>
+        같은 콘텐츠를 다시 고를 때 → <a href="#Q-CMN-19">Q-CMN-19</a></td><td><code>VJ_DGT_THEME_TRAVEL.CONTENTSID</code>, <code>VJ_DGT_PARTNERS.CONTENTSID</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>목록개수·페이지</td><td>목록 공통(<a href="#CR-08">CR-08</a>). 기본 10</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">8</span></td><td>[닫기]</td><td>-</td><td>아무것도 바꾸지 않고 닫힘. 다시 열 때 검색 조건 → <a href="#Q-CMN-17">Q-CMN-17</a></td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>결과 없음</td><td><span class="msg">표시할 데이터가 없습니다</span></td></tr>
+      <tr><td>띄운 화면의 수정 권한 없음</td><td>MAIN-02 [추가]는 수정 동작이라 숨겨져 팝업을 열 수 없습니다(<a href="#CR-01">CR-01</a>). PTN-02 [장소 검색]의 처리 → <a href="#Q-CMN-18">Q-CMN-18</a>. SYS-08 견본은 조회만으로 엽니다.</td></tr>
+      <tr><td>데이터 출처 <span class="badge badge--proto">프로토타입 전용</span></td><td>MOCK_VJ_CONTENTS 더미 80건(관광지 30 · 음식점 20 · 카페 10 · 쇼핑 10 · 숙박 5 · 테마여행 5)을 씁니다. 비짓제주 API를 부르지 않습니다. 2027 개발은 비짓제주 콘텐츠 API 연동(기획서 9장).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-CMN-16">Q-CMN-16</a> · <a href="#Q-CMN-17">Q-CMN-17</a> · <a href="#Q-CMN-18">Q-CMN-18</a> · <a href="#Q-CMN-19">Q-CMN-19</a></p>
+</section>
+
+<!-- =====================================================================
+     CMN-P02 제휴처 검색 팝업
+     ===================================================================== -->
+<section class="screen" id="CMN-P02" aria-labelledby="CMN-P02-t">
+  <header class="screen-head">
+    <p class="screen-id">CMN-P02</p>
+    <h2 id="CMN-P02-t">제휴처 검색 팝업(1건·여러 건)</h2>
+    <span class="badge badge--kind">팝업</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">CMN-P02</td><th scope="row">화면명</th><td>제휴처 검색 팝업(1건·여러 건)</td></tr>
+      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: PTN-04, BDG-02, SYS-08</td></tr>
+      <tr><th scope="row">진입 경로</th><td><a href="ptn.html#PTN-04">PTN-04</a> 대상 제휴처 [제휴처 검색](1건) · <a href="bdg.html#BDG-02">BDG-02</a> 인증 대상 '지정'의 [제휴처 검색](여러 건) · <a href="sys.html#SYS-08">SYS-08</a> 견본(1건·여러 건)</td><th scope="row">개인정보</th><td>아니오</td></tr>
+      <tr><th scope="row">권한 칸</th><td>띄운 화면을 따름</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_PARTNERS</code>, <code>NWD_CODE</code>(nowdaSpotCategory), <code>MOCK_VJ_CONTENTS</code>(표시명)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>4.7, 4.6(PartnerSearchModal), 7.2 저장 규칙</td><th scope="row">구현 작업</th><td>T04</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>CMN-P02 · 1건 모드</b> — PTN-04에서 연 상태(사용여부 기본 Y)</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="CMN-P02 1건 모드 와이어프레임">
+      <div class="wf wf--dim">
+        <p class="wf-dim-note">띄운 화면 위에 표시</p>
+        <div class="wf-modal">
+          <div class="wf-modal-head"><span class="mk mk--tl">1</span>제휴처 검색<span class="wf-modal-x">×</span></div>
+          <div class="wf-modal-body">
+            <div class="wf-search">
+              <div class="wf-search-item"><span class="mk mk--tl">2</span><span class="wf-label">사용여부</span><span class="wf-select w-80">Y</span></div>
+              <div class="wf-search-item"><span class="mk mk--tl">3</span><span class="wf-label">스팟 분류</span><span class="wf-select w-100">전체</span></div>
+              <div class="wf-search-item"><span class="mk mk--tl">4</span><span class="wf-select w-100">제휴처명</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
+            </div>
+            <p class="wf-total"><span class="mk mk--in">5</span>총 <b>112</b>건</p>
+            <div><span class="mk mk--tl">6</span>
+              <table class="wf-table">
+                <thead><tr><th>제휴처ID</th><th class="l">명칭</th><th class="l">스팟 분류</th><th>사용여부</th><th>선택</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">PTN000012</td><td class="l">협재 귤빛카페</td><td class="l"><span class="wf-tag">식음료</span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm"><span class="mk mk--tl">7</span>선택</span></td></tr>
+                  <tr><td class="mono">PTN000034</td><td class="l">성산 오름체험장</td><td class="l"><span class="wf-h"><span class="wf-tag">관광지</span><span class="wf-tag">체험·레포츠</span></span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
+                  <tr><td class="mono">PTN000051</td><td class="l">표선 소품가게</td><td class="l"><span class="wf-tag">쇼핑·소품샵</span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
+                  <tr><td class="mono">PTN000113</td><td class="l">나우다 포인트 2000점</td><td class="l"><span class="wf-tag">기타</span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
+                  <tr><td colspan="5"><span class="wf-annot">10행 중 4행만 그림</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="wf-pager">
+              <span class="wf-h"><span class="mk mk--in">8</span><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+              <span class="wf-pages"><span>‹</span><span class="is-active">1</span><span>2</span><span>3</span><span>…</span><span>12</span><span>›</span></span>
+            </div>
+          </div>
+          <div class="wf-modal-foot"><span class="wf-btn"><span class="mk mk--tl">9</span>닫기</span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>CMN-P02 · 여러 건 모드</b> — BDG-02에서 연 상태. 이미 지정한 제휴처 3곳은 목록에서 빠지고, 2곳을 체크함</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="CMN-P02 여러 건 모드 와이어프레임">
+      <div class="wf wf--dim">
+        <p class="wf-dim-note">띄운 화면 위에 표시</p>
+        <div class="wf-modal">
+          <div class="wf-modal-head">제휴처 검색<span class="wf-modal-x">×</span></div>
+          <div class="wf-modal-body">
+            <div class="wf-search">
+              <div class="wf-search-item"><span class="wf-label">사용여부</span><span class="wf-select w-80">Y</span></div>
+              <div class="wf-search-item"><span class="wf-label">스팟 분류</span><span class="wf-select w-100">전체</span></div>
+              <div class="wf-search-item"><span class="wf-select w-100">제휴처명</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
+            </div>
+            <p class="wf-total"><span class="mk mk--in">11</span>총 <b>109</b>건 <span class="wf-annot">이미 지정한 PTN000012 등 3곳 제외</span></p>
+            <table class="wf-table">
+              <thead><tr><th><span class="mk mk--tl">10</span><span class="wf-check"></span></th><th>제휴처ID</th><th class="l">명칭</th><th class="l">스팟 분류</th><th>사용여부</th></tr></thead>
+              <tbody>
+                <tr><td><span class="wf-check is-on"></span></td><td class="mono">PTN000034</td><td class="l">성산 오름체험장</td><td class="l"><span class="wf-h"><span class="wf-tag">관광지</span><span class="wf-tag">체험·레포츠</span></span></td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
+                <tr><td><span class="wf-check"></span></td><td class="mono">PTN000051</td><td class="l">표선 소품가게</td><td class="l"><span class="wf-tag">쇼핑·소품샵</span></td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
+                <tr><td><span class="wf-check is-on"></span></td><td class="mono">PTN000078</td><td class="l">한림 감귤체험농장</td><td class="l"><span class="wf-tag">체험·레포츠</span></td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
+                <tr><td colspan="5"><span class="wf-annot">10행 중 3행만 그림</span></td></tr>
+              </tbody>
+            </table>
+            <div class="wf-pager">
+              <span class="wf-h"><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+              <span class="wf-pages"><span>‹</span><span class="is-active">1</span><span>2</span><span>3</span><span>…</span><span>11</span><span>›</span></span>
+            </div>
+          </div>
+          <div class="wf-modal-foot"><span class="wf-btn wf-btn--primary"><span class="mk mk--tl">12</span>선택 추가(2)</span><span class="wf-btn">닫기</span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="CMN-P02 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>팝업 제목</td><td>'제휴처 검색'. 오른쪽 위 ×</td><td>× = [닫기]</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>사용여부</td><td>선택 상자 전체 / Y / N. <b>기본 Y</b>(새로 고르는 팝업은 사용 중 제휴처만 먼저 보여 줌, 기획서 7.2)</td><td>바꾸면 바로 반영. 사용 중지 제휴처를 골라 넘길 수 있는지 → <a href="#Q-CMN-20">Q-CMN-20</a></td><td><code>VJ_DGT_PARTNERS.USEYN</code></td></tr>
+      <tr><td><span class="mk">3</span></td><td>스팟 분류</td><td>선택 상자: 전체 + 사용 중인 스팟 분류 코드(정렬순서: 관광지 · 체험·레포츠 · 식음료 · 쇼핑·소품샵 · 기타). 기본 전체</td><td>바꾸면 바로 반영. 고른 분류를 가진 제휴처만 남음</td><td><code>VJ_DGT_PARTNERS.CATEGORY</code>, <code>NWD_CODE</code>(nowdaSpotCategory)</td></tr>
+      <tr><td><span class="mk">4</span></td><td>키워드</td><td>필드 선택(제휴처명 / 제휴처ID) + 입력 + [×] + [검색]</td><td>Enter·[검색]으로 반영, [×]는 지우고 바로 반영. 제휴처명이 표시명 기준인지·검색 방식 → <a href="#Q-CMN-16">Q-CMN-16</a></td><td>표시명 / <code>PARTNERID</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>총 n건</td><td>검색 결과 건수 (D-15①). 시드 기준 사용여부 Y 제휴처 112곳</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">6</span></td><td>제휴처 목록</td><td>열: 제휴처ID, 명칭(표시명), 스팟 분류(코드명 태그 여러 개), 사용여부(Y 파랑·N 회색 태그), [선택](1건 모드). 표시명 = 국문 제휴처명 → 없으면 연결 콘텐츠명 → 둘 다 없으면 <span class="msg">(이름 없음)</span></td><td>결과가 없으면 <span class="msg">표시할 데이터가 없습니다</span>. 기본 정렬 → <a href="#Q-CMN-16">Q-CMN-16</a></td><td><code>PARTNERID</code>, <code>PARTNERNAME_KR</code>, <code>CONTENTSID</code>→<code>MOCK_VJ_CONTENTS.TITLE_KR</code>, <code>CATEGORY</code>, <code>USEYN</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>[선택](1건 모드)</td><td>행마다 하나</td><td>누르면 그 제휴처 1건을 넘기고 닫힘. PTN-04는 대상 제휴처의 표시명·ID를 보여 줌</td><td><code>VJ_DGT_COUPON.PARTNERID</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>목록개수·페이지</td><td>목록 공통(<a href="#CR-08">CR-08</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">9</span></td><td>[닫기]</td><td>-</td><td>아무것도 바꾸지 않고 닫힘. 다시 열 때 검색 조건 → <a href="#Q-CMN-17">Q-CMN-17</a></td><td>-</td></tr>
+      <tr><td><span class="mk">10</span></td><td>체크 상자(여러 건 모드)</td><td>행마다 체크 상자. [선택] 열은 없음. 머리글의 전체 선택 상자는 정해지지 않음 → <a href="#Q-CMN-21">Q-CMN-21</a></td><td>체크한 수가 ⑫에 반영. 페이지·조건을 바꿀 때 체크 유지 → <a href="#Q-CMN-21">Q-CMN-21</a></td><td>-</td></tr>
+      <tr><td><span class="mk">11</span></td><td>제외 목록</td><td>띄운 화면이 넘긴 제휴처(BDG-02에 이미 지정된 제휴처)는 목록에서 뺌</td><td>뺀 만큼 총 건수가 줄어듦</td><td><code>VJ_DGT_BADGE_POLICY.TARGET_PARTNERIDS</code></td></tr>
+      <tr><td><span class="mk">12</span></td><td>[선택 추가(n)]</td><td>n = 체크한 수</td><td>누르면 체크한 제휴처들을 넘기고 닫힘. BDG-02는 지정 제휴처 표에 추가. 0건일 때 → <a href="#Q-CMN-21">Q-CMN-21</a></td><td><code>VJ_DGT_BADGE_POLICY.TARGET_PARTNERIDS</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>결과 없음</td><td><span class="msg">표시할 데이터가 없습니다</span></td></tr>
+      <tr><td>이름 없는 제휴처</td><td>국문 제휴처명과 연결 콘텐츠가 모두 없으면 명칭이 <span class="msg">(이름 없음)</span>.</td></tr>
+      <tr><td>사용 중지 제휴처</td><td>기본으로 보이지 않고, 사용여부를 N 또는 전체로 바꾸면 보입니다(N 태그). 골라 넘길 수 있는지 → <a href="#Q-CMN-20">Q-CMN-20</a>.</td></tr>
+      <tr><td>띄운 화면의 수정 권한 없음</td><td>PTN-04·BDG-02의 [제휴처 검색] 처리 → <a href="#Q-CMN-18">Q-CMN-18</a>. SYS-08 견본은 조회만으로 엽니다.</td></tr>
+      <tr><td>제휴처를 나중에 사용 중지</td><td>이미 고른 쿠폰·배지 데이터는 그대로 둡니다(부모가 사용여부 N이 되어도 자식 행 유지, 기획서 7.2).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-CMN-16">Q-CMN-16</a> · <a href="#Q-CMN-17">Q-CMN-17</a> · <a href="#Q-CMN-18">Q-CMN-18</a> · <a href="#Q-CMN-20">Q-CMN-20</a> · <a href="#Q-CMN-21">Q-CMN-21</a></p>
+</section>
+
+<!-- =====================================================================
+     CMN-P03 회원 개인정보 팝업
+     ===================================================================== -->
+<section class="screen" id="CMN-P03" aria-labelledby="CMN-P03-t">
+  <header class="screen-head">
+    <p class="screen-id">CMN-P03</p>
+    <h2 id="CMN-P03-t">회원 개인정보 팝업(마스킹)</h2>
+    <span class="badge badge--kind">팝업</span>
+    <span class="badge badge--privacy">내부망 전용 · 개인정보</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">CMN-P03</td><th scope="row">화면명</th><td>회원 개인정보 팝업(마스킹)</td></tr>
+      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MEM-01, MEM-03, MEM-03-P01, PTN-05</td></tr>
+      <tr><th scope="row">진입 경로</th><td><a href="mem.html#MEM-01">MEM-01</a> 이름 링크 · <a href="mem.html#MEM-03">MEM-03</a> 신청자 링크 · <a href="mem.html#MEM-03-P01">MEM-03-P01</a> 신청자 링크 · <a href="ptn.html#PTN-05">PTN-05</a> 발급 사용자명 링크 <span class="badge badge--assume">가정 A-10</span></td><th scope="row">개인정보</th><td>예</td></tr>
+      <tr><th scope="row">권한 칸</th><td>띄운 화면을 따름(조회)</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID</code></td></tr>
+      <tr><th scope="row">기획서 절</th><td>4.7, 4.6(MaskedName·MemberInfoModal), 4.5 마스킹, 1.3 A-04·A-10</td><th scope="row">구현 작업</th><td>T03</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>CMN-P03</b> · 왼쪽: 내국인 회원 / 오른쪽 위: 외국인 이메일 회원(값만 다름) / 오른쪽 아래: 회원을 찾을 수 없을 때</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="CMN-P03 와이어프레임">
+      <div class="wf wf--dim">
+        <p class="wf-dim-note">띄운 화면 위에 표시</p>
+        <div class="wf-modal wf-modal--md">
+          <div class="wf-modal-head"><span class="mk mk--tl">1</span>회원 개인정보 <span class="wf-tag">내부망 전용 · 개인정보</span><span class="wf-modal-x">×</span></div>
+          <div class="wf-modal-body">
+            <dl class="wf-desc">
+              <dt><span class="mk mk--in">2</span>회원키</dt><dd class="mono">7c2e9a41d0b84f6e93a1c5d27f08b3e6</dd>
+              <dt><span class="mk mk--in">3</span>이름</dt><dd>홍*동</dd>
+              <dt><span class="mk mk--in">4</span>회원 구분</dt><dd>내국인</dd>
+              <dt><span class="mk mk--in">5</span>생년</dt><dd>1988</dd>
+              <dt><span class="mk mk--in">6</span>성별</dt><dd>남</dd>
+              <dt><span class="mk mk--in">7</span>연락처</dt><dd>010-****-5821</dd>
+              <dt><span class="mk mk--in">8</span>국가</dt><dd>-</dd>
+              <dt><span class="mk mk--in">9</span>지역</dt><dd>제주</dd>
+              <dt><span class="mk mk--in">10</span>레벨</dt><dd>4</dd>
+              <dt>인증회차</dt><dd>13</dd>
+              <dt><span class="mk mk--in">11</span>제주사랑포인트</dt><dd>4,600</dd>
+              <dt><span class="mk mk--in">12</span>마케팅 동의</dt><dd>Y (변경일 2026-03-14 11:20)</dd>
+              <dt><span class="mk mk--in">13</span>등록일자</dt><dd class="span3">2026-02-03 14:27</dd>
+            </dl>
+          </div>
+          <div class="wf-modal-foot"><span class="wf-btn"><span class="mk mk--tl">14</span>닫기</span></div>
+        </div>
+        <div class="wf-v" style="gap:24px">
+          <div class="wf-modal wf-modal--xs">
+            <div class="wf-modal-head">회원 개인정보 <span class="wf-tag">내부망 전용 · 개인정보</span></div>
+            <div class="wf-modal-body">
+              <dl class="wf-desc wf-desc--1">
+                <dt>이름</dt><dd>E**** C*****</dd>
+                <dt>회원 구분</dt><dd>외국인</dd>
+                <dt>연락처</dt><dd>-</dd>
+                <dt>국가</dt><dd>미국(US)</dd>
+                <dt>지역</dt><dd>해외</dd>
+                <dt>마케팅 동의</dt><dd>미응답</dd>
+              </dl>
+              <p class="wf-help"><span class="wf-annot">다른 항목은 왼쪽과 같은 자리</span></p>
+            </div>
+          </div>
+          <div class="wf-modal wf-modal--xs">
+            <div class="wf-modal-head">회원 개인정보 <span class="wf-tag">내부망 전용 · 개인정보</span></div>
+            <div class="wf-modal-body"><p><span class="mk mk--in">15</span>회원 정보를 찾을 수 없습니다.</p></div>
+            <div class="wf-modal-foot"><span class="wf-btn">닫기</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="CMN-P03 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>팝업 제목</td><td>'회원 개인정보' + '내부망 전용 · 개인정보' 태그. 항목은 2열 읽기 전용</td><td>× = [닫기]</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>회원키</td><td>그대로(32자리)</td><td>-</td><td><code>VJ_DGT_RGD_ID.ID</code></td></tr>
+      <tr><td><span class="mk">3</span></td><td>이름</td><td>마스킹: 2자 <code>홍*</code>, 3자 <code>홍*동</code>, 4자 이상은 첫·끝 글자만, 영문은 단어마다 첫 글자만(<code>E**** C*****</code>) (<a href="#CR-14">CR-14</a>)</td><td>-</td><td><code>NAME</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>회원 구분</td><td>N → 내국인, Y → 외국인</td><td>-</td><td><code>FRGN_YN</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>생년</td><td>그대로(<code>YYYY</code>). 마스킹하지 않음</td><td>-</td><td><code>BIRTHYEAR</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>성별</td><td>M → 남, F → 여. 마스킹하지 않음 <span class="badge badge--assume">가정 A-04</span></td><td>-</td><td><code>GENDER</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>연락처</td><td>마스킹 <code>010-****-1234</code>. 외국인 이메일 회원은 <code>-</code> 그대로 <span class="badge badge--assume">가정 A-04</span></td><td>-</td><td><code>MOBILE</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>국가</td><td>외국인만 <code>미국(US)</code> 형식(한글 국가명 + 코드: US 미국, JP 일본, CN 중국, TW 대만, HK 홍콩, SG 싱가포르, VN 베트남, TH 태국, FR 프랑스, DE 독일). 내국인 표시는 MEM-01 목록처럼 <code>-</code>로 그림 → <a href="#Q-CMN-22">Q-CMN-22</a></td><td>-</td><td><code>NATION</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>지역</td><td>그대로(시·도 이름, 외국인 '해외'). 마스킹하지 않음 <span class="badge badge--assume">가정 A-04</span></td><td>-</td><td><code>REGION</code></td></tr>
+      <tr><td><span class="mk">10</span></td><td>레벨 · 인증회차</td><td>숫자 그대로</td><td>-</td><td><code>LVL</code>, <code>VERIFYCNT</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>제주사랑포인트</td><td>천 단위 쉼표</td><td>-</td><td><code>JEJULOVEPOINT</code></td></tr>
+      <tr><td><span class="mk">12</span></td><td>마케팅 동의</td><td>Y / N / 미응답(값 없음) + 변경일(<code>YYYY-MM-DD HH:mm</code>, 미응답이면 없음)</td><td>-</td><td><code>MARKETING_AGREE</code>, <code>MARKETING_AGREED_AT</code></td></tr>
+      <tr><td><span class="mk">13</span></td><td>등록일자</td><td><code>YYYY-MM-DD HH:mm</code></td><td>-</td><td><code>CREATED</code></td></tr>
+      <tr><td><span class="mk">14</span></td><td>[닫기]</td><td>-</td><td>닫힘. 조회만 하며 고치는 기능은 없음(회원 상세·수정 화면 없음)</td><td>-</td></tr>
+      <tr><td><span class="mk">15</span></td><td>회원 없음</td><td>넘겨받은 회원키에 맞는 회원이 없을 때 항목 대신 표시</td><td><span class="msg">회원 정보를 찾을 수 없습니다.</span> + [닫기]</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>여는 곳</td><td>이름이 파란 링크인 곳에서만 엽니다: MEM-01 이름, MEM-03·MEM-03-P01 신청자, PTN-05 발급 사용자명. MEM-02 신청자, BDG-03 사용자명은 링크가 아닙니다 <span class="badge badge--assume">가정 A-10</span>.</td></tr>
+      <tr><td>회원 정보 없음</td><td>⑮ 안내만 보입니다.</td></tr>
+      <tr><td>발급 전 코드(PTN-05)</td><td>회원이 없어 이름이 <code>-</code>이고 링크가 없습니다.</td></tr>
+      <tr><td>마스킹</td><td>이름·연락처만 가리고 생년·성별·지역은 그대로입니다. 검색은 원래 값으로 하지만 원래 값은 어디에도 보이지 않습니다(<a href="#CR-14">CR-14</a>).</td></tr>
+      <tr><td>권한</td><td>띄운 화면의 조회 권한으로 엽니다. 개인정보 화면에 조회 권한이 없는 관리자는 그 화면 자체가 보이지 않아 이 팝업도 열 수 없습니다.</td></tr>
+      <tr><td>실제 개발(2027)</td><td>마스킹은 서버에서 합니다(기획서 9장).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-CMN-22">Q-CMN-22</a></p>
+</section>
+
+<!-- =====================================================================
+     CMN-P04 개인정보 엑셀 다운로드 사유 입력 팝업
+     ===================================================================== -->
+<section class="screen" id="CMN-P04" aria-labelledby="CMN-P04-t">
+  <header class="screen-head">
+    <p class="screen-id">CMN-P04</p>
+    <h2 id="CMN-P04-t">개인정보 엑셀 다운로드 사유 입력 팝업</h2>
+    <span class="badge badge--kind">팝업</span>
+    <span class="badge badge--privacy">내부망 전용 · 개인정보</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">CMN-P04</td><th scope="row">화면명</th><td>개인정보 엑셀 다운로드 사유 입력 팝업</td></tr>
+      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MEM-01, MEM-02, PTN-05, BDG-03</td></tr>
+      <tr><th scope="row">진입 경로</th><td><a href="mem.html#MEM-01">MEM-01</a> · <a href="mem.html#MEM-02">MEM-02</a> · <a href="ptn.html#PTN-05">PTN-05</a> · <a href="bdg.html#BDG-03">BDG-03</a>의 [엑셀 다운로드]</td><th scope="row">개인정보</th><td>예</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b>–</b></span><span>수정 <b>–</b></span><span>다운로드 <b class="on">●</b></span></span> 띄운 화면의 다운로드 권한이 있어야 [엑셀 다운로드]가 보임</td><th scope="row">관련 테이블</th><td><code>NWD_PRIVACY_LOG</code></td></tr>
+      <tr><th scope="row">기획서 절</th><td>4.7, 4.5 엑셀, 4.6(ExcelButton·PrivacyReasonModal), 1.1 D-08·D-09, 6.14</td><th scope="row">구현 작업</th><td>T03</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>CMN-P04</b> · 왼쪽: 처음 연 상태에서 사유 선택 상자를 펼침 / 오른쪽: 사유 '기타'를 고르고 상세 사유 없이 [다운로드]를 누른 상태</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="CMN-P04 와이어프레임">
+      <div class="wf wf--dim">
+        <p class="wf-dim-note">띄운 화면 위에 표시</p>
+        <div class="wf-modal wf-modal--sm">
+          <div class="wf-modal-head"><span class="mk mk--tl">1</span>개인정보 다운로드 사유<span class="wf-modal-x">×</span></div>
+          <div class="wf-modal-body">
+            <p><span class="mk mk--in">2</span>개인정보가 포함된 파일입니다. 다운로드 사유를 입력하면 이력이 남습니다.</p>
+            <div class="wf-field"><span class="wf-label wf-req"><span class="mk mk--in">3</span>사유</span>
+              <span class="wf-select w-full"></span>
+              <div class="wf-options">
+                <div class="is-hover">상품 발송</div><div>민원 처리</div><div>운영 통계 작성</div><div>기타</div>
+              </div>
+            </div>
+            <div class="wf-field"><span class="wf-label"><span class="mk mk--in">4</span>상세 사유</span><span class="wf-textarea w-full"></span></div>
+          </div>
+          <div class="wf-modal-foot"><span class="wf-btn"><span class="mk mk--tl">5</span>취소</span><span class="wf-btn wf-btn--primary"><span class="mk mk--tl">6</span>다운로드</span></div>
+        </div>
+        <div class="wf-modal wf-modal--sm">
+          <div class="wf-modal-head">개인정보 다운로드 사유<span class="wf-modal-x">×</span></div>
+          <div class="wf-modal-body">
+            <p>개인정보가 포함된 파일입니다. 다운로드 사유를 입력하면 이력이 남습니다.</p>
+            <div class="wf-field"><span class="wf-label wf-req">사유</span><span class="wf-select w-full">기타</span></div>
+            <div class="wf-field"><span class="wf-label wf-req"><span class="mk mk--in">7</span>상세 사유</span><span class="wf-textarea w-full is-error"></span><span class="wf-error">상세 사유를 입력하세요.</span></div>
+          </div>
+          <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">다운로드</span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="CMN-P04 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>팝업 제목</td><td>'개인정보 다운로드 사유'. 오른쪽 위 ×</td><td>× = [취소]</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>안내문</td><td><span class="msg">개인정보가 포함된 파일입니다. 다운로드 사유를 입력하면 이력이 남습니다.</span></td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">3</span></td><td>사유</td><td>선택 상자, <b>필수</b>. 상품 발송 / 민원 처리 / 운영 통계 작성 / 기타. 기본값 없음</td><td>비운 채 [다운로드] → 빨간 테두리 + <span class="msg">사유를 선택하세요.</span></td><td><code>NWD_PRIVACY_LOG.REASON</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>상세 사유</td><td>여러 줄 입력, 200자 이내. 사유가 '기타'면 <b>필수</b>, 다른 사유면 선택</td><td>'기타'인데 비운 채 [다운로드] → 빨간 테두리 + <span class="msg">상세 사유를 입력하세요.</span> 200자를 넘길 때 처리·글자 수 표시 → <a href="#Q-CMN-23">Q-CMN-23</a></td><td><code>REASON_DETAIL</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>[취소]</td><td>-</td><td>아무것도 저장하지 않고 파일도 내려받지 않음. 팝업 닫힘</td><td>-</td></tr>
+      <tr><td><span class="mk">6</span></td><td>[다운로드]</td><td>주요 버튼</td><td>검증 통과 → 이력 1건 저장 → 엑셀 파일 다운로드. 저장 값: LOGID(<code>PLG</code> + 8자리), 관리자 = 로그인 관리자, 화면 ID = 띄운 메뉴의 대표 화면 ID(PTN-05는 화면이 넘김), 사유, 상세 사유, 행 수 = 내려받는 행 수, 검색 조건 요약(형식 → <a href="#Q-CMN-24">Q-CMN-24</a>), 일시 = 지금. 다운로드 뒤 안내·닫힘 → <a href="#Q-CMN-25">Q-CMN-25</a></td><td><code>LOGID</code>, <code>ADMIN_ID</code>, <code>SCREEN_ID</code>, <code>ROW_COUNT</code>, <code>CONDITIONS</code>, <code>CREATED</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>검증 오류 표시</td><td>오류 입력란 빨간 테두리 + 아래 빨간 문구</td><td>입력을 고치면 사라짐</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>내려받는 파일</h3>
+  <div class="table-scroll">
+  <table class="tbl tbl--wide">
+    <thead><tr><th>띄운 화면</th><th>파일명</th><th>이력의 화면 ID</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">MEM-01</td><td><code>발급회원_YYYYMMDD_HHmmss.xlsx</code></td><td class="mono">MEM-01</td><td rowspan="4">현재 검색 조건에 맞는 전체 행(페이지와 무관), 표와 같은 열 순서, 첫 행 머리글. 이름·연락처는 화면과 같이 마스킹(D-08).</td></tr>
+      <tr><td class="mono">MEM-02</td><td><code>회원인증_YYYYMMDD_HHmmss.xlsx</code></td><td class="mono">MEM-02</td></tr>
+      <tr><td class="mono">PTN-05</td><td><code>업체제공코드_{COUPONID}_YYYYMMDD_HHmmss.xlsx</code></td><td class="mono">PTN-05</td></tr>
+      <tr><td class="mono">BDG-03</td><td><code>배지획득_YYYYMMDD_HHmmss.xlsx</code></td><td class="mono">BDG-03</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>다운로드 권한 없음</td><td>띄운 화면에 [엑셀 다운로드]가 없어 이 팝업을 열 수 없습니다.</td></tr>
+      <tr><td>내려받을 행이 0건</td><td>팝업을 띄우지 않고 <span class="msg">내려받을 데이터가 없습니다.</span>(T03 ExcelButton 순서)</td></tr>
+      <tr><td>사유 미선택</td><td>③ 빨간 테두리 + <span class="msg">사유를 선택하세요.</span> 저장·다운로드하지 않음.</td></tr>
+      <tr><td>'기타' + 상세 사유 없음</td><td>④ 빨간 테두리 + <span class="msg">상세 사유를 입력하세요.</span></td></tr>
+      <tr><td>[취소]·×</td><td>이력도 파일도 남지 않습니다.</td></tr>
+      <tr><td>다운로드 성공</td><td>이력 1건이 남아 <a href="sys.html#SYS-06">SYS-06</a> 개인정보 다운로드 이력에 보입니다.</td></tr>
+      <tr><td>대상 화면</td><td>지금 엑셀이 있는 화면(MEM-01, MEM-02, PTN-05, BDG-03)은 모두 개인정보 화면이라 엑셀은 항상 이 팝업을 거칩니다.</td></tr>
+      <tr><td>실제 개발(2027)</td><td>다운로드 사유·이력은 서버에 기록합니다(기획서 9장).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-CMN-23">Q-CMN-23</a> · <a href="#Q-CMN-24">Q-CMN-24</a> · <a href="#Q-CMN-25">Q-CMN-25</a></p>
+</section>
+
+<!-- =====================================================================
+     공통 규칙
+     ===================================================================== -->
+<section id="rules" class="sec">
+  <h2>공통 규칙</h2>
+  <p>모든 화면에 적용하는 규칙입니다. 기획서 4.4절(권한)과 4.5절(공통 규칙)을 옮기고, 화면 설명에서 가리킬 수 있게 <code>CR-번호</code>를 붙였습니다. 근거는 기획서이며, 이 표와 기획서가 다르면 기획서를 따릅니다. 각 그룹 페이지는 이 규칙을 반복하지 않고 <code>cmn.html#CR-xx</code>로 링크합니다.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="공통 규칙">
+  <table class="tbl tbl--wide">
+    <colgroup><col style="width:72px"><col style="width:140px"><col><col style="width:90px"></colgroup>
+    <thead><tr><th>번호</th><th>항목</th><th>규칙</th><th>기획서</th></tr></thead>
+    <tbody>
+      <tr id="CR-01"><td class="mono">CR-01</td><td>권한 반영</td><td>
+        <ul>
+          <li>화면(메뉴)마다 조회·수정·다운로드 3칸. 수정이나 다운로드를 켜면 조회도 켜지고, 조회를 끄면 둘 다 꺼짐. 그 화면에 없는 기능은 권한 표에서 '-'.</li>
+          <li><b>조회 없음</b>: 메뉴를 숨김. 주소로 들어오면 <span class="msg">이 화면에 접근할 권한이 없습니다.</span></li>
+          <li><b>수정 없음</b>: [등록]·[추가]·[저장]·[삭제]·[순서적용]·[순서 변경]·[승인]·[거절]·[초기화] 같은 버튼을 숨기고, 폼은 읽기 전용, 표 안 선택 상자는 비활성.</li>
+          <li><b>다운로드 없음</b>: [엑셀 다운로드]를 숨김.</li>
+          <li>한 메뉴 안의 하위 화면·팝업은 그 메뉴의 권한을 따름(예: 쿠폰 메뉴의 PTN-03·04·05). 공통 팝업은 띄운 화면을 따름.</li>
+          <li>최고관리자(시스템 권한)는 모든 화면의 모든 칸을 가지며 고칠 수 없음. 권한 저장은 즉시 반영. '메인' 탭은 권한 대상이 아님.</li>
+          <li>개인정보 화면 접근도 이 화면별 권한으로만 막음(별도 '개인정보 접근' 설정 없음).</li>
+        </ul></td><td>4.4, D-10~D-12</td></tr>
+      <tr id="CR-02"><td class="mono">CR-02</td><td>글자 수 제한</td><td>DB 크기(바이트) 기준. 한글·일문·중문 3바이트, 영문·숫자·기호 1바이트. 입력란 아래 <code>n / 최대 byte (한글 a자 / 영문 b자)</code>. 넘으면 카운터가 빨간색이고 저장 불가(입력은 막지 않음). 200바이트 = 한글 66자 / 영문 200자, 300바이트 = 한글 100자 / 영문 300자, 500바이트 = 한글 166자 / 영문 500자.</td><td>4.5</td></tr>
+      <tr id="CR-03"><td class="mono">CR-03</td><td>날짜·일시</td><td>저장: 시작·종료일은 8자리 <code>YYYYMMDD</code>, 등록·수정·처리 일시는 <code>YYYY-MM-DD HH:mm:ss</code>. 표시: 날짜 <code>YYYY-MM-DD</code>, 일시 <code>YYYY-MM-DD HH:mm</code>, 기간 <code>YYYY-MM-DD ~ YYYY-MM-DD</code>. 값이 없으면 <code>-</code>.</td><td>4.5</td></tr>
+      <tr id="CR-04"><td class="mono">CR-04</td><td>숫자</td><td>포인트·건수는 천 단위 쉼표.</td><td>4.5</td></tr>
+      <tr id="CR-05"><td class="mono">CR-05</td><td>Y/N</td><td>저장은 현행 관례(나우다 신규 테이블 소문자 y/n, 회원 계열 대문자 Y/N). 화면에는 항상 대문자. 목록에서 Y는 파란 태그, N은 회색 태그, 값이 없으면 <code>-</code>.</td><td>4.5</td></tr>
+      <tr id="CR-06"><td class="mono">CR-06</td><td>검색 반영</td><td>선택 상자·날짜·라디오는 바꾸는 즉시 반영. 키워드는 Enter 또는 [검색]. 키워드 옆 [×]는 글자를 지우고 바로 반영. 검색 조건이 바뀌면 1페이지로.</td><td>4.5, T03</td></tr>
+      <tr id="CR-07"><td class="mono">CR-07</td><td>기간 빠른 선택</td><td>전체(기간 비움) / 오늘 / 어제 / 최근 7일(오늘 포함) / 최근 15일 / 최근 30일. 날짜를 직접 고르면 '직접 선택'. 일시는 날짜 부분으로 비교(시작일 00:00 ~ 종료일 23:59).</td><td>4.5</td></tr>
+      <tr id="CR-08"><td class="mono">CR-08</td><td>목록</td><td>목록 개수 10·20·30·40·50·100(기본 10)은 표 아래 왼쪽 '목록개수', 페이지 이동은 오른쪽. 표 위 왼쪽 '총 n건'(D-15①). 데이터가 없으면 <span class="msg">표시할 데이터가 없습니다</span>. '번호' 열은 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 누를 수 있는 행은 손가락 커서.</td><td>4.5, 1.3</td></tr>
+      <tr id="CR-09"><td class="mono">CR-09</td><td>목록 ↔ 폼</td><td>목록·등록/수정 폼·로그 화면은 같은 탭 안에서 바뀜. 폼의 [취소]·로그의 [닫기]는 목록으로 돌아가며 검색 조건·페이지 유지.</td><td>4.5</td></tr>
+      <tr id="CR-10"><td class="mono">CR-10</td><td>저장 버튼 상태</td><td>기본 '저장'. 검증 실패 시 버튼 글자 'Validation..', 오류 입력란 빨간 테두리·안내문, 첫 오류 입력란으로 스크롤(D-15⑥). 입력을 고치면 '저장'으로. 성공 시 '설정 저장 완료'를 2초 보여 준 뒤 '저장'. 저장 뒤 폼에 머물고, 신규였으면 수정 모드로(자동 생성 ID 표시).</td><td>4.5</td></tr>
+      <tr id="CR-11"><td class="mono">CR-11</td><td>확인 창</td><td>삭제·승인·거절·초기화처럼 되돌리기 어려운 동작은 확인 창을 거침. 버튼 글자·순서 → <a href="#Q-CMN-14">Q-CMN-14</a>.</td><td>4.5</td></tr>
+      <tr id="CR-12"><td class="mono">CR-12</td><td>삭제</td><td>기본은 사용여부 N(소프트 삭제). 실제로 지우는 것은 메인 배너·테마여행의 [삭제]뿐. '연결 해제'는 참조 값을 비움.</td><td>2.3-6, 4.5, D-06</td></tr>
+      <tr id="CR-13"><td class="mono">CR-13</td><td>감사 컬럼</td><td>저장소가 자동으로 채움. 등록: OWNER·MODIFIER = 로그인 관리자, CREATED·CHANGED = 지금. 수정: MODIFIER·CHANGED. 회원 계열 테이블은 CREATED·CHANGED만. 화면 입력 항목이 아님.</td><td>4.5</td></tr>
+      <tr id="CR-14"><td class="mono">CR-14</td><td>마스킹</td><td>이름: 2자 <code>홍*</code>, 3자 <code>홍*동</code>, 4자 이상은 첫·끝 글자만 남기고 가운데 전부 <code>*</code>, 영문 이름은 단어마다 첫 글자만(<code>Emily Carter</code> → <code>E**** C*****</code>). 연락처: <code>010-****-1234</code>. <code>-</code>나 빈 값은 그대로. 생년·성별·지역은 가리지 않음. 검색은 원래 값으로 함. 관리자 이름은 가리지 않음.</td><td>4.5</td></tr>
+      <tr id="CR-15"><td class="mono">CR-15</td><td>엑셀</td><td>현재 검색 조건에 맞는 전체 행(페이지 무관)을 표와 같은 열 순서로 xlsx. 파일명 <code>{화면명}_{YYYYMMDD_HHmmss}.xlsx</code>. 개인정보는 마스킹(D-08). 0건이면 <span class="msg">내려받을 데이터가 없습니다.</span> 개인정보 화면은 <a href="#CMN-P04">CMN-P04</a> 사유 입력 → 이력 저장 → 다운로드(D-09). 다운로드 권한이 없으면 버튼이 없음.</td><td>4.5</td></tr>
+      <tr id="CR-16"><td class="mono">CR-16</td><td>내부망 표시</td><td>개인정보 화면은 메뉴의 자물쇠·'내부망' 태그와 패널 제목 옆 '내부망 전용 · 개인정보' 태그. 프로토타입은 내부망으로 간주해 모두 동작. 대상: MEM-01, MEM-02, MEM-03(·P01), 쿠폰 메뉴(PTN-03·04·05), BDG-03, 그리고 CMN-P03·P04.</td><td>4.4, 4.5</td></tr>
+      <tr id="CR-17"><td class="mono">CR-17</td><td>다국어 탭</td><td>
+        <ul>
+          <li>탭 이름 KO · EN · JP · ZH_CN · ZH_TW, 국문 탭이 처음. 말레이시아어 없음. 컬럼 접미사는 KR · EN · JP · CN(간체) · ZH(번체).</li>
+          <li><b>copy</b>(이벤트·배지): 외국어 탭이 미등록이면 <span class="msg">등록된 내용이 없습니다.</span> + [등록]. 국문 제목(명칭)이 비어 있으면 [등록] 비활성(<span class="msg">국문을 먼저 입력하세요</span>). [등록]을 누르면 국문 값을 복사한 입력란이 나타나고 그 언어 노출은 Y.</li>
+          <li><b>translate</b>(제휴처): 외국어 탭 위 [국문에서 자동 번역] → 모의 번역(0.6초 뒤 <code>[EN] {국문}</code> 형식) + 노란 안내 <span class="msg">모의 번역 결과입니다. 실제 번역 API는 연결되어 있지 않습니다. 검수 후 저장하세요.</span></li>
+          <li><b>plain</b>(쿠폰): 탭마다 같은 입력란.</li>
+          <li>'해당 언어 앱 노출'이 Y인 언어는 명칭 필수(제휴처는 연결 콘텐츠가 있으면 예외), 새로 등록할 때 외국어 노출 기본값은 N(D-14⑤⑥).</li>
+          <li>수정 권한이 없으면 [등록]·[국문에서 자동 번역]을 숨김.</li>
+        </ul></td><td>4.5, 4.6, 4.7, 6.3</td></tr>
+      <tr id="CR-18"><td class="mono">CR-18</td><td>접근성</td><td>모든 버튼은 글자 이름(아이콘만이면 aria-label). 입력란은 label로 이름. 누를 수 있는 표 행은 손가락 커서.</td><td>4.5</td></tr>
+      <tr id="CR-19"><td class="mono">CR-19</td><td>외부 호출 금지 <span class="badge badge--proto">프로토타입 전용</span></td><td>외부 URL 이미지·글꼴·API를 불러오지 않음. 링크 값은 저장만 하고 열지 않음. 비짓제주 콘텐츠·번역·파일 업로드는 모의 동작.</td><td>4.5, 4.7</td></tr>
+      <tr id="CR-20"><td class="mono">CR-20</td><td>코드값 표기</td><td>화면설계서의 코드값과 코드명은 아래 표를 씁니다. 화면 구조와 묶인 값(발행방식·상품 제공·코드 상태·상세 진입 방식·열기 방식·다운로드 사유)은 공통코드가 아니라 고정 값입니다.
+        <div class="table-scroll" style="margin:8px 0 0">
+        <table class="tbl">
+          <thead><tr><th>그룹 ID</th><th>그룹명</th><th>시스템</th><th>코드(코드명), 정렬순서대로</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">langcd</td><td>언어</td><td>y</td><td><code>kr</code> 한국어, <code>en</code> 영어, <code>jp</code> 일어, <code>cn</code> 중국어_간체, <code>zh</code> 중국어_번체 — 이름은 운영 코드명, 순서는 다국어 탭(KO·EN·JP·ZH_CN·ZH_TW)과 같게. 운영의 <code>my</code> 말레이시아어는 나우다 제외(<a href="#Q-CMN-26">Q-CMN-26 정리됨</a>)</td><td>A-02 확인됨</td></tr>
+            <tr><td class="mono">nowdaSpotCategory</td><td>나우다 스팟 분류</td><td>n</td><td><code>tour</code> 관광지, <code>activity</code> 체험·레포츠, <code>food</code> 식음료, <code>shopping</code> 쇼핑·소품샵, <code>etc</code> 기타</td><td>A-01 확인됨</td></tr>
+            <tr><td class="mono">aprvSts</td><td>승인적립 요청상태</td><td>y</td><td><code>PEND</code> 대기, <code>APRV</code> 승인, <code>RJCT</code> 거절, <code>CNCL</code> 취소</td><td>7.5</td></tr>
+            <tr><td class="mono">aprvReqType</td><td>승인적립요청타입</td><td>n</td><td><code>SAVE</code> 승인적립</td><td><span class="badge badge--assume">가정 A-03</span></td></tr>
+            <tr><td class="mono">aprvReqFromType</td><td>승인적립요청 신청구분</td><td>n</td><td><code>HOMETOWN</code> 고향사랑 기부</td><td><span class="badge badge--assume">가정 A-03</span></td></tr>
+          </tbody>
+        </table>
+        </div></td><td>7.5, 1.3</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- =====================================================================
+     공통 부품 표기
+     ===================================================================== -->
+<section id="parts" class="sec">
+  <h2>공통 부품 표기</h2>
+  <p>여러 화면에 반복해 나오는 부품을 와이어프레임에서 어떻게 그리는지 보여 주는 견본입니다. 각 부품은 기획서 4.6절의 공통 컴포넌트와 1:1로 대응하며, 그룹 페이지는 같은 모양으로 그립니다. 마크업은 <code>README.md</code>의 '와이어프레임 부품'에 있습니다. 견본의 값은 예시입니다.</p>
+
+  <figure class="wf-frame">
+    <figcaption><b>목록 계열</b> — T03에서 만드는 부품</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="목록 계열 부품 견본">
+      <div class="wf">
+        <div class="wf-v" style="gap:22px">
+          <div>
+            <p class="wf-mini-cap">검색 줄 <span class="mono">SearchBar · SearchItem · DateRangeFilter · YnSelect · KeywordSearch</span></p>
+            <div class="wf-box">
+              <div class="wf-search" style="border-bottom:0;padding-bottom:0">
+                <div class="wf-search-item"><span class="wf-label">등록일</span><span class="wf-input w-200">2026-11-24 ~ 2026-11-30</span><span class="wf-select w-100">최근 7일</span></div>
+                <div class="wf-search-item"><span class="wf-label">사용여부</span><span class="wf-select w-80">전체</span></div>
+                <div class="wf-search-item"><span class="wf-select w-100">제휴처명</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">목록 표 <span class="mono">DataTable · YnTag · MaskedName · ExcelButton</span></p>
+            <div class="wf-box wf-v">
+              <div class="wf-h wf-end"><span class="wf-btn wf-btn--excel">엑셀 다운로드</span></div>
+              <p class="wf-total">총 <b>300</b>건</p>
+              <table class="wf-table">
+                <thead><tr><th>번호</th><th>이름</th><th>연락처</th><th>사용여부</th><th>등록일시 ▼</th></tr></thead>
+                <tbody>
+                  <tr><td>300</td><td><span class="wf-link">홍*동</span></td><td>010-****-1234</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-30 10:12</td></tr>
+                  <tr><td>299</td><td>김*</td><td>010-****-0937</td><td><span class="wf-tag wf-tag--n">N</span></td><td>2026-11-30 09:58</td></tr>
+                </tbody>
+              </table>
+              <div class="wf-pager">
+                <span class="wf-h"><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+                <span class="wf-pages"><span>‹</span><span class="is-active">1</span><span>2</span><span>3</span><span>…</span><span>30</span><span>›</span></span>
+              </div>
+              <table class="wf-table"><tbody><tr><td class="wf-empty">표시할 데이터가 없습니다</td></tr></tbody></table>
+              <p class="wf-help">맨 아래 표: 결과가 없을 때. 이름 링크(파랑)는 회원 개인정보 팝업, 링크가 아닌 마스킹 이름은 검정 글자.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>입력 계열</b> — T04에서 만드는 부품</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="입력 계열 부품 견본">
+      <div class="wf">
+        <div class="wf-mini-grid wf-mini-grid--2">
+          <div>
+            <p class="wf-mini-cap">바이트 입력 <span class="mono">ByteLimitInput</span> · CR-02</p>
+            <div class="wf-box wf-v">
+              <div class="wf-field"><span class="wf-input w-full">가나다abc</span><span class="wf-counter">12 / 200 byte (한글 66자 / 영문 200자)</span></div>
+              <div class="wf-field"><span class="wf-input w-full is-error">제주 동쪽 해안을 따라 걷는 …</span><span class="wf-counter is-over">213 / 200 byte (한글 66자 / 영문 200자)</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">Y/N 라디오 <span class="mono">YnRadio</span> · 기간 입력 <span class="mono">YmdRangeInput</span></p>
+            <div class="wf-box wf-v">
+              <div class="wf-h"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></div>
+              <div class="wf-field">
+                <div class="wf-h"><span class="wf-input w-120 is-error">2026-12-10</span>~<span class="wf-input w-120 is-error">2026-12-01</span></div>
+                <span class="wf-error">종료일은 시작일보다 빠를 수 없습니다.</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">이미지 업로드 <span class="mono">ImageUpload · StoredImage</span></p>
+            <div class="wf-box wf-v">
+              <div class="wf-dragger"><span class="wf-annot">끌어 놓기·클릭 영역</span><br><span class="wf-help">권장 크기 1920×758px</span></div>
+              <div class="wf-h wf-h--nowrap" style="align-items:flex-start">
+                <span class="wf-img wf-img--card">미리보기</span>
+                <div class="wf-v" style="gap:4px">
+                  <span>banner-spring.png</span>
+                  <span class="wf-help">245KB · 2026-11-30 10:20</span>
+                  <span><span class="wf-btn wf-btn--sm">삭제</span></span>
+                </div>
+              </div>
+              <p class="wf-notice">권장 크기와 다릅니다(실제 1000×400px).</p>
+              <p class="wf-help">형식·용량 위반은 거부(예: <span class="wf-error">5MB 이하 파일만 올릴 수 있습니다.</span>), 크기 차이는 경고만 하고 저장됨.</p>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">웹 에디터 <span class="mono">WebEditor</span></p>
+            <div class="wf-editor">
+              <div class="wf-editor-tools"><span>굵게</span><span>기울임</span><span>밑줄</span><span>취소선</span><span>제목2</span><span>제목3</span><span>글머리</span><span>번호</span><span>인용</span><span>링크</span><span>이미지</span><span>표</span><span>행+</span><span>행−</span><span>열+</span><span>열−</span><span>표 삭제</span><span>되돌리기</span><span>다시 실행</span><span>HTML 보기</span></div>
+              <div class="wf-editor-area">이용 안내 · 운영시간 · 유의사항 …</div>
+              <div class="wf-editor-foot">글자 수 128</div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">다국어 탭 copy <span class="mono">LangTabs mode="copy"</span> · CR-17</p>
+            <div class="wf-box wf-v">
+              <div class="wf-langtabs"><span>KO</span><span class="is-active">EN</span><span>JP</span><span>ZH_CN</span><span>ZH_TW</span></div>
+              <p>등록된 내용이 없습니다.</p>
+              <div class="wf-h"><span class="wf-btn">등록</span><span class="wf-btn is-disabled">등록</span><span class="wf-help">← 국문을 먼저 입력하세요</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">다국어 탭 translate <span class="mono">LangTabs mode="translate"</span> · CR-17</p>
+            <div class="wf-box wf-v">
+              <div class="wf-langtabs"><span>KO</span><span>EN</span><span class="is-active">JP</span><span>ZH_CN</span><span>ZH_TW</span></div>
+              <div><span class="wf-btn">국문에서 자동 번역</span></div>
+              <p class="wf-notice">모의 번역 결과입니다. 실제 번역 API는 연결되어 있지 않습니다. 검수 후 저장하세요.</p>
+              <span class="wf-input w-full">[JP] 감귤 체험</span>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">순서 변경 목록 <span class="mono">SortableList</span> (↑·↓는 D-15②)</p>
+            <div class="wf-box wf-v">
+              <div class="wf-sortable">
+                <div><span class="wf-handle">☰</span><span class="wf-grow">봄맞이 스탬프 이벤트</span><span class="wf-btn wf-btn--icon">↑</span><span class="wf-btn wf-btn--icon">↓</span></div>
+                <div><span class="wf-handle">☰</span><span class="wf-grow">감귤 챌린지 안내</span><span class="wf-btn wf-btn--icon">↑</span><span class="wf-btn wf-btn--icon">↓</span></div>
+              </div>
+              <p class="wf-help">막혀 있을 때는 손잡이·버튼이 비활성이고 화면이 정한 이유 문구를 보여 줌.</p>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">저장 버튼 <span class="mono">SaveButton</span> · CR-10 / 확인 창 · CR-11</p>
+            <div class="wf-box wf-v">
+              <div class="wf-h"><span class="wf-btn wf-btn--primary">저장</span><span class="wf-btn is-error">Validation..</span><span class="wf-btn wf-btn--primary">설정 저장 완료</span></div>
+              <div class="wf-modal wf-modal--xs" style="width:100%">
+                <div class="wf-modal-body">배너를 삭제하면 되돌릴 수 없습니다. 삭제할까요?</div>
+                <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">폼 행(와이어프레임 표기 관례)</p>
+            <div class="wf-form">
+              <div class="wf-row"><div class="wf-th wf-req">배너명</div><div class="wf-td"><span class="wf-input w-280">봄맞이 스탬프 이벤트</span><span class="wf-counter">28 / 200 byte (한글 66자 / 영문 200자)</span></div></div>
+              <div class="wf-row"><div class="wf-th">배너 서브타이틀</div><div class="wf-td"><span class="wf-input w-280"></span><span class="wf-help">메인 배너 제목 아래 한 줄로 노출</span></div></div>
+              <div class="wf-row"><div class="wf-th wf-req">사용여부</div><div class="wf-td"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></div></div>
+            </div>
+            <p class="wf-help" style="margin-top:6px">항목명 왼쪽·입력 오른쪽, 필수는 *. 실제 배치는 각 화면 명세를 따름.</p>
+          </div>
+          <div>
+            <p class="wf-mini-cap">팝업 기본형 <span class="mono">Modal</span></p>
+            <div class="wf-modal wf-modal--xs" style="width:100%">
+              <div class="wf-modal-head">팝업 제목<span class="wf-modal-x">×</span></div>
+              <div class="wf-modal-body"><span class="wf-annot">본문</span></div>
+              <div class="wf-modal-foot"><span class="wf-btn">닫기</span><span class="wf-btn wf-btn--primary">주요 동작</span></div>
+            </div>
+            <p class="wf-help" style="margin-top:6px">버튼은 아래 오른쪽 정렬, 주요 동작이 맨 오른쪽(<a href="#Q-CMN-14">Q-CMN-14</a> 결정 전 임시 표기).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <div class="table-scroll">
+  <table class="tbl tbl--wide">
+    <thead><tr><th>부품</th><th>공통 컴포넌트(기획서 4.6)</th><th>만드는 작업</th><th>관련 규칙</th></tr></thead>
+    <tbody>
+      <tr><td>패널</td><td><code>PagePanel</code></td><td>T03</td><td>CMN-02 ⑬, <a href="#CR-16">CR-16</a></td></tr>
+      <tr><td>검색 줄·기간·키워드·Y/N 선택</td><td><code>SearchBar</code>, <code>SearchItem</code>, <code>DateRangeFilter</code>, <code>KeywordSearch</code>, <code>YnSelect</code></td><td>T03</td><td><a href="#CR-06">CR-06</a>, <a href="#CR-07">CR-07</a></td></tr>
+      <tr><td>목록 표·Y/N 태그·마스킹 이름</td><td><code>DataTable</code>, <code>YnTag</code>, <code>MaskedName</code></td><td>T03</td><td><a href="#CR-05">CR-05</a>, <a href="#CR-08">CR-08</a>, <a href="#CR-14">CR-14</a></td></tr>
+      <tr><td>엑셀 다운로드·사유 입력</td><td><code>ExcelButton</code>, <code>PrivacyReasonModal</code></td><td>T03</td><td><a href="#CR-15">CR-15</a>, <a href="#CMN-P04">CMN-P04</a></td></tr>
+      <tr><td>회원 개인정보 팝업</td><td><code>MemberInfoModal</code></td><td>T03</td><td><a href="#CMN-P03">CMN-P03</a></td></tr>
+      <tr><td>바이트 입력·Y/N 라디오·기간 입력</td><td><code>ByteLimitInput</code>, <code>YnRadio</code>, <code>YmdRangeInput</code></td><td>T04</td><td><a href="#CR-02">CR-02</a>, <a href="#CR-03">CR-03</a></td></tr>
+      <tr><td>저장 버튼</td><td><code>useSaveState</code>, <code>SaveButton</code></td><td>T04</td><td><a href="#CR-10">CR-10</a></td></tr>
+      <tr><td>이미지 업로드·표시</td><td><code>ImageUpload</code>, <code>StoredImage</code></td><td>T04</td><td>모의 파일 업로드(기획서 4.7)</td></tr>
+      <tr><td>다국어 탭·모의 번역</td><td><code>LangTabs</code>, <code>translateMock</code></td><td>T04</td><td><a href="#CR-17">CR-17</a></td></tr>
+      <tr><td>웹 에디터</td><td><code>WebEditor</code></td><td>T04</td><td>기획서 4.6</td></tr>
+      <tr><td>순서 변경 목록</td><td><code>SortableList</code></td><td>T04</td><td>D-15②</td></tr>
+      <tr><td>콘텐츠·제휴처 검색 팝업</td><td><code>ContentSearchModal</code>, <code>PartnerSearchModal</code></td><td>T04</td><td><a href="#CMN-P01">CMN-P01</a>, <a href="#CMN-P02">CMN-P02</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- =====================================================================
+     확인 필요
+     ===================================================================== -->
+<section id="questions" class="sec">
+  <h2>확인 필요</h2>
+  <p>기획서에 없거나 해석이 갈리는 부분입니다. 지어내지 않고 '현재 그림' 열의 임시 표기로 그렸습니다. 결정되면 기획서를 먼저 고친 뒤 이 페이지를 고칩니다.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="확인 필요 목록">
+  <table class="tbl q">
+    <colgroup><col class="c-id"><col class="c-screen"><col><col class="c-ref"><col class="c-now"></colgroup>
+    <thead><tr><th>번호</th><th>화면</th><th>확인할 내용</th><th>기획서</th><th>현재 그림·임시 처리</th></tr></thead>
+    <tbody>
+      <tr id="Q-CMN-01"><td class="mono">Q-CMN-01</td><td class="mono">CMN-01</td><td>로그인 화면의 제목·로고가 정해져 있지 않다.</td><td>4.1</td><td>헤더와 같은 글자 로고 'NOWDA 나우다 관리자'로 그림</td></tr>
+      <tr id="Q-CMN-02"><td class="mono">Q-CMN-02</td><td class="mono">CMN-01</td><td>아이디·비밀번호를 비운 채 [로그인]을 누를 때의 안내 문구가 없다(필수라는 것만 있음).</td><td>4.1</td><td>문구 없이 '필수'로만 적음</td></tr>
+      <tr id="Q-CMN-03"><td class="mono">Q-CMN-03</td><td class="mono">CMN-01</td><td>로그인 오류 문구를 어디에 보여 줄지(입력란 아래 글자 / 화면 위 알림 메시지)가 없다.</td><td>4.1</td><td>[로그인] 버튼 위 빨간 글자로 그림</td></tr>
+      <tr id="Q-CMN-04"><td class="mono">Q-CMN-04</td><td class="mono">CMN-01, CMN-02</td><td>로그인 전에 주소에 <code>#/{메뉴ID}</code>가 있었을 때, 로그인 뒤 그 탭을 열지 '메인'으로 갈지. 기획서·T01에는 '처음 들어올 때 해시가 있으면 그 탭을 연다(권한 확인)'만 있다.</td><td>4.2, T01</td><td>그림에 영향 없음</td></tr>
+      <tr id="Q-CMN-05"><td class="mono">Q-CMN-05</td><td class="mono">CMN-02, CMN-03</td><td>'최근 로그인 시각'이 이번 로그인 시각인지 직전 로그인 시각인지. 로그인할 때 LAST_LOGIN_AT을 지금으로 바꾸므로 지금 규칙대로면 이번 로그인 시각이 보인다.</td><td>4.1, 4.2, 4.3</td><td>값 하나(<code>LAST_LOGIN_AT</code>)로 그림</td></tr>
+      <tr id="Q-CMN-06"><td class="mono">Q-CMN-06</td><td class="mono">CMN-02</td><td>[≡]로 좌측 메뉴를 접었을 때 모양(완전히 숨김 / 좁은 폭)과, 새로고침 뒤 접힘 상태를 유지할지.</td><td>4.2</td><td>펼친 상태만 그림</td></tr>
+      <tr id="Q-CMN-07"><td class="mono">Q-CMN-07</td><td class="mono">CMN-02</td><td>글자 로고를 눌렀을 때 동작(없음 / '메인' 탭으로).</td><td>4.2</td><td>동작 없음으로 적음</td></tr>
+      <tr id="Q-CMN-08"><td class="mono">Q-CMN-08</td><td class="mono">CMN-02</td><td>좌측 메뉴에서 활성 탭의 메뉴를 강조하고 그 그룹을 자동으로 펼칠지, 여러 그룹을 동시에 펼쳐 둘 수 있는지.</td><td>4.2</td><td>현행 화면처럼 활성 메뉴를 강조하고 그 그룹만 펼쳐 그림</td></tr>
+      <tr id="Q-CMN-09"><td class="mono">Q-CMN-09</td><td class="mono">CMN-02</td><td>탭 오른쪽 클릭 메뉴의 '다른 탭 닫기'가 오른쪽 클릭한 탭을 남기는지, 활성 탭을 남기는지.</td><td>4.2</td><td>'기준 탭과 메인만 남김'으로 적음</td></tr>
+      <tr id="Q-CMN-10"><td class="mono">Q-CMN-10</td><td class="mono">CMN-02</td><td>저장하지 않은 입력이 있는 탭을 닫거나 '다른 탭 닫기'·'전체 탭 닫기'·로그아웃·초기화를 할 때 경고할지.</td><td>4.2</td><td>경고 없음(기획서에 없음)</td></tr>
+      <tr id="Q-CMN-11"><td class="mono">Q-CMN-11</td><td class="mono">CMN-02</td><td>목록에서 등록·수정 폼이나 로그 화면으로 바뀔 때 탭 이름과 브레드크럼이 바뀌는지(예: '나우다 이벤트 등록').</td><td>4.2, 4.5</td><td>탭 이름 = 메뉴명, 브레드크럼은 메뉴까지로 그림</td></tr>
+      <tr id="Q-CMN-12"><td class="mono">Q-CMN-12</td><td class="mono">CMN-02</td><td>헤더의 [더미 데이터 초기화]를 SYS-07 수정 권한이 없는 관리자(예: 조회 전용)에게도 보여 줄지. SYS-07의 [초기화]는 수정 권한일 때만 보이는데 헤더 메뉴는 조건이 없다.</td><td>4.2, 4.4, 6.15</td><td>최고관리자 기준으로 그림</td></tr>
+      <tr id="Q-CMN-13"><td class="mono">Q-CMN-13</td><td class="mono">CMN-02</td><td>주소 해시에 메뉴 레지스트리에 없는 ID가 들어왔을 때 처리('메인'으로 / 안내 문구).</td><td>4.2</td><td>그림 없음</td></tr>
+      <tr id="Q-CMN-14"><td class="mono">Q-CMN-14</td><td>전체</td><td>확인 창과 팝업 아래 버튼의 글자·순서. 기획서는 문구만 정하고 버튼은 정하지 않았다.</td><td>4.5</td><td>오른쪽 정렬, 주요 동작 맨 오른쪽, 확인 창은 [취소] [확인]으로 그림</td></tr>
+      <tr id="Q-CMN-15"><td class="mono">Q-CMN-15</td><td class="mono">CMN-03</td><td>'메인' 탭이 활성일 때 브레드크럼 표기.</td><td>4.2, 4.3</td><td>'홈'만 그림</td></tr>
+      <tr id="Q-CMN-16"><td class="mono">Q-CMN-16</td><td class="mono">CMN-P01, CMN-P02</td><td>팝업 목록의 기본 정렬과 키워드 검색 방식(포함 / 일치). CMN-P02의 '제휴처명'이 PTN-01처럼 표시명 기준인지.</td><td>4.7</td><td>정렬 표시 없음, 방식은 미기재</td></tr>
+      <tr id="Q-CMN-17"><td class="mono">Q-CMN-17</td><td class="mono">CMN-P01, CMN-P02</td><td>팝업을 닫았다 다시 열 때 검색 조건·페이지·체크를 처음 값으로 되돌릴지 유지할지.</td><td>4.7</td><td>처음 연 상태만 그림</td></tr>
+      <tr id="Q-CMN-18"><td class="mono">Q-CMN-18</td><td class="mono">CMN-P01, CMN-P02</td><td>폼 안에서 팝업을 여는 버튼([장소 검색]·[제휴처 검색]·[태그표])을 수정 권한이 없을 때 숨길지 비활성으로 둘지. 4.4는 '폼 읽기 전용 + 수정 버튼 숨김'만 정한다(MAIN-02 [추가]는 숨김이 분명함).</td><td>4.4</td><td>각 화면 페이지에서 결정에 따라 그림</td></tr>
+      <tr id="Q-CMN-19"><td class="mono">Q-CMN-19</td><td class="mono">CMN-P01</td><td>같은 콘텐츠를 다시 고를 수 있는지(같은 언어 테마여행에 같은 콘텐츠 두 번, 여러 제휴처에 같은 콘텐츠 연결). 막는 규칙이 없다.</td><td>4.7, 6.2, 6.7</td><td>막지 않음(규칙 없음)</td></tr>
+      <tr id="Q-CMN-20"><td class="mono">Q-CMN-20</td><td class="mono">CMN-P02</td><td>사용여부를 N·전체로 바꿔 사용 중지 제휴처를 골라 넘길 수 있는지. 기본으로 Y만 보인다는 것까지만 정해져 있다.</td><td>4.7, 7.2</td><td>N 제휴처도 목록에 보이는 것으로 그림(선택 가능 여부 미정)</td></tr>
+      <tr id="Q-CMN-21"><td class="mono">Q-CMN-21</td><td class="mono">CMN-P02</td><td>여러 건 모드의 세부: 머리글 전체 선택 체크 상자, 페이지·검색 조건을 바꿀 때 체크 유지, 0건일 때 [선택 추가(0)] 비활성.</td><td>4.7</td><td>머리글 체크 상자를 그림(나머지 미정)</td></tr>
+      <tr id="Q-CMN-22"><td class="mono">Q-CMN-22</td><td class="mono">CMN-P03</td><td>내국인 회원일 때 '국가' 항목을 <code>-</code>로 둘지 항목을 숨길지('국가(외국인만)'으로만 적혀 있음).</td><td>4.7</td><td>MEM-01 목록처럼 <code>-</code>로 그림</td></tr>
+      <tr id="Q-CMN-23"><td class="mono">Q-CMN-23</td><td class="mono">CMN-P04</td><td>상세 사유가 200자를 넘을 때 입력을 막을지 오류로 보여 줄지, 글자 수를 표시할지.</td><td>4.7</td><td>글자 수 표시 없이 그림</td></tr>
+      <tr id="Q-CMN-24"><td class="mono">Q-CMN-24</td><td class="mono">CMN-P04</td><td>이력에 남기는 검색 조건 요약(<code>CONDITIONS</code>)의 문자열 형식. 화면마다 넘기는 값이고 SYS-06에 그대로 보인다.</td><td>4.6, 6.14</td><td>형식 미기재</td></tr>
+      <tr id="Q-CMN-25"><td class="mono">Q-CMN-25</td><td class="mono">CMN-P04</td><td>[다운로드] 뒤 완료 안내 메시지를 띄울지, 팝업을 바로 닫을지.</td><td>4.7</td><td>안내 없이 닫히는 것으로 적음</td></tr>
+      <tr id="Q-CMN-26"><td class="mono">Q-CMN-26</td><td>공통(MAIN-01·02, SYS-05)</td><td>운영 공통코드 확인 결과 언어(langcd)는 <code>kr</code> 한국어, <code>en</code> 영어, <code>jp</code> 일어, <code>zh</code> 중국어_번체, <code>cn</code> 중국어_간체 순이다. 그런데 기획서 6.1의 언어 선택지는 '한국어·영어·일본어·중국어(간체)·중국어(번체)', 7.5 시드는 'jp(일본어), cn(중국어(간체)), zh(중국어(번체))' 순으로 남아 있다. 7.5는 '화면의 언어 이름은 langcd 코드명을 쓴다'고 하므로, 언어 선택지의 글자와 순서(간체·번체 중 무엇이 먼저인지, 다국어 탭 KO·EN·JP·ZH_CN·ZH_TW 순서와 맞출지)를 정해야 한다.</td><td>1.3 A-02, 6.1, 7.5</td><td><strong>정리됨(2026-11-30, 조율)</strong>: 언어 이름은 운영 코드명(한국어·영어·일어·중국어_간체·중국어_번체), 순서는 다국어 탭과 같은 kr·en·jp·cn·zh. 기획서 6.1·7.5도 이렇게 고침</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="doc-foot">
+  나우다 관리자 화면설계서 v0.1 · 공통(CMN) · 2026-11-30 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+</footer>
+
+</div>
+</body>
+</html>
