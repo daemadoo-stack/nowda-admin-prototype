@@ -1,0 +1,465 @@
+import { ALL_MENU_IDS } from '../app/menuIds';
+import { pkOf, TABLE_META, TABLE_ORDER } from './tableMeta';
+import type { Audit, DbTables } from './types';
+
+export type IntegrityCheckResult = {
+  id: string;
+  desc: string;
+  count: number;
+  samples: string[];
+};
+
+const MAX_SAMPLES = 3;
+
+function makeCollector(id: string, desc: string) {
+  let count = 0;
+  const samples: string[] = [];
+  return {
+    add(pk: string) {
+      count += 1;
+      if (samples.length < MAX_SAMPLES) {
+        samples.push(pk);
+      }
+    },
+    result(): IntegrityCheckResult {
+      return { id, desc, count, samples };
+    },
+  };
+}
+
+/**
+ * 기획서 7.2절 정합성 점검 31개 규칙 실행:
+ * F-01~F-22, L-01, U-01~U-07, IR-01
+ */
+export function runIntegrityChecks(
+  tables: DbTables,
+  menuIdList: readonly string[] = ALL_MENU_IDS
+): IntegrityCheckResult[] {
+  const memberIds = new Set(tables.VJ_DGT_RGD_ID.map((r) => r.ID));
+  const partnerIds = new Set(tables.VJ_DGT_PARTNERS.map((r) => r.PARTNERID));
+  const storeCodes = new Set(tables.VJ_DGT_RGD_ID_STORE.map((r) => r.STORECODE));
+  const verifIds = new Set(tables.VJ_DGT_RGD_ID_VERIFICATE.map((r) => r.ID));
+  const couponIds = new Set(tables.VJ_DGT_COUPON.map((r) => r.COUPONID));
+  const badgeIds = new Set(tables.VJ_DGT_BADGE_POLICY.map((r) => r.BADGEID));
+  const contentIds = new Set(tables.MOCK_VJ_CONTENTS.map((r) => r.CONTENTSID));
+  const adminIds = new Set(tables.NWD_ADMIN.map((r) => r.ADMIN_ID));
+  const roleIds = new Set(tables.NWD_ROLE.map((r) => r.ROLE_ID));
+  const menuIds = new Set(menuIdList);
+
+  const codeSet = (groupId: string): Set<string> =>
+    new Set(tables.NWD_CODE.filter((c) => c.GROUP_ID === groupId).map((c) => c.CODE));
+
+  const spotCatCodes = codeSet('nowdaSpotCategory');
+  const langCodes = codeSet('langcd');
+  const aprvReqTypeCodes = codeSet('aprvReqType');
+  const aprvReqFromTypeCodes = codeSet('aprvReqFromType');
+
+  const results: IntegrityCheckResult[] = [];
+
+  // F-01: VJ_DGT_RGD_ID_VERIFICATE.VJ_DGT_RGD_ID → VJ_DGT_RGD_ID.ID (NULL 허용)
+  {
+    const c = makeCollector('F-01', '인증 이력의 회원 ID → 발급 회원');
+    for (const row of tables.VJ_DGT_RGD_ID_VERIFICATE) {
+      if (row.VJ_DGT_RGD_ID != null && !memberIds.has(row.VJ_DGT_RGD_ID)) {
+        c.add(pkOf('VJ_DGT_RGD_ID_VERIFICATE', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-02: VJ_DGT_RGD_ID_VERIFICATE.PARTNERID → VJ_DGT_PARTNERS.PARTNERID (NULL 허용)
+  {
+    const c = makeCollector('F-02', '인증 이력의 제휴처 ID → 제휴처');
+    for (const row of tables.VJ_DGT_RGD_ID_VERIFICATE) {
+      if (row.PARTNERID != null && !partnerIds.has(row.PARTNERID)) {
+        c.add(pkOf('VJ_DGT_RGD_ID_VERIFICATE', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-03: VJ_DGT_RGD_ID_VERIFICATE.STORECODE → VJ_DGT_RGD_ID_STORE.STORECODE (NOT NULL)
+  {
+    const c = makeCollector('F-03', '인증 이력의 가맹점코드 → QR 대장');
+    for (const row of tables.VJ_DGT_RGD_ID_VERIFICATE) {
+      if (!row.STORECODE || !storeCodes.has(row.STORECODE)) {
+        c.add(pkOf('VJ_DGT_RGD_ID_VERIFICATE', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-04: VJ_DGT_RGD_ID_APRV_REQ.VJ_DGT_RGD_ID → VJ_DGT_RGD_ID.ID (NOT NULL)
+  {
+    const c = makeCollector('F-04', '승인적립 요청의 회원 ID → 발급 회원');
+    for (const row of tables.VJ_DGT_RGD_ID_APRV_REQ) {
+      if (!row.VJ_DGT_RGD_ID || !memberIds.has(row.VJ_DGT_RGD_ID)) {
+        c.add(pkOf('VJ_DGT_RGD_ID_APRV_REQ', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-05: VJ_DGT_RGD_ID_APRV_REQ.VERIFICATE_ID → VJ_DGT_RGD_ID_VERIFICATE.ID (NULL 허용)
+  {
+    const c = makeCollector('F-05', '승인적립 요청의 인증 ID → 인증 이력');
+    for (const row of tables.VJ_DGT_RGD_ID_APRV_REQ) {
+      if (row.VERIFICATE_ID != null && !verifIds.has(row.VERIFICATE_ID)) {
+        c.add(pkOf('VJ_DGT_RGD_ID_APRV_REQ', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-06: VJ_DGT_RGD_ID_APRV_REQ.APRV_ACTOR_ID → NWD_ADMIN.ADMIN_ID (NULL 허용)
+  {
+    const c = makeCollector('F-06', '승인적립 요청의 처리자 ID → 관리자');
+    for (const row of tables.VJ_DGT_RGD_ID_APRV_REQ) {
+      if (row.APRV_ACTOR_ID != null && !adminIds.has(row.APRV_ACTOR_ID)) {
+        c.add(pkOf('VJ_DGT_RGD_ID_APRV_REQ', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-07: VJ_DGT_COUPON.PARTNERID → VJ_DGT_PARTNERS.PARTNERID (NOT NULL)
+  {
+    const c = makeCollector('F-07', '쿠폰의 제휴처 ID → 제휴처');
+    for (const row of tables.VJ_DGT_COUPON) {
+      if (!row.PARTNERID || !partnerIds.has(row.PARTNERID)) {
+        c.add(pkOf('VJ_DGT_COUPON', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-08: VJ_DGT_COUPON_CODE.COUPONID → VJ_DGT_COUPON.COUPONID (NOT NULL)
+  {
+    const c = makeCollector('F-08', '쿠폰 코드의 쿠폰 ID → 쿠폰');
+    for (const row of tables.VJ_DGT_COUPON_CODE) {
+      if (!row.COUPONID || !couponIds.has(row.COUPONID)) {
+        c.add(pkOf('VJ_DGT_COUPON_CODE', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-09: VJ_DGT_COUPON_CODE.VJ_DGT_RGD_ID → VJ_DGT_RGD_ID.ID (NULL 허용)
+  {
+    const c = makeCollector('F-09', '쿠폰 코드의 회원 ID → 발급 회원');
+    for (const row of tables.VJ_DGT_COUPON_CODE) {
+      if (row.VJ_DGT_RGD_ID != null && !memberIds.has(row.VJ_DGT_RGD_ID)) {
+        c.add(pkOf('VJ_DGT_COUPON_CODE', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-10: VJ_DGT_BADGE_POLICY.TARGET_PARTNERIDS(각 값) → VJ_DGT_PARTNERS.PARTNERID
+  {
+    const c = makeCollector('F-10', '배지 정책의 지정 제휴처 ID → 제휴처');
+    for (const row of tables.VJ_DGT_BADGE_POLICY) {
+      const invalid = row.TARGET_PARTNERIDS.some((pid) => !partnerIds.has(pid));
+      if (invalid) {
+        c.add(pkOf('VJ_DGT_BADGE_POLICY', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-11: VJ_DGT_BADGE_ACQUIRE.BADGEID → VJ_DGT_BADGE_POLICY.BADGEID (NOT NULL)
+  {
+    const c = makeCollector('F-11', '배지 획득의 배지 ID → 배지 정책');
+    for (const row of tables.VJ_DGT_BADGE_ACQUIRE) {
+      if (!row.BADGEID || !badgeIds.has(row.BADGEID)) {
+        c.add(pkOf('VJ_DGT_BADGE_ACQUIRE', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-12: VJ_DGT_BADGE_ACQUIRE.VJ_DGT_RGD_ID → VJ_DGT_RGD_ID.ID (NOT NULL)
+  {
+    const c = makeCollector('F-12', '배지 획득의 회원 ID → 발급 회원');
+    for (const row of tables.VJ_DGT_BADGE_ACQUIRE) {
+      if (!row.VJ_DGT_RGD_ID || !memberIds.has(row.VJ_DGT_RGD_ID)) {
+        c.add(pkOf('VJ_DGT_BADGE_ACQUIRE', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-13: VJ_DGT_PARTNERS.CATEGORY(쉼표 구분 각 값) → NWD_CODE(nowdaSpotCategory) (NULL 허용)
+  {
+    const c = makeCollector('F-13', '제휴처의 스팟 분류 → 공통코드(nowdaSpotCategory)');
+    for (const row of tables.VJ_DGT_PARTNERS) {
+      if (row.CATEGORY != null && row.CATEGORY.trim() !== '') {
+        const tokens = row.CATEGORY.split(',').map((s) => s.trim());
+        const invalid = tokens.some((tok) => !tok || !spotCatCodes.has(tok));
+        if (invalid) {
+          c.add(pkOf('VJ_DGT_PARTNERS', row));
+        }
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-14: VJ_DGT_BANNER.LANGCD, VJ_DGT_THEME_TRAVEL.LANGCD → NWD_CODE(langcd) (NOT NULL)
+  {
+    const c = makeCollector('F-14', '배너·테마여행의 언어 코드 → 공통코드(langcd)');
+    for (const row of tables.VJ_DGT_BANNER) {
+      if (!row.LANGCD || !langCodes.has(row.LANGCD)) {
+        c.add(pkOf('VJ_DGT_BANNER', row));
+      }
+    }
+    for (const row of tables.VJ_DGT_THEME_TRAVEL) {
+      if (!row.LANGCD || !langCodes.has(row.LANGCD)) {
+        c.add(pkOf('VJ_DGT_THEME_TRAVEL', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-15: VJ_DGT_RGD_ID_APRV_REQ.APRV_REQ_TYPE / APRV_REQ_FROM_TYPE → NWD_CODE
+  {
+    const c = makeCollector('F-15', '승인적립 요청의 타입·신청구분 → 공통코드');
+    for (const row of tables.VJ_DGT_RGD_ID_APRV_REQ) {
+      const badType = !row.APRV_REQ_TYPE || !aprvReqTypeCodes.has(row.APRV_REQ_TYPE);
+      const badFrom =
+        row.APRV_REQ_FROM_TYPE != null && !aprvReqFromTypeCodes.has(row.APRV_REQ_FROM_TYPE);
+      if (badType || badFrom) {
+        c.add(pkOf('VJ_DGT_RGD_ID_APRV_REQ', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-16: VJ_DGT_PARTNERS.CONTENTSID, VJ_DGT_THEME_TRAVEL.CONTENTSID → MOCK_VJ_CONTENTS (NULL 허용)
+  {
+    const c = makeCollector('F-16', '제휴처·테마여행의 콘텐츠 ID → 비짓제주 콘텐츠');
+    for (const row of tables.VJ_DGT_PARTNERS) {
+      if (row.CONTENTSID != null && !contentIds.has(row.CONTENTSID)) {
+        c.add(pkOf('VJ_DGT_PARTNERS', row));
+      }
+    }
+    for (const row of tables.VJ_DGT_THEME_TRAVEL) {
+      if (row.CONTENTSID != null && !contentIds.has(row.CONTENTSID)) {
+        c.add(pkOf('VJ_DGT_THEME_TRAVEL', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-17: NWD_ADMIN.ROLE_ID → NWD_ROLE.ROLE_ID (NOT NULL)
+  {
+    const c = makeCollector('F-17', '관리자의 권한 ID → 권한');
+    for (const row of tables.NWD_ADMIN) {
+      if (!row.ROLE_ID || !roleIds.has(row.ROLE_ID)) {
+        c.add(pkOf('NWD_ADMIN', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-18: NWD_ROLE_MENU.ROLE_ID → NWD_ROLE.ROLE_ID (NOT NULL)
+  {
+    const c = makeCollector('F-18', '화면 권한의 권한 ID → 권한');
+    for (const row of tables.NWD_ROLE_MENU) {
+      if (!row.ROLE_ID || !roleIds.has(row.ROLE_ID)) {
+        c.add(pkOf('NWD_ROLE_MENU', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-19: NWD_ROLE_MENU.MENU_ID → 메뉴 레지스트리 (NOT NULL)
+  {
+    const c = makeCollector('F-19', '화면 권한의 메뉴 ID → 메뉴 레지스트리');
+    for (const row of tables.NWD_ROLE_MENU) {
+      if (!row.MENU_ID || !menuIds.has(row.MENU_ID)) {
+        c.add(pkOf('NWD_ROLE_MENU', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-20: NWD_PRIVACY_LOG.ADMIN_ID → NWD_ADMIN.ADMIN_ID (NOT NULL)
+  {
+    const c = makeCollector('F-20', '개인정보 다운로드 이력의 관리자 ID → 관리자');
+    for (const row of tables.NWD_PRIVACY_LOG) {
+      if (!row.ADMIN_ID || !adminIds.has(row.ADMIN_ID)) {
+        c.add(pkOf('NWD_PRIVACY_LOG', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-21: 감사 컬럼 OWNER·MODIFIER → NWD_ADMIN.ADMIN_ID (NOT NULL)
+  {
+    const c = makeCollector('F-21', '감사 컬럼(OWNER·MODIFIER) → 관리자');
+    for (const tableName of TABLE_ORDER) {
+      if (TABLE_META[tableName].audit !== 'full') continue;
+      const rows = tables[tableName] as unknown as Audit[];
+      for (const row of rows) {
+        if (!row.OWNER || !adminIds.has(row.OWNER) || !row.MODIFIER || !adminIds.has(row.MODIFIER)) {
+          c.add(pkOf(tableName, row as never));
+        }
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-22: NWD_ADMIN_AUTH_CODE.ADMIN_ID → NWD_ADMIN.ADMIN_ID (NOT NULL)
+  {
+    const c = makeCollector('F-22', '인증번호의 관리자 ID → 관리자');
+    for (const row of tables.NWD_ADMIN_AUTH_CODE) {
+      if (!row.ADMIN_ID || !adminIds.has(row.ADMIN_ID)) {
+        c.add(pkOf('NWD_ADMIN_AUTH_CODE', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // L-01: VJ_DGT_RGD_ID_STORE.PARTNERID → VJ_DGT_PARTNERS.PARTNERID (FK 없이 로직 확인, NULL 허용)
+  {
+    const c = makeCollector('L-01', 'QR 대장의 제휴처 ID → 제휴처(FK 없이 로직 확인)');
+    for (const row of tables.VJ_DGT_RGD_ID_STORE) {
+      if (row.PARTNERID != null && !partnerIds.has(row.PARTNERID)) {
+        c.add(pkOf('VJ_DGT_RGD_ID_STORE', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // U-01: VJ_DGT_COUPON_CODE (COUPONID, VJ_DGT_RGD_ID) — 회원 ID가 있을 때만
+  {
+    const c = makeCollector('U-01', '쿠폰 코드 (쿠폰, 회원) 중복 없음');
+    const seen = new Set<string>();
+    for (const row of tables.VJ_DGT_COUPON_CODE) {
+      if (row.VJ_DGT_RGD_ID == null) continue;
+      const key = `${row.COUPONID}|${row.VJ_DGT_RGD_ID}`;
+      if (seen.has(key)) {
+        c.add(pkOf('VJ_DGT_COUPON_CODE', row));
+      } else {
+        seen.add(key);
+      }
+    }
+    results.push(c.result());
+  }
+
+  // U-02: VJ_DGT_BADGE_ACQUIRE (BADGEID, VJ_DGT_RGD_ID)
+  {
+    const c = makeCollector('U-02', '배지 획득 (배지, 회원) 중복 없음');
+    const seen = new Set<string>();
+    for (const row of tables.VJ_DGT_BADGE_ACQUIRE) {
+      const key = `${row.BADGEID}|${row.VJ_DGT_RGD_ID}`;
+      if (seen.has(key)) {
+        c.add(pkOf('VJ_DGT_BADGE_ACQUIRE', row));
+      } else {
+        seen.add(key);
+      }
+    }
+    results.push(c.result());
+  }
+
+  // U-03: VJ_DGT_RGD_ID_STORE STORECODE
+  {
+    const c = makeCollector('U-03', 'QR 대장 TagID(STORECODE) 중복 없음');
+    const seen = new Set<string>();
+    for (const row of tables.VJ_DGT_RGD_ID_STORE) {
+      if (seen.has(row.STORECODE)) {
+        c.add(pkOf('VJ_DGT_RGD_ID_STORE', row));
+      } else {
+        seen.add(row.STORECODE);
+      }
+    }
+    results.push(c.result());
+  }
+
+  // U-04: NWD_CODE (GROUP_ID, CODE)
+  {
+    const c = makeCollector('U-04', '공통코드 (그룹, 코드) 중복 없음');
+    const seen = new Set<string>();
+    for (const row of tables.NWD_CODE) {
+      const key = `${row.GROUP_ID}|${row.CODE}`;
+      if (seen.has(key)) {
+        c.add(pkOf('NWD_CODE', row));
+      } else {
+        seen.add(key);
+      }
+    }
+    results.push(c.result());
+  }
+
+  // U-05: NWD_ADMIN(ADMIN_ID) / NWD_ROLE(ROLE_ID) / NWD_ROLE_MENU(ROLE_ID, MENU_ID)
+  {
+    const c = makeCollector('U-05', '관리자·권한·화면 권한 기본키 중복 없음');
+    const seenAdmin = new Set<string>();
+    for (const row of tables.NWD_ADMIN) {
+      if (seenAdmin.has(row.ADMIN_ID)) c.add(pkOf('NWD_ADMIN', row));
+      else seenAdmin.add(row.ADMIN_ID);
+    }
+    const seenRole = new Set<string>();
+    for (const row of tables.NWD_ROLE) {
+      if (seenRole.has(row.ROLE_ID)) c.add(pkOf('NWD_ROLE', row));
+      else seenRole.add(row.ROLE_ID);
+    }
+    const seenRoleMenu = new Set<string>();
+    for (const row of tables.NWD_ROLE_MENU) {
+      const key = `${row.ROLE_ID}|${row.MENU_ID}`;
+      if (seenRoleMenu.has(key)) c.add(pkOf('NWD_ROLE_MENU', row));
+      else seenRoleMenu.add(key);
+    }
+    results.push(c.result());
+  }
+
+  // U-06: VJ_DGT_COUPON_CODE (COUPONID, COUPON_CODE)
+  {
+    const c = makeCollector('U-06', '쿠폰 코드 (쿠폰, 쿠폰번호) 중복 없음');
+    const seen = new Set<string>();
+    for (const row of tables.VJ_DGT_COUPON_CODE) {
+      const key = `${row.COUPONID}|${row.COUPON_CODE}`;
+      if (seen.has(key)) {
+        c.add(pkOf('VJ_DGT_COUPON_CODE', row));
+      } else {
+        seen.add(key);
+      }
+    }
+    results.push(c.result());
+  }
+
+  // U-07: NWD_ADMIN EMAIL (대소문자 무시, 값이 있을 때만 — noemail의 null은 위반 아님)
+  {
+    const c = makeCollector('U-07', '관리자 이메일 중복 없음(대소문자 무시)');
+    const seen = new Set<string>();
+    for (const row of tables.NWD_ADMIN) {
+      const normalized = row.EMAIL?.trim().toLowerCase();
+      if (!normalized) continue;
+      if (seen.has(normalized)) {
+        c.add(pkOf('NWD_ADMIN', row));
+      } else {
+        seen.add(normalized);
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-01: VJ_DGT_RGD_ID.VERIFYCNT = 그 회원의 인증 이력 수
+  {
+    const c = makeCollector('IR-01', '회원 인증회차 = 그 회원의 인증 이력 수');
+    const actualCounts = new Map<string, number>();
+    for (const v of tables.VJ_DGT_RGD_ID_VERIFICATE) {
+      if (!v.VJ_DGT_RGD_ID) continue;
+      actualCounts.set(v.VJ_DGT_RGD_ID, (actualCounts.get(v.VJ_DGT_RGD_ID) ?? 0) + 1);
+    }
+    for (const member of tables.VJ_DGT_RGD_ID) {
+      const expected = actualCounts.get(member.ID) ?? 0;
+      if (member.VERIFYCNT !== expected) {
+        c.add(pkOf('VJ_DGT_RGD_ID', member));
+      }
+    }
+    results.push(c.result());
+  }
+
+  return results;
+}

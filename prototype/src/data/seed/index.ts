@@ -1,8 +1,17 @@
+import dayjs from 'dayjs';
 import { nowStr } from '../../lib/format';
 import type { DbTables } from '../types';
-import { buildSystemSeed } from './system';
+import { buildBadgesSeed } from './badges';
+import { buildContentsSeed } from './contents';
+import { buildCouponsSeed } from './coupons';
+import { buildMainAndEventSeed } from './main';
+import { buildMembersSeed } from './members';
+import { buildPartnersAndStoresSeed } from './partners';
+import { createSeq, mulberry32 } from './random';
+import { buildPrivacyLogSeed, buildSystemSeed } from './system';
 
-export const SEED_VERSION = 1;
+export const SEED_VERSION = 2;
+const SEED_NUMBER = 20261130;
 
 export type DbMeta = {
   SEED_VERSION: number;
@@ -12,7 +21,106 @@ export type DbMeta = {
 
 export function buildSeed(): { tables: DbTables; meta: DbMeta } {
   const seededAt = nowStr();
+  const d0 = dayjs(seededAt).startOf('day');
+  const rng = mulberry32(SEED_NUMBER);
+  const seq = createSeq();
+
+  // 0) 시스템 기본 테이블 (관리자·권한·공통코드)
   const system = buildSystemSeed(seededAt);
+
+  // 1) 콘텐츠 (80)
+  const MOCK_VJ_CONTENTS = buildContentsSeed(rng, seq);
+
+  // 2) 제휴처 (120) → 3) QR 대장 (140)
+  const { VJ_DGT_PARTNERS, VJ_DGT_RGD_ID_STORE } = buildPartnersAndStoresSeed(
+    rng,
+    d0,
+    seq,
+    MOCK_VJ_CONTENTS
+  );
+
+  // 4) 회원 (300) → 5) 인증 이력 (1,200) → 6) 승인적립 요청 (40)
+  const { VJ_DGT_RGD_ID, VJ_DGT_RGD_ID_VERIFICATE, VJ_DGT_RGD_ID_APRV_REQ } =
+    buildMembersSeed(rng, d0, seq, VJ_DGT_PARTNERS, VJ_DGT_RGD_ID_STORE);
+
+  // 7) 쿠폰 (12) → 8) 쿠폰 코드 (228~270)
+  const { VJ_DGT_COUPON, VJ_DGT_COUPON_CODE } = buildCouponsSeed(
+    rng,
+    d0,
+    seq,
+    VJ_DGT_PARTNERS,
+    VJ_DGT_RGD_ID
+  );
+
+  // 9) 배지 정책 (18) → 10) 배지 획득 (250)
+  const { VJ_DGT_BADGE_POLICY, VJ_DGT_BADGE_ACQUIRE } = buildBadgesSeed(
+    rng,
+    d0,
+    seq,
+    VJ_DGT_PARTNERS,
+    VJ_DGT_RGD_ID,
+    VJ_DGT_RGD_ID_VERIFICATE
+  );
+
+  // 11) 회원 집계 (VERIFYCNT · JEJULOVEPOINT · LVL)
+  // 기획서 7.6절:
+  // VERIFYCNT = 인증 이력 수
+  // JEJULOVEPOINT = 인증 포인트 합 + 승인된 신청 포인트 합 + 획득 배지 보상 포인트 합
+  // LVL = min(10, floor(VERIFYCNT / 3)) [A-09]
+  const verifCntMap = new Map<string, number>();
+  const verifPtsMap = new Map<string, number>();
+  for (const v of VJ_DGT_RGD_ID_VERIFICATE) {
+    if (!v.VJ_DGT_RGD_ID) continue;
+    verifCntMap.set(v.VJ_DGT_RGD_ID, (verifCntMap.get(v.VJ_DGT_RGD_ID) ?? 0) + 1);
+    verifPtsMap.set(
+      v.VJ_DGT_RGD_ID,
+      (verifPtsMap.get(v.VJ_DGT_RGD_ID) ?? 0) + v.JEJULOVEPOINT
+    );
+  }
+
+  const aprvPtsMap = new Map<string, number>();
+  for (const req of VJ_DGT_RGD_ID_APRV_REQ) {
+    if (req.APRV_STS !== 'APRV') continue;
+    aprvPtsMap.set(
+      req.VJ_DGT_RGD_ID,
+      (aprvPtsMap.get(req.VJ_DGT_RGD_ID) ?? 0) + req.APRV_REQ_PNT
+    );
+  }
+
+  const badgeRewardById = new Map<string, number>(
+    VJ_DGT_BADGE_POLICY.map((b) => [b.BADGEID, b.REWARDPOINT])
+  );
+  const badgePtsMap = new Map<string, number>();
+  for (const acq of VJ_DGT_BADGE_ACQUIRE) {
+    const reward = badgeRewardById.get(acq.BADGEID) ?? 0;
+    if (reward > 0) {
+      badgePtsMap.set(
+        acq.VJ_DGT_RGD_ID,
+        (badgePtsMap.get(acq.VJ_DGT_RGD_ID) ?? 0) + reward
+      );
+    }
+  }
+
+  for (const member of VJ_DGT_RGD_ID) {
+    const cnt = verifCntMap.get(member.ID) ?? 0;
+    member.VERIFYCNT = cnt;
+    member.LVL = Math.min(10, Math.floor(cnt / 3));
+    member.JEJULOVEPOINT =
+      (verifPtsMap.get(member.ID) ?? 0) +
+      (aprvPtsMap.get(member.ID) ?? 0) +
+      (badgePtsMap.get(member.ID) ?? 0);
+  }
+
+  // 12) 배너 (14) · 테마여행 (21) · 이벤트 (10)
+  const { VJ_DGT_BANNER, VJ_DGT_THEME_TRAVEL, VJ_DGT_EVENT } = buildMainAndEventSeed(
+    rng,
+    d0,
+    seq,
+    MOCK_VJ_CONTENTS
+  );
+
+  // 13) 개인정보 다운로드 이력 (6)
+  const NWD_PRIVACY_LOG = buildPrivacyLogSeed(d0, seq);
 
   const tables: DbTables = {
     NWD_ADMIN: system.NWD_ADMIN,
@@ -21,28 +129,28 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
     NWD_CODE_GROUP: system.NWD_CODE_GROUP,
     NWD_CODE: system.NWD_CODE,
     NWD_FILE: [],
-    NWD_PRIVACY_LOG: [],
+    NWD_PRIVACY_LOG,
     NWD_ADMIN_AUTH_CODE: [],
     NWD_LOGIN_LOG: [],
-    MOCK_VJ_CONTENTS: [],
-    VJ_DGT_RGD_ID: [],
-    VJ_DGT_RGD_ID_VERIFICATE: [],
-    VJ_DGT_RGD_ID_STORE: [],
-    VJ_DGT_RGD_ID_APRV_REQ: [],
-    VJ_DGT_PARTNERS: [],
-    VJ_DGT_COUPON: [],
-    VJ_DGT_COUPON_CODE: [],
-    VJ_DGT_BADGE_POLICY: [],
-    VJ_DGT_BADGE_ACQUIRE: [],
-    VJ_DGT_BANNER: [],
-    VJ_DGT_THEME_TRAVEL: [],
-    VJ_DGT_EVENT: [],
+    MOCK_VJ_CONTENTS,
+    VJ_DGT_RGD_ID,
+    VJ_DGT_RGD_ID_VERIFICATE,
+    VJ_DGT_RGD_ID_STORE,
+    VJ_DGT_RGD_ID_APRV_REQ,
+    VJ_DGT_PARTNERS,
+    VJ_DGT_COUPON,
+    VJ_DGT_COUPON_CODE,
+    VJ_DGT_BADGE_POLICY,
+    VJ_DGT_BADGE_ACQUIRE,
+    VJ_DGT_BANNER,
+    VJ_DGT_THEME_TRAVEL,
+    VJ_DGT_EVENT,
   };
 
   const meta: DbMeta = {
     SEED_VERSION,
     SEEDED_AT: seededAt,
-    seq: {},
+    seq: seq.snapshot(),
   };
 
   return { tables, meta };

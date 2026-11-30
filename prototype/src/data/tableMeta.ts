@@ -62,7 +62,7 @@ export const TABLE_META: Record<TableName, TableMetaItem> = {
     audit: 'full',
   },
   VJ_DGT_COUPON_CODE: {
-    label: '제휴처 쿠폰 관리(업체 제공 코드)',
+    label: '제휴처 쿠폰 관리(쿠폰 코드)',
     pk: ['CODEID'],
     audit: 'full',
   },

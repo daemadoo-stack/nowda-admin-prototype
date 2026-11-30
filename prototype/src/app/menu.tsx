@@ -1,10 +1,12 @@
 import type React from 'react';
+import { DummyDataPage } from '../features/system/dummyData/DummyDataPage';
 import { NotReady } from '../pages/NotReady';
+import type { MenuId } from './menuIds';
 
 export type TopMenuId = 'nowda' | 'system';
 
 export type MenuItem = {
-  id: string;
+  id: MenuId;
   screenId: string;
   label: string;
   component: React.ComponentType;
@@ -130,7 +132,7 @@ export const MENU_TREE: TopMenu[] = [
         id: 'prototypeGroup',
         label: '프로토타입 전용',
         items: [
-          { id: 'dummyData', screenId: 'SYS-07', label: '더미 데이터 관리', component: makeNotReady('SYS-07', '더미 데이터 관리', 'T02'), caps: { update: true, download: false }, taskId: 'T02' },
+          { id: 'dummyData', screenId: 'SYS-07', label: '더미 데이터 관리', component: DummyDataPage, caps: { update: true, download: false }, taskId: 'T02' },
           { id: 'showcase', screenId: 'SYS-08', label: '공통 컴포넌트 견본', component: makeNotReady('SYS-08', '공통 컴포넌트 견본', 'T04'), caps: { update: false, download: false }, taskId: 'T04' },
         ],
       },
