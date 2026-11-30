@@ -1,5 +1,7 @@
 import type React from 'react';
+import { MemberListPage } from '../features/member/MemberListPage';
 import { DummyDataPage } from '../features/system/dummyData/DummyDataPage';
+import { VerificationListPage } from '../features/verification/VerificationListPage';
 import { NotReady } from '../pages/NotReady';
 import type { MenuId } from './menuIds';
 
@@ -69,8 +71,8 @@ export const MENU_TREE: TopMenu[] = [
         id: 'memberGroup',
         label: '회원 관리',
         items: [
-          { id: 'member', screenId: 'MEM-01', label: '발급 회원 관리', component: makeNotReady('MEM-01', '발급 회원 관리', 'T03'), privacy: true, caps: { update: false, download: true }, taskId: 'T03' },
-          { id: 'verification', screenId: 'MEM-02', label: '회원 인증 관리', component: makeNotReady('MEM-02', '회원 인증 관리', 'T03'), privacy: true, caps: { update: false, download: true }, taskId: 'T03' },
+          { id: 'member', screenId: 'MEM-01', label: '발급 회원 관리', component: MemberListPage, privacy: true, caps: { update: false, download: true }, taskId: 'T03' },
+          { id: 'verification', screenId: 'MEM-02', label: '회원 인증 관리', component: VerificationListPage, privacy: true, caps: { update: false, download: true }, taskId: 'T03' },
           { id: 'aprvReq', screenId: 'MEM-03', label: '고향사랑 기부 포인트 신청관리', component: makeNotReady('MEM-03', '고향사랑 기부 포인트 신청관리', 'T09'), privacy: true, caps: { update: true, download: false }, taskId: 'T09' },
         ],
       },

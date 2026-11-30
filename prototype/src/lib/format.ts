@@ -50,3 +50,29 @@ export function fmtNumber(value: number | null | undefined): string {
   if (value == null || Number.isNaN(value)) return '-';
   return value.toLocaleString('ko-KR');
 }
+
+/** 외국인 국가 코드 → 한글명 표 (CMN-P03, MEM-01) */
+export const NATION_NAMES: Record<string, string> = {
+  US: '미국',
+  JP: '일본',
+  CN: '중국',
+  TW: '대만',
+  HK: '홍콩',
+  SG: '싱가포르',
+  VN: '베트남',
+  TH: '태국',
+  FR: '프랑스',
+  DE: '독일',
+};
+
+/** 국가 표시 ('미국(US)' 형식). 내국인이거나 값이 없으면 '-' */
+export function fmtNation(
+  nation: string | null | undefined,
+  isForeign: boolean = true
+): string {
+  if (!isForeign || !nation) return '-';
+  const code = nation.trim().toUpperCase();
+  if (!code) return '-';
+  const kr = NATION_NAMES[code];
+  return kr ? `${kr}(${code})` : code;
+}
