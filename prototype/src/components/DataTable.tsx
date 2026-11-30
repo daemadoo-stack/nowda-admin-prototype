@@ -46,6 +46,21 @@ function getColumnKey<T>(col: ColumnsType<T>[number]): string {
   return '';
 }
 
+function findColumnByKey<T>(
+  columns: ColumnsType<T>,
+  columnKey: string
+): ColumnType<T> | undefined {
+  for (const col of columns) {
+    if ('children' in col && Array.isArray(col.children)) {
+      const found = findColumnByKey(col.children, columnKey);
+      if (found) return found;
+    } else if (getColumnKey(col) === columnKey) {
+      return col as ColumnType<T>;
+    }
+  }
+  return undefined;
+}
+
 function extractCompareFn<T>(
   sorter: ColumnType<T>['sorter']
 ): ((a: T, b: T) => number) | null {
@@ -56,6 +71,30 @@ function extractCompareFn<T>(
     return sorter.compare as (a: T, b: T) => number;
   }
   return null;
+}
+
+/**
+ * columns에 정의된 sorter로 전체 행을 정렬하는 순수 함수.
+ * DataTable과 ExcelButton이 동일한 정렬 순서를 공유할 때 사용한다.
+ */
+export function sortRowsBy<T>(
+  rows: T[],
+  columns: ColumnsType<T>,
+  sort: DataTableSort | null
+): T[] {
+  if (!sort) return rows;
+  const targetCol = findColumnByKey(columns, sort.columnKey);
+  if (!targetCol || !targetCol.sorter) {
+    return rows;
+  }
+  const compare = extractCompareFn(targetCol.sorter);
+  if (!compare) return rows;
+  const copy = [...rows];
+  copy.sort((a, b) => {
+    const diff = compare(a, b);
+    return sort.order === 'ascend' ? diff : -diff;
+  });
+  return copy;
 }
 
 /**
@@ -106,21 +145,10 @@ export function DataTable<T extends object>({
     prevRowKeysRef.current = nextKeys;
   }, [rows, rowKey]);
 
-  const sortedRows = useMemo(() => {
-    if (!sortState) return rows;
-    const targetCol = columns.find((col) => getColumnKey(col) === sortState.columnKey);
-    if (!targetCol || !('sorter' in targetCol) || !targetCol.sorter) {
-      return rows;
-    }
-    const compare = extractCompareFn(targetCol.sorter);
-    if (!compare) return rows;
-    const copy = [...rows];
-    copy.sort((a, b) => {
-      const diff = compare(a, b);
-      return sortState.order === 'ascend' ? diff : -diff;
-    });
-    return copy;
-  }, [rows, columns, sortState]);
+  const sortedRows = useMemo(
+    () => sortRowsBy(rows, columns, sortState),
+    [rows, columns, sortState]
+  );
 
   const totalCount = sortedRows.length;
   const maxPage = Math.max(1, Math.ceil(totalCount / pageSize));

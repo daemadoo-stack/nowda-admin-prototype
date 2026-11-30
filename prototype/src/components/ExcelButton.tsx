@@ -52,7 +52,7 @@ export function ExcelButton<T>({
   const isPrivacy = Boolean(menuEntry?.item.privacy);
   const resolvedScreenId = screenId ?? menuEntry?.item.screenId ?? perm.menuId;
 
-  const runDownload = async (onAfterExport?: () => void) => {
+  const runDownload = async () => {
     if (downloading) return;
     setDownloading(true);
     try {
@@ -63,8 +63,11 @@ export function ExcelButton<T>({
         columns.map((col) => col.value(row, index))
       );
       await exportXlsx(fileName, sheetName ?? fileBaseName, headers, dataRows);
-      onAfterExport?.();
+      setModalOpen(false);
       getMessageApi().success('다운로드했습니다.');
+    } catch {
+      setModalOpen(false);
+      getMessageApi().error('다운로드에 실패했습니다.');
     } finally {
       setDownloading(false);
     }
@@ -84,7 +87,12 @@ export function ExcelButton<T>({
 
   const handleReasonConfirm = async (reason: PrivacyReason, detail: string) => {
     if (downloading) return;
-    const adminId = useAuthStore.getState().session?.ADMIN_ID ?? 'admin';
+    const adminId = useAuthStore.getState().session?.ADMIN_ID?.trim();
+    if (!adminId) {
+      setModalOpen(false);
+      getMessageApi().error('로그인 정보를 확인할 수 없습니다. 다시 로그인하세요.');
+      return;
+    }
     const db = useDb.getState();
     const logId = db.nextId('PLG', 8);
     db.insert('NWD_PRIVACY_LOG', {
@@ -97,7 +105,7 @@ export function ExcelButton<T>({
       CONDITIONS: conditions,
       CREATED: nowStr(),
     });
-    await runDownload(() => setModalOpen(false));
+    await runDownload();
   };
 
   return (

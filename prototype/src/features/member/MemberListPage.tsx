@@ -1,7 +1,7 @@
 import { Select } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useMemo, useState } from 'react';
-import { DataTable, type DataTableSort } from '../../components/DataTable';
+import { DataTable, sortRowsBy, type DataTableSort } from '../../components/DataTable';
 import { DateRangeFilter } from '../../components/DateRangeFilter';
 import { ExcelButton, type ExcelColumn } from '../../components/ExcelButton';
 import { KeywordSearch, type KeywordFieldOption } from '../../components/KeywordSearch';
@@ -46,6 +46,11 @@ const KEYWORD_FIELDS: KeywordFieldOption[] = [
   { value: 'id', label: '회원키' },
 ];
 
+const DEFAULT_SORT: DataTableSort = {
+  columnKey: 'CREATED',
+  order: 'descend',
+};
+
 /**
  * MEM-01 발급 회원 관리 (기획서 6.4절, mem.html MEM-01)
  */
@@ -61,10 +66,7 @@ export function MemberListPage() {
     text: '',
   });
   const [keywordError, setKeywordError] = useState<string | null>(null);
-  const [sortState, setSortState] = useState<DataTableSort | null>({
-    columnKey: 'CREATED',
-    order: 'descend',
-  });
+  const [sortState, setSortState] = useState<DataTableSort | null>(DEFAULT_SORT);
 
   const handleKeywordSearch = (field: string, text: string) => {
     const typedField = field as MemberKeywordField;
@@ -116,17 +118,6 @@ export function MemberListPage() {
       return true;
     });
   }, [members, dateRange, frgnFilter, marketingFilter, keyword]);
-
-  // 엑셀 다운로드 행 순서를 표 정렬 상태(등록일자 내림차순/오름차순)와 일치시킴
-  const exportRows = useMemo(() => {
-    const copy = [...filteredRows];
-    const order = sortState?.order ?? 'descend';
-    copy.sort((a, b) => {
-      const diff = a.CREATED.localeCompare(b.CREATED);
-      return order === 'ascend' ? diff : -diff;
-    });
-    return copy;
-  }, [filteredRows, sortState]);
 
   const routeMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -258,6 +249,12 @@ export function MemberListPage() {
     [routeMap]
   );
 
+  // DataTable과 동일한 columns sorter로 전체 행을 정렬해 엑셀 행 순서 일치
+  const exportRows = useMemo(
+    () => sortRowsBy(filteredRows, columns, sortState),
+    [filteredRows, columns, sortState]
+  );
+
   const excelColumns: ExcelColumn<VjDgtRgdId>[] = useMemo(
     () => [
       { header: '번호', value: (_row, index) => exportRows.length - index },
@@ -376,7 +373,7 @@ export function MemberListPage() {
         rows={filteredRows}
         rowKey="ID"
         numbered
-        defaultSort={{ columnKey: 'CREATED', order: 'descend' }}
+        defaultSort={DEFAULT_SORT}
         onSortChange={setSortState}
       />
     </PagePanel>

@@ -27,7 +27,12 @@ export async function exportXlsx(
   headerRow.height = 24;
 
   for (const row of rows) {
-    worksheet.addRow(row);
+    const addedRow = worksheet.addRow(row);
+    row.forEach((cellVal, colIdx) => {
+      if (typeof cellVal === 'number') {
+        addedRow.getCell(colIdx + 1).numFmt = '#,##0';
+      }
+    });
   }
 
   // 열 너비 자동 조정 (샘플 최대 100행 기준)
@@ -36,7 +41,13 @@ export async function exportXlsx(
     let maxLen = estimateTextWidth(header);
     for (const row of sampleRows) {
       const cell = row[colIdx];
-      const len = estimateTextWidth(cell == null ? '' : String(cell));
+      const text =
+        typeof cell === 'number'
+          ? cell.toLocaleString('en-US')
+          : cell == null
+            ? ''
+            : String(cell);
+      const len = estimateTextWidth(text);
       if (len > maxLen) maxLen = len;
     }
     const column = worksheet.getColumn(colIdx + 1);
