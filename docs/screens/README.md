@@ -13,7 +13,7 @@
 ```
 docs/screens/
   index.html          표지·문서 정보·범례·전체 화면 목록·정보구조·화면 흐름·변경 이력
-  cmn.html            공통(CMN): CMN-01~03, CMN-P01~P04 + 공통 규칙(CR-01~CR-20) + 공통 부품 표기
+  cmn.html            공통(CMN): CMN-01(+2단계 CMN-01-S2)~03, CMN-P01~P04 + 공통 규칙(CR-01~CR-31) + 공통 부품 표기
   main-evt.html       메인페이지 관리·나우다 이벤트 관리: MAIN-01, MAIN-02, EVT-01, EVT-01-P01, EVT-02
   mem.html            회원 관리: MEM-01, MEM-02, MEM-03, MEM-03-P01
   ptn.html            제휴처 관리: PTN-01, PTN-02, PTN-02-P01, PTN-03, PTN-04, PTN-05
@@ -192,7 +192,7 @@ docs/screens/
     <colgroup><col class="c-case"><col></colgroup>
     <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
     <tbody>
-      <tr><td>결과 없음</td><td><span class="msg">표시할 데이터가 없습니다</span></td></tr>
+      <tr><td>결과 없음</td><td><span class="msg">표시할 데이터가 없습니다.</span></td></tr>
     </tbody>
   </table>
   </div>
@@ -275,7 +275,7 @@ SYS-05-P01·P02처럼 기획서 5.3절에 독립 행이 없는 팝업은 부모 
 | 키워드 | `<span class="wf-select w-100">필드</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span>` | KeywordSearch |
 | `.wf-btn` (+ `--primary` / `--excel` / `--ok` / `--danger` / `--link` / `--icon` / `--sm` / `--block`) | 버튼. 초록(`--excel`, `--ok`)은 기획서가 초록으로 정한 버튼(엑셀 다운로드, 고향사랑 처리 [확인])에만 | Button, ExcelButton |
 | `.wf-total` | 표 위 '총 n건' | DataTable |
-| `table.wf-table` (`th`/`td`, `.l` 왼쪽 정렬, `.r` 오른쪽 정렬, `.mono`) | 목록 표. 정렬 열은 머리글에 `▼`/`▲`. 빈 목록은 `<td class="wf-empty">표시할 데이터가 없습니다</td>` | DataTable |
+| `table.wf-table` (`th`/`td`, `.l` 왼쪽 정렬, `.r` 오른쪽 정렬, `.mono`) | 목록 표. 정렬 열은 머리글에 `▼`/`▲`. 빈 목록은 `<td class="wf-empty">표시할 데이터가 없습니다.</td>` | DataTable |
 | `.wf-pager` > (`.wf-label`목록개수 + `.wf-select`) + `.wf-pages`(`is-active`) | 목록개수·페이지 | DataTable |
 | `.wf-link` | 파란 링크(마스킹 이름 → CMN-P03 등) | MaskedName |
 | `.wf-tag` (+ `--y` / `--n` / `--xs` / `--on-accent`) | 태그. Y는 `--y`(파랑), N은 `--n`(회색) | YnTag |
@@ -375,6 +375,7 @@ SYS-05-P01·P02처럼 기획서 5.3절에 독립 행이 없는 팝업은 부모 
 - 번호는 페이지 접두사(1절 표) + 두 자리, 화면 순서대로 매깁니다. 행 `id`를 번호와 같게 둡니다.
 - 쓰는 경우: 기획서에 없는 문구·위치·순서·기본값, 두 절이 서로 다른 값, 화면은 있는데 동작이 없는 버튼, 진입 경로가 없는 기능.
 - **지어내지 않습니다.** 그림은 가장 보수적인 형태로 그리고, 그렇게 그렸다는 사실을 '현재 그림' 열에 적습니다.
+- 공통 결정(R-01~R-11 = `cmn.html` CR-21~CR-31: 필수 누락 문구, 링크 형식, ID 행, 제목·버튼 배치, 검색 방식, 신규 기본값, 다국어 탭 오류, 선택 기간, 빈 목록, 폼 버리기 확인, 순서 변경 막힘)과 겹치는 내용은 확인 필요로 다시 올리지 말고 `cmn.html` 규칙을 링크합니다(예: `<a href="cmn.html#CR-21">CR-21</a>`).
 - 여러 그룹에 걸친 공통 질문은 `cmn.html`의 Q-CMN 항목(특히 Q-CMN-14 버튼 글자·순서, Q-CMN-18 폼 안 팝업 버튼 권한, Q-CMN-26 언어 이름·순서)을 링크하고 새로 만들지 않습니다.
 
 ---

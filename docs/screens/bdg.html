@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>화면설계서 · 배지 관리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/screens.css">
+<script src="assets/screens.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="page">
+
+<header class="doc-head">
+  <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
+  <span class="doc-head-sep">/</span>
+  <span class="doc-head-group">배지 관리 (BDG)</span>
+  <span class="doc-head-meta">v0.2 · 2026-12-01</span>
+</header>
+
+<div class="doc-layout">
+
+<nav class="toc" aria-label="이 페이지 목차" data-toc>
+  <p class="toc-title">화면</p>
+  <ul>
+    <li><a href="#BDG-01"><span class="toc-id">BDG-01</span>배지 정책 목록</a></li>
+    <li><a href="#BDG-02"><span class="toc-id">BDG-02</span>배지 정책 등록·수정</a></li>
+    <li><a href="#BDG-03"><span class="toc-id">BDG-03</span>배지 획득 통계</a></li>
+  </ul>
+  <p class="toc-title">기타</p>
+  <ul>
+    <li><a href="#questions">확인 필요</a></li>
+  </ul>
+  <p class="toc-title">문서</p>
+  <ul>
+    <li><a href="index.html">목차로</a></li>
+    <li><a href="cmn.html#rules">공통 규칙</a></li>
+    <li><a href="cmn.html#parts">공통 부품 표기</a></li>
+  </ul>
+</nav>
+
+<main id="main" class="doc-main">
+
+<section class="group-intro" id="top">
+  <p class="eyebrow">그룹 페이지 · BDG</p>
+  <h1>배지 관리 (BDG)</h1>
+  <p class="lead">제휴처 인증 횟수에 따라 주는 배지(상시 '일반' 배지, 기간제 '미션' 배지)를 정의하고, 배지를 받은 회원과 상품 수령 여부를 관리하는 화면입니다. 공통 규칙(CR-xx)과 공통 팝업(CMN-P02 제휴처 검색, CMN-P04 다운로드 사유)은 <a href="cmn.html">cmn.html</a>을 참조하고 여기서 반복하지 않습니다.</p>
+  <div class="table-scroll">
+  <table class="tbl">
+    <thead><tr><th>화면 ID</th><th>화면명</th><th>종류</th><th>개인정보</th><th>구현 작업</th></tr></thead>
+    <tbody>
+      <tr><td class="mono"><a href="#BDG-01">BDG-01</a></td><td>배지 정책 목록</td><td>화면</td><td>-</td><td>T14</td></tr>
+      <tr><td class="mono"><a href="#BDG-02">BDG-02</a></td><td>배지 정책 등록·수정</td><td>화면</td><td>-</td><td>T14</td></tr>
+      <tr><td class="mono"><a href="#BDG-03">BDG-03</a></td><td>배지 획득 통계</td><td>화면</td><td>예</td><td>T15</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li><b>인증 대상 제휴처</b>: '전체' 또는 '지정'. 지정한 제휴처 ID 목록은 <code>TARGET_PARTNERIDS</code>에 저장합니다(현행 이름 <code>TARGET_CONTENTSIDS</code>를 값에 맞게 바꿈, 기획서 7.1). 배열 안 각 ID가 실제 제휴처인지는 저장할 때 프로그램이 확인합니다(F-10).</li>
+    <li><b>다국어 저장</b>: 한 행에 5개 언어 컬럼(<code>_KR</code>·<code>_EN</code>·<code>_JP</code>·<code>_CN</code> 간체·<code>_ZH</code> 번체)과 언어별 노출. 다국어 탭은 copy 방식(<a href="cmn.html#CR-17">CR-17</a>)으로 이벤트와 같습니다.</li>
+    <li><b>삭제 없음</b>: 배지는 지우지 않고 사용여부 N으로 둡니다(<a href="cmn.html#CR-12">CR-12</a>). 지정 제휴처 표의 [삭제]는 목록에서 빼기만 합니다.</li>
+    <li><b>배지 획득 통계</b>는 개인정보 화면(내부망 전용)입니다. 사용자명·연락처는 화면과 엑셀 모두 마스킹하고, 엑셀은 다운로드 사유(<a href="cmn.html#CMN-P04">CMN-P04</a>)를 거칩니다. 상품수령여부는 관리자가 표에서 바로 바꿉니다(수정 권한).</li>
+    <li><b>공통 결정 반영</b>: 2026-11-30 공통 결정(Q-CMN-01~25, 공통 규칙 <a href="cmn.html#CR-21">CR-21</a>~<a href="cmn.html#CR-31">CR-31</a>(R-01~R-11))을 따라 그렸습니다. R 규칙은 cmn.html의 실제 규칙 번호로 'CR-2x(R-xx)'처럼 링크합니다.</li>
+  </ul>
+</section>
+
+<!-- =====================================================================
+     BDG-01 배지 정책 목록
+     ===================================================================== -->
+<section class="screen" id="BDG-01" aria-labelledby="BDG-01-t">
+  <header class="screen-head">
+    <p class="screen-id">BDG-01</p>
+    <h2 id="BDG-01-t">배지 정책 목록</h2>
+    <span class="badge badge--kind">화면</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">BDG-01</td><th scope="row">화면명</th><td>배지 정책 목록</td></tr>
+      <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 배지 관리 › 배지 정책 관리 (badge)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '배지 정책 관리' · 주소 <code>#/badge</code> · <a href="#BDG-02">BDG-02</a>의 [취소](검색 조건·페이지 유지, <a href="cmn.html#CR-09">CR-09</a>)</td><th scope="row">개인정보</th><td>아니오</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_BADGE_POLICY</code></td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.9, 7.1</td><th scope="row">구현 작업</th><td>T14</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>BDG-01 · 기본 배치</b> — 최고관리자가 처음 연 상태(조건 전체, 18건, 등록일시 내림차순)</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="BDG-01 배지 정책 목록 와이어프레임">
+      <div class="wf wf--w1120">
+        <div class="wf-app">
+          <div class="wf-header">
+            <span class="wf-iconbtn">≡</span>
+            <span class="wf-logo"><b>NOWDA</b>나우다 관리자</span>
+            <span class="wf-topmenu"><span class="is-active">나우다 관리</span><span>시스템 관리</span></span>
+            <span class="wf-spacer"></span>
+            <span class="wf-tag">내부망 · 프로토타입</span>
+            <span class="wf-user">시스템관리자(최고관리자) ▾</span>
+          </div>
+          <div class="wf-body">
+            <div class="wf-side">
+              <p class="wf-side-title">NAVIGATION</p>
+              <ul class="wf-nav">
+                <li class="wf-nav-group">메인페이지 관리</li>
+                <li class="wf-nav-group is-leaf">나우다 이벤트 관리</li>
+                <li class="wf-nav-group">회원 관리</li>
+                <li class="wf-nav-group">제휴처 관리</li>
+                <li class="wf-nav-group is-open">배지 관리</li>
+                <li class="wf-nav-item is-active">배지 정책 관리</li>
+                <li class="wf-nav-item">배지 획득 통계<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+              </ul>
+            </div>
+            <div class="wf-main">
+              <div class="wf-tabs">
+                <span class="wf-tab">메인</span>
+                <span class="wf-tab is-active">배지 정책 관리 <span class="wf-x">×</span></span>
+                <span class="wf-spacer"></span>
+                <span class="wf-tabs-tools"><span class="wf-btn wf-btn--sm">‹</span><span class="wf-btn wf-btn--sm">›</span><span class="wf-btn wf-btn--sm">탭 ▾</span></span>
+              </div>
+              <div class="wf-crumb"><b>⌂ 홈</b> / 나우다 관리 / 배지 관리 / 배지 정책 관리</div>
+              <div class="wf-content">
+                <div class="wf-panel">
+                  <div class="wf-panel-title">배지 정책 관리</div>
+                  <div class="wf-panel-body">
+                    <div class="wf-search">
+                      <div class="wf-search-item"><span class="mk mk--tl">1</span><span class="wf-label">사용여부</span><span class="wf-select w-80">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">2</span><span class="wf-label">배지 명칭(국문)</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
+                    </div>
+                    <div class="wf-h wf-between">
+                      <p class="wf-total"><span class="mk mk--in">3</span>총 <b>18</b>건</p>
+                      <span class="wf-btn wf-btn--primary"><span class="mk mk--tl">4</span>등록</span>
+                    </div>
+                    <div><span class="mk mk--tl">5</span>
+                      <table class="wf-table">
+                        <thead><tr><th>번호</th><th class="l">명칭</th><th><span class="mk mk--in">6</span>구분</th><th><span class="mk mk--in">7</span>대상범위</th><th><span class="mk mk--in">8</span>기준기간</th><th>보상포인트</th><th>사용여부</th></tr></thead>
+                        <tbody>
+                          <tr><td>18</td><td class="l">감귤 챌린지</td><td>미션</td><td>지정</td><td>2026-12-01 ~ 2027-02-28</td><td class="r">1,000</td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
+                          <tr><td>17</td><td class="l">가을 오름 미션</td><td>미션</td><td>지정</td><td>2026-09-01 ~ 2026-11-30</td><td class="r">500</td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
+                          <tr><td>16</td><td class="l">관광지 탐험가</td><td>일반</td><td>지정</td><td>2026-01-04 ~ 2028-01-04</td><td class="r">0</td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
+                          <tr><td>15</td><td class="l">인증 100회 달성</td><td>일반</td><td>전체</td><td>2026-01-04 ~ 2028-01-04</td><td class="r">1,000</td><td><span class="wf-tag wf-tag--n">N</span></td></tr>
+                          <tr><td>14</td><td class="l">첫 인증</td><td>일반</td><td>전체</td><td>2026-01-04 ~ 2028-01-04</td><td class="r">0</td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
+                          <tr><td colspan="7"><span class="wf-annot">10행 중 5행만 그림(시드: 일반 12 · 미션 6, 사용여부 N 2)</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="wf-pager">
+                      <span class="wf-h"><span class="mk mk--in">9</span><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+                      <span class="wf-pages"><span class="mk mk--tl">10</span><span>‹</span><span class="is-active">1</span><span>2</span><span>›</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>BDG-01 · 결과 없음과 조회 전용</b> — 위 그림의 일부를 따로 그렸습니다(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="BDG-01 결과 없음과 조회 전용 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid wf-mini-grid--2">
+          <div>
+            <p class="wf-mini-cap">조건에 맞는 배지가 없을 때</p>
+            <div class="wf-v">
+              <p class="wf-total">총 <b>0</b>건</p>
+              <div><span class="mk mk--tl">11</span>
+                <table class="wf-table"><tbody><tr><td class="wf-empty">표시할 데이터가 없습니다.</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">수정 권한이 없는 관리자(예: 조회 전용)</p>
+            <div class="wf-box wf-v"><span class="mk mk--tl">12</span>
+              <div class="wf-h wf-between w-full"><p class="wf-total">총 <b>18</b>건</p><span class="wf-annot">[등록] 없음</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="BDG-01 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>사용여부</td><td>YnSelect 전체 / Y / N. <b>기본 전체</b></td><td>바꾸면 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). 시드 기준 N → 2건</td><td><code>VJ_DGT_BADGE_POLICY.USEYN</code></td></tr>
+      <tr><td><span class="mk">2</span></td><td>배지 명칭(국문)</td><td>KeywordSearch 필드 1개(필드 선택 상자 없음) + [×] + [검색]</td><td>Enter·[검색]으로 반영, [×]는 지우고 바로 반영. 포함 검색(대소문자 무시·앞뒤 공백 제거, cmn.html <a href="cmn.html#CR-25">CR-25(R-05)</a>)</td><td><code>BADGE_NAME_KR</code></td></tr>
+      <tr><td><span class="mk">3</span></td><td>총 n건</td><td>표 위 왼쪽(D-15①)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">4</span></td><td>[등록]</td><td>주요 버튼, 표 위 오른쪽</td><td>같은 탭에서 <a href="#BDG-02">BDG-02</a> 등록 화면으로(브레드크럼 끝에 '등록', <a href="cmn.html#Q-CMN-11">Q-CMN-11</a> 확정). 수정 권한이 없으면 숨김(⑫)</td><td>-</td></tr>
+      <tr><td><span class="mk">5</span></td><td>목록 표</td><td>열(이 순서): 번호, 명칭, 구분, 대상범위, 기준기간, 보상포인트, 사용여부. 번호는 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 명칭 = 국문 명칭. 보상포인트 천 단위 쉼표. 사용여부 Y 파랑·N 회색 태그(<a href="cmn.html#CR-05">CR-05</a>). 정렬은 등록일시 내림차순 고정(열 정렬 없음)</td><td>행을 누르면(손가락 커서) <a href="#BDG-02">BDG-02</a> 수정 화면. 수정 권한이 없어도 열리며 폼은 읽기 전용. 결과가 없으면 ⑪</td><td><code>BADGE_NAME_KR</code>, <code>REWARDPOINT</code>, <code>USEYN</code>, <code>CREATED</code>(정렬)</td></tr>
+      <tr><td><span class="mk">6</span></td><td>구분</td><td>미션 배지 여부 y → '미션', n → '일반'</td><td>-</td><td><code>MISSIONYN</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>대상범위</td><td>all → '전체', select → '지정'</td><td>-</td><td><code>TARGET_SCOPE</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>기준기간</td><td>획득 유효 기간 <code>YYYY-MM-DD ~ YYYY-MM-DD</code>(<a href="cmn.html#CR-03">CR-03</a>)</td><td>-</td><td><code>STDAY</code>, <code>FNSDAY</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>목록개수</td><td>10·20·30·40·50·100, 기본 10(<a href="cmn.html#CR-08">CR-08</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">10</span></td><td>페이지 이동</td><td>표 아래 오른쪽</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">11</span></td><td>결과 없음</td><td>'총 0건' + <span class="msg">표시할 데이터가 없습니다.</span>(cmn.html <a href="cmn.html#CR-29">CR-29(R-09)</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">12</span></td><td>수정 권한 없음</td><td>[등록](④)이 없음</td><td>행 클릭은 그대로(읽기 전용 BDG-02)</td><td><code>NWD_ROLE_MENU.UPDATE_YN</code>(badge)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>처음 열기</td><td>시드 기준 '총 18건'. 구분 열에 일반·미션, 대상범위 열에 전체·지정이 섞여 보입니다.</td></tr>
+      <tr><td>결과 없음</td><td>'총 0건'과 <span class="msg">표시할 데이터가 없습니다.</span>.</td></tr>
+      <tr><td>조회만 있음(읽기 전용)</td><td>[등록]이 없습니다. 행을 누르면 BDG-02가 읽기 전용으로 열립니다(시드: 조회 전용 권한).</td></tr>
+      <tr><td>엑셀·삭제 없음</td><td>이 화면에는 엑셀 다운로드와 삭제가 없습니다. 쓰지 않는 배지는 BDG-02에서 사용여부 N으로 저장합니다.</td></tr>
+      <tr><td>저장 뒤 돌아오기</td><td>BDG-02에서 저장한 뒤 [취소]로 돌아오면 바뀐 값이 목록에 반영되어 있고 검색 조건·페이지는 그대로입니다(<a href="cmn.html#CR-09">CR-09</a>).</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- =====================================================================
+     BDG-02 배지 정책 등록·수정
+     ===================================================================== -->
+<section class="screen" id="BDG-02" aria-labelledby="BDG-02-t">
+  <header class="screen-head">
+    <p class="screen-id">BDG-02</p>
+    <h2 id="BDG-02-t">배지 정책 등록·수정</h2>
+    <span class="badge badge--kind">화면</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">BDG-02</td><th scope="row">화면명</th><td>배지 정책 등록·수정</td></tr>
+      <tr><th scope="row">종류</th><td>화면(BDG-01과 같은 탭 안에서 바뀜, <a href="cmn.html#CR-09">CR-09</a>)</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 배지 관리 › 배지 정책 관리 (badge)</td></tr>
+      <tr><th scope="row">진입 경로</th><td><a href="#BDG-01">BDG-01</a> [등록](등록) · BDG-01 행 클릭(수정)</td><th scope="row">개인정보</th><td>아니오</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_BADGE_POLICY</code>, <code>VJ_DGT_PARTNERS</code>(지정 제휴처 표시·존재 확인), <code>NWD_CODE</code>(스팟 분류 이름), <code>NWD_FILE</code>(업로드 아이콘 메타)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.9, 6.3 '다국어 copy 방식', 4.7(CMN-P02), 7.1·7.4(<code>TARGET_PARTNERIDS</code>), 7.2 F-10, D-14⑤⑥, 1.3 A-11</td><th scope="row">구현 작업</th><td>T14</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>BDG-02 · 수정</b> — BDG-01에서 '관광지 탐험가'(일반, 지정 제휴처 5곳, EN 등록) 행을 누른 상태. 국문(KO) 탭을 보고 있음. 영역은 다국어 / 미션·유효기간 / 보상 / 적용 대상 / 운영 순입니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="BDG-02 배지 정책 수정 와이어프레임">
+      <div class="wf wf--w1120">
+        <div class="wf-app">
+          <div class="wf-header">
+            <span class="wf-iconbtn">≡</span>
+            <span class="wf-logo"><b>NOWDA</b>나우다 관리자</span>
+            <span class="wf-topmenu"><span class="is-active">나우다 관리</span><span>시스템 관리</span></span>
+            <span class="wf-spacer"></span>
+            <span class="wf-tag">내부망 · 프로토타입</span>
+            <span class="wf-user">시스템관리자(최고관리자) ▾</span>
+          </div>
+          <div class="wf-body">
+            <div class="wf-side">
+              <p class="wf-side-title">NAVIGATION</p>
+              <ul class="wf-nav">
+                <li class="wf-nav-group">메인페이지 관리</li>
+                <li class="wf-nav-group is-leaf">나우다 이벤트 관리</li>
+                <li class="wf-nav-group">회원 관리</li>
+                <li class="wf-nav-group">제휴처 관리</li>
+                <li class="wf-nav-group is-open">배지 관리</li>
+                <li class="wf-nav-item is-active">배지 정책 관리</li>
+                <li class="wf-nav-item">배지 획득 통계<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+              </ul>
+            </div>
+            <div class="wf-main">
+              <div class="wf-tabs">
+                <span class="wf-tab">메인</span>
+                <span class="wf-tab is-active">배지 정책 관리 <span class="wf-x">×</span></span>
+                <span class="wf-spacer"></span>
+                <span class="wf-tabs-tools"><span class="wf-btn wf-btn--sm">‹</span><span class="wf-btn wf-btn--sm">›</span><span class="wf-btn wf-btn--sm">탭 ▾</span></span>
+              </div>
+              <div class="wf-crumb"><b>⌂ 홈</b> / 나우다 관리 / 배지 관리 / 배지 정책 관리 / 수정</div>
+              <div class="wf-content">
+                <div class="wf-panel">
+                  <div class="wf-panel-title"><span class="mk mk--tl">1</span>배지 정책 수정</div>
+                  <div class="wf-panel-body">
+                    <div class="wf-form">
+                      <div class="wf-row"><div class="wf-th"><span class="mk mk--in">2</span>ID</div><div class="wf-td"><span class="mono">BDG000009</span></div></div>
+                    </div>
+                    <div class="wf-box wf-v">
+                      <p class="wf-label">다국어</p>
+                      <div class="wf-langtabs"><span class="mk mk--tl">3</span><span class="is-active">KO</span><span>EN</span><span>JP</span><span>ZH_CN</span><span>ZH_TW</span></div>
+                      <div class="wf-form">
+                        <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">4</span>배지 명칭</div><div class="wf-td"><span class="wf-input w-320">관광지 탐험가</span><span class="wf-counter">19 / 200 byte (한글 66자 / 영문 200자)</span></div></div>
+                        <div class="wf-row"><div class="wf-th"><span class="mk mk--in">5</span>배지 상세 설명</div><div class="wf-td"><span class="wf-textarea w-full">지정한 관광지 제휴처 5곳에서 QR 인증을 모두 마치면 받는 배지입니다.</span></div></div>
+                        <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">6</span>해당 언어 앱 노출</div><div class="wf-td"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></div></div>
+                      </div>
+                    </div>
+                    <div class="wf-box wf-v">
+                      <p class="wf-label">미션 / 유효기간</p>
+                      <div class="wf-form">
+                        <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">7</span>미션 배지 여부</div><div class="wf-td"><span class="wf-radio">Y</span><span class="wf-radio is-on">N</span></div></div>
+                        <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">8</span>획득 유효 기간 시작 / 종료</div><div class="wf-td"><span class="wf-input w-120">2026-01-04</span>~<span class="wf-input w-120">2028-01-04</span><span class="wf-help">이 기간 안에서만 발급됩니다.</span></div></div>
+                      </div>
+                    </div>
+                    <div class="wf-box wf-v">
+                      <p class="wf-label">보상</p>
+                      <div class="wf-form">
+                        <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">9</span>상품 제공</div><div class="wf-td"><span class="wf-radio">미제공</span><span class="wf-radio is-on">오프라인 수령</span><span class="wf-radio">온라인 신청</span><span class="wf-annot">온라인 신청이 아니면 온라인 신청 URL 숨김</span></div></div>
+                        <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">10</span>인증 목표 횟수</div><div class="wf-td"><span class="wf-input w-100">5</span><span>회</span></div></div>
+                        <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">11</span>획득 보상 포인트</div><div class="wf-td"><span class="wf-input w-100">0</span><span>점</span></div></div>
+                        <div class="wf-row"><div class="wf-th"><span class="mk mk--in">12</span>배지 아이콘 이미지</div>
+                          <div class="wf-td">
+                            <div class="wf-v w-full" style="gap:6px">
+                              <div class="wf-dragger"><span class="wf-annot">끌어 놓기·클릭 영역</span><br><span class="wf-help">권장 크기 512×512px · 512×512 PNG, 투명 배경을 권장합니다.</span></div>
+                              <div class="wf-h wf-h--nowrap" style="align-items:flex-start">
+                                <span class="wf-img wf-img--48">아이콘</span>
+                                <div class="wf-v" style="gap:4px">
+                                  <span>badge-3.svg</span>
+                                  <span class="wf-help">용량 - · 업로드 시각 -</span>
+                                  <span><span class="wf-btn wf-btn--sm">삭제</span></span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="wf-box wf-v">
+                      <p class="wf-label">적용 대상</p>
+                      <div class="wf-form">
+                        <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">13</span>인증 대상 제휴처</div><div class="wf-td"><span class="wf-radio">전체</span><span class="wf-radio is-on">지정</span></div></div>
+                      </div>
+                      <div class="wf-h wf-between">
+                        <p class="wf-total"><span class="mk mk--in">14</span>지정 제휴처 <b>5</b>곳</p>
+                        <span class="wf-btn"><span class="mk mk--tl">15</span>제휴처 검색</span>
+                      </div>
+                      <div><span class="mk mk--tl">16</span>
+                        <table class="wf-table">
+                          <thead><tr><th>제휴처ID</th><th class="l">명칭</th><th>스팟 분류</th><th>사용여부</th><th>삭제</th></tr></thead>
+                          <tbody>
+                            <tr><td class="mono">PTN000004</td><td class="l">성산 오름전망대</td><td><span class="wf-tag">관광지</span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm"><span class="mk mk--tl">17</span>삭제</span></td></tr>
+                            <tr><td class="mono">PTN000017</td><td class="l">협재 해변산책로</td><td><span class="wf-tag">관광지</span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm">삭제</span></td></tr>
+                            <tr><td class="mono">PTN000023</td><td class="l">한림 돌담정원</td><td><span class="wf-tag">관광지</span> <span class="wf-tag">체험·레포츠</span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm">삭제</span></td></tr>
+                            <tr><td class="mono">PTN000041</td><td class="l">서귀포 폭포공원</td><td><span class="wf-tag">관광지</span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm">삭제</span></td></tr>
+                            <tr><td class="mono">PTN000058</td><td class="l">애월 등대길</td><td><span class="wf-tag">관광지</span></td><td><span class="wf-tag wf-tag--n"><span class="mk mk--tl">18</span>사용 안 함</span></td><td><span class="wf-btn wf-btn--sm">삭제</span></td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <div class="wf-box wf-v">
+                      <p class="wf-label">운영</p>
+                      <div class="wf-form">
+                        <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">19</span>사용여부</div><div class="wf-td"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></div></div>
+                      </div>
+                    </div>
+                    <div class="wf-h wf-end"><span class="wf-btn"><span class="mk mk--tl">20</span>취소</span><span class="wf-btn wf-btn--primary"><span class="mk mk--tl">21</span>저장</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>BDG-02 · 다국어 탭·보상·적용 대상의 다른 상태</b> — 위 그림의 일부를 따로 그렸습니다(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="BDG-02 다국어 탭과 다른 상태 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid wf-mini-grid--2">
+          <div>
+            <p class="wf-mini-cap">등록된 외국어 탭(EN)</p>
+            <div class="wf-box wf-v"><span class="mk mk--tl">22</span>
+              <div class="wf-langtabs"><span>KO</span><span class="is-active">EN</span><span>JP</span><span>ZH_CN</span><span>ZH_TW</span></div>
+              <div class="wf-form">
+                <div class="wf-row"><div class="wf-th">배지 명칭</div><div class="wf-td"><span class="wf-input w-200">[EN] 관광지 탐험가</span><span class="wf-counter">24 / 200 byte (한글 66자 / 영문 200자)</span></div></div>
+                <div class="wf-row"><div class="wf-th">배지 상세 설명</div><div class="wf-td"><span class="wf-textarea w-full">[EN] 지정한 관광지 제휴처 5곳에서 …</span></div></div>
+                <div class="wf-row"><div class="wf-th wf-req">해당 언어 앱 노출</div><div class="wf-td"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">미등록 외국어 탭(JP) — 국문 명칭이 있음</p>
+            <div class="wf-box wf-v">
+              <div class="wf-langtabs"><span>KO</span><span>EN</span><span class="is-active">JP</span><span>ZH_CN</span><span>ZH_TW</span></div>
+              <p><span class="mk mk--in">23</span>등록된 내용이 없습니다.</p>
+              <div><span class="wf-btn"><span class="mk mk--tl">24</span>등록</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">신규 등록에서 국문 명칭이 비어 있을 때의 외국어 탭(EN)</p>
+            <div class="wf-box wf-v">
+              <div class="wf-langtabs"><span>KO</span><span class="is-active">EN</span><span>JP</span><span>ZH_CN</span><span>ZH_TW</span></div>
+              <p>등록된 내용이 없습니다.</p>
+              <div class="wf-h"><span class="wf-btn is-disabled"><span class="mk mk--tl">25</span>등록</span><span class="wf-help">국문을 먼저 입력하세요</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">KO 탭을 보는 중 EN 노출 Y·명칭 빈 채로 [저장]</p>
+            <div class="wf-box wf-v">
+              <div class="wf-langtabs"><span>KO</span><span class="is-active"><span class="mk mk--tl">26</span>EN <span class="wf-error">●</span></span><span>JP</span><span>ZH_CN</span><span>ZH_TW</span></div>
+              <div class="wf-form">
+                <div class="wf-row"><div class="wf-th">배지 명칭</div><div class="wf-td"><span class="wf-input w-200 is-error"></span><span class="wf-annot">빨간 테두리 · 오류 문구 미정</span></div></div>
+                <div class="wf-row"><div class="wf-th wf-req">해당 언어 앱 노출</div><div class="wf-td"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></div></div>
+              </div>
+              <p class="wf-help"><span class="wf-annot">오류가 있는 첫 탭(EN)으로 바뀌고 탭 이름 옆 빨간 점</span></p>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">상품 제공(⑨)을 '온라인 신청'으로 바꾼 '보상' 영역(일부)</p>
+            <div class="wf-box wf-v">
+              <div class="wf-form">
+                <div class="wf-row"><div class="wf-th wf-req">상품 제공</div><div class="wf-td"><span class="wf-radio">미제공</span><span class="wf-radio">오프라인 수령</span><span class="wf-radio is-on">온라인 신청</span></div></div>
+                <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">27</span>온라인 신청 URL</div><div class="wf-td"><span class="wf-input w-200">https://example.com/goods/apply</span><span class="wf-counter">31 / 500 byte (한글 166자 / 영문 500자)</span><span class="wf-help">앱 신청 버튼이 새 창으로 열립니다.</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">인증 대상 제휴처(⑬)를 '전체'로 바꾼 '적용 대상' 영역</p>
+            <div class="wf-box wf-v"><span class="mk mk--tl">28</span>
+              <div class="wf-form">
+                <div class="wf-row"><div class="wf-th wf-req">인증 대상 제휴처</div><div class="wf-td"><span class="wf-radio is-on">전체</span><span class="wf-radio">지정</span></div></div>
+              </div>
+              <p class="wf-help"><span class="wf-annot">'지정 제휴처 n곳'·[제휴처 검색]·표가 숨음</span></p>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">수정 권한이 없는 관리자(예: 조회 전용)의 '적용 대상'과 버튼</p>
+            <div class="wf-box wf-v"><span class="mk mk--tl">29</span>
+              <div class="wf-form">
+                <div class="wf-row"><div class="wf-th wf-req">인증 대상 제휴처</div><div class="wf-td"><span class="wf-radio is-disabled">전체</span><span class="wf-radio is-on is-disabled">지정</span></div></div>
+              </div>
+              <p class="wf-total">지정 제휴처 <b>5</b>곳</p>
+              <table class="wf-table">
+                <thead><tr><th>제휴처ID</th><th class="l">명칭</th><th>스팟 분류</th><th>사용여부</th></tr></thead>
+                <tbody><tr><td class="mono">PTN000004</td><td class="l">성산 오름전망대</td><td><span class="wf-tag">관광지</span></td><td><span class="wf-tag wf-tag--y">Y</span></td></tr></tbody>
+              </table>
+              <div class="wf-h wf-end"><span class="wf-btn">취소</span></div>
+              <p class="wf-help"><span class="wf-annot">[제휴처 검색]·행 [삭제]·[저장] 없음, 모든 입력 읽기 전용</span></p>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">값을 바꾼 뒤 저장하지 않고 [취소](⑳)</p>
+            <div class="wf-modal wf-modal--xs"><span class="mk mk--tl">30</span>
+              <div class="wf-modal-body">저장하지 않은 내용이 있습니다. 이동할까요?</div>
+              <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>BDG-02 · 신규 저장 검증 실패</b> — BDG-01 [등록] 뒤 인증 대상만 '지정'으로 바꾸고 아무것도 넣지 않은 채 [저장]을 누른 본문(번호는 이어짐). 미션 N, 상품 미제공, 보상 포인트 0, 사용여부 Y는 신규 기본값입니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="BDG-02 신규 저장 검증 실패 와이어프레임">
+      <div class="wf">
+        <div class="wf-panel">
+          <div class="wf-panel-title">배지 정책 등록</div>
+          <div class="wf-panel-body">
+            <div class="wf-form">
+              <div class="wf-row"><div class="wf-th"><span class="mk mk--in">31</span>ID</div><div class="wf-td"><span class="wf-help">저장 시 자동 생성</span></div></div>
+            </div>
+            <div class="wf-box wf-v">
+              <p class="wf-label">다국어</p>
+              <div class="wf-langtabs"><span class="is-active">KO <span class="wf-error">●</span></span><span>EN</span><span>JP</span><span>ZH_CN</span><span>ZH_TW</span></div>
+              <div class="wf-form">
+                <div class="wf-row"><div class="wf-th wf-req">배지 명칭</div><div class="wf-td"><div class="wf-field"><span class="wf-input w-320 is-error"></span><span class="wf-error"><span class="mk mk--l">32</span>배지 명칭을 입력하세요.</span></div><span class="wf-counter">0 / 200 byte (한글 66자 / 영문 200자)</span></div></div>
+                <div class="wf-row"><div class="wf-th">배지 상세 설명</div><div class="wf-td"><span class="wf-textarea w-full"></span></div></div>
+                <div class="wf-row"><div class="wf-th wf-req">해당 언어 앱 노출</div><div class="wf-td"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></div></div>
+              </div>
+            </div>
+            <div class="wf-box wf-v">
+              <p class="wf-label">미션 / 유효기간</p>
+              <div class="wf-form">
+                <div class="wf-row"><div class="wf-th wf-req">미션 배지 여부</div><div class="wf-td"><span class="wf-radio">Y</span><span class="wf-radio is-on">N</span></div></div>
+                <div class="wf-row"><div class="wf-th wf-req">획득 유효 기간 시작 / 종료</div><div class="wf-td"><div class="wf-field"><span class="wf-h"><span class="wf-input w-120 is-error"></span>~<span class="wf-input w-120 is-error"></span></span><span class="wf-error"><span class="mk mk--l">33</span>획득 유효 기간을 입력하세요.</span></div><span class="wf-help">이 기간 안에서만 발급됩니다.</span></div></div>
+              </div>
+            </div>
+            <div class="wf-box wf-v">
+              <p class="wf-label">보상</p>
+              <div class="wf-form">
+                <div class="wf-row"><div class="wf-th wf-req">상품 제공</div><div class="wf-td"><span class="wf-radio is-on">미제공</span><span class="wf-radio">오프라인 수령</span><span class="wf-radio">온라인 신청</span></div></div>
+                <div class="wf-row"><div class="wf-th wf-req">인증 목표 횟수</div><div class="wf-td"><div class="wf-field"><span class="wf-input w-100 is-error"></span><span class="wf-error"><span class="mk mk--l">34</span>인증 목표 횟수를 입력하세요.</span></div></div></div>
+                <div class="wf-row"><div class="wf-th wf-req">획득 보상 포인트</div><div class="wf-td"><span class="wf-input w-100">0</span><span>점</span></div></div>
+                <div class="wf-row"><div class="wf-th">배지 아이콘 이미지</div><div class="wf-td"><div class="wf-dragger w-full"><span class="wf-annot">끌어 놓기·클릭 영역</span><br><span class="wf-help">권장 크기 512×512px · 512×512 PNG, 투명 배경을 권장합니다.</span></div></div></div>
+              </div>
+            </div>
+            <div class="wf-box wf-v">
+              <p class="wf-label">적용 대상</p>
+              <div class="wf-form">
+                <div class="wf-row"><div class="wf-th wf-req">인증 대상 제휴처</div><div class="wf-td"><span class="wf-radio">전체</span><span class="wf-radio is-on">지정</span></div></div>
+              </div>
+              <div class="wf-h wf-between"><p class="wf-total">지정 제휴처 <b>0</b>곳</p><span class="wf-btn">제휴처 검색</span></div>
+              <table class="wf-table"><tbody><tr><td class="wf-empty">표시할 데이터가 없습니다.</td></tr></tbody></table>
+              <p class="wf-error"><span class="mk mk--l">35</span>인증 대상 제휴처를 1곳 이상 추가하세요.</p>
+            </div>
+            <div class="wf-box wf-v">
+              <p class="wf-label">운영</p>
+              <div class="wf-form">
+                <div class="wf-row"><div class="wf-th wf-req">사용여부</div><div class="wf-td"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></div></div>
+              </div>
+            </div>
+            <div class="wf-h wf-end"><span class="wf-btn">취소</span><span class="wf-btn is-error"><span class="mk mk--tl">36</span>Validation..</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="BDG-02 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>패널 제목</td><td>등록이면 '배지 정책 등록', 수정이면 '배지 정책 수정'(패널 제목줄, cmn.html <a href="cmn.html#CR-24">CR-24(R-04)</a>). 탭 이름은 메뉴명 그대로, 브레드크럼 끝에 '등록'/'수정'(<a href="cmn.html#Q-CMN-11">Q-CMN-11</a> 확정)</td><td>신규를 저장하면 '배지 정책 수정'으로 바뀜</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>ID</td><td>폼 맨 위 읽기 전용 행(cmn.html <a href="cmn.html#CR-23">CR-23(R-03)</a>). 수정은 배지 ID, 신규는 <span class="msg">저장 시 자동 생성</span>(㉛)</td><td>신규 저장 뒤 생성된 ID(<code>BDG</code> + 6자리)가 보임</td><td><code>VJ_DGT_BADGE_POLICY.BADGEID</code></td></tr>
+      <tr><td><span class="mk">3</span></td><td>다국어 탭</td><td>LangTabs copy(<a href="cmn.html#CR-17">CR-17</a>). KO · EN · JP · ZH_CN · ZH_TW, KO가 처음. 국문 탭은 항상 입력란, 외국어 탭은 등록됐으면 입력란(㉒), 아니면 미등록 안내(㉓)</td><td>수정 화면은 그 언어 명칭이 있으면 등록된 것으로 봄. 신규는 외국어 모두 미등록. 검증 오류가 있는 탭은 이름 옆 빨간 점, 저장할 때 오류가 있는 첫 탭으로 바뀜(cmn.html <a href="cmn.html#CR-27">CR-27(R-07)</a>)</td><td><code>BADGE_NAME_EN</code>·<code>_JP</code>·<code>_CN</code>·<code>_ZH</code>(등록 판단)</td></tr>
+      <tr><td><span class="mk">4</span></td><td>배지 명칭</td><td>ByteLimitInput 200(한글 66자 / 영문 200자). 국문 <b>필수</b>. 외국어는 그 언어 노출이 Y일 때만 필수(D-14⑤, ㉖)</td><td>국문이 비면 ㉜. 넘으면 카운터가 빨갛고 저장 불가(<a href="cmn.html#CR-02">CR-02</a>)</td><td><code>BADGE_NAME_KR</code> … <code>BADGE_NAME_ZH</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>배지 상세 설명</td><td>여러 줄 입력, 선택. 글자 수 제한 없음(DB CLOB)</td><td>-</td><td><code>DETAIL_DESCRIPTION_KR</code> … <code>_ZH</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>해당 언어 앱 노출</td><td>YnRadio Y / N, <b>필수</b>. 국문은 신규 기본 Y(언어별 사용여부라 cmn.html <a href="cmn.html#CR-26">CR-26(R-06)</a>을 따름). 외국어는 [등록]하면 Y, 미등록 언어는 저장할 때 N(D-14⑥)</td><td>Y인데 그 언어 명칭이 비면 저장 불가(㉖)</td><td><code>USEYN_KR</code> … <code>USEYN_ZH</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>미션 배지 여부</td><td>YnRadio Y / N, <b>필수</b>. <b>신규 기본 N</b></td><td>목록 '구분'이 Y면 미션, N이면 일반</td><td><code>MISSIONYN</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>획득 유효 기간 시작 / 종료</td><td>YmdRangeInput, <b>항상 필수</b>(일반 배지도). 안내 <span class="msg">이 기간 안에서만 발급됩니다.</span></td><td>비면 ㉝(시작·종료 중 하나만 비어도 같은 문구). 시작 &gt; 종료면 <span class="msg">종료일은 시작일보다 빠를 수 없습니다.</span></td><td><code>STDAY</code>, <code>FNSDAY</code>(<code>YYYYMMDD</code>)</td></tr>
+      <tr><td><span class="mk">9</span></td><td>상품 제공</td><td>라디오 미제공 / 오프라인 수령 / 온라인 신청, <b>필수</b>. <b>신규 기본 미제공</b></td><td>'온라인 신청'이면 온라인 신청 URL(㉗)이 나타나고, 다른 값이면 숨음. 온라인이 아닌 값으로 저장하면 URL은 비움(null)</td><td><code>GOODS_TYPE</code>(none / offline / online)</td></tr>
+      <tr><td><span class="mk">10</span></td><td>인증 목표 횟수</td><td>정수 입력, 1 이상, <b>필수</b>. 신규는 비어 있음</td><td>비면 ㉞. 0이나 소수 등 범위 위반 문구 → <a href="#Q-BDG-01">Q-BDG-01</a></td><td><code>GOAL_COUNT</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>획득 보상 포인트</td><td>정수 입력, 0 이상, <b>필수</b>. <b>신규 기본 0</b></td><td>비면 <span class="msg">획득 보상 포인트를 입력하세요.</span>(cmn.html <a href="cmn.html#CR-21">CR-21(R-01)</a>). 음수·소수 → <a href="#Q-BDG-01">Q-BDG-01</a></td><td><code>REWARDPOINT</code></td></tr>
+      <tr><td><span class="mk">12</span></td><td>배지 아이콘 이미지</td><td>ImageUpload, png만, 5MB 이하, 권장 512×512. 안내 <span class="msg">512×512 PNG, 투명 배경을 권장합니다.</span> 선택 <span class="badge badge--assume">가정 A-11</span>. 값이 있으면 미리보기 + 파일명·용량·업로드 시각 + [삭제](시드 <code>/dummy/badge-1~6.svg</code>는 용량·시각 '-')</td><td>png가 아니면 <span class="msg">png 파일만 올릴 수 있습니다.</span>, 5MB를 넘으면 <span class="msg">5MB 이하 파일만 올릴 수 있습니다.</span>(거부, T04 형식). 크기가 512×512가 아니면 노란 경고 <span class="msg">권장 크기와 다릅니다(실제 1000×400px).</span>(저장은 됨). [삭제]는 값을 비움</td><td><code>BADGE_IMAGE</code>, <code>NWD_FILE</code></td></tr>
+      <tr><td><span class="mk">13</span></td><td>인증 대상 제휴처</td><td>라디오 전체 / 지정, <b>필수</b>. <b>신규 기본 전체</b></td><td>'지정'이면 ⑭~⑱이 나타나고 '전체'면 숨음(㉘). '전체'로 저장하면 <code>TARGET_PARTNERIDS</code> = 빈 배열. 바꿨다가 되돌릴 때 고른 목록 유지 → <a href="#Q-BDG-03">Q-BDG-03</a></td><td><code>TARGET_SCOPE</code>(all / select)</td></tr>
+      <tr><td><span class="mk">14</span></td><td>지정 제휴처 n곳</td><td>표 위 왼쪽, 지금 표에 있는 제휴처 수</td><td>추가·삭제하면 바로 바뀜</td><td>-</td></tr>
+      <tr><td><span class="mk">15</span></td><td>[제휴처 검색]</td><td>표 위 오른쪽. '지정'일 때만</td><td><a href="cmn.html#CMN-P02">CMN-P02</a>를 여러 건 모드로 엶. 이미 표에 있는 제휴처는 팝업 목록에서 뺌(excludeIds). [선택 추가(n)]으로 넘긴 제휴처를 고른 순서대로 표 끝에 붙임. 사용 중지 제휴처는 팝업에서 고를 수 없음(<a href="cmn.html#Q-CMN-20">Q-CMN-20</a> 확정). 수정 권한이 없으면 숨김(<a href="cmn.html#Q-CMN-18">Q-CMN-18</a> 확정)</td><td>-</td></tr>
+      <tr><td><span class="mk">16</span></td><td>지정 제휴처 표</td><td>열: 제휴처ID, 명칭(표시명: 국문 제휴처명 → 연결 콘텐츠명 → <span class="msg">(이름 없음)</span>), 스팟 분류(코드명 태그 여러 개), 사용여부, 삭제. 순서 = 고른 순서(저장된 배열 순서). 페이지 나누기 없음. 0곳이면 <span class="msg">표시할 데이터가 없습니다.</span>. 사용여부 Y의 표시 → <a href="#Q-BDG-04">Q-BDG-04</a></td><td>-</td><td><code>TARGET_PARTNERIDS</code> → <code>VJ_DGT_PARTNERS.PARTNERID</code>·<code>PARTNERNAME_KR</code>·<code>CATEGORY</code>·<code>USEYN</code></td></tr>
+      <tr><td><span class="mk">17</span></td><td>행 [삭제]</td><td>행마다 작은 버튼</td><td>그 제휴처를 <b>목록에서 빼기만</b> 함(제휴처 데이터는 바꾸지 않음, 확인 창 없음). 저장해야 반영. 수정 권한이 없으면 숨김</td><td>-</td></tr>
+      <tr><td><span class="mk">18</span></td><td>'사용 안 함' 태그</td><td>사용여부 N 제휴처는 회색 '사용 안 함' 태그(6.9). 표에는 그대로 남음</td><td>저장할 때 막지 않음(사용 중지된 제휴처를 그대로 둘 수 있음)</td><td><code>VJ_DGT_PARTNERS.USEYN</code></td></tr>
+      <tr><td><span class="mk">19</span></td><td>사용여부</td><td>YnRadio Y / N, <b>필수</b>. <b>신규 기본 Y</b>(cmn.html <a href="cmn.html#CR-26">CR-26(R-06)</a>)</td><td>N으로 저장 = 배지 '삭제'(소프트 삭제, <a href="cmn.html#CR-12">CR-12</a>)</td><td><code>USEYN</code></td></tr>
+      <tr><td><span class="mk">20</span></td><td>[취소]</td><td>폼 아래 오른쪽, [저장] 왼쪽(cmn.html <a href="cmn.html#CR-24">CR-24(R-04)</a>). 수정 권한이 없어도 보임</td><td>BDG-01로 돌아감(검색 조건·페이지 유지, <a href="cmn.html#CR-09">CR-09</a>). 저장하지 않은 변경이 있으면 확인 창 ㉚(cmn.html <a href="cmn.html#CR-30">CR-30(R-10)</a>)</td><td>-</td></tr>
+      <tr><td><span class="mk">21</span></td><td>[저장]</td><td>SaveButton, 맨 오른쪽 주요 버튼(<a href="cmn.html#CR-10">CR-10</a>). [삭제] 버튼은 없음(삭제 기능 없음)</td><td>검증 → 실패면 ㊱. 통과 → 지정 제휴처 ID가 모두 <code>VJ_DGT_PARTNERS</code>에 있는지 확인(F-10, 없으면 <span class="msg">연결할 대상을 찾을 수 없습니다.</span>) → 신규: <code>BADGEID</code> 자동(<code>BDG</code> + 6자리) / 수정: 갱신. 미등록 언어는 명칭·설명 null, 노출 N. '전체'면 <code>TARGET_PARTNERIDS</code> = [], '지정'이면 표 순서대로 ID 배열. 온라인이 아니면 <code>GOODS_URL</code> null. 감사 컬럼 자동(<a href="cmn.html#CR-13">CR-13</a>). '설정 저장 완료' 2초, 폼에 머묾. 수정 권한이 없으면 숨김</td><td><code>BADGEID</code>, <code>TARGET_PARTNERIDS</code>, <code>GOODS_URL</code>, <code>OWNER</code>·<code>CREATED</code>·<code>MODIFIER</code>·<code>CHANGED</code></td></tr>
+      <tr><td><span class="mk">22</span></td><td>등록된 외국어 탭</td><td>국문과 같은 입력란 3개. 명칭 입력란 위치·글자 수는 국문과 같음</td><td>-</td><td><code>BADGE_NAME_*</code>, <code>DETAIL_DESCRIPTION_*</code>, <code>USEYN_*</code></td></tr>
+      <tr><td><span class="mk">23</span></td><td>미등록 안내</td><td><span class="msg">등록된 내용이 없습니다.</span></td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">24</span></td><td>[등록]</td><td>미등록 외국어 탭에만</td><td>누르면 국문 명칭·설명을 복사한 입력란(㉒)이 나타나고 그 언어 노출 Y. 수정 권한이 없으면 숨김(<a href="cmn.html#CR-17">CR-17</a>)</td><td><code>BADGE_NAME_*</code>, <code>DETAIL_DESCRIPTION_*</code>, <code>USEYN_*</code></td></tr>
+      <tr><td><span class="mk">25</span></td><td>[등록] 비활성</td><td>국문 명칭이 비어 있으면 비활성 + 옆에 <span class="msg">국문을 먼저 입력하세요</span></td><td>국문 명칭을 넣으면 활성</td><td>-</td></tr>
+      <tr><td><span class="mk">26</span></td><td>노출 Y 언어의 명칭 없음</td><td>등록된 외국어의 노출을 Y로 둔 채 명칭을 지우면 저장 불가(D-14⑤). 입력란 빨간 테두리, 탭 이름 옆 빨간 점, 저장할 때 그 탭으로 바뀜(cmn.html <a href="cmn.html#CR-27">CR-27(R-07)</a>). 오류 문구 → <a href="#Q-BDG-02">Q-BDG-02</a></td><td>-</td><td><code>USEYN_*</code>, <code>BADGE_NAME_*</code></td></tr>
+      <tr><td><span class="mk">27</span></td><td>온라인 신청 URL</td><td>상품 제공이 '온라인 신청'일 때만 보임. ByteLimitInput 500(한글 166자 / 영문 500자), <b>필수</b>. 안내 <span class="msg">앱 신청 버튼이 새 창으로 열립니다.</span></td><td>비면 <span class="msg">온라인 신청 URL을 입력하세요.</span>(R-01). <code>http://</code>·<code>https://</code>로 시작하지 않으면 <span class="msg">링크는 http:// 또는 https://로 시작해야 합니다.</span>(cmn.html <a href="cmn.html#CR-22">CR-22(R-02)</a>). 값은 저장만 하고 열지 않음(<a href="cmn.html#CR-19">CR-19</a>)</td><td><code>GOODS_URL</code></td></tr>
+      <tr><td><span class="mk">28</span></td><td>'전체' 상태</td><td>'지정 제휴처 n곳'·[제휴처 검색]·표가 숨음</td><td>이 상태로 저장하면 지정 목록이 빈 배열로 저장됨</td><td><code>TARGET_SCOPE</code> all</td></tr>
+      <tr><td><span class="mk">29</span></td><td>수정 권한 없음</td><td>폼 전체 읽기 전용(라디오·입력 비활성). [제휴처 검색]·행 [삭제]·외국어 [등록]·[저장]·이미지 업로드·[삭제]가 없음. [취소]만 남음(<a href="cmn.html#CR-01">CR-01</a>)</td><td>[취소] → BDG-01</td><td><code>NWD_ROLE_MENU.UPDATE_YN</code>(badge)</td></tr>
+      <tr><td><span class="mk">30</span></td><td>저장 안 한 내용 확인 창</td><td><span class="msg">저장하지 않은 내용이 있습니다. 이동할까요?</span> [취소] [확인](cmn.html <a href="cmn.html#CR-30">CR-30(R-10)</a>, <a href="cmn.html#Q-CMN-14">Q-CMN-14</a> 확정). 탭을 닫을 때는 <a href="cmn.html#Q-CMN-10">Q-CMN-10</a> 확인 창</td><td>[확인] → 변경을 버리고 BDG-01. [취소] → 폼에 머묾</td><td>-</td></tr>
+      <tr><td><span class="mk">31</span></td><td>신규 ID</td><td><span class="msg">저장 시 자동 생성</span>(회색 글자, R-03)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">32</span></td><td>필수 누락 표시</td><td>입력란 빨간 테두리 + 아래 빨간 글자. 문구는 cmn.html <a href="cmn.html#CR-21">CR-21(R-01)</a> 틀(입력형 '{항목명}을(를) 입력하세요.')에 받침에 맞는 조사를 씀: <span class="msg">배지 명칭을 입력하세요.</span></td><td>입력하면 사라짐</td><td>-</td></tr>
+      <tr><td><span class="mk">33</span></td><td>기간 누락</td><td>필수 기간이라 R-01(R-08): <span class="msg">획득 유효 기간을 입력하세요.</span></td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">34</span></td><td>목표 횟수 누락</td><td><span class="msg">인증 목표 횟수를 입력하세요.</span>(R-01)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">35</span></td><td>지정 제휴처 0곳</td><td>'지정'인데 표가 비어 있으면 표 아래 빨간 글자 <span class="msg">인증 대상 제휴처를 1곳 이상 추가하세요.</span>(T14)</td><td>제휴처를 추가하면 사라짐</td><td>-</td></tr>
+      <tr><td><span class="mk">36</span></td><td>'Validation..'</td><td>검증에 실패한 저장 버튼(<a href="cmn.html#CR-10">CR-10</a>)</td><td>첫 오류 입력란으로 스크롤(D-15⑥). 오류가 다른 언어 탭에만 있으면 그 탭으로 바뀜(R-07). 입력을 고치면 '저장'으로</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>신규 기본값</td><td>ID '저장 시 자동 생성', 국문 노출 Y, 외국어 모두 미등록, 미션 N, 기간 비움, 상품 미제공, 목표 횟수 비움, 보상 포인트 0, 아이콘 없음, 인증 대상 전체, 사용여부 Y.</td></tr>
+      <tr><td>검증 실패</td><td>국문 명칭 누락, 기간 누락·역전, 목표 횟수 누락·1 미만, 보상 포인트 누락·0 미만, 온라인인데 URL 누락·형식 오류, 지정인데 0곳, 노출 Y 언어 명칭 없음, 글자 수 초과면 저장하지 않습니다. 버튼 'Validation..', 첫 오류로 스크롤, 오류 탭 빨간 점(㉖·㉜~㊱).</td></tr>
+      <tr><td>없는 제휴처</td><td>지정 목록의 ID 중 하나라도 제휴처 테이블에 없으면 저장하지 않고 <span class="msg">연결할 대상을 찾을 수 없습니다.</span>(F-10, 7.2 저장 규칙).</td></tr>
+      <tr><td>저장 뒤</td><td>'설정 저장 완료' 2초 뒤 '저장'. 폼에 머물고, 신규였으면 제목 '배지 정책 수정'·브레드크럼 '수정'·ID 표시로 바뀝니다.</td></tr>
+      <tr><td>'전체'로 바꿔 저장</td><td><code>TARGET_SCOPE</code> 'all', <code>TARGET_PARTNERIDS</code> 빈 배열. <code>TARGET_CONTENTSIDS</code>라는 컬럼은 없습니다(7.1).</td></tr>
+      <tr><td>조회만 있음(읽기 전용)</td><td>㉙ 모습. 다른 언어 탭은 눌러 볼 수 있습니다.</td></tr>
+      <tr><td>삭제</td><td>삭제 버튼이 없습니다. 사용여부 N으로 저장합니다. 이미 획득한 이력(BDG-03)은 그대로 남습니다(7.2 저장 규칙).</td></tr>
+      <tr><td>실제 개발(2027)</td><td><code>TARGET_PARTNERIDS</code>는 JSON 배열이라 DB 외래키를 걸 수 없어 프로그램이 확인합니다. 매핑 테이블로 바꿀지는 개발사가 정합니다(7.2 F-10).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-BDG-01">Q-BDG-01</a> · <a href="#Q-BDG-02">Q-BDG-02</a> · <a href="#Q-BDG-03">Q-BDG-03</a> · <a href="#Q-BDG-04">Q-BDG-04</a></p>
+</section>
+
+<!-- =====================================================================
+     BDG-03 배지 획득 통계
+     ===================================================================== -->
+<section class="screen" id="BDG-03" aria-labelledby="BDG-03-t">
+  <header class="screen-head">
+    <p class="screen-id">BDG-03</p>
+    <h2 id="BDG-03-t">배지 획득 통계</h2>
+    <span class="badge badge--kind">화면</span>
+    <span class="badge badge--privacy">내부망 전용 · 개인정보</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">BDG-03</td><th scope="row">화면명</th><td>배지 획득 통계</td></tr>
+      <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 배지 관리 › 배지 획득 통계 (badgeAcquire)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '배지 획득 통계' · 주소 <code>#/badgeAcquire</code></td><th scope="row">개인정보</th><td>예</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b class="on">●</b></span></span> 수정 = 상품수령여부 변경</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_BADGE_ACQUIRE</code>, <code>VJ_DGT_BADGE_POLICY</code>(배지명), <code>NWD_PRIVACY_LOG</code>(엑셀 이력)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.10, 4.5(마스킹·엑셀·검색 반영), 4.7(CMN-P04), 7.4, 1.3 A-10, D-08·D-09·D-11</td><th scope="row">구현 작업</th><td>T15</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>BDG-03 · 기본 배치</b> — 최고관리자가 처음 연 상태(조건 전체, 250건, 획득일시 내림차순)</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="BDG-03 배지 획득 통계 와이어프레임">
+      <div class="wf wf--w1120">
+        <div class="wf-app">
+          <div class="wf-header">
+            <span class="wf-iconbtn">≡</span>
+            <span class="wf-logo"><b>NOWDA</b>나우다 관리자</span>
+            <span class="wf-topmenu"><span class="is-active">나우다 관리</span><span>시스템 관리</span></span>
+            <span class="wf-spacer"></span>
+            <span class="wf-tag">내부망 · 프로토타입</span>
+            <span class="wf-user">시스템관리자(최고관리자) ▾</span>
+          </div>
+          <div class="wf-body">
+            <div class="wf-side">
+              <p class="wf-side-title">NAVIGATION</p>
+              <ul class="wf-nav">
+                <li class="wf-nav-group">메인페이지 관리</li>
+                <li class="wf-nav-group is-leaf">나우다 이벤트 관리</li>
+                <li class="wf-nav-group">회원 관리</li>
+                <li class="wf-nav-group">제휴처 관리</li>
+                <li class="wf-nav-group is-open">배지 관리</li>
+                <li class="wf-nav-item">배지 정책 관리</li>
+                <li class="wf-nav-item is-active">배지 획득 통계<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+              </ul>
+            </div>
+            <div class="wf-main">
+              <div class="wf-tabs">
+                <span class="wf-tab">메인</span>
+                <span class="wf-tab is-active">배지 획득 통계 <span class="wf-x">×</span></span>
+                <span class="wf-spacer"></span>
+                <span class="wf-tabs-tools"><span class="wf-btn wf-btn--sm">‹</span><span class="wf-btn wf-btn--sm">›</span><span class="wf-btn wf-btn--sm">탭 ▾</span></span>
+              </div>
+              <div class="wf-crumb"><b>⌂ 홈</b> / 나우다 관리 / 배지 관리 / 배지 획득 통계</div>
+              <div class="wf-content">
+                <div class="wf-panel">
+                  <div class="wf-panel-title">배지 획득 통계 <span class="wf-tag wf-tag--on-accent">내부망 전용 · 개인정보</span></div>
+                  <div class="wf-panel-body">
+                    <div class="wf-search">
+                      <div class="wf-search-item"><span class="mk mk--tl">1</span><span class="wf-label">획득 배지명</span><span class="wf-input w-120"></span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">2</span><span class="wf-label">사용자명</span><span class="wf-input w-100"></span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">3</span><span class="wf-label">연락처</span><span class="wf-input w-120"></span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">4</span><span class="wf-label">획득일시</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="wf-btn wf-btn--primary"><span class="mk mk--tl">5</span>검색</span></div>
+                    </div>
+                    <div class="wf-h wf-end"><span class="wf-btn wf-btn--excel"><span class="mk mk--tl">6</span>엑셀 다운로드</span></div>
+                    <p class="wf-total"><span class="mk mk--in">7</span>총 <b>250</b>건</p>
+                    <div><span class="mk mk--tl">8</span>
+                      <table class="wf-table">
+                        <thead><tr><th>번호</th><th class="l">배지명</th><th><span class="mk mk--in">9</span>사용자명</th><th><span class="mk mk--in">10</span>연락처</th><th>획득일시</th><th><span class="mk mk--in">11</span>상품수령여부</th></tr></thead>
+                        <tbody>
+                          <tr><td>250</td><td class="l">첫 인증</td><td>홍*동</td><td>010-****-5821</td><td>2026-11-30 10:12</td><td><span class="wf-select w-80">N</span></td></tr>
+                          <tr><td>249</td><td class="l">관광지 탐험가</td><td>김*수</td><td>010-****-0937</td><td>2026-11-29 18:40</td><td><span class="wf-select w-80">Y</span></td></tr>
+                          <tr><td>248</td><td class="l">감귤 챌린지</td><td>E**** C*****</td><td>-</td><td>2026-11-29 11:05</td><td><span class="wf-select w-80">N</span></td></tr>
+                          <tr><td>247</td><td class="l">인증 10회 달성</td><td>이*영</td><td>010-****-4410</td><td>2026-11-28 16:22</td><td><span class="wf-select w-80">N</span></td></tr>
+                          <tr><td colspan="6"><span class="wf-annot">10행 중 4행만 그림</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="wf-pager">
+                      <span class="wf-h"><span class="mk mk--in">12</span><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+                      <span class="wf-pages"><span class="mk mk--tl">13</span><span>‹</span><span class="is-active">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>…</span><span>25</span><span>›</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>BDG-03 · 상품수령여부 변경과 결과 없음</b> — 위 그림의 일부를 따로 그렸습니다(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="BDG-03 상품수령여부 변경과 결과 없음 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid wf-mini-grid--2">
+          <div>
+            <p class="wf-mini-cap">상품수령여부(⑪)를 펼친 상태</p>
+            <div class="wf-v w-80" style="gap:0">
+              <span class="wf-select w-full">N</span>
+              <div class="wf-options"><span class="mk mk--tl">14</span>
+                <div class="is-hover">Y</div><div>N</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">N → Y로 바꾼 직후 안내 메시지</p>
+            <div class="wf-box"><span class="mk mk--tl">15</span>상품수령여부를 Y로 바꿨습니다.</div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">수정 권한이 없는 관리자의 상품수령여부</p>
+            <div><span class="mk mk--tl">16</span>
+              <table class="wf-table">
+                <thead><tr><th class="l">배지명</th><th>사용자명</th><th>상품수령여부</th></tr></thead>
+                <tbody><tr><td class="l">첫 인증</td><td>홍*동</td><td><span class="wf-select w-80 is-disabled">N</span></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">조건에 맞는 획득 이력이 없을 때</p>
+            <div class="wf-v">
+              <p class="wf-total">총 <b>0</b>건</p>
+              <div><span class="mk mk--tl">17</span>
+                <table class="wf-table"><tbody><tr><td class="wf-empty">표시할 데이터가 없습니다.</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="BDG-03 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>획득 배지명</td><td>글자 입력(필드 선택·[×] 없음). 배지 국문 명칭 포함 검색(cmn.html <a href="cmn.html#CR-25">CR-25(R-05)</a>)</td><td>[검색](⑤) 또는 Enter를 눌러야 반영. 입력만 하면 목록은 그대로</td><td><code>BADGEID</code> → <code>VJ_DGT_BADGE_POLICY.BADGE_NAME_KR</code></td></tr>
+      <tr><td><span class="mk">2</span></td><td>사용자명</td><td>글자 입력. 획득 시점에 저장된 원래 이름으로 포함 검색(화면에는 마스킹만 보임)</td><td>[검색]·Enter로 반영</td><td><code>USER_NAME</code></td></tr>
+      <tr><td><span class="mk">3</span></td><td>연락처</td><td>글자 입력. 입력값과 저장값을 숫자만 남겨 비교(예: 끝 4자리)</td><td>[검색]·Enter로 반영. 숫자가 없는 입력 → <a href="mem.html#Q-MEM-02">Q-MEM-02</a>(MEM-01과 같은 질문)</td><td><code>USER_PHONE</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>획득일시</td><td>DateRangeFilter + 빠른 선택(<a href="cmn.html#CR-07">CR-07</a>). <b>기본 전체</b></td><td>바꾸면 <b>바로</b> 반영([검색]을 누르지 않아도 됨). 이때 ①~③에 입력만 하고 반영하지 않은 글자를 함께 쓸지 → <a href="#Q-BDG-07">Q-BDG-07</a></td><td><code>ACQUIRE_DATE</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>[검색]</td><td>검색 줄 끝 버튼(aria-label '검색')</td><td>①~③ 글자를 반영하고 1페이지로. 모두 비우고 누르면 전체</td><td>-</td></tr>
+      <tr><td><span class="mk">6</span></td><td>[엑셀 다운로드]</td><td>ExcelButton(초록), 검색 줄 아래 오른쪽. fileBaseName <code>배지획득</code></td><td><a href="cmn.html#CMN-P04">CMN-P04</a> 사유 입력 → 이력 저장(화면 ID <code>BDG-03</code>, SYS-06에 'BDG-03 배지 획득 통계'로 보임) → <code>배지획득_YYYYMMDD_HHmmss.xlsx</code> → <span class="msg">다운로드했습니다.</span>(<a href="cmn.html#Q-CMN-25">Q-CMN-25</a> 확정). 파일 열: 번호, 배지명, 사용자명(마스킹), 연락처(마스킹), 획득일시, 상품수령여부(Y/N 글자). 현재 반영된 조건의 전체 행(<a href="cmn.html#CR-15">CR-15</a>). 조건 요약 예: <code>획득 배지명=첫 인증; 획득일시=2026-11-24~2026-11-30</code>(<a href="cmn.html#Q-CMN-24">Q-CMN-24</a> 확정). 0건이면 <span class="msg">내려받을 데이터가 없습니다.</span> 다운로드 권한이 없으면 버튼이 없음</td><td><code>NWD_PRIVACY_LOG</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>총 n건</td><td>표 위 왼쪽(D-15①). 시드 250건</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">8</span></td><td>목록 표</td><td>열(이 순서): 번호, 배지명, 사용자명, 연락처, 획득일시, 상품수령여부. 번호는 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 배지명 = 국문 명칭. 획득일시 <code>YYYY-MM-DD HH:mm</code>. 정렬은 획득일시 내림차순 고정. 사용여부 N 행의 표시 → <a href="#Q-BDG-06">Q-BDG-06</a></td><td>행 클릭 동작 없음. 결과가 없으면 ⑰</td><td><code>ACQUIRE_DATE</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>사용자명</td><td>마스킹 이름(<a href="cmn.html#CR-14">CR-14</a>), 값이 없으면 <code>-</code>. <b>링크 아님</b> <span class="badge badge--assume">가정 A-10</span>. 획득 시점 스냅샷이라 회원 이름과 다를 수 있음</td><td>눌러도 팝업이 열리지 않음</td><td><code>USER_NAME</code></td></tr>
+      <tr><td><span class="mk">10</span></td><td>연락처</td><td>마스킹 <code>010-****-1234</code>, 외국인 이메일 회원은 <code>-</code></td><td>-</td><td><code>USER_PHONE</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>상품수령여부</td><td>표 안 선택 상자 Y / N(폭 80). 모든 행에 있음. 상품 미제공 배지 행 처리 → <a href="#Q-BDG-05">Q-BDG-05</a></td><td>바꾸면 확인 창 없이 <b>바로 저장</b>(<code>MODIFIER</code>·<code>CHANGED</code> 자동) → ⑮. 새로고침해도 유지. 수정 권한이 없으면 비활성(⑯)</td><td><code>GOODS_RECEIVEYN</code>(y / n), <code>MODIFIER</code>, <code>CHANGED</code></td></tr>
+      <tr><td><span class="mk">12</span></td><td>목록개수</td><td>10·20·30·40·50·100, 기본 10(<a href="cmn.html#CR-08">CR-08</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">13</span></td><td>페이지 이동</td><td>표 아래 오른쪽</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">14</span></td><td>상품수령여부 선택지</td><td>Y · N</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">15</span></td><td>변경 안내</td><td>화면 위 짧은 안내 메시지 <span class="msg">상품수령여부를 {Y/N}로 바꿨습니다.</span>(예: '상품수령여부를 Y로 바꿨습니다.')</td><td>잠시 뒤 사라짐</td><td>-</td></tr>
+      <tr><td><span class="mk">16</span></td><td>수정 권한 없음</td><td>선택 상자 비활성(값은 보임)(<a href="cmn.html#CR-01">CR-01</a>)</td><td>-</td><td><code>NWD_ROLE_MENU.UPDATE_YN</code>(badgeAcquire)</td></tr>
+      <tr><td><span class="mk">17</span></td><td>결과 없음</td><td>'총 0건' + <span class="msg">표시할 데이터가 없습니다.</span>(cmn.html <a href="cmn.html#CR-29">CR-29(R-09)</a>)</td><td>-</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>처음 열기</td><td>시드 기준 '총 250건', 획득일시 최신순. 상품이 있는 배지의 획득 행 중 약 30%가 Y입니다.</td></tr>
+      <tr><td>글자 검색 반영</td><td>획득 배지명·사용자명·연락처는 입력만 해서는 목록이 바뀌지 않고, Enter나 [검색]을 눌러야 반영됩니다. 획득일시는 바로 반영됩니다.</td></tr>
+      <tr><td>결과 없음</td><td>'총 0건'과 <span class="msg">표시할 데이터가 없습니다.</span>.</td></tr>
+      <tr><td>마스킹</td><td>사용자명·연락처만 가립니다. 화면과 엑셀이 같습니다(D-08). 원래 값은 검색 비교에만 씁니다.</td></tr>
+      <tr><td>수정 권한 없음</td><td>상품수령여부 선택 상자가 비활성입니다(⑯). 검색·엑셀(다운로드 권한이 있으면)은 그대로입니다.</td></tr>
+      <tr><td>다운로드 권한 없음</td><td>[엑셀 다운로드]가 없습니다.</td></tr>
+      <tr><td>조회 권한 없음</td><td>메뉴가 보이지 않습니다(시드: 콘텐츠 관리자·조회 전용).</td></tr>
+      <tr><td>추가·삭제 없음</td><td>획득 이력을 추가하거나 지우는 기능은 없습니다(T15).</td></tr>
+      <tr><td>실제 개발(2027)</td><td>마스킹·엑셀 생성·다운로드 이력은 서버에서 합니다(기획서 9장).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-BDG-05">Q-BDG-05</a> · <a href="#Q-BDG-06">Q-BDG-06</a> · <a href="#Q-BDG-07">Q-BDG-07</a> · <a href="mem.html#Q-MEM-02">Q-MEM-02</a></p>
+</section>
+
+<section id="questions" class="sec">
+  <h2>확인 필요</h2>
+  <p>기획서와 공통 결정(<a href="cmn.html#questions">Q-CMN-01~25</a>, cmn.html 공통 규칙 <a href="cmn.html#CR-21">CR-21</a>~<a href="cmn.html#CR-31">CR-31</a>(R-01~R-11))으로 정해지지 않은 부분만 모았습니다. 지어내지 않고 '현재 그림' 열의 임시 표기로 그렸습니다. 결정되면 기획서를 먼저 고친 뒤 이 페이지를 고칩니다. 연락처 검색에 숫자가 없을 때의 처리는 MEM-01과 같은 질문이라 <a href="mem.html#Q-MEM-02">Q-MEM-02</a>로 묶었습니다.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="확인 필요 목록">
+  <table class="tbl q">
+    <colgroup><col class="c-id"><col class="c-screen"><col><col class="c-ref"><col class="c-now"></colgroup>
+    <thead><tr><th>번호</th><th>화면</th><th>확인할 내용</th><th>기획서</th><th>현재 그림·임시 처리</th></tr></thead>
+    <tbody>
+      <tr id="Q-BDG-01"><td class="mono">Q-BDG-01</td><td class="mono">BDG-02</td><td>인증 목표 횟수(1 이상 정수)·획득 보상 포인트(0 이상 정수)의 범위를 벗어난 값(0, 음수, 소수)을 입력 단계에서 막을지(숫자 입력의 최솟값·소수 자리 제한), 저장할 때 오류로 보일지, 오류라면 문구. T14 완료 기준은 '인증 목표 횟수 0 → 오류'만 정한다. <a href="cmn.html#CR-21">CR-21(R-01)</a>은 비어 있을 때만 정한다.</td><td>6.9, T14</td><td>빈 값만 R-01 문구로 그림. 범위 위반은 그림 없음(오류로 막는다는 것만 적음)</td></tr>
+      <tr id="Q-BDG-02"><td class="mono">Q-BDG-02</td><td class="mono">BDG-02</td><td>노출 Y인 외국어의 배지 명칭이 비었을 때의 오류 문구. 이벤트는 '노출하는 언어는 제목을 입력해야 합니다.'(T08)인데, 배지는 '제목'이 아니라 '명칭'이다. 같은 문구를 쓸지, '명칭'으로 바꿀지.</td><td>6.3, 6.9, D-14⑤</td><td>빨간 테두리·탭 빨간 점만 그리고 '오류 문구 미정' 메모</td></tr>
+      <tr id="Q-BDG-03"><td class="mono">Q-BDG-03</td><td class="mono">BDG-02</td><td>인증 대상을 '지정'에서 '전체'로 바꿨다가 저장하기 전에 다시 '지정'으로 돌리면, 전에 고른 제휴처 목록을 그대로 보일지 비울지. 기획서는 '전체로 저장하면 빈 배열'만 정한다.</td><td>6.9</td><td>'전체'일 때 표가 숨는 모습만 그림. 되돌릴 때 동작은 미기재</td></tr>
+      <tr id="Q-BDG-04"><td class="mono">Q-BDG-04</td><td class="mono">BDG-02</td><td>지정 제휴처 표의 사용여부 열에서 사용 중(Y) 제휴처를 어떻게 보일지. 기획서는 'N이면 회색 사용 안 함 태그'만 정한다(Y 파란 태그 / 비워 둠 / '사용' 글자).</td><td>6.9, T14</td><td>Y 파란 태그(목록 공통 표기)로 그림</td></tr>
+      <tr id="Q-BDG-05"><td class="mono">Q-BDG-05</td><td class="mono">BDG-03</td><td>상품을 주지 않는 배지(상품 제공 '미제공')의 획득 행에도 상품수령여부 선택 상자를 두고 바꿀 수 있게 할지, <code>-</code>나 비활성으로 보일지.</td><td>6.10, 6.9</td><td>기획서대로 모든 행에 선택 상자를 그림</td></tr>
+      <tr id="Q-BDG-06"><td class="mono">Q-BDG-06</td><td class="mono">BDG-03</td><td>획득 이력에도 사용여부(<code>USEYN</code>) 컬럼이 있는데, 목록에서 사용여부 N 행을 뺄지 함께 보일지. 화면에서 N으로 바꾸는 기능은 없고 시드는 모두 Y다.</td><td>6.10, 7.4</td><td>필터 없이 그림(시드는 모두 Y라 차이 없음)</td></tr>
+      <tr id="Q-BDG-07"><td class="mono">Q-BDG-07</td><td class="mono">BDG-03</td><td>글자 입력(획득 배지명·사용자명·연락처)에 글자를 넣고 [검색]을 누르지 않은 채 획득일시를 바꾸면, 바로 반영되는 검색에 그 글자도 함께 쓸지(마지막으로 [검색]한 글자만 쓸지).</td><td>6.10, T15</td><td>그림 없음. 동작 미기재</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="doc-foot">
+  나우다 관리자 화면설계서 v0.2 · 배지 관리(BDG) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+</footer>
+
+</div>
+</body>
+</html>

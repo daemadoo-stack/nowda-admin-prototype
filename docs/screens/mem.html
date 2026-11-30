@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>화면설계서 · 회원 관리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/screens.css">
+<script src="assets/screens.js" defer></script>
+<style>
+/* 이 페이지 임시 부품(조율 담당에게 공통 부품으로 요청 예정). 색은 screens.css 토큰만 쓴다. */
+.wf .pg-tag--warn { color: var(--wf-warn-text); background: var(--wf-warn-weak); border-color: var(--wf-warn-line); }   /* 요청상태 '대기'(주황) 태그 */
+.wf .pg-tag--danger { color: var(--wf-danger); background: var(--wf-surface); border-color: var(--wf-danger); }       /* 요청상태 '거절'(빨강) 태그 */
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="page">
+
+<header class="doc-head">
+  <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
+  <span class="doc-head-sep">/</span>
+  <span class="doc-head-group">회원 관리 (MEM)</span>
+  <span class="doc-head-meta">v0.2 · 2026-12-01</span>
+</header>
+
+<div class="doc-layout">
+
+<nav class="toc" aria-label="이 페이지 목차" data-toc>
+  <p class="toc-title">화면</p>
+  <ul>
+    <li><a href="#MEM-01"><span class="toc-id">MEM-01</span>발급 회원 관리</a></li>
+    <li><a href="#MEM-02"><span class="toc-id">MEM-02</span>회원 인증 관리</a></li>
+    <li><a href="#MEM-03"><span class="toc-id">MEM-03</span>고향사랑 신청관리</a></li>
+    <li><a href="#MEM-03-P01"><span class="toc-id">MEM-03-P01</span>승인/거절 처리</a></li>
+  </ul>
+  <p class="toc-title">기타</p>
+  <ul>
+    <li><a href="#questions">확인 필요</a></li>
+  </ul>
+  <p class="toc-title">문서</p>
+  <ul>
+    <li><a href="index.html">목차로</a></li>
+    <li><a href="cmn.html#rules">공통 규칙</a></li>
+    <li><a href="cmn.html#parts">공통 부품 표기</a></li>
+  </ul>
+</nav>
+
+<main id="main" class="doc-main">
+
+<section class="group-intro" id="top">
+  <p class="eyebrow">그룹 페이지 · MEM</p>
+  <h1>회원 관리 (MEM)</h1>
+  <p class="lead">나우다를 발급받은 회원, 제휴처 QR 인증 이력, 고향사랑 기부 포인트 적립 신청을 보는 화면입니다. 세 화면 모두 개인정보 화면(내부망 전용)이라 이름·연락처는 화면과 엑셀 모두 마스킹합니다. 공통 규칙(CR-xx)과 공통 팝업(CMN-P03 회원 개인정보, CMN-P04 다운로드 사유)은 <a href="cmn.html">cmn.html</a>을 참조하고 여기서 반복하지 않습니다.</p>
+  <div class="table-scroll">
+  <table class="tbl">
+    <thead><tr><th>화면 ID</th><th>화면명</th><th>종류</th><th>개인정보</th><th>구현 작업</th></tr></thead>
+    <tbody>
+      <tr><td class="mono"><a href="#MEM-01">MEM-01</a></td><td>발급 회원 관리</td><td>화면</td><td>예</td><td>T03</td></tr>
+      <tr><td class="mono"><a href="#MEM-02">MEM-02</a></td><td>회원 인증 관리(디지털 관광증 인증 목록)</td><td>화면</td><td>예</td><td>T03</td></tr>
+      <tr><td class="mono"><a href="#MEM-03">MEM-03</a></td><td>고향사랑 기부 포인트 신청관리</td><td>화면</td><td>예</td><td>T09</td></tr>
+      <tr><td class="mono"><a href="#MEM-03-P01">MEM-03-P01</a></td><td>승인/거절 처리 팝업</td><td>팝업</td><td>예</td><td>T09</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li><b>회원 상세 화면 없음</b>: 회원을 고치는 화면은 없습니다. 이름(신청자)이 파란 링크인 곳에서만 마스킹된 개인정보 팝업(<a href="cmn.html#CMN-P03">CMN-P03</a>)을 엽니다. 링크가 있는 곳은 MEM-01 이름, MEM-03·MEM-03-P01 신청자뿐이고 MEM-02 신청자는 링크가 아닙니다 <span class="badge badge--assume">가정 A-10</span>.</li>
+    <li><b>엑셀</b>: MEM-01·MEM-02만 있습니다. 누르면 다운로드 사유 팝업(<a href="cmn.html#CMN-P04">CMN-P04</a>)을 먼저 거치고, 사유와 함께 이력(<code>NWD_PRIVACY_LOG</code>)이 남은 뒤 마스킹된 파일을 내려받습니다(<a href="cmn.html#CR-15">CR-15</a>). MEM-03에는 엑셀이 없습니다(현행).</li>
+    <li><b>권한</b>: 회원 관리 3개 메뉴는 시드 기준 최고관리자·운영자에게만 보입니다(콘텐츠 관리자·조회 전용에는 메뉴 자체가 없음, 기획서 7.6). MEM-01·MEM-02는 조회·다운로드, MEM-03은 조회·수정(승인·거절)입니다.</li>
+    <li><b>공통 결정 반영</b>: 2026-11-30 공통 결정(Q-CMN-01~25 확정, 공통 규칙 <a href="cmn.html#CR-21">CR-21</a>~<a href="cmn.html#CR-31">CR-31</a>(R-01~R-11))을 따라 그렸습니다. R 규칙은 cmn.html의 실제 규칙 번호로 'CR-2x(R-xx)'처럼 링크합니다.</li>
+  </ul>
+</section>
+
+<!-- =====================================================================
+     MEM-01 발급 회원 관리
+     ===================================================================== -->
+<section class="screen" id="MEM-01" aria-labelledby="MEM-01-t">
+  <header class="screen-head">
+    <p class="screen-id">MEM-01</p>
+    <h2 id="MEM-01-t">발급 회원 관리</h2>
+    <span class="badge badge--kind">화면</span>
+    <span class="badge badge--privacy">내부망 전용 · 개인정보</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">MEM-01</td><th scope="row">화면명</th><td>발급 회원 관리</td></tr>
+      <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 회원 관리 › 발급 회원 관리 (member)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '발급 회원 관리' · 주소 <code>#/member</code></td><th scope="row">개인정보</th><td>예</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b>–</b></span><span>다운로드 <b class="on">●</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID</code>, <code>NWD_PRIVACY_LOG</code>(엑셀 이력)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.4, 4.5(마스킹·엑셀), 4.7(CMN-P03·P04), 1.3 A-04·A-07·A-09·A-10, D-08·D-09</td><th scope="row">구현 작업</th><td>T03</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>MEM-01 · 기본 배치</b> — 최고관리자가 처음 연 상태(조건 전체, 300건, 등록일자 내림차순). 15개 열을 모두 그렸습니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-01 발급 회원 관리 와이어프레임">
+      <div class="wf wf--w1120" style="min-width:1260px">
+        <div class="wf-app">
+          <div class="wf-header">
+            <span class="wf-iconbtn">≡</span>
+            <span class="wf-logo"><b>NOWDA</b>나우다 관리자</span>
+            <span class="wf-topmenu"><span class="is-active">나우다 관리</span><span>시스템 관리</span></span>
+            <span class="wf-spacer"></span>
+            <span class="wf-tag">내부망 · 프로토타입</span>
+            <span class="wf-user">시스템관리자(최고관리자) ▾</span>
+          </div>
+          <div class="wf-body">
+            <div class="wf-side">
+              <p class="wf-side-title">NAVIGATION</p>
+              <ul class="wf-nav">
+                <li class="wf-nav-group">메인페이지 관리</li>
+                <li class="wf-nav-group is-leaf">나우다 이벤트 관리</li>
+                <li class="wf-nav-group is-open">회원 관리</li>
+                <li class="wf-nav-item is-active">발급 회원 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">회원 인증 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">고향사랑 기부 포인트 신청관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-group">제휴처 관리</li>
+                <li class="wf-nav-group">배지 관리</li>
+              </ul>
+            </div>
+            <div class="wf-main">
+              <div class="wf-tabs">
+                <span class="wf-tab">메인</span>
+                <span class="wf-tab is-active">발급 회원 관리 <span class="wf-x">×</span></span>
+                <span class="wf-spacer"></span>
+                <span class="wf-tabs-tools"><span class="wf-btn wf-btn--sm">‹</span><span class="wf-btn wf-btn--sm">›</span><span class="wf-btn wf-btn--sm">탭 ▾</span></span>
+              </div>
+              <div class="wf-crumb"><b>⌂ 홈</b> / 나우다 관리 / 회원 관리 / 발급 회원 관리</div>
+              <div class="wf-content">
+                <div class="wf-panel">
+                  <div class="wf-panel-title">발급 회원 관리 <span class="wf-tag wf-tag--on-accent">내부망 전용 · 개인정보</span></div>
+                  <div class="wf-panel-body">
+                    <div class="wf-search">
+                      <div class="wf-search-item"><span class="mk mk--tl">1</span><span class="wf-label">등록일</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">2</span><span class="wf-label">회원 구분</span><span class="wf-select w-80">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">3</span><span class="wf-label">마케팅 동의</span><span class="wf-select w-80">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">4</span><span class="wf-select w-80">이름</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
+                    </div>
+                    <div class="wf-h wf-end"><span class="wf-btn wf-btn--excel"><span class="mk mk--tl">5</span>엑셀 다운로드</span></div>
+                    <p class="wf-total"><span class="mk mk--in">6</span>총 <b>300</b>건</p>
+                    <div><span class="mk mk--tl">7</span>
+                      <table class="wf-table">
+                        <thead><tr><th>번호</th><th><span class="mk mk--in">8</span>이름</th><th>생년</th><th>성별</th><th><span class="mk mk--in">9</span>연락처</th><th><span class="mk mk--in">10</span>국가</th><th>지역</th><th>레벨</th><th><span class="mk mk--in">11</span>유입경로</th><th>인증<br>회차</th><th>제주사랑<br>포인트</th><th><span class="mk mk--in">12</span>마케팅<br>동의</th><th>마케팅 동의<br>변경일</th><th><span class="mk mk--in">13</span>등록일자 ▼</th><th><span class="mk mk--in">14</span>회원키</th></tr></thead>
+                        <tbody>
+                          <tr><td>300</td><td><span class="wf-link">홍*동</span></td><td>1988</td><td>남</td><td>010-****-5821</td><td>-</td><td>제주</td><td>4</td><td>-</td><td>13</td><td class="r">4,600</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-30 10:12</td><td>2026-11-30 10:12</td><td class="mono">7c2e…b3e6</td></tr>
+                          <tr><td>299</td><td><span class="wf-link">김*수</span></td><td>1995</td><td>여</td><td>010-****-0937</td><td>-</td><td>서울</td><td>1</td><td>booth</td><td>4</td><td class="r">800</td><td><span class="wf-tag wf-tag--n">N</span></td><td>2026-11-30 08:47</td><td>2026-11-30 08:47</td><td class="mono">1a9d…04fc</td></tr>
+                          <tr><td>298</td><td><span class="wf-link">E**** C*****</span></td><td>1991</td><td>여</td><td>-</td><td>미국(US)</td><td>해외</td><td>0</td><td>instagram</td><td>2</td><td class="r">400</td><td>-</td><td>-</td><td>2026-11-29 21:03</td><td class="mono">e51b…9a27</td></tr>
+                          <tr><td>297</td><td><span class="wf-link">이*영</span></td><td>1979</td><td>남</td><td>010-****-4410</td><td>-</td><td>경기</td><td>2</td><td>airport_ad</td><td>7</td><td class="r">3,400</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-29 16:31</td><td>2026-11-29 16:25</td><td class="mono">6f30…c81d</td></tr>
+                          <tr><td colspan="15"><span class="wf-annot">10행 중 4행만 그림. 회원키는 32자리를 줄여 그림(실제 화면은 32자리 그대로)</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="wf-pager">
+                      <span class="wf-h"><span class="mk mk--in">15</span><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+                      <span class="wf-pages"><span class="mk mk--tl">16</span><span>‹</span><span class="is-active">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>…</span><span>30</span><span>›</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>MEM-01 · 펼친 선택지와 결과 없음</b> — 위 그림의 일부를 따로 그렸습니다(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-01 펼친 선택지와 결과 없음 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid">
+          <div>
+            <p class="wf-mini-cap">'회원 구분'(②)을 펼친 상태</p>
+            <div class="wf-v w-160" style="gap:0">
+              <span class="wf-select w-full">전체</span>
+              <div class="wf-options"><span class="mk mk--tl">17</span>
+                <div class="is-hover">전체</div><div>내국인</div><div>외국인</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">'마케팅 동의'(③)를 펼친 상태</p>
+            <div class="wf-v w-160" style="gap:0">
+              <span class="wf-select w-full">전체</span>
+              <div class="wf-options"><span class="mk mk--tl">18</span>
+                <div class="is-hover">전체</div><div>동의(Y)</div><div>미동의(N)</div><div>미응답</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">키워드 필드(④)를 펼친 상태</p>
+            <div class="wf-v w-160" style="gap:0">
+              <span class="wf-select w-full">이름</span>
+              <div class="wf-options"><span class="mk mk--tl">19</span>
+                <div class="is-hover">이름</div><div>연락처</div><div>회원키</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">조건에 맞는 회원이 없을 때</p>
+            <div class="wf-v">
+              <p class="wf-total">총 <b>0</b>건</p>
+              <div><span class="mk mk--tl">20</span>
+                <table class="wf-table"><tbody><tr><td class="wf-empty">표시할 데이터가 없습니다.</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">0건에서 [엑셀 다운로드](⑤)를 누른 상태</p>
+            <div class="wf-box"><span class="mk mk--tl">21</span>내려받을 데이터가 없습니다.</div>
+            <p class="wf-help"><span class="wf-annot">화면 위 짧은 안내 메시지. 사유 팝업은 뜨지 않음</span></p>
+          </div>
+          <div>
+            <p class="wf-mini-cap">다운로드 권한이 없는 관리자</p>
+            <div class="wf-v"><span class="mk mk--tl">22</span>
+              <div class="wf-h wf-end w-full"><span class="wf-annot">[엑셀 다운로드] 자리 비어 있음</span></div>
+              <p class="wf-total">총 <b>300</b>건</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="MEM-01 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>등록일</td><td>DateRangeFilter. 기간 입력(<code>YYYY-MM-DD</code>) + 빠른 선택(전체·오늘·어제·최근 7일·최근 15일·최근 30일·직접 선택, <a href="cmn.html#CR-07">CR-07</a>). <b>기본 전체</b>(기간 비움)</td><td>바꾸면 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). 빠른 선택을 고르면 기간 입력란이 그 범위로 채워짐. 날짜를 직접 고르면 빠른 선택이 '직접 선택'. 일시는 날짜 부분으로 비교(시작일 00:00 ~ 종료일 23:59)</td><td><code>VJ_DGT_RGD_ID.CREATED</code></td></tr>
+      <tr><td><span class="mk">2</span></td><td>회원 구분</td><td>선택 상자 전체 / 내국인 / 외국인(⑰). <b>기본 전체</b></td><td>바꾸면 바로 반영. 시드 기준 외국인 30건, 내국인 270건</td><td><code>FRGN_YN</code>(내국인 N, 외국인 Y)</td></tr>
+      <tr><td><span class="mk">3</span></td><td>마케팅 동의</td><td>선택 상자 전체 / 동의(Y) / 미동의(N) / 미응답(⑱). <b>기본 전체</b></td><td>바꾸면 바로 반영. 미응답 = 값 없음(null)</td><td><code>MARKETING_AGREE</code>(Y / N / null)</td></tr>
+      <tr><td><span class="mk">4</span></td><td>키워드</td><td>KeywordSearch: 필드 선택 이름 / 연락처 / 회원키(⑲, <b>기본 이름</b>) + 입력 + [×](aria-label '검색어 지우기') + [검색](aria-label '검색')</td><td>Enter·[검색]으로 반영, [×]는 지우고 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). <b>이름</b>: 원래 이름으로 포함 검색(대소문자 무시·앞뒤 공백 제거, cmn.html <a href="cmn.html#CR-25">CR-25(R-05)</a>). <b>연락처</b>: 입력값과 저장값을 숫자만 남겨 비교(예: <code>5821</code> → <code>010-0123-5821</code>을 찾음). 숫자가 없는 입력 → <a href="#Q-MEM-02">Q-MEM-02</a>. <b>회원키</b>: 기획서 6.4대로 포함 검색. R-05(ID는 일치 검색)와 다른 점 → <a href="#Q-MEM-01">Q-MEM-01</a>. 검색은 원래 값으로 하지만 원래 값은 어디에도 보이지 않음(<a href="cmn.html#CR-14">CR-14</a>)</td><td><code>NAME</code>, <code>MOBILE</code>, <code>ID</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>[엑셀 다운로드]</td><td>ExcelButton(초록), 검색 줄 아래 오른쪽. fileBaseName <code>발급회원</code></td><td>누르면 <a href="cmn.html#CMN-P04">CMN-P04</a> 사유 입력 → 이력 1건 저장(화면 ID <code>MEM-01</code>) → <code>발급회원_YYYYMMDD_HHmmss.xlsx</code> 다운로드 → 팝업 닫힘 + <span class="msg">다운로드했습니다.</span>(<a href="cmn.html#Q-CMN-25">Q-CMN-25</a> 확정). 파일: 현재 검색 조건에 맞는 전체 행(페이지 무관), 표와 같은 15개 열·순서, 이름·연락처 마스킹(D-08, <a href="cmn.html#CR-15">CR-15</a>). 이력의 검색 조건 요약은 <code>항목=값; 항목=값</code> 형식으로 빈 조건은 넣지 않음(<a href="cmn.html#Q-CMN-24">Q-CMN-24</a> 확정. 예: <code>등록일=2026-11-01~2026-11-30; 회원 구분=외국인; 이름=김</code>). 0건이면 ㉑. 다운로드 권한이 없으면 버튼이 없음(㉒)</td><td><code>NWD_PRIVACY_LOG</code>(<code>SCREEN_ID</code> MEM-01, <code>ROW_COUNT</code>, <code>CONDITIONS</code>)</td></tr>
+      <tr><td><span class="mk">6</span></td><td>총 n건</td><td>표 위 왼쪽, 검색 결과 건수(천 단위 쉼표, D-15①)</td><td>조건에 따라 바뀜</td><td>-</td></tr>
+      <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열(이 순서): 번호, 이름, 생년, 성별, 연락처, 국가, 지역, 레벨, 유입경로, 인증회차, 제주사랑포인트, 마케팅 동의, 마케팅 동의 변경일, 등록일자, 회원키. 번호는 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 생년 <code>YYYY</code> 그대로, 성별 M → 남·F → 여 <span class="badge badge--assume">가정 A-04</span>, 지역 그대로(시·도 이름, 외국인 '해외'), 레벨·인증회차 숫자, 제주사랑포인트 천 단위 쉼표(<a href="cmn.html#CR-04">CR-04</a>)</td><td>행을 눌러도 아무 일 없음(회원 상세·수정 화면 없음). 개인정보 팝업은 이름 링크(⑧)로만 엶. 결과가 없으면 ⑳</td><td><code>BIRTHYEAR</code>, <code>GENDER</code>, <code>REGION</code>, <code>LVL</code>, <code>VERIFYCNT</code>, <code>JEJULOVEPOINT</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>이름</td><td>MaskedName: 2자 <code>홍*</code>, 3자 <code>홍*동</code>, 4자 이상은 첫·끝 글자만, 영문은 단어마다 첫 글자만(<code>E**** C*****</code>) (<a href="cmn.html#CR-14">CR-14</a>). 파란 링크</td><td>누르면 그 회원의 <a href="cmn.html#CMN-P03">CMN-P03</a> 회원 개인정보 팝업(마스킹)</td><td><code>NAME</code>, <code>ID</code>(팝업에 넘김)</td></tr>
+      <tr><td><span class="mk">9</span></td><td>연락처</td><td>마스킹 <code>010-****-1234</code>. 외국인 이메일 회원은 <code>-</code> 그대로 <span class="badge badge--assume">가정 A-04</span></td><td>-</td><td><code>MOBILE</code></td></tr>
+      <tr><td><span class="mk">10</span></td><td>국가</td><td>외국인만 <code>미국(US)</code> 형식(한글 국가명 + 코드: US 미국, JP 일본, CN 중국, TW 대만, HK 홍콩, SG 싱가포르, VN 베트남, TH 태국, FR 프랑스, DE 독일). 내국인은 <code>-</code>(<a href="cmn.html#Q-CMN-22">Q-CMN-22</a> 확정과 같음)</td><td>-</td><td><code>NATION</code>, <code>FRGN_YN</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>유입경로</td><td>저장값 그대로, 없으면 <code>-</code>. 시드 값 airport_ad · booth · instagram · naver_blog(70%는 없음). 한글 이름으로 바꿀지 → <a href="#Q-MEM-03">Q-MEM-03</a></td><td>-</td><td><code>HAS_ROUTE_PARAM</code></td></tr>
+      <tr><td><span class="mk">12</span></td><td>마케팅 동의 · 마케팅 동의 변경일</td><td>동의 Y 파란 태그 · N 회색 태그 · 미응답 <code>-</code>(<a href="cmn.html#CR-05">CR-05</a>). 변경일 <code>YYYY-MM-DD HH:mm</code>, 미응답이면 <code>-</code></td><td>-</td><td><code>MARKETING_AGREE</code>, <code>MARKETING_AGREED_AT</code></td></tr>
+      <tr><td><span class="mk">13</span></td><td>등록일자 ▼</td><td><code>YYYY-MM-DD HH:mm</code>. 정렬할 수 있는 유일한 열. <b>기본 내림차순(▼)</b></td><td>머리글을 누를 때마다 내림차순 ▼ ↔ 오름차순 ▲. 정렬을 바꾸면 1페이지로</td><td><code>CREATED</code></td></tr>
+      <tr><td><span class="mk">14</span></td><td>회원키</td><td>32자리 그대로(마스킹하지 않음)</td><td>-</td><td><code>ID</code></td></tr>
+      <tr><td><span class="mk">15</span></td><td>목록개수</td><td>표 아래 왼쪽. 10·20·30·40·50·100, 기본 10(<a href="cmn.html#CR-08">CR-08</a>)</td><td>바꾸면 한 페이지 행 수와 페이지 수가 바뀜(50 → 6페이지)</td><td>-</td></tr>
+      <tr><td><span class="mk">16</span></td><td>페이지 이동</td><td>표 아래 오른쪽</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">17</span></td><td>회원 구분 선택지</td><td>전체 · 내국인 · 외국인</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">18</span></td><td>마케팅 동의 선택지</td><td>전체 · 동의(Y) · 미동의(N) · 미응답</td><td>'미응답'을 고르면 마케팅 동의 열이 모두 <code>-</code></td><td>-</td></tr>
+      <tr><td><span class="mk">19</span></td><td>키워드 필드 선택지</td><td>이름 · 연락처 · 회원키</td><td>필드를 바꿔도 입력한 글자는 그대로이고, Enter·[검색]을 눌러야 반영</td><td>-</td></tr>
+      <tr><td><span class="mk">20</span></td><td>결과 없음</td><td>'총 0건' + <span class="msg">표시할 데이터가 없습니다.</span>(cmn.html <a href="cmn.html#CR-29">CR-29(R-09)</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">21</span></td><td>0건 엑셀 안내</td><td><span class="msg">내려받을 데이터가 없습니다.</span></td><td>사유 팝업을 띄우지 않고 이력도 남기지 않음(<a href="cmn.html#CR-15">CR-15</a>)</td><td>-</td></tr>
+      <tr><td><span class="mk">22</span></td><td>다운로드 권한 없음</td><td>member 메뉴의 다운로드 칸이 꺼진 권한</td><td>[엑셀 다운로드](⑤)를 그리지 않음. 나머지 검색·목록·팝업은 같음</td><td><code>NWD_ROLE_MENU.DOWNLOAD_YN</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>처음 열기</td><td>시드 기준 '총 300건', 첫 행 번호 300, 등록일자가 가장 최근인 회원이 첫 행입니다.</td></tr>
+      <tr><td>결과 없음</td><td>'총 0건'과 <span class="msg">표시할 데이터가 없습니다.</span>(⑳).</td></tr>
+      <tr><td>마스킹</td><td>이름·연락처만 가리고 생년·성별·지역·회원키는 그대로입니다. 엑셀도 같은 마스킹입니다(D-08). 원래 이름·연락처는 검색 비교에만 씁니다(<a href="cmn.html#CR-14">CR-14</a>).</td></tr>
+      <tr><td>수정 기능 없음</td><td>이 화면에는 등록·수정·삭제가 없어 권한 칸 '수정'이 '-'입니다. 행 클릭 동작도 없습니다.</td></tr>
+      <tr><td>다운로드 권한 없음</td><td>[엑셀 다운로드]가 없습니다(㉒).</td></tr>
+      <tr><td>조회 권한 없음</td><td>메뉴가 보이지 않습니다. 시드 권한 중 콘텐츠 관리자·조회 전용이 해당합니다. 주소 <code>#/member</code>로 들어오면 <span class="msg">이 화면에 접근할 권한이 없습니다.</span>(<a href="cmn.html#CR-01">CR-01</a>)</td></tr>
+      <tr><td>엑셀 사유 팝업 [취소]</td><td>파일도 이력도 남지 않습니다(<a href="cmn.html#CMN-P04">CMN-P04</a>).</td></tr>
+      <tr><td>포인트 갱신</td><td>MEM-03-P01에서 승인하면 그 회원의 제주사랑포인트가 신청 포인트만큼 늘어 이 목록과 CMN-P03에 바로 보입니다(같은 저장소).</td></tr>
+      <tr><td>실제 개발(2027)</td><td>마스킹·엑셀 생성·다운로드 이력은 서버에서 합니다. 개인정보 화면은 내부망 접근 통제가 필요합니다(기획서 9장).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-MEM-01">Q-MEM-01</a> · <a href="#Q-MEM-02">Q-MEM-02</a> · <a href="#Q-MEM-03">Q-MEM-03</a></p>
+</section>
+
+<!-- =====================================================================
+     MEM-02 회원 인증 관리
+     ===================================================================== -->
+<section class="screen" id="MEM-02" aria-labelledby="MEM-02-t">
+  <header class="screen-head">
+    <p class="screen-id">MEM-02</p>
+    <h2 id="MEM-02-t">회원 인증 관리(디지털 관광증 인증 목록)</h2>
+    <span class="badge badge--kind">화면</span>
+    <span class="badge badge--privacy">내부망 전용 · 개인정보</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">MEM-02</td><th scope="row">화면명</th><td>회원 인증 관리(디지털 관광증 인증 목록)</td></tr>
+      <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 회원 관리 › 회원 인증 관리 (verification)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '회원 인증 관리' · 주소 <code>#/verification</code></td><th scope="row">개인정보</th><td>예</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b>–</b></span><span>다운로드 <b class="on">●</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID_VERIFICATE</code>, <code>VJ_DGT_PARTNERS</code>(제휴처 표시명), <code>VJ_DGT_RGD_ID</code>(신청자 이름), <code>MOCK_VJ_CONTENTS</code>(표시명 대체), <code>NWD_PRIVACY_LOG</code></td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.5, 4.5, 4.7(CMN-P04), 7.2 F-01·F-02·F-03, 1.3 A-10</td><th scope="row">구현 작업</th><td>T03</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>MEM-02 · 기본 배치</b> — 최고관리자가 처음 연 상태(조건 전체, 1,200건, 등록일자 내림차순). 탭·브레드크럼은 메뉴명 '회원 인증 관리', 패널 제목은 현행처럼 '디지털 관광증 인증 목록'입니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-02 회원 인증 관리 와이어프레임">
+      <div class="wf wf--w1120">
+        <div class="wf-app">
+          <div class="wf-header">
+            <span class="wf-iconbtn">≡</span>
+            <span class="wf-logo"><b>NOWDA</b>나우다 관리자</span>
+            <span class="wf-topmenu"><span class="is-active">나우다 관리</span><span>시스템 관리</span></span>
+            <span class="wf-spacer"></span>
+            <span class="wf-tag">내부망 · 프로토타입</span>
+            <span class="wf-user">시스템관리자(최고관리자) ▾</span>
+          </div>
+          <div class="wf-body">
+            <div class="wf-side">
+              <p class="wf-side-title">NAVIGATION</p>
+              <ul class="wf-nav">
+                <li class="wf-nav-group">메인페이지 관리</li>
+                <li class="wf-nav-group is-leaf">나우다 이벤트 관리</li>
+                <li class="wf-nav-group is-open">회원 관리</li>
+                <li class="wf-nav-item">발급 회원 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item is-active">회원 인증 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">고향사랑 기부 포인트 신청관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-group">제휴처 관리</li>
+                <li class="wf-nav-group">배지 관리</li>
+              </ul>
+            </div>
+            <div class="wf-main">
+              <div class="wf-tabs">
+                <span class="wf-tab">메인</span>
+                <span class="wf-tab is-active">회원 인증 관리 <span class="wf-x">×</span></span>
+                <span class="wf-spacer"></span>
+                <span class="wf-tabs-tools"><span class="wf-btn wf-btn--sm">‹</span><span class="wf-btn wf-btn--sm">›</span><span class="wf-btn wf-btn--sm">탭 ▾</span></span>
+              </div>
+              <div class="wf-crumb"><b>⌂ 홈</b> / 나우다 관리 / 회원 관리 / 회원 인증 관리</div>
+              <div class="wf-content">
+                <div class="wf-panel">
+                  <div class="wf-panel-title"><span class="mk mk--tl">1</span>디지털 관광증 인증 목록 <span class="wf-tag wf-tag--on-accent">내부망 전용 · 개인정보</span></div>
+                  <div class="wf-panel-body">
+                    <div class="wf-search">
+                      <div class="wf-search-item"><span class="mk mk--tl">2</span><span class="wf-label">등록일</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">3</span><span class="wf-label">수정일</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">4</span><span class="wf-select w-100">가맹점코드</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
+                    </div>
+                    <div class="wf-h wf-end"><span class="wf-btn wf-btn--excel"><span class="mk mk--tl">5</span>엑셀 다운로드</span></div>
+                    <p class="wf-total"><span class="mk mk--in">6</span>총 <b>1,200</b>건</p>
+                    <div><span class="mk mk--tl">7</span>
+                      <table class="wf-table">
+                        <thead><tr><th>번호</th><th class="l"><span class="mk mk--in">8</span>제휴처</th><th>가맹점코드</th><th><span class="mk mk--in">9</span>디지털 관광증 신청자</th><th><span class="mk mk--in">10</span>등록일자 ▼</th><th>수정일자</th><th>회원키</th><th>제휴처키</th></tr></thead>
+                        <tbody>
+                          <tr><td>1,200</td><td class="l">협재 귤빛카페</td><td class="mono">NWDQR00012</td><td>홍*동</td><td>2026-11-30 10:20</td><td>2026-11-30 10:20</td><td class="mono">7c2e…b3e6</td><td class="mono">PTN000012</td></tr>
+                          <tr><td>1,199</td><td class="l">성산 오름체험장</td><td class="mono">NWDQR00047</td><td>E**** C*****</td><td>2026-11-30 09:55</td><td>2026-11-30 09:58</td><td class="mono">e51b…9a27</td><td class="mono">PTN000045</td></tr>
+                          <tr><td>1,198</td><td class="l">애월 돌담정원</td><td class="mono">NWDQR00031</td><td>김*수</td><td>2026-11-29 17:42</td><td>2026-11-29 17:42</td><td class="mono">1a9d…04fc</td><td class="mono">PTN000030</td></tr>
+                          <tr><td>1,197</td><td class="l">공항 홍보 QR</td><td class="mono">NWDQR00113</td><td>이*영</td><td>2026-11-29 08:03</td><td>2026-11-29 08:03</td><td class="mono">6f30…c81d</td><td class="mono">PTN000113</td></tr>
+                          <tr><td colspan="8"><span class="wf-annot">10행 중 4행만 그림. 회원키는 32자리를 줄여 그림</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="wf-pager">
+                      <span class="wf-h"><span class="mk mk--in">11</span><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+                      <span class="wf-pages"><span class="mk mk--tl">12</span><span>‹</span><span class="is-active">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>…</span><span>120</span><span>›</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>MEM-02 · 펼친 선택지와 예외 행</b> — 위 그림의 일부를 따로 그렸습니다(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-02 펼친 선택지와 예외 행 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid">
+          <div>
+            <p class="wf-mini-cap">키워드 필드(④)를 펼친 상태</p>
+            <div class="wf-v w-160" style="gap:0">
+              <span class="wf-select w-full">가맹점코드</span>
+              <div class="wf-options"><span class="mk mk--tl">13</span>
+                <div class="is-hover">가맹점코드</div><div>제휴처명</div><div>신청자명</div><div>회원키</div><div>제휴처키</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">제휴처·회원을 찾을 수 없는 인증 행</p>
+            <div><span class="mk mk--tl">14</span>
+              <table class="wf-table">
+                <thead><tr><th>제휴처</th><th>가맹점코드</th><th>신청자</th><th>회원키</th><th>제휴처키</th></tr></thead>
+                <tbody><tr><td>-</td><td class="mono">NWDQR00140</td><td>-</td><td>-</td><td>-</td></tr></tbody>
+              </table>
+            </div>
+            <p class="wf-help"><span class="wf-annot">일부 열 생략. 시드에는 없는 경우</span></p>
+          </div>
+          <div>
+            <p class="wf-mini-cap">조건에 맞는 인증이 없을 때</p>
+            <div class="wf-v">
+              <p class="wf-total">총 <b>0</b>건</p>
+              <div><span class="mk mk--tl">15</span>
+                <table class="wf-table"><tbody><tr><td class="wf-empty">표시할 데이터가 없습니다.</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="MEM-02 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>패널 제목</td><td>'디지털 관광증 인증 목록'(현행) + '내부망 전용 · 개인정보' 태그. 메뉴·탭·브레드크럼은 '회원 인증 관리'</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>등록일</td><td>DateRangeFilter + 빠른 선택(<a href="cmn.html#CR-07">CR-07</a>). <b>기본 전체</b></td><td>바꾸면 바로 반영(<a href="cmn.html#CR-06">CR-06</a>)</td><td><code>VJ_DGT_RGD_ID_VERIFICATE.CREATED</code></td></tr>
+      <tr><td><span class="mk">3</span></td><td>수정일</td><td>DateRangeFilter + 빠른 선택. <b>기본 전체</b></td><td>바꾸면 바로 반영. 등록일과 함께 쓰면 두 조건을 모두 만족하는 행만</td><td><code>CHANGED</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>키워드</td><td>KeywordSearch: 가맹점코드 / 제휴처명 / 신청자명 / 회원키 / 제휴처키(⑬, <b>기본 가맹점코드</b>) + [×] + [검색]</td><td>Enter·[검색]으로 반영, [×]는 지우고 바로 반영. cmn.html <a href="cmn.html#CR-25">CR-25(R-05)</a>에 따라 <b>제휴처명·신청자명</b>은 포함 검색(대소문자 무시·앞뒤 공백 제거), <b>가맹점코드·회원키·제휴처키</b>는 일치 검색. 제휴처명은 표시명 기준, 신청자명은 회원 원래 이름 기준(화면에는 마스킹만 보임)</td><td><code>STORECODE</code>, 제휴처 표시명, <code>VJ_DGT_RGD_ID.NAME</code>, <code>VJ_DGT_RGD_ID</code>, <code>PARTNERID</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>[엑셀 다운로드]</td><td>ExcelButton(초록), fileBaseName <code>회원인증</code></td><td><a href="cmn.html#CMN-P04">CMN-P04</a> 사유 입력 → 이력 저장(화면 ID <code>MEM-02</code>) → <code>회원인증_YYYYMMDD_HHmmss.xlsx</code> → <span class="msg">다운로드했습니다.</span> 파일은 현재 조건의 전체 행, 표와 같은 8개 열·순서, 신청자 이름 마스킹(<a href="cmn.html#CR-15">CR-15</a>). 조건 요약 형식은 <a href="cmn.html#Q-CMN-24">Q-CMN-24</a> 확정(예: <code>수정일=2026-11-24~2026-11-30; 가맹점코드=NWDQR00012</code>). 0건이면 <span class="msg">내려받을 데이터가 없습니다.</span> 다운로드 권한이 없으면 버튼이 없음</td><td><code>NWD_PRIVACY_LOG</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>총 n건</td><td>표 위 왼쪽(D-15①). 시드 1,200건</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열(이 순서): 번호, 제휴처, 가맹점코드, 디지털 관광증 신청자, 등록일자, 수정일자, 회원키, 제휴처키. 번호는 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 가맹점코드 = QR TagID. 수정일자 <code>YYYY-MM-DD HH:mm</code>. 회원키(32자리)·제휴처키 그대로</td><td>행 클릭 동작 없음. 결과가 없으면 ⑮</td><td><code>STORECODE</code>, <code>CHANGED</code>, <code>VJ_DGT_RGD_ID</code>, <code>PARTNERID</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>제휴처</td><td>PARTNERID로 찾은 제휴처 표시명(국문 제휴처명 → 없으면 연결 콘텐츠명 → 둘 다 없으면 <span class="msg">(이름 없음)</span>). 제휴처를 찾지 못하면 <code>-</code>. 제휴처가 사용여부 N이어도 이름을 보임(인증 시점 기록)</td><td>-</td><td><code>PARTNERID</code> → <code>VJ_DGT_PARTNERS.PARTNERNAME_KR</code> / <code>CONTENTSID</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>디지털 관광증 신청자</td><td>마스킹 이름(<a href="cmn.html#CR-14">CR-14</a>). <b>링크 아님</b> <span class="badge badge--assume">가정 A-10</span></td><td>눌러도 팝업이 열리지 않음</td><td><code>VJ_DGT_RGD_ID</code> → <code>VJ_DGT_RGD_ID.NAME</code></td></tr>
+      <tr><td><span class="mk">10</span></td><td>등록일자 ▼</td><td><code>YYYY-MM-DD HH:mm</code>. <b>기본 내림차순(▼)</b>. 머리글을 눌러 정렬을 바꿀 수 있는지 → <a href="#Q-MEM-04">Q-MEM-04</a></td><td>-</td><td><code>CREATED</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>목록개수</td><td>10·20·30·40·50·100, 기본 10(<a href="cmn.html#CR-08">CR-08</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">12</span></td><td>페이지 이동</td><td>표 아래 오른쪽. 시드 기준 120페이지(10행)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">13</span></td><td>키워드 필드 선택지</td><td>가맹점코드 · 제휴처명 · 신청자명 · 회원키 · 제휴처키</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">14</span></td><td>찾을 수 없는 연결</td><td>인증의 PARTNERID·회원 ID는 비어 있을 수 있음(F-01·F-02 NULL 허용). 제휴처가 없으면 제휴처·제휴처키 <code>-</code>, 회원이 없으면 신청자·회원키 <code>-</code>. 가맹점코드는 항상 있음(F-03)</td><td>시드는 모두 채워져 있어 나타나지 않음</td><td><code>PARTNERID</code>, <code>VJ_DGT_RGD_ID</code></td></tr>
+      <tr><td><span class="mk">15</span></td><td>결과 없음</td><td>'총 0건' + <span class="msg">표시할 데이터가 없습니다.</span>(cmn.html <a href="cmn.html#CR-29">CR-29(R-09)</a>)</td><td>-</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>처음 열기</td><td>시드 기준 '총 1,200건', 등록일자 최신순. 1,200건이라 회원·제휴처 이름은 한 번에 찾아 둔 표(Map)로 붙입니다(T03).</td></tr>
+      <tr><td>결과 없음</td><td>'총 0건'과 <span class="msg">표시할 데이터가 없습니다.</span>.</td></tr>
+      <tr><td>마스킹</td><td>신청자 이름만 가립니다. 화면과 엑셀이 같습니다(D-08).</td></tr>
+      <tr><td>수정 기능 없음</td><td>인증 이력은 조회만 합니다. 권한 칸 '수정'이 '-'입니다.</td></tr>
+      <tr><td>다운로드 권한 없음</td><td>[엑셀 다운로드]가 없습니다.</td></tr>
+      <tr><td>조회 권한 없음</td><td>메뉴가 보이지 않습니다(시드: 콘텐츠 관리자·조회 전용). 주소로 들어오면 권한 없음 안내(<a href="cmn.html#CR-01">CR-01</a>).</td></tr>
+      <tr><td>실제 개발(2027)</td><td>건수가 많아 검색·페이지 나누기·엑셀 생성은 서버에서 합니다(기획서 9장).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-MEM-04">Q-MEM-04</a></p>
+</section>
+
+<!-- =====================================================================
+     MEM-03 고향사랑 기부 포인트 신청관리
+     ===================================================================== -->
+<section class="screen" id="MEM-03" aria-labelledby="MEM-03-t">
+  <header class="screen-head">
+    <p class="screen-id">MEM-03</p>
+    <h2 id="MEM-03-t">고향사랑 기부 포인트 신청관리</h2>
+    <span class="badge badge--kind">화면</span>
+    <span class="badge badge--privacy">내부망 전용 · 개인정보</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">MEM-03</td><th scope="row">화면명</th><td>고향사랑 기부 포인트 신청관리</td></tr>
+      <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 회원 관리 › 고향사랑 기부 포인트 신청관리 (aprvReq)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '고향사랑 기부 포인트 신청관리' · 주소 <code>#/aprvReq</code></td><th scope="row">개인정보</th><td>예</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span> 수정 = <a href="#MEM-03-P01">MEM-03-P01</a>의 [승인]·[거절]</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID_APRV_REQ</code>, <code>VJ_DGT_RGD_ID</code>(신청자), <code>NWD_ADMIN</code>(처리자), <code>NWD_CODE</code>(aprvReqType·aprvReqFromType·aprvSts)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.6, 7.5, 1.3 A-03·A-10, 1.2(<code>APRV_RJCT_CD</code> 제거)</td><th scope="row">구현 작업</th><td>T09</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>MEM-03 · 기본 배치</b> — 최고관리자가 처음 연 상태(승인적립요청타입 '승인적립', 요청상태 비움 = 전체, 40건, 등록일 내림차순). 번호 열과 엑셀은 없습니다(현행).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-03 고향사랑 기부 포인트 신청관리 와이어프레임">
+      <div class="wf wf--w1120">
+        <div class="wf-app">
+          <div class="wf-header">
+            <span class="wf-iconbtn">≡</span>
+            <span class="wf-logo"><b>NOWDA</b>나우다 관리자</span>
+            <span class="wf-topmenu"><span class="is-active">나우다 관리</span><span>시스템 관리</span></span>
+            <span class="wf-spacer"></span>
+            <span class="wf-tag">내부망 · 프로토타입</span>
+            <span class="wf-user">시스템관리자(최고관리자) ▾</span>
+          </div>
+          <div class="wf-body">
+            <div class="wf-side">
+              <p class="wf-side-title">NAVIGATION</p>
+              <ul class="wf-nav">
+                <li class="wf-nav-group">메인페이지 관리</li>
+                <li class="wf-nav-group is-leaf">나우다 이벤트 관리</li>
+                <li class="wf-nav-group is-open">회원 관리</li>
+                <li class="wf-nav-item">발급 회원 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">회원 인증 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item is-active">고향사랑 기부 포인트 신청관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-group">제휴처 관리</li>
+                <li class="wf-nav-group">배지 관리</li>
+              </ul>
+            </div>
+            <div class="wf-main">
+              <div class="wf-tabs">
+                <span class="wf-tab">메인</span>
+                <span class="wf-tab is-active">고향사랑 기부 포인트 신청관리 <span class="wf-x">×</span></span>
+                <span class="wf-spacer"></span>
+                <span class="wf-tabs-tools"><span class="wf-btn wf-btn--sm">‹</span><span class="wf-btn wf-btn--sm">›</span><span class="wf-btn wf-btn--sm">탭 ▾</span></span>
+              </div>
+              <div class="wf-crumb"><b>⌂ 홈</b> / 나우다 관리 / 회원 관리 / 고향사랑 기부 포인트 신청관리</div>
+              <div class="wf-content">
+                <div class="wf-panel">
+                  <div class="wf-panel-title">고향사랑 기부 포인트 신청관리 <span class="wf-tag wf-tag--on-accent">내부망 전용 · 개인정보</span></div>
+                  <div class="wf-panel-body">
+                    <div class="wf-search">
+                      <div class="wf-search-item"><span class="mk mk--tl">1</span><span class="wf-label">승인적립요청타입</span><span class="wf-select w-120"><span class="wf-tag wf-tag--xs">승인적립 ×</span></span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">2</span><span class="wf-label">요청상태</span><span class="wf-select w-120"><span class="wf-ph">선택</span></span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">3</span><span class="wf-label">등록일</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">4</span><span class="wf-label">조치일시</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">5</span><span class="wf-select w-80">신청자</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
+                    </div>
+                    <p class="wf-total"><span class="mk mk--in">6</span>총 <b>40</b>건</p>
+                    <div><span class="mk mk--tl">7</span>
+                      <table class="wf-table">
+                        <thead><tr><th>승인적립요청타입</th><th>승인적립요청 신청구분</th><th><span class="mk mk--in">8</span>신청자</th><th>제주사랑포인트</th><th>등록일</th><th><span class="mk mk--in">9</span>요청상태</th><th><span class="mk mk--in">10</span>처리자</th><th>조치일시</th><th>처리</th></tr></thead>
+                        <tbody>
+                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">박*연</span></td><td class="r">2,000</td><td>2026-11-30 09:41</td><td><span class="wf-tag pg-tag--warn">대기</span></td><td>-</td><td>-</td><td><span class="wf-btn wf-btn--ok wf-btn--sm"><span class="mk mk--tl">11</span>확인</span></td></tr>
+                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">최*호</span></td><td class="r">2,000</td><td>2026-11-28 15:06</td><td><span class="wf-tag pg-tag--warn">대기</span></td><td>-</td><td>-</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
+                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">홍*동</span></td><td class="r">2,000</td><td>2026-11-20 11:32</td><td><span class="wf-tag wf-tag--y">승인</span></td><td>운영담당자</td><td>2026-11-21 10:05</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
+                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">정*</span></td><td class="r">2,000</td><td>2026-11-12 19:48</td><td><span class="wf-tag pg-tag--danger">거절</span></td><td>시스템관리자</td><td>2026-11-13 09:20</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
+                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">윤*아</span></td><td class="r">2,000</td><td>2026-11-03 08:15</td><td><span class="wf-tag wf-tag--n">취소</span></td><td>-</td><td>2026-11-04 13:37</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
+                          <tr><td colspan="9"><span class="wf-annot">10행 중 5행만 그림(시드: 대기 12 · 승인 20 · 거절 6 · 취소 2)</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="wf-pager">
+                      <span class="wf-h"><span class="mk mk--in">12</span><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+                      <span class="wf-pages"><span class="mk mk--tl">13</span><span>‹</span><span class="is-active">1</span><span>2</span><span>3</span><span>4</span><span>›</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>MEM-03 · 다중 선택과 결과 없음</b> — 위 그림의 일부를 따로 그렸습니다(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-03 다중 선택과 결과 없음 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid">
+          <div>
+            <p class="wf-mini-cap">'승인적립요청타입'(①)을 펼친 상태</p>
+            <div class="wf-v w-160" style="gap:0">
+              <span class="wf-select w-full"><span class="wf-tag wf-tag--xs">승인적립 ×</span></span>
+              <div class="wf-options"><span class="mk mk--tl">14</span>
+                <div class="is-hover"><span class="wf-check is-on">승인적립</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">'요청상태'(②)에서 대기·거절을 고른 상태</p>
+            <div class="wf-v w-160" style="gap:0">
+              <span class="wf-select w-full"><span class="wf-tag wf-tag--xs">대기 ×</span><span class="wf-tag wf-tag--xs">거절 ×</span></span>
+              <div class="wf-options"><span class="mk mk--tl">15</span>
+                <div><span class="wf-check is-on">대기</span></div><div><span class="wf-check">승인</span></div><div class="is-hover"><span class="wf-check is-on">거절</span></div><div><span class="wf-check">취소</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">조건에 맞는 신청이 없을 때</p>
+            <div class="wf-v">
+              <p class="wf-total">총 <b>0</b>건</p>
+              <div><span class="mk mk--tl">16</span>
+                <table class="wf-table"><tbody><tr><td class="wf-empty">표시할 데이터가 없습니다.</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="MEM-03 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>승인적립요청타입</td><td>다중 선택 상자(고른 값은 작은 태그 + ×). 선택지 = 공통코드 aprvReqType의 사용 중 코드(⑭, 시드는 승인적립 1개) <span class="badge badge--assume">가정 A-03</span>. <b>기본 '승인적립'(SAVE)</b></td><td>바꾸면 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). 고른 타입 중 하나에 해당하는 신청만. 모두 지웠을 때 → <a href="#Q-MEM-05">Q-MEM-05</a></td><td><code>VJ_DGT_RGD_ID_APRV_REQ.APRV_REQ_TYPE</code>, <code>NWD_CODE</code>(aprvReqType)</td></tr>
+      <tr><td><span class="mk">2</span></td><td>요청상태</td><td>다중 선택 상자 대기 / 승인 / 거절 / 취소(⑮). <b>기본 비움 = 전체</b>, 자리 글자 '선택'</td><td>바꾸면 바로 반영. 고른 상태 중 하나에 해당하는 신청만(시드: 대기만 12건, 대기+거절 18건)</td><td><code>APRV_STS</code>(PEND / APRV / RJCT / CNCL)</td></tr>
+      <tr><td><span class="mk">3</span></td><td>등록일</td><td>DateRangeFilter + 빠른 선택(<a href="cmn.html#CR-07">CR-07</a>). <b>기본 전체</b></td><td>바꾸면 바로 반영</td><td><code>CREATED</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>조치일시</td><td>DateRangeFilter + 빠른 선택. <b>기본 전체</b></td><td>바꾸면 바로 반영. 기간을 넣으면 조치일시가 없는 대기 건은 빠짐</td><td><code>APRV_ACT_DTM</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>키워드</td><td>KeywordSearch: 신청자 / 처리자(<b>기본 신청자</b>) + [×] + [검색]</td><td>Enter·[검색]으로 반영. <b>신청자</b>: 회원 원래 이름 포함 검색. <b>처리자</b>: 관리자 이름 또는 아이디 포함 검색(예: '운영담당자' → 처리자가 운영담당자인 행). 포함 검색 규칙은 cmn.html <a href="cmn.html#CR-25">CR-25(R-05)</a></td><td><code>VJ_DGT_RGD_ID</code> → <code>NAME</code>, <code>APRV_ACTOR_ID</code> → <code>NWD_ADMIN.ADMIN_NAME</code>·<code>ADMIN_ID</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>총 n건</td><td>표 위 왼쪽(D-15①)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열(이 순서): 승인적립요청타입, 승인적립요청 신청구분, 신청자, 제주사랑포인트, 등록일, 요청상태, 처리자, 조치일시, 처리. <b>번호 열 없음</b>(현행). 타입·신청구분은 코드명(승인적립, 고향사랑 기부), 제주사랑포인트는 신청 포인트(천 단위 쉼표), 등록일·조치일시 <code>YYYY-MM-DD HH:mm</code>(조치일시가 없으면 <code>-</code>). 정렬은 등록일 내림차순 고정</td><td>행 클릭 동작 없음(처리는 ⑪). 결과가 없으면 ⑯. 엑셀 버튼 없음(현행)</td><td><code>APRV_REQ_TYPE</code>, <code>APRV_REQ_FROM_TYPE</code>, <code>APRV_REQ_PNT</code>, <code>CREATED</code>, <code>APRV_ACT_DTM</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>신청자</td><td>MaskedName(<a href="cmn.html#CR-14">CR-14</a>), 파란 링크 <span class="badge badge--assume">가정 A-10</span></td><td>누르면 <a href="cmn.html#CMN-P03">CMN-P03</a> 회원 개인정보 팝업</td><td><code>VJ_DGT_RGD_ID</code> → <code>VJ_DGT_RGD_ID.NAME</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>요청상태</td><td>태그: 대기(주황) · 승인(파랑) · 거절(빨강) · 취소(회색). 글자는 공통코드 aprvSts 코드명</td><td>처리하면 바로 바뀜</td><td><code>APRV_STS</code>, <code>NWD_CODE</code>(aprvSts)</td></tr>
+      <tr><td><span class="mk">10</span></td><td>처리자</td><td>처리한 관리자 이름(마스킹하지 않음), 없으면 <code>-</code>. 취소 건은 사용자가 취소해 처리자 없음</td><td>-</td><td><code>APRV_ACTOR_ID</code> → <code>NWD_ADMIN.ADMIN_NAME</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>처리 [확인]</td><td>초록 작은 버튼, 모든 행에 있음(대기·승인·거절·취소)</td><td>누르면 그 신청의 <a href="#MEM-03-P01">MEM-03-P01</a> 승인/거절 처리 팝업. 조회 권한만 있어도 열림(팝업 안 [승인]·[거절]만 수정 권한)</td><td><code>APRV_REQ_ID</code>(팝업에 넘김)</td></tr>
+      <tr><td><span class="mk">12</span></td><td>목록개수</td><td>10·20·30·40·50·100, 기본 10(<a href="cmn.html#CR-08">CR-08</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">13</span></td><td>페이지 이동</td><td>표 아래 오른쪽</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">14</span></td><td>타입 선택지</td><td>체크 표시가 있는 목록. 공통코드 관리(<a href="sys.html#SYS-05">SYS-05</a>)에서 코드를 추가하면 여기에 나타남</td><td>-</td><td><code>NWD_CODE</code>(aprvReqType, <code>USEYN</code> y)</td></tr>
+      <tr><td><span class="mk">15</span></td><td>요청상태 선택지</td><td>대기 · 승인 · 거절 · 취소, 여러 개 선택</td><td>고른 값마다 선택 상자 안에 태그. 태그의 ×로 하나씩 뺌</td><td>-</td></tr>
+      <tr><td><span class="mk">16</span></td><td>결과 없음</td><td>'총 0건' + <span class="msg">표시할 데이터가 없습니다.</span>(cmn.html <a href="cmn.html#CR-29">CR-29(R-09)</a>)</td><td>-</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>처음 열기</td><td>타입 '승인적립'으로 40건이 등록일 최신순으로 보입니다. 대기 12건은 모두 최근 7일 안의 신청입니다(시드).</td></tr>
+      <tr><td>결과 없음</td><td>'총 0건'과 <span class="msg">표시할 데이터가 없습니다.</span>.</td></tr>
+      <tr><td>처리 뒤</td><td>MEM-03-P01에서 승인·거절하면 목록이 바로 갱신됩니다(요청상태·처리자·조치일시). 검색 조건·페이지는 그대로입니다. 요청상태 조건 때문에 처리한 행이 조건에서 빠지면 목록에서 사라집니다.</td></tr>
+      <tr><td>조회만 있음</td><td>목록·검색·[확인]·신청자 링크는 그대로입니다. 팝업에서 [승인]·[거절]이 숨고 거절 사유가 읽기 전용입니다(<a href="#MEM-03-P01">MEM-03-P01</a> ㉑).</td></tr>
+      <tr><td>조회 권한 없음</td><td>메뉴가 보이지 않습니다(시드: 콘텐츠 관리자·조회 전용).</td></tr>
+      <tr><td>엑셀·삭제 없음</td><td>엑셀 다운로드와 신청 삭제 기능이 없습니다(현행, T09).</td></tr>
+      <tr><td>새로고침</td><td>승인·거절 결과가 유지됩니다(IndexedDB).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-MEM-05">Q-MEM-05</a></p>
+</section>
+
+<!-- =====================================================================
+     MEM-03-P01 승인/거절 처리 팝업
+     ===================================================================== -->
+<section class="screen" id="MEM-03-P01" aria-labelledby="MEM-03-P01-t">
+  <header class="screen-head">
+    <p class="screen-id">MEM-03-P01</p>
+    <h2 id="MEM-03-P01-t">승인/거절 처리 팝업</h2>
+    <span class="badge badge--kind">팝업</span>
+    <span class="badge badge--privacy">내부망 전용 · 개인정보</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">MEM-03-P01</td><th scope="row">화면명</th><td>승인/거절 처리 팝업</td></tr>
+      <tr><th scope="row">종류</th><td>팝업</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MEM-03 (aprvReq 메뉴 권한을 따름)</td></tr>
+      <tr><th scope="row">진입 경로</th><td><a href="#MEM-03">MEM-03</a> 행의 초록 [확인]</td><th scope="row">개인정보</th><td>예</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span> 조회로 열고, [승인]·[거절]과 거절 사유 입력은 수정 권한</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID_APRV_REQ</code>, <code>VJ_DGT_RGD_ID</code>(포인트 적립), <code>NWD_FILE</code>(업로드 첨부 파기 표시), <code>NWD_ADMIN</code></td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.6, D-15④, 4.6(StoredImage), 1.3 A-08·A-10, 1.2(<code>APRV_RJCT_CD</code> 제거)</td><th scope="row">구현 작업</th><td>T09</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>MEM-03-P01 · 대기(PEND) 건</b> — 수정 권한이 있는 관리자가 대기 건의 [확인]을 누른 상태. 항목은 2열(한 줄에 항목 2개) 배치입니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-03-P01 대기 건 와이어프레임">
+      <div class="wf wf--dim">
+        <p class="wf-dim-note">MEM-03 위에 표시</p>
+        <div class="wf-modal wf-modal--md"><span class="mk mk--tl">1</span>
+          <div class="wf-modal-head">승인/거절 처리<span class="wf-modal-x">×</span></div>
+          <div class="wf-modal-body">
+            <dl class="wf-desc">
+              <dt><span class="mk mk--in">2</span>디지털 관광증 신청자</dt><dd><span class="wf-link">박*연</span></dd>
+              <dt><span class="mk mk--in">3</span>승인적립요청타입</dt><dd>승인적립</dd>
+              <dt><span class="mk mk--in">4</span>승인적립요청 신청구분</dt><dd>고향사랑 기부</dd>
+              <dt><span class="mk mk--in">5</span>신청 포인트</dt><dd>2,000점</dd>
+              <dt><span class="mk mk--in">6</span>비고(사용자입력)</dt><dd class="span3">기부 영수증과 탐나는 제주패스 화면을 함께 올립니다.</dd>
+              <dt><span class="mk mk--in">7</span>첨부파일</dt><dd class="span3"><span class="wf-img wf-img--card">탐나는 제주패스 (견본)</span></dd>
+              <dt><span class="mk mk--in">8</span>거절 사유</dt><dd class="span3"><span class="wf-textarea w-full"></span></dd>
+              <dt><span class="mk mk--in">9</span>처리 상태</dt><dd>대기</dd>
+              <dt><span class="mk mk--in">10</span>처리일시</dt><dd>-</dd>
+            </dl>
+          </div>
+          <div class="wf-modal-foot"><span class="wf-btn"><span class="mk mk--tl">11</span>닫기</span><span class="wf-btn"><span class="mk mk--tl">12</span>거절</span><span class="wf-btn wf-btn--primary"><span class="mk mk--tl">13</span>승인</span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>MEM-03-P01 · 처리 흐름과 상태별 모습</b> — 확인 창, 처리 뒤 모습, 취소 건, 조회만 있는 관리자, 첨부 크게 보기(번호는 이어짐). 처리 뒤 팝업은 다른 항목이 위 그림과 같은 자리라 바뀌는 항목만 그렸습니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-03-P01 처리 흐름과 상태별 모습 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid">
+          <div>
+            <p class="wf-mini-cap">[승인](⑬)을 누른 상태</p>
+            <div class="wf-modal wf-modal--xs"><span class="mk mk--tl">14</span>
+              <div class="wf-modal-body">박*연 님에게 제주사랑포인트 2,000점을 적립합니다. 승인할까요?</div>
+              <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">승인 확인 창에서 [확인] 뒤 안내 메시지</p>
+            <div class="wf-box"><span class="mk mk--tl">15</span>승인했습니다. 제주사랑포인트 2,000점이 적립되었습니다.</div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">승인 뒤 같은 팝업(바뀌는 항목)</p>
+            <div class="wf-modal wf-modal--xs"><span class="mk mk--tl">16</span>
+              <div class="wf-modal-head">승인/거절 처리</div>
+              <div class="wf-modal-body">
+                <dl class="wf-desc wf-desc--1">
+                  <dt>첨부파일</dt><dd>서류 파기됨(승인·거절 처리 후 자동 삭제)</dd>
+                  <dt>거절 사유</dt><dd>-</dd>
+                  <dt>처리 상태</dt><dd>승인</dd>
+                  <dt>처리일시</dt><dd>2026-11-30 14:05</dd>
+                </dl>
+              </div>
+              <div class="wf-modal-foot"><span class="wf-btn">닫기</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">거절 사유 없이 [거절](⑫)을 누른 상태</p>
+            <div class="wf-box wf-v">
+              <dl class="wf-desc wf-desc--1">
+                <dt>거절 사유</dt><dd><div class="wf-field"><span class="wf-textarea w-full is-error"></span><span class="wf-error"><span class="mk mk--l">17</span>거절 사유를 입력하세요.</span></div></dd>
+              </dl>
+              <p class="wf-help"><span class="wf-annot">확인 창은 뜨지 않음</span></p>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">거절 사유를 넣고 [거절]을 누른 상태</p>
+            <div class="wf-modal wf-modal--xs"><span class="mk mk--tl">18</span>
+              <div class="wf-modal-body">거절할까요? 첨부 서류는 자동 삭제됩니다.</div>
+              <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">거절 뒤 같은 팝업(바뀌는 항목)</p>
+            <div class="wf-modal wf-modal--xs"><span class="mk mk--tl">19</span>
+              <div class="wf-modal-head">승인/거절 처리</div>
+              <div class="wf-modal-body">
+                <dl class="wf-desc wf-desc--1">
+                  <dt>첨부파일</dt><dd>서류 파기됨(승인·거절 처리 후 자동 삭제)</dd>
+                  <dt>거절 사유</dt><dd>제출한 영수증의 기부처가 제주가 아닙니다.</dd>
+                  <dt>처리 상태</dt><dd>거절</dd>
+                  <dt>처리일시</dt><dd>2026-11-30 14:12</dd>
+                </dl>
+              </div>
+              <div class="wf-modal-foot"><span class="wf-btn">닫기</span></div>
+            </div>
+            <p class="wf-help"><span class="wf-annot">안내 메시지 '거절했습니다.'</span></p>
+          </div>
+          <div>
+            <p class="wf-mini-cap">취소(CNCL) 건(바뀌는 항목)</p>
+            <div class="wf-modal wf-modal--xs"><span class="mk mk--tl">20</span>
+              <div class="wf-modal-head">승인/거절 처리</div>
+              <div class="wf-modal-body">
+                <dl class="wf-desc wf-desc--1">
+                  <dt>첨부파일</dt><dd>-</dd>
+                  <dt>거절 사유</dt><dd>-</dd>
+                  <dt>처리 상태</dt><dd>취소</dd>
+                  <dt>처리일시</dt><dd>2026-11-04 13:37</dd>
+                </dl>
+              </div>
+              <div class="wf-modal-foot"><span class="wf-btn">닫기</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">수정 권한이 없는 관리자가 연 대기 건(바뀌는 항목)</p>
+            <div class="wf-modal wf-modal--xs"><span class="mk mk--tl">21</span>
+              <div class="wf-modal-head">승인/거절 처리</div>
+              <div class="wf-modal-body">
+                <dl class="wf-desc wf-desc--1">
+                  <dt>첨부파일</dt><dd><span class="wf-img wf-img--48">견본</span></dd>
+                  <dt>거절 사유</dt><dd><span class="wf-textarea w-full is-disabled"></span></dd>
+                  <dt>처리 상태</dt><dd>대기</dd>
+                </dl>
+              </div>
+              <div class="wf-modal-foot"><span class="wf-btn">닫기</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">첨부 이미지(⑦)를 누른 상태</p>
+            <div class="wf-box wf-v"><span class="mk mk--tl">22</span>
+              <span class="wf-img wf-img--wide">탐나는 제주패스 (견본) · 크게 보기</span>
+              <div class="wf-h wf-end"><span class="wf-btn wf-btn--sm">×</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="MEM-03-P01 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>팝업 제목</td><td>'승인/거절 처리'. 오른쪽 위 ×. 항목은 2열 읽기 전용(거절 사유 입력란만 예외)</td><td>× = [닫기]</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>디지털 관광증 신청자</td><td>MaskedName, 파란 링크 <span class="badge badge--assume">가정 A-10</span>. 모든 상태에서 같음</td><td>누르면 <a href="cmn.html#CMN-P03">CMN-P03</a> 회원 개인정보 팝업이 이 팝업 위에 열림. 승인 직후 열면 늘어난 포인트가 보임</td><td><code>VJ_DGT_RGD_ID</code> → <code>VJ_DGT_RGD_ID.NAME</code></td></tr>
+      <tr><td><span class="mk">3</span></td><td>승인적립요청타입</td><td>코드명(승인적립) <span class="badge badge--assume">가정 A-03</span></td><td>-</td><td><code>APRV_REQ_TYPE</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>승인적립요청 신청구분</td><td>코드명(고향사랑 기부). 값이 없으면 <code>-</code></td><td>-</td><td><code>APRV_REQ_FROM_TYPE</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>신청 포인트</td><td><code>2,000점</code> 형식(천 단위 쉼표 + '점'). 모든 상태에서 같음 (D-15④)</td><td>승인 때 이 값만큼 적립</td><td><code>APRV_REQ_PNT</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>비고(사용자입력)</td><td>사용자가 신청할 때 쓴 글 그대로, 없으면 <code>-</code>(시드 30%만 있음)</td><td>-</td><td><code>APRV_REQ_MEMO</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>첨부파일</td><td><b>대기</b>: 사용자가 올린 탐나는 제주패스 이미지(StoredImage, 너비 240). 시드 이미지는 <code>/dummy/tamna-pass-sample.svg</code>('탐나는 제주패스 (견본)'). <b>승인·거절</b>: <span class="msg">서류 파기됨(승인·거절 처리 후 자동 삭제)</span>(⑯·⑲). <b>취소</b>: <code>-</code>(⑳)</td><td>대기 이미지를 누르면 크게 보기(㉒). 승인·거절하면 이미지 경로를 지움(<code>FILEPATH</code> null). 업로드 파일(<code>upload://</code>)이면 그 파일 메타도 사용여부 N(파기 표시)</td><td><code>FILEPATH</code>, <code>NWD_FILE.USEYN</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>거절 사유</td><td><b>대기</b>: 여러 줄 입력, 최대 4000자(6.6). 비어 있음. 거절할 때만 <b>필수</b>. 글자 수 기준(글자 / 바이트)·표시 → <a href="#Q-MEM-06">Q-MEM-06</a>. <b>승인·취소</b>: <code>-</code>. <b>거절</b>: 저장된 사유. 거절 사유 코드 선택은 없음(<code>APRV_RJCT_CD</code> 제거)</td><td>수정 권한이 없으면 읽기 전용(㉑). 입력한 뒤 [승인]·[닫기]할 때 → <a href="#Q-MEM-07">Q-MEM-07</a></td><td><code>APRV_RJCT_RSN</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>처리 상태</td><td>대기 / 승인 / 거절 / 취소(공통코드 aprvSts 코드명). 글자만(태그 아님)</td><td>처리하면 바로 바뀜</td><td><code>APRV_STS</code></td></tr>
+      <tr><td><span class="mk">10</span></td><td>처리일시</td><td><code>YYYY-MM-DD HH:mm</code>. 대기는 <code>-</code>, 취소는 취소 시각</td><td>-</td><td><code>APRV_ACT_DTM</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>[닫기]</td><td>모든 상태에 있음</td><td>팝업 닫힘. 목록은 처리 결과가 반영된 상태</td><td>-</td></tr>
+      <tr><td><span class="mk">12</span></td><td>[거절]</td><td>대기 건 + 수정 권한일 때만. 버튼 순서는 주요 동작([승인])이 맨 오른쪽(<a href="cmn.html#Q-CMN-14">Q-CMN-14</a> 확정)</td><td>거절 사유가 비면 ⑰(빨간 테두리 + 문구, 확인 창 없음). 있으면 확인 창 ⑱ → [확인]: <code>APRV_STS</code> 'RJCT', <code>APRV_RJCT_RSN</code> = 입력값, <code>APRV_ACTOR_ID</code> = 로그인 관리자, <code>APRV_ACT_DTM</code> = 지금, <code>FILEPATH</code> null, <code>CHANGED</code> = 지금. <b>포인트 변화 없음</b>. → <span class="msg">거절했습니다.</span>(T09) → 팝업이 ⑲ 모습, 목록 갱신</td><td><code>APRV_STS</code>, <code>APRV_RJCT_RSN</code>, <code>APRV_ACTOR_ID</code>, <code>APRV_ACT_DTM</code>, <code>FILEPATH</code></td></tr>
+      <tr><td><span class="mk">13</span></td><td>[승인]</td><td>주요 버튼. 대기 건 + 수정 권한일 때만</td><td>확인 창 ⑭ → [확인]: 신청 건 <code>APRV_STS</code> 'APRV', <code>APRV_ACTOR_ID</code> = 로그인 관리자, <code>APRV_ACT_DTM</code> = 지금, <code>FILEPATH</code> null, <code>CHANGED</code> = 지금 / 회원 <code>JEJULOVEPOINT</code> += 신청 포인트, <code>CHANGED</code> = 지금(<b>즉시 적립</b>). <code>VERIFICATE_ID</code>는 건드리지 않음 <span class="badge badge--assume">가정 A-08</span>. → ⑮ → 팝업이 ⑯ 모습, 목록 갱신</td><td><code>APRV_STS</code>, <code>APRV_ACTOR_ID</code>, <code>APRV_ACT_DTM</code>, <code>FILEPATH</code>, <code>VJ_DGT_RGD_ID.JEJULOVEPOINT</code></td></tr>
+      <tr><td><span class="mk">14</span></td><td>승인 확인 창</td><td><span class="msg">{마스킹 이름} 님에게 제주사랑포인트 {n}점을 적립합니다. 승인할까요?</span> n은 천 단위 쉼표(예: 2,000). [취소] [확인](<a href="cmn.html#Q-CMN-14">Q-CMN-14</a> 확정, <a href="cmn.html#CR-11">CR-11</a>)</td><td>[확인] → ⑬의 저장. [취소] → 아무것도 바뀌지 않고 팝업은 대기 그대로</td><td>-</td></tr>
+      <tr><td><span class="mk">15</span></td><td>승인 완료 안내</td><td>화면 위 짧은 안내 메시지 <span class="msg">승인했습니다. 제주사랑포인트 {n}점이 적립되었습니다.</span></td><td>잠시 뒤 사라짐</td><td>-</td></tr>
+      <tr><td><span class="mk">16</span></td><td>승인 뒤 모습</td><td>첨부 <span class="msg">서류 파기됨(승인·거절 처리 후 자동 삭제)</span>, 거절 사유 <code>-</code>, 처리 상태 '승인', 처리일시 표시. 버튼은 [닫기]만</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">17</span></td><td>거절 사유 누락</td><td>입력란 빨간 테두리 + 아래 빨간 글자 <span class="msg">거절 사유를 입력하세요.</span></td><td>입력하면 오류 표시가 사라짐</td><td>-</td></tr>
+      <tr><td><span class="mk">18</span></td><td>거절 확인 창</td><td><span class="msg">거절할까요? 첨부 서류는 자동 삭제됩니다.</span> [취소] [확인]</td><td>[확인] → ⑫의 저장. [취소] → 입력한 사유는 그대로 남고 대기 유지</td><td>-</td></tr>
+      <tr><td><span class="mk">19</span></td><td>거절 뒤 모습</td><td>첨부 파기 문구, 거절 사유 = 저장된 사유, 처리 상태 '거절', 처리일시. 버튼은 [닫기]만. 다시 열어도 같음</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">20</span></td><td>취소 건</td><td>사용자가 신청을 취소한 건. 첨부 <code>-</code>, 거절 사유 <code>-</code>, 처리 상태 '취소', 처리일시 = 취소 시각. 버튼은 [닫기]만</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">21</span></td><td>수정 권한 없음</td><td>대기 건이어도 [승인]·[거절]이 없고 거절 사유는 읽기 전용(<a href="cmn.html#CR-01">CR-01</a>). 첨부 이미지·크게 보기·신청자 링크는 그대로</td><td>버튼은 [닫기]만</td><td><code>NWD_ROLE_MENU.UPDATE_YN</code>(aprvReq)</td></tr>
+      <tr><td><span class="mk">22</span></td><td>첨부 크게 보기</td><td>대기 건 첨부 이미지를 누르면 화면 가운데 큰 미리보기(antd Image 미리보기)</td><td>× 또는 바깥을 누르면 닫히고 팝업으로 돌아옴</td><td><code>FILEPATH</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>상태별 버튼</td><td>대기 + 수정 권한: [닫기] [거절] [승인]. 대기 + 조회만: [닫기]. 승인·거절·취소: [닫기].</td></tr>
+      <tr><td>승인 결과</td><td>신청 건 '승인', 처리자 = 로그인 관리자(예: 시스템관리자), 그 회원의 제주사랑포인트가 정확히 신청 포인트만큼 늘어남(MEM-01·CMN-P03에서 확인). 첨부 이미지 경로는 지워짐.</td></tr>
+      <tr><td>거절 결과</td><td>신청 건 '거절', 거절 사유 저장, 첨부 이미지 경로 지워짐. 회원 포인트는 그대로.</td></tr>
+      <tr><td>검증 실패</td><td>거절 사유 없이 [거절] → ⑰. 승인에는 입력 검증이 없습니다.</td></tr>
+      <tr><td>확인 창 [취소]</td><td>아무것도 저장하지 않고 대기 상태로 남습니다.</td></tr>
+      <tr><td>마스킹</td><td>신청자는 마스킹 이름만 보이고, 확인 창 문구에도 마스킹 이름을 씁니다.</td></tr>
+      <tr><td>처리한 건 다시 처리</td><td>승인·거절·취소 건에는 처리 버튼이 없어 다시 처리할 수 없습니다. 되돌리는 기능도 없습니다.</td></tr>
+      <tr><td>새로고침</td><td>처리 결과·포인트 적립이 유지됩니다.</td></tr>
+      <tr><td>실제 개발(2027)</td><td>첨부 서류 파기는 실제 파일 삭제로, 승인과 포인트 적립은 한 거래(트랜잭션)로 서버에서 처리합니다(기획서 9장).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-MEM-06">Q-MEM-06</a> · <a href="#Q-MEM-07">Q-MEM-07</a></p>
+</section>
+
+<section id="questions" class="sec">
+  <h2>확인 필요</h2>
+  <p>기획서와 공통 결정(<a href="cmn.html#questions">Q-CMN-01~25</a>, cmn.html 공통 규칙 <a href="cmn.html#CR-21">CR-21</a>~<a href="cmn.html#CR-31">CR-31</a>(R-01~R-11))으로 정해지지 않은 부분만 모았습니다. 지어내지 않고 '현재 그림' 열의 임시 표기로 그렸습니다. 결정되면 기획서를 먼저 고친 뒤 이 페이지를 고칩니다.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="확인 필요 목록">
+  <table class="tbl q">
+    <colgroup><col class="c-id"><col class="c-screen"><col><col class="c-ref"><col class="c-now"></colgroup>
+    <thead><tr><th>번호</th><th>화면</th><th>확인할 내용</th><th>기획서</th><th>현재 그림·임시 처리</th></tr></thead>
+    <tbody>
+      <tr id="Q-MEM-01"><td class="mono">Q-MEM-01</td><td class="mono">MEM-01</td><td>키워드 '회원키' 검색 방식. 기획서 6.4는 '이름·회원키는 포함 검색'인데, <a href="cmn.html#CR-25">CR-25(R-05)</a>는 'ID·코드 값은 일치 검색'이다. MEM-02의 회원키는 R-05대로 일치 검색이라 두 화면이 달라진다.</td><td>6.4, R-05</td><td>기획서 6.4대로 포함 검색으로 적음</td></tr>
+      <tr id="Q-MEM-02"><td class="mono">Q-MEM-02</td><td class="mono">MEM-01, BDG-03</td><td>연락처 검색은 입력값과 저장값을 숫자만 남겨 비교한다. 입력에 숫자가 하나도 없으면(예: 'abc', '-') 빈 값이 되어 모든 행이 맞게 된다. 이때 전체를 보일지, 0건으로 볼지, 안내 문구를 띄울지. BDG-03 연락처 검색도 같다.</td><td>6.4, 6.10</td><td>그림 없음. 동작 미기재</td></tr>
+      <tr id="Q-MEM-03"><td class="mono">Q-MEM-03</td><td class="mono">MEM-01</td><td>유입경로를 저장값(airport_ad, booth, instagram, naver_blog) 그대로 보일지, 한글 이름(예: 공항 광고)으로 바꿀지. 바꾼다면 공통코드 그룹이 필요하다(지금 시드에 없음).</td><td>6.4, 7.5, 7.6</td><td>저장값 그대로 그림</td></tr>
+      <tr id="Q-MEM-04"><td class="mono">Q-MEM-04</td><td class="mono">MEM-02</td><td>등록일자 머리글을 눌러 정렬을 바꿀 수 있는지. MEM-01은 '머리글을 눌러 정렬 전환'이 적혀 있고, MEM-02는 '기본 내림차순(▼)'만 적혀 있다.</td><td>6.4, 6.5, T03</td><td>▼ 표시만 그리고 전환 여부는 미기재</td></tr>
+      <tr id="Q-MEM-05"><td class="mono">Q-MEM-05</td><td class="mono">MEM-03</td><td>승인적립요청타입 다중 선택에서 선택을 모두 지웠을 때 전체로 볼지(요청상태처럼 '비움 = 전체'), 0건으로 볼지. 요청상태만 '비움 = 전체'가 정해져 있다.</td><td>6.6, T09</td><td>기본값('승인적립')만 그림. 모두 지운 상태는 그림 없음</td></tr>
+      <tr id="Q-MEM-06"><td class="mono">Q-MEM-06</td><td class="mono">MEM-03-P01</td><td>거절 사유 '최대 4000자'의 기준. DB 컬럼은 <code>VARCHAR(4000)</code>이고 공통 규칙 CR-02는 글자 수를 DB 바이트 기준으로 센다(그러면 한글 1,333자). 글자 기준이면 DB에 넘칠 수 있다. 바이트 카운터(ByteLimitInput)를 보일지, 넘으면 입력을 막을지 저장을 막을지도 정해지지 않았다.</td><td>6.6, 4.5, CR-02</td><td>카운터 없이 여러 줄 입력란만 그림</td></tr>
+      <tr id="Q-MEM-07"><td class="mono">Q-MEM-07</td><td class="mono">MEM-03-P01</td><td>대기 건에서 거절 사유를 입력한 채 ① [승인]하면 그 글을 버릴지(6.6의 승인 저장 항목에 거절 사유가 없음), ② [닫기]·×로 닫으면 경고할지. <a href="cmn.html#CR-30">CR-30(R-10)</a>의 '저장하지 않은 폼을 버리는 동작' 목록에 팝업 닫기는 없다.</td><td>6.6, R-10</td><td>승인 때 거절 사유는 저장하지 않고, 닫을 때 경고 없이 닫히는 것으로 적음</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="doc-foot">
+  나우다 관리자 화면설계서 v0.2 · 회원 관리(MEM) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+</footer>
+
+</div>
+</body>
+</html>
