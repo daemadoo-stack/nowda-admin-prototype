@@ -1,5 +1,6 @@
 import {
   CaretDownOutlined,
+  CloseOutlined,
   HomeOutlined,
   LeftOutlined,
   RightOutlined,
@@ -222,6 +223,7 @@ export function TabBar() {
     return {
       key: tabId,
       closable: true,
+      closeIcon: <CloseOutlined aria-label="탭 닫기" />,
       label: (
         <Dropdown menu={buildTabContextMenu(tabId)} trigger={['contextMenu']}>
           <span className="tab-label-trigger">{title}</span>
@@ -288,6 +290,7 @@ export function TabBar() {
         items={tabItems}
         onChange={handleTabChange}
         onEdit={handleEdit}
+        locale={{ removeAriaLabel: '탭 닫기', dropdownAriaLabel: '탭 더보기' }}
         destroyOnHidden={false}
         tabBarExtraContent={tabBarExtra}
         className="app-tabs"
