@@ -23,7 +23,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">메인페이지·이벤트 (MAIN · EVT)</span>
-  <span class="doc-head-meta">v0.2 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.3 · 2026-12-01</span>
 </header>
 
 <div class="doc-layout">
@@ -338,7 +338,7 @@
     <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
     <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
     <tbody>
-      <tr><td><span class="mk">1</span></td><td>언어</td><td>선택 상자. 선택지 한국어 · 영어 · 일어 · 중국어_간체 · 중국어_번체(langcd 코드명, 코드 순서 kr·en·jp·cn·zh, <a href="cmn.html#CR-20">CR-20</a>). <b>기본 한국어</b>. '전체' 없음, 말레이시아어 없음. 이름·순서는 <a href="cmn.html#Q-CMN-26">Q-CMN-26</a> 정리 결과</td><td>바꾸면 바로 그 언어 배너만 보임(<a href="cmn.html#CR-06">CR-06</a>). 적용하지 않은 순서 변경은 버림. 고른 언어가 신규 배너의 언어가 됨. 우측 폼에 저장하지 않은 입력이 있으면 먼저 ㉜(<a href="cmn.html#CR-30">CR-30</a>), [취소]면 언어도 그대로. 바꾸면 우측 폼을 빈 안내(㉘)로 되돌림 <span class="badge badge--q">추천안·확인 대기</span> <a href="#Q-MAIN-02">Q-MAIN-02</a></td><td><code>VJ_DGT_BANNER.LANGCD</code>, <code>NWD_CODE</code>(langcd)</td></tr>
+      <tr><td><span class="mk">1</span></td><td>언어</td><td>선택 상자. 선택지 한국어 · 영어 · 일어 · 중국어_간체 · 중국어_번체(langcd 코드명, 코드 순서 kr·en·jp·cn·zh, <a href="cmn.html#CR-20">CR-20</a>). <b>기본 한국어</b>. '전체' 없음, 말레이시아어 없음. 이름·순서는 <a href="cmn.html#Q-CMN-26">Q-CMN-26</a> 정리 결과</td><td>바꾸면 바로 그 언어 배너만 보임(<a href="cmn.html#CR-06">CR-06</a>). 적용하지 않은 순서 변경은 버림. 고른 언어가 신규 배너의 언어가 됨. 우측 폼에 저장하지 않은 입력이 있으면 먼저 ㉜(<a href="cmn.html#CR-30">CR-30</a>), [취소]면 언어도 그대로. 바꾸면 우측 폼을 빈 안내(㉘)로 되돌림 <span class="badge badge--fixed">확정 2026-12-01</span> <a href="#Q-MAIN-02">Q-MAIN-02</a></td><td><code>VJ_DGT_BANNER.LANGCD</code>, <code>NWD_CODE</code>(langcd)</td></tr>
       <tr><td><span class="mk">2</span></td><td>사용여부</td><td>YnSelect 전체 / Y / N. 기본 전체</td><td>바꾸면 바로 반영. 전체가 아니면 순서 변경이 막힘(㉙)</td><td><code>USEYN</code></td></tr>
       <tr><td><span class="mk">3</span></td><td>등록일</td><td>DateRangeFilter, 기간 빠른 선택(<a href="cmn.html#CR-07">CR-07</a>). 기본 전체</td><td>바꾸면 바로 반영. 기간이 있으면 순서 변경이 막힘(㉙)</td><td><code>CREATED</code></td></tr>
       <tr><td><span class="mk">4</span></td><td>배너명</td><td>KeywordSearch 필드 1개(필드 선택 상자 없음) + [×] + [검색]. 포함 검색(대소문자 무시, 앞뒤 공백 제거, <a href="cmn.html#CR-25">CR-25</a>)</td><td>Enter·[검색]으로 반영, [×]는 글자를 지우고 바로 반영. 검색어가 있으면 순서 변경이 막힘(㉙)</td><td><code>BANNER_NAME</code></td></tr>
@@ -365,7 +365,7 @@
       <tr><td><span class="mk">25</span></td><td>[취소]</td><td>폼 아래 오른쪽, [저장] 왼쪽. 신규·수정 모두 보임</td><td>저장하지 않은 입력이 있으면 먼저 ㉜. 변경을 버림: 수정 중이면 저장된 값으로 되돌리고, 신규면 빈 안내(㉘). 수정 권한이 없으면 숨김(T07)</td><td>-</td></tr>
       <tr><td><span class="mk">26</span></td><td>[저장]</td><td>SaveButton(<a href="cmn.html#CR-10">CR-10</a>). 폼 아래 맨 오른쪽(<a href="cmn.html#CR-24">CR-24</a>)</td><td>검증 → 신규: 배너 ID 자동(<code>BNR</code> + 6자리), 노출 순서 = 그 언어 최대값 + 1로 추가(목록 맨 끝) / 수정: 갱신. 감사 컬럼 자동(<a href="cmn.html#CR-13">CR-13</a>). 목록을 새로 고치고 선택 유지, '설정 저장 완료' 2초. 신규였으면 수정 모드로(⑭ '배너 수정', ⑮ 생성된 ID). 수정 권한이 없으면 숨김</td><td><code>BANNERID</code>, <code>SORT_ORDER</code>, <code>OWNER</code>·<code>CREATED</code>·<code>MODIFIER</code>·<code>CHANGED</code></td></tr>
       <tr><td><span class="mk">27</span></td><td>언어 선택지</td><td>다섯 개만, 위 순서대로</td><td>-</td><td><code>NWD_CODE</code>(langcd)</td></tr>
-      <tr><td><span class="mk">28</span></td><td>빈 안내</td><td><span class="msg">왼쪽 목록에서 [상세정보]를 누르거나 [추가]를 눌러 배너를 등록하세요.</span></td><td>처음 열 때, 삭제한 뒤, 신규 폼에서 [취소]한 뒤, 언어를 바꾼 뒤(추천안·확인 대기)</td><td>-</td></tr>
+      <tr><td><span class="mk">28</span></td><td>빈 안내</td><td><span class="msg">왼쪽 목록에서 [상세정보]를 누르거나 [추가]를 눌러 배너를 등록하세요.</span></td><td>처음 열 때, 삭제한 뒤, 신규 폼에서 [취소]한 뒤, 언어를 바꾼 뒤(2026-12-01 확정)</td><td>-</td></tr>
       <tr><td><span class="mk">29</span></td><td>순서 변경 막힘</td><td>손잡이·↑↓·[순서적용] 비활성 + 목록 위 회색 안내 <span class="msg">검색 조건을 모두 지우면 순서를 바꿀 수 있습니다.</span>(<a href="cmn.html#CR-31">CR-31</a>)</td><td>사용여부·등록일·배너명 중 하나라도 걸려 있을 때. 조건을 모두 지우면 다시 바꿀 수 있음</td><td>-</td></tr>
       <tr><td><span class="mk">30</span></td><td>삭제 확인 창</td><td><span class="msg">배너를 삭제하면 되돌릴 수 없습니다. 삭제할까요?</span> 버튼 [취소] [확인](<a href="cmn.html#CR-11">CR-11</a>)</td><td>[확인] → ㉔의 삭제 동작. [취소] → 아무것도 바뀌지 않음</td><td>-</td></tr>
       <tr><td><span class="mk">31</span></td><td>빈 카드 목록</td><td>'총 0건' + <span class="msg">표시할 데이터가 없습니다.</span>(<a href="cmn.html#CR-29">CR-29</a>)</td><td>검색 결과가 없을 때</td><td>-</td></tr>
@@ -386,7 +386,7 @@
       <tr><td>처음 열기</td><td>언어 '한국어', 다른 조건 없음. 시드 기준 국문 배너 5건이 카드로 보이고('총 5건') 우측은 빈 안내(㉘)입니다. 언어를 '영어'로 바꾸면 3건(일어·중국어_간체·중국어_번체는 각 2건).</td></tr>
       <tr><td>검색 조건 있음</td><td>순서 변경이 막히고 ㉙ 안내가 보입니다. 손잡이·↑↓·[순서적용]은 숨기지 않고 비활성입니다(<a href="cmn.html#CR-31">CR-31</a>).</td></tr>
       <tr><td>결과 없음</td><td>'총 0건'과 <span class="msg">표시할 데이터가 없습니다.</span>(㉛, <a href="cmn.html#CR-29">CR-29</a>).</td></tr>
-      <tr><td>언어 변경</td><td>그 언어 배너만 보이고, 적용하지 않은 순서 변경은 버립니다. 우측 폼에 저장하지 않은 입력이 있으면 먼저 ㉜. 우측은 빈 안내(㉘)로 돌아갑니다 <span class="badge badge--q">추천안·확인 대기</span>(<a href="#Q-MAIN-02">Q-MAIN-02</a>).</td></tr>
+      <tr><td>언어 변경</td><td>그 언어 배너만 보이고, 적용하지 않은 순서 변경은 버립니다. 우측 폼에 저장하지 않은 입력이 있으면 먼저 ㉜. 우측은 빈 안내(㉘)로 돌아갑니다 <span class="badge badge--fixed">확정 2026-12-01</span>(<a href="#Q-MAIN-02">Q-MAIN-02</a>).</td></tr>
       <tr><td>검증 실패</td><td>필수 누락(배너명·배너 이미지·노출기간), 글자 수 초과, 링크 형식, 기간 역전이면 저장하지 않습니다. 버튼 'Validation..', 오류 입력란 빨간 테두리와 문구(㉝㉞), 첫 오류로 스크롤(<a href="cmn.html#CR-10">CR-10</a>, <a href="cmn.html#CR-21">CR-21</a>).</td></tr>
       <tr><td>이미지 업로드</td><td>jpg·png·webp가 아니거나 5MB를 넘으면 거부합니다. 권장 크기(1920×758)와 다르면 노란 경고만 하고 저장됩니다.</td></tr>
       <tr><td>저장 성공</td><td>'설정 저장 완료'를 2초 보여 준 뒤 '저장'. 폼에 머물고 목록을 새로 고치며 선택을 유지합니다. 신규는 그 언어 목록 맨 끝에 생기고 수정 모드로 바뀝니다(제목 '배너 수정', ID 표시). 새로고침해도 남습니다(IndexedDB).</td></tr>
@@ -398,7 +398,7 @@
     </tbody>
   </table>
   </div>
-  <p class="screen-q">확인 필요: <a href="#Q-MAIN-02">Q-MAIN-02</a>(추천안 적용, 확인 대기) · 정리됨: <a href="#Q-MAIN-01">Q-MAIN-01</a> · <a href="#Q-MAIN-03">Q-MAIN-03</a> · <a href="#Q-MAIN-04">Q-MAIN-04</a> · <a href="#Q-MAIN-05">Q-MAIN-05</a> · <a href="#Q-MAIN-06">Q-MAIN-06</a> · 공통 <a href="cmn.html#Q-CMN-14">Q-CMN-14</a></p>
+  <p class="screen-q">확인 필요: 없음(정리됨: <a href="#Q-MAIN-02">Q-MAIN-02</a> · <a href="#Q-MAIN-01">Q-MAIN-01</a> · <a href="#Q-MAIN-03">Q-MAIN-03</a> · <a href="#Q-MAIN-04">Q-MAIN-04</a> · <a href="#Q-MAIN-05">Q-MAIN-05</a> · <a href="#Q-MAIN-06">Q-MAIN-06</a> · 공통 <a href="cmn.html#Q-CMN-14">Q-CMN-14</a>)</p>
 </section>
 
 <!-- =====================================================================
@@ -529,7 +529,7 @@
                           <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">21</span>사용여부</div><div class="wf-td"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></div></div>
                         </div>
                         <div class="wf-h wf-between"><span class="wf-btn"><span class="mk mk--tl">22</span>삭제</span><span class="wf-h"><span class="wf-btn"><span class="mk mk--tl">23</span>취소</span><span class="wf-btn wf-btn--primary"><span class="mk mk--tl">24</span>저장</span></span></div>
-                        <p class="wf-help"><span class="wf-annot">[콘텐츠 변경]·[취소]는 현행에 없음(추천안·확인 대기)</span></p>
+                        <p class="wf-help"><span class="wf-annot">[콘텐츠 변경]·[취소]는 현행에 없음(2026-12-01 확정)</span></p>
                       </div>
                     </div>
                   </div>
@@ -563,7 +563,7 @@
                 <div class="wf-row"><div class="wf-th wf-req">사용여부</div><div class="wf-td"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></div></div>
               </div>
               <div class="wf-h wf-end"><span class="wf-btn">취소</span><span class="wf-btn is-error"><span class="mk mk--tl">28</span>Validation..</span></div>
-              <p class="wf-help"><span class="wf-annot">신규라 [삭제] 없음. [취소]는 빈 안내로(추천안·확인 대기)</span></p>
+              <p class="wf-help"><span class="wf-annot">신규라 [삭제] 없음. [취소]는 빈 안내로(2026-12-01 확정)</span></p>
             </div>
           </div>
           <div class="wf-v" style="gap:22px">
@@ -611,7 +611,7 @@
     <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
     <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
     <tbody>
-      <tr><td><span class="mk">1</span></td><td>언어</td><td>MAIN-01 ①과 같음(한국어 · 영어 · 일어 · 중국어_간체 · 중국어_번체, <b>기본 한국어</b>, '전체'·말레이시아어 없음)</td><td>바꾸면 바로 그 언어 테마여행만 보임. 적용하지 않은 순서 변경은 버림. 고른 언어가 신규 테마여행의 언어가 됨. 우측 폼에 저장하지 않은 입력이 있으면 먼저 확인 창(MAIN-01 ㉜, <a href="cmn.html#CR-30">CR-30</a>). 바꾸면 우측 폼을 빈 안내(㉚)로 되돌림 <span class="badge badge--q">추천안·확인 대기</span> <a href="#Q-MAIN-02">Q-MAIN-02</a></td><td><code>VJ_DGT_THEME_TRAVEL.LANGCD</code>, <code>NWD_CODE</code>(langcd)</td></tr>
+      <tr><td><span class="mk">1</span></td><td>언어</td><td>MAIN-01 ①과 같음(한국어 · 영어 · 일어 · 중국어_간체 · 중국어_번체, <b>기본 한국어</b>, '전체'·말레이시아어 없음)</td><td>바꾸면 바로 그 언어 테마여행만 보임. 적용하지 않은 순서 변경은 버림. 고른 언어가 신규 테마여행의 언어가 됨. 우측 폼에 저장하지 않은 입력이 있으면 먼저 확인 창(MAIN-01 ㉜, <a href="cmn.html#CR-30">CR-30</a>). 바꾸면 우측 폼을 빈 안내(㉚)로 되돌림 <span class="badge badge--fixed">확정 2026-12-01</span> <a href="#Q-MAIN-02">Q-MAIN-02</a></td><td><code>VJ_DGT_THEME_TRAVEL.LANGCD</code>, <code>NWD_CODE</code>(langcd)</td></tr>
       <tr><td><span class="mk">2</span></td><td>타이틀</td><td>KeywordSearch 필드 1개 + [×] + [검색]. 포함 검색(대소문자 무시, 앞뒤 공백 제거, <a href="cmn.html#CR-25">CR-25</a>)</td><td>Enter·[검색]으로 반영, [×]는 지우고 바로 반영. 검색어가 있으면 순서 변경이 막힘(㉛)</td><td><code>TITLE</code></td></tr>
       <tr><td><span class="mk">3</span></td><td>[추가]</td><td>좌측 목록 위</td><td><a href="cmn.html#CMN-P01">CMN-P01</a>을 엶. 콘텐츠를 [선택]하면 우측에 신규 폼(㉕: 제목 '테마여행 등록', 언어 = 검색 언어, 콘텐츠 ID·미리보기 채움, 타이틀은 빈 칸). 우측에 저장하지 않은 입력이 있으면 먼저 확인 창. [닫기]면 아무것도 바뀌지 않음. 같은 콘텐츠를 다시 골라도 막지 않음(<a href="cmn.html#Q-CMN-19">Q-CMN-19</a>). 수정 권한이 없으면 숨김(팝업도 열 수 없음)</td><td><code>CONTENTSID</code></td></tr>
       <tr><td><span class="mk">4</span></td><td>[순서적용]</td><td>좌측 목록 위</td><td>MAIN-01 ⑥과 같은 규칙: 그 언어의 모든 테마여행(사용여부 N 포함)을 1부터 다시 매겨 저장 → <span class="msg">순서를 적용했습니다.</span> 막혔을 때(㉛)는 비활성(<a href="cmn.html#CR-31">CR-31</a>). 수정 권한이 없으면 숨김</td><td><code>SORT_ORDER</code></td></tr>
@@ -628,19 +628,19 @@
       <tr><td><span class="mk">15</span></td><td>연결 콘텐츠 미리보기</td><td>자동 표시: 대표사진(StoredImage) + 콘텐츠명 + 분류</td><td>연결 콘텐츠가 없으면 ㉙</td><td><code>MOCK_VJ_CONTENTS.THUMBNAIL</code>, <code>TITLE_KR</code>, <code>CONTENTS_TYPE</code></td></tr>
       <tr><td><span class="mk">16</span></td><td>테마 타이틀</td><td>ByteLimitInput 200(한글 66자 / 영문 200자), <b>필수</b></td><td>비면 <span class="msg">테마 타이틀을 입력하세요.</span>(㉖). 넘으면 저장 불가(<a href="cmn.html#CR-02">CR-02</a>)</td><td><code>TITLE</code></td></tr>
       <tr><td><span class="mk">17</span></td><td>콘텐츠 ID</td><td>읽기 전용, <b>필수</b>. [추가]로 고른 값</td><td>수정 폼에서는 ⑱로 바꿀 수 있음</td><td><code>CONTENTSID</code></td></tr>
-      <tr><td><span class="mk">18</span></td><td>[콘텐츠 변경] <span class="badge badge--q">추천안·확인 대기</span></td><td>수정 폼의 콘텐츠 ID 옆(<a href="#Q-MAIN-07">Q-MAIN-07</a>)</td><td><a href="cmn.html#CMN-P01">CMN-P01</a>을 다시 열고, 고르면 콘텐츠 ID·미리보기만 바뀜([저장]해야 반영). 수정 권한이 없으면 숨김(<a href="cmn.html#Q-CMN-18">Q-CMN-18</a>)</td><td><code>CONTENTSID</code></td></tr>
+      <tr><td><span class="mk">18</span></td><td>[콘텐츠 변경] <span class="badge badge--fixed">확정 2026-12-01</span></td><td>수정 폼의 콘텐츠 ID 옆(<a href="#Q-MAIN-07">Q-MAIN-07</a>)</td><td><a href="cmn.html#CMN-P01">CMN-P01</a>을 다시 열고, 고르면 콘텐츠 ID·미리보기만 바뀜([저장]해야 반영). 수정 권한이 없으면 숨김(<a href="cmn.html#Q-CMN-18">Q-CMN-18</a>)</td><td><code>CONTENTSID</code></td></tr>
       <tr><td><span class="mk">19</span></td><td>링크 타겟</td><td>라디오 현재 탭 / 새 탭, <b>필수</b>, 신규 기본 현재 탭(<a href="cmn.html#CR-26">CR-26</a>)</td><td>-</td><td><code>LINK_TARGET</code>(current / new)</td></tr>
       <tr><td><span class="mk">20</span></td><td>노출 시작일 / 종료일</td><td>YmdRangeInput, 선택 <span class="badge badge--assume">가정 A-06</span>. 안내 <span class="msg">비우면 상시 노출됩니다.</span>(T07)</td><td>시작 &gt; 종료 → <span class="msg">종료일은 시작일보다 빠를 수 없습니다.</span> 한쪽만 넣으면 <span class="msg">시작일과 종료일을 함께 입력하세요.</span>(㉗, <a href="cmn.html#CR-28">CR-28</a>)</td><td><code>STDAY</code> / <code>FNSDAY</code></td></tr>
       <tr><td><span class="mk">21</span></td><td>사용여부</td><td>YnRadio, <b>필수</b>, 신규 기본 Y</td><td>-</td><td><code>USEYN</code></td></tr>
       <tr><td><span class="mk">22</span></td><td>[삭제]</td><td>폼 아래 왼쪽 끝. 수정 때만 보임</td><td>확인 창(㉜) → <b>행을 실제로 지움</b>(D-06) → <span class="msg">테마여행을 삭제했습니다.</span>(T07) → 우측은 빈 안내(㉚). 남은 노출 순서는 그대로. 수정 권한이 없으면 숨김</td><td>행 삭제(<code>hardDelete('VJ_DGT_THEME_TRAVEL')</code>)</td></tr>
-      <tr><td><span class="mk">23</span></td><td>[취소] <span class="badge badge--q">추천안·확인 대기</span></td><td>폼 아래 오른쪽, [저장] 왼쪽. 현행에는 없지만 신규·수정 폼에 둠(<a href="#Q-MAIN-08">Q-MAIN-08</a>)</td><td>저장하지 않은 입력이 있으면 먼저 확인 창(<a href="cmn.html#CR-30">CR-30</a>). 신규면 빈 안내(㉚), 수정 중이면 저장된 값으로(MAIN-01 ㉕와 같음). 수정 권한이 없으면 숨김</td><td>-</td></tr>
+      <tr><td><span class="mk">23</span></td><td>[취소] <span class="badge badge--fixed">확정 2026-12-01</span></td><td>폼 아래 오른쪽, [저장] 왼쪽. 현행에는 없지만 신규·수정 폼에 둠(<a href="#Q-MAIN-08">Q-MAIN-08</a>)</td><td>저장하지 않은 입력이 있으면 먼저 확인 창(<a href="cmn.html#CR-30">CR-30</a>). 신규면 빈 안내(㉚), 수정 중이면 저장된 값으로(MAIN-01 ㉕와 같음). 수정 권한이 없으면 숨김</td><td>-</td></tr>
       <tr><td><span class="mk">24</span></td><td>[저장]</td><td>SaveButton(<a href="cmn.html#CR-10">CR-10</a>). 폼 아래 맨 오른쪽. MAIN-01 ㉖과 같은 규칙</td><td>검증 → 신규: 테마 ID 자동(<code>THM</code> + 6자리), 노출 순서 = 그 언어 최대값 + 1 / 수정: 갱신. 콘텐츠가 없으면 저장하지 않고 <span class="msg">연결할 대상을 찾을 수 없습니다.</span>(7.2 F-16). 목록 새로 고침·선택 유지, '설정 저장 완료'. 신규였으면 ⑫ '테마여행 수정', ⑬ 생성된 ID. 수정 권한이 없으면 숨김</td><td><code>THEMEID</code>, <code>SORT_ORDER</code>, 감사 컬럼</td></tr>
       <tr><td><span class="mk">25</span></td><td>콘텐츠 자동 채움</td><td>CMN-P01에서 고른 콘텐츠의 미리보기(대표사진·콘텐츠명·분류)와 콘텐츠 ID가 채워진 신규 폼</td><td>저장 전까지는 목록에 카드가 생기지 않음. 저장하지 않고 닫으려면 [취소](㉓)</td><td><code>CONTENTSID</code></td></tr>
       <tr><td><span class="mk">26</span></td><td>필수 누락 오류</td><td><span class="msg">테마 타이틀을 입력하세요.</span> 입력란 아래 빨간 글자 + 빨간 테두리(<a href="cmn.html#CR-21">CR-21</a>)</td><td>입력을 고치면 사라짐</td><td>-</td></tr>
       <tr><td><span class="mk">27</span></td><td>기간 한쪽만 입력</td><td><span class="msg">시작일과 종료일을 함께 입력하세요.</span>(<a href="cmn.html#CR-28">CR-28</a>)</td><td>둘 다 비우거나 둘 다 넣으면 사라짐</td><td>-</td></tr>
       <tr><td><span class="mk">28</span></td><td>'Validation..'</td><td>검증에 실패한 저장 버튼. 신규라 [삭제] 없이 [취소] [Validation..]</td><td>첫 오류 입력란으로 스크롤(D-15⑥)</td><td>-</td></tr>
       <tr><td><span class="mk">29</span></td><td>콘텐츠 없음 안내</td><td><span class="msg">콘텐츠를 찾을 수 없습니다.</span></td><td>이 상태로 저장하면 ㉔의 <span class="msg">연결할 대상을 찾을 수 없습니다.</span></td><td>-</td></tr>
-      <tr><td><span class="mk">30</span></td><td>빈 안내</td><td><span class="msg">왼쪽 목록에서 [상세정보]를 누르거나 [추가]를 눌러 테마여행을 등록하세요.</span>(T07. 기획서 6.2에도 반영)</td><td>처음 열 때, 삭제한 뒤, 신규 폼 [취소] 뒤, 언어를 바꾼 뒤(추천안·확인 대기)</td><td>-</td></tr>
+      <tr><td><span class="mk">30</span></td><td>빈 안내</td><td><span class="msg">왼쪽 목록에서 [상세정보]를 누르거나 [추가]를 눌러 테마여행을 등록하세요.</span>(T07. 기획서 6.2에도 반영)</td><td>처음 열 때, 삭제한 뒤, 신규 폼 [취소] 뒤, 언어를 바꾼 뒤(2026-12-01 확정)</td><td>-</td></tr>
       <tr><td><span class="mk">31</span></td><td>순서 변경 막힘</td><td>손잡이·↑↓·[순서적용] 비활성 + 목록 위 회색 안내 <span class="msg">검색 조건을 모두 지우면 순서를 바꿀 수 있습니다.</span>(<a href="cmn.html#CR-31">CR-31</a>)</td><td>타이틀 검색어가 있을 때</td><td>-</td></tr>
       <tr><td><span class="mk">32</span></td><td>삭제 확인 창</td><td><span class="msg">테마여행을 삭제하면 되돌릴 수 없습니다. 삭제할까요?</span> 버튼 [취소] [확인](<a href="cmn.html#CR-11">CR-11</a>)</td><td>[확인] → ㉒의 삭제 동작. [취소] → 그대로</td><td>-</td></tr>
     </tbody>
@@ -661,14 +661,14 @@
       <tr><td>연결 콘텐츠 없음</td><td>미리보기에 ㉓. 저장 함수가 콘텐츠 존재를 확인하므로 저장되지 않고 <span class="msg">연결할 대상을 찾을 수 없습니다.</span></td></tr>
       <tr><td>저장 성공</td><td>MAIN-01과 같습니다. 신규는 그 언어 목록 맨 끝에 생기고 제목 '테마여행 수정'과 ID가 보입니다.</td></tr>
       <tr><td>삭제</td><td>확인 창 [확인] 뒤 행이 없어지고 SYS-07 건수 표의 <code>VJ_DGT_THEME_TRAVEL</code> 수가 줄어듭니다.</td></tr>
-      <tr><td>[취소] <span class="badge badge--q">추천안·확인 대기</span></td><td>현행에는 없지만 둡니다(㉓). 신규면 빈 안내, 수정 중이면 저장된 값으로 돌아갑니다(<a href="#Q-MAIN-08">Q-MAIN-08</a>).</td></tr>
-      <tr><td>[콘텐츠 변경] <span class="badge badge--q">추천안·확인 대기</span></td><td>수정 폼에서 CMN-P01로 콘텐츠를 다시 고릅니다(⑱). [저장]해야 반영됩니다(<a href="#Q-MAIN-07">Q-MAIN-07</a>).</td></tr>
+      <tr><td>[취소] <span class="badge badge--fixed">확정 2026-12-01</span></td><td>현행에는 없지만 둡니다(㉓). 신규면 빈 안내, 수정 중이면 저장된 값으로 돌아갑니다(<a href="#Q-MAIN-08">Q-MAIN-08</a>).</td></tr>
+      <tr><td>[콘텐츠 변경] <span class="badge badge--fixed">확정 2026-12-01</span></td><td>수정 폼에서 CMN-P01로 콘텐츠를 다시 고릅니다(⑱). [저장]해야 반영됩니다(<a href="#Q-MAIN-07">Q-MAIN-07</a>).</td></tr>
       <tr><td>조회만 있음(읽기 전용)</td><td>[추가]·[순서적용]·[저장]·[삭제]·[취소]·[콘텐츠 변경]을 숨기고, 손잡이·↑↓는 비활성, 우측 폼은 읽기 전용입니다. [추가]·[콘텐츠 변경]이 없으므로 CMN-P01도 열 수 없습니다.</td></tr>
       <tr><td>콘텐츠 출처 <span class="badge badge--proto">프로토타입 전용</span></td><td>MOCK_VJ_CONTENTS 더미 80건을 씁니다. 2027 개발은 비짓제주 콘텐츠 API 연동(기획서 9장).</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="screen-q">확인 필요(추천안 적용, 확인 대기): <a href="#Q-MAIN-02">Q-MAIN-02</a> · <a href="#Q-MAIN-07">Q-MAIN-07</a> · <a href="#Q-MAIN-08">Q-MAIN-08</a> · 정리됨: <a href="#Q-MAIN-01">Q-MAIN-01</a> · <a href="#Q-MAIN-03">Q-MAIN-03</a> · <a href="#Q-MAIN-04">Q-MAIN-04</a> · <a href="#Q-MAIN-05">Q-MAIN-05</a> · <a href="#Q-MAIN-06">Q-MAIN-06</a> · <a href="#Q-MAIN-09">Q-MAIN-09</a> · <a href="#Q-MAIN-10">Q-MAIN-10</a> · 공통 <a href="cmn.html#Q-CMN-14">Q-CMN-14</a> · <a href="cmn.html#Q-CMN-19">Q-CMN-19</a></p>
+  <p class="screen-q">확인 필요: 없음(정리됨: <a href="#Q-MAIN-02">Q-MAIN-02</a> · <a href="#Q-MAIN-07">Q-MAIN-07</a> · <a href="#Q-MAIN-08">Q-MAIN-08</a> · <a href="#Q-MAIN-01">Q-MAIN-01</a> · <a href="#Q-MAIN-03">Q-MAIN-03</a> · <a href="#Q-MAIN-04">Q-MAIN-04</a> · <a href="#Q-MAIN-05">Q-MAIN-05</a> · <a href="#Q-MAIN-06">Q-MAIN-06</a> · <a href="#Q-MAIN-09">Q-MAIN-09</a> · <a href="#Q-MAIN-10">Q-MAIN-10</a> · 공통 <a href="cmn.html#Q-CMN-14">Q-CMN-14</a> · <a href="cmn.html#Q-CMN-19">Q-CMN-19</a>)</p>
 </section>
 
 <!-- =====================================================================
@@ -842,7 +842,7 @@
     </tbody>
   </table>
   </div>
-  <p class="screen-q">정리됨: <a href="#Q-EVT-01">Q-EVT-01</a></p>
+  <p class="screen-q">확인 필요: 없음(정리됨: <a href="#Q-EVT-01">Q-EVT-01</a>)</p>
 </section>
 
 <!-- =====================================================================
@@ -868,7 +868,7 @@
 
   <h3>와이어프레임</h3>
   <figure class="wf-frame">
-    <figcaption><b>EVT-01-P01</b> · 처음 연 상태(전체 10건을 현재 노출 순서대로). 행 앞 순서 번호는 추천안(확인 대기)</figcaption>
+    <figcaption><b>EVT-01-P01</b> · 처음 연 상태(전체 10건을 현재 노출 순서대로). 행 앞 순서 번호는 2026-12-01 확정</figcaption>
     <div class="wf-scroll" tabindex="0" role="region" aria-label="EVT-01-P01 와이어프레임">
       <div class="wf wf--dim">
         <p class="wf-dim-note">띄운 화면(EVT-01) 위에 표시</p>
@@ -943,7 +943,7 @@
       <tr><td><span class="mk">1</span></td><td>팝업 제목</td><td>'이벤트 노출 순서 변경'(T08). 오른쪽 위 ×</td><td>× = [닫기]</td><td>-</td></tr>
       <tr><td><span class="mk">2</span></td><td>안내문</td><td><span class="msg">숫자가 낮을수록 앱에서 먼저 보입니다.</span></td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">3</span></td><td>순서 목록</td><td>SortableList. EVT-01의 검색 조건과 무관하게 <b>모든 이벤트</b>(사용여부 N·종료 포함)를 노출 순서대로. 끌어 놓기 + ↑·↓(D-15②) <span class="badge badge--assume">가정 A-12</span></td><td>[적용]을 누르기 전에는 저장되지 않음</td><td><code>VJ_DGT_EVENT.SORT_ORDER</code></td></tr>
-      <tr><td><span class="mk">4</span></td><td>순서 번호 <span class="badge badge--q">추천안·확인 대기</span></td><td>행마다 맨 앞에 화면 위치 번호(1부터)(<a href="#Q-EVT-02">Q-EVT-02</a>)</td><td>끌거나 ↑↓로 옮기면 바로 다시 매김. [적용]하면 이 번호가 노출 순서가 됨</td><td>(화면 위치, 적용 후 <code>SORT_ORDER</code>)</td></tr>
+      <tr><td><span class="mk">4</span></td><td>순서 번호 <span class="badge badge--fixed">확정 2026-12-01</span></td><td>행마다 맨 앞에 화면 위치 번호(1부터)(<a href="#Q-EVT-02">Q-EVT-02</a>)</td><td>끌거나 ↑↓로 옮기면 바로 다시 매김. [적용]하면 이 번호가 노출 순서가 됨</td><td>(화면 위치, 적용 후 <code>SORT_ORDER</code>)</td></tr>
       <tr><td><span class="mk">5</span></td><td>☰ 손잡이</td><td>이름 '끌어서 순서 변경'</td><td>끌어서 위치를 옮김</td><td>-</td></tr>
       <tr><td><span class="mk">6</span></td><td>항목 내용</td><td>제목(국문), 기간 <code>YYYY-MM-DD ~ YYYY-MM-DD</code>, 사용여부 태그</td><td>표시만</td><td><code>TITLE_KR</code>, <code>STDAY</code>·<code>FNSDAY</code>, <code>USEYN</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>[↑] [↓]</td><td>이름 '위로'·'아래로'(D-15②)</td><td>한 칸씩 옮김</td><td>-</td></tr>
@@ -966,7 +966,7 @@
     </tbody>
   </table>
   </div>
-  <p class="screen-q">확인 필요(추천안 적용, 확인 대기): <a href="#Q-EVT-02">Q-EVT-02</a> · 공통 <a href="cmn.html#Q-CMN-14">Q-CMN-14</a>(정리됨)</p>
+  <p class="screen-q">확인 필요: 없음(정리됨: <a href="#Q-EVT-02">Q-EVT-02</a> · 공통 <a href="cmn.html#Q-CMN-14">Q-CMN-14</a>)</p>
 </section>
 
 <!-- =====================================================================
@@ -1249,7 +1249,7 @@
     </tbody>
   </table>
   </div>
-  <p class="screen-q">정리됨: <a href="#Q-EVT-03">Q-EVT-03</a> · <a href="#Q-EVT-04">Q-EVT-04</a> · <a href="#Q-EVT-05">Q-EVT-05</a> · <a href="#Q-EVT-06">Q-EVT-06</a> · <a href="#Q-EVT-07">Q-EVT-07</a> · 공통 <a href="cmn.html#Q-CMN-11">Q-CMN-11</a></p>
+  <p class="screen-q">확인 필요: 없음(정리됨: <a href="#Q-EVT-03">Q-EVT-03</a> · <a href="#Q-EVT-04">Q-EVT-04</a> · <a href="#Q-EVT-05">Q-EVT-05</a> · <a href="#Q-EVT-06">Q-EVT-06</a> · <a href="#Q-EVT-07">Q-EVT-07</a> · 공통 <a href="cmn.html#Q-CMN-11">Q-CMN-11</a>)</p>
 </section>
 
 <!-- =====================================================================
@@ -1257,24 +1257,24 @@
      ===================================================================== -->
 <section id="questions" class="sec">
   <h2>확인 필요</h2>
-  <p>기획서에 없거나 해석이 갈리는 부분입니다. 지어내지 않고 '현재 그림' 열의 임시 표기로 그렸습니다. 결정되면 기획서를 먼저 고친 뒤 이 페이지를 고칩니다. 여러 그룹에 걸친 질문은 <a href="cmn.html#questions">cmn.html의 Q-CMN</a>을 따릅니다(<a href="cmn.html#Q-CMN-14">Q-CMN-14</a> 확인 창 버튼, <a href="cmn.html#Q-CMN-11">Q-CMN-11</a> 폼 전환 시 탭 이름·브레드크럼, <a href="cmn.html#Q-CMN-19">Q-CMN-19</a> 같은 콘텐츠 다시 고르기, <a href="cmn.html#Q-CMN-26">Q-CMN-26</a> 언어 이름 — 모두 정리됨). 2026-11-30 공통 결정(<a href="cmn.html#CR-21">CR-21</a>~<a href="cmn.html#CR-31">CR-31</a>)으로 정리된 항목은 그 규칙을 링크했고, 이 그룹에만 해당하는 4건(Q-MAIN-02·07·08, Q-EVT-02)은 추천안을 그림에 적용한 채 확인을 기다립니다.</p>
+  <p>기획서에 없거나 해석이 갈리는 부분입니다. 지어내지 않고 '현재 그림' 열의 임시 표기로 그렸습니다. 결정되면 기획서를 먼저 고친 뒤 이 페이지를 고칩니다. 여러 그룹에 걸친 질문은 <a href="cmn.html#questions">cmn.html의 Q-CMN</a>을 따릅니다(<a href="cmn.html#Q-CMN-14">Q-CMN-14</a> 확인 창 버튼, <a href="cmn.html#Q-CMN-11">Q-CMN-11</a> 폼 전환 시 탭 이름·브레드크럼, <a href="cmn.html#Q-CMN-19">Q-CMN-19</a> 같은 콘텐츠 다시 고르기, <a href="cmn.html#Q-CMN-26">Q-CMN-26</a> 언어 이름 — 모두 정리됨). 2026-11-30 공통 결정(<a href="cmn.html#CR-21">CR-21</a>~<a href="cmn.html#CR-31">CR-31</a>)으로 정리된 항목은 그 규칙을 링크했고, 이 그룹에만 해당하는 4건(Q-MAIN-02·07·08, Q-EVT-02)도 2026-12-01 추천안대로 확정되었습니다.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="확인 필요 목록">
   <table class="tbl q">
     <colgroup><col class="c-id"><col class="c-screen"><col><col class="c-ref"><col class="c-now"></colgroup>
     <thead><tr><th>번호</th><th>화면</th><th>확인할 내용</th><th>기획서</th><th>현재 그림·임시 처리</th></tr></thead>
     <tbody>
       <tr id="Q-MAIN-01"><td class="mono">Q-MAIN-01</td><td class="mono">MAIN-01, MAIN-02</td><td>좌측 카드 목록에도 '총 n건'을 보일지. D-15①은 '목록 위 총 n건'이라고만 하고, 6.1·6.2와 T07의 카드 목록 항목에는 없다. 검색 결과가 없을 때 카드 목록에 보일 문구도 정해지지 않았다(표 목록은 '표시할 데이터가 없습니다.').</td><td>4.5, 6.1, 6.2, D-15①</td><td><strong>정리됨(2026-11-30, 사용자 확정)</strong>: 카드 목록 위에도 '총 n건', 결과가 없으면 "표시할 데이터가 없습니다."(R-09, <a href="cmn.html#CR-29">CR-29</a>). MAIN-01 ⑦㉛, MAIN-02 ⑤</td></tr>
-      <tr id="Q-MAIN-02"><td class="mono">Q-MAIN-02</td><td class="mono">MAIN-01, MAIN-02</td><td>우측 폼에 저장하지 않은 입력이 있을 때 다른 카드의 [상세정보]·[추가]를 누르거나 검색 '언어'를 바꾸면 입력을 그냥 버릴지(경고 여부). 언어를 바꿀 때 우측 폼을 빈 안내로 되돌릴지, 신규 폼이면 그 언어(=검색 언어)가 따라 바뀌는지. 기획서는 '언어를 바꾸면 적용하지 않은 순서 변경은 버린다'만 정한다(탭 닫기 경고는 <a href="cmn.html#Q-CMN-10">Q-CMN-10</a>).</td><td>6.1, 6.2</td><td><strong>추천안 적용(확인 대기)</strong>: 언어를 바꾸면(저장하지 않은 입력이 있으면 확인 창 뒤, <a href="cmn.html#CR-30">CR-30</a>) 우측 폼을 빈 안내로 되돌린다. MAIN-01 ①㉘㉜, MAIN-02 ①㉚</td></tr>
+      <tr id="Q-MAIN-02"><td class="mono">Q-MAIN-02</td><td class="mono">MAIN-01, MAIN-02</td><td>우측 폼에 저장하지 않은 입력이 있을 때 다른 카드의 [상세정보]·[추가]를 누르거나 검색 '언어'를 바꾸면 입력을 그냥 버릴지(경고 여부). 언어를 바꿀 때 우측 폼을 빈 안내로 되돌릴지, 신규 폼이면 그 언어(=검색 언어)가 따라 바뀌는지. 기획서는 '언어를 바꾸면 적용하지 않은 순서 변경은 버린다'만 정한다(탭 닫기 경고는 <a href="cmn.html#Q-CMN-10">Q-CMN-10</a>).</td><td>6.1, 6.2</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 저장하지 않은 입력 경고(<a href="cmn.html#CR-30">CR-30</a>) 뒤 오른쪽 폼을 빈 안내로 되돌림. MAIN-01 ①㉘㉜, MAIN-02 ①㉚</td></tr>
       <tr id="Q-MAIN-03"><td class="mono">Q-MAIN-03</td><td class="mono">MAIN-01, MAIN-02</td><td>검색 조건 때문에 순서 변경이 막혔을 때 [순서적용] 버튼을 숨길지·비활성으로 할지·그대로 둘지, 그대로라면 눌렀을 때 동작(순서를 바꾸지 않고 누르는 경우 포함).</td><td>6.1, T07</td><td><strong>정리됨(2026-11-30, 사용자 확정)</strong>: 막혔을 때 [순서적용]·손잡이·↑↓를 숨기지 않고 비활성, 이유를 목록 위 안내 글자로(R-11, <a href="cmn.html#CR-31">CR-31</a>). MAIN-01 ⑥㉙, MAIN-02 ④㉛</td></tr>
       <tr id="Q-MAIN-04"><td class="mono">Q-MAIN-04</td><td class="mono">MAIN-01, MAIN-02</td><td>필수 항목이 비었을 때의 오류 문구(배너명, 배너 이미지, 노출 시작일/종료일, 테마 타이틀). 정해진 문구는 링크 형식(T07)과 기간 역전(YmdRangeInput)뿐이다. 다른 그룹 화면에도 같은 빈칸이 있어 공통 규칙으로 정하는 편이 낫다.</td><td>4.5, 6.1, 6.2, T07</td><td><strong>정리됨(2026-11-30, 사용자 확정)</strong>: "{항목명}을(를) 입력하세요./선택하세요./등록하세요.", 링크 형식은 "링크는 http:// 또는 https://로 시작해야 합니다."(R-01·R-02, <a href="cmn.html#CR-21">CR-21</a>·<a href="cmn.html#CR-22">CR-22</a>). MAIN-01 ㉝㉞, MAIN-02 ㉖</td></tr>
       <tr id="Q-MAIN-05"><td class="mono">Q-MAIN-05</td><td class="mono">MAIN-01, MAIN-02</td><td>공통 규칙은 '신규였으면 수정 모드로(자동 생성 ID 표시)'인데 배너·테마여행 우측 폼 항목에 ID가 없다. 배너 ID·테마 ID를 폼에 보일지, 보인다면 어디에.</td><td>4.5 저장 버튼 상태, 6.1, 6.2</td><td><strong>정리됨(2026-11-30, 사용자 확정)</strong>: 폼 맨 위 읽기 전용 'ID' 행, 신규는 '저장 시 자동 생성'(R-03, <a href="cmn.html#CR-23">CR-23</a>). MAIN-01 ⑮, MAIN-02 ⑬</td></tr>
       <tr id="Q-MAIN-06"><td class="mono">Q-MAIN-06</td><td class="mono">MAIN-01, MAIN-02</td><td>우측 상세 영역의 제목(신규·수정 구분 표시 여부)과 [저장]·[삭제]·[취소] 버튼의 위치·순서. 기획서는 버튼 목록만 정한다.</td><td>6.1, 6.2</td><td><strong>정리됨(2026-11-30, 사용자 확정)</strong>: 우측 맨 위 제목줄 '배너 등록/수정'·'테마여행 등록/수정', 버튼은 [삭제] 왼쪽 끝, [취소] [저장] 오른쪽(R-04, <a href="cmn.html#CR-24">CR-24</a>). MAIN-01 ⑭㉔~㉖, MAIN-02 ⑫㉒~㉔</td></tr>
-      <tr id="Q-MAIN-07"><td class="mono">Q-MAIN-07</td><td class="mono">MAIN-02</td><td>저장된 테마여행의 연결 콘텐츠를 바꾸는 방법이 없다. 콘텐츠 ID는 읽기 전용이고 콘텐츠를 고르는 길은 [추가](신규)뿐이다. 바꾸려면 삭제 후 다시 추가해야 하는지, 수정 폼에 콘텐츠 다시 고르기 버튼을 둘지.</td><td>6.2</td><td><strong>추천안 적용(확인 대기)</strong>: 수정 폼 콘텐츠 ID 옆에 [콘텐츠 변경]을 두어 CMN-P01을 다시 연다([저장]해야 반영, 수정 권한이 없으면 숨김). MAIN-02 ⑱</td></tr>
-      <tr id="Q-MAIN-08"><td class="mono">Q-MAIN-08</td><td class="mono">MAIN-02</td><td>현행처럼 [취소]가 없어, [추가]로 연 신규 폼을 저장하지 않고 닫는 방법이 다른 카드 [상세정보]나 [추가]뿐이다. 신규 폼을 빈 안내로 되돌리는 방법이 필요한지.</td><td>6.2, T07</td><td><strong>추천안 적용(확인 대기)</strong>: 신규 폼에도 [취소]를 두고 누르면 빈 안내로(저장하지 않은 입력이 있으면 확인 창, <a href="cmn.html#CR-30">CR-30</a>). 수정 폼의 [취소]도 MAIN-01과 같이 둔다(R-04 배치). MAIN-02 ㉓</td></tr>
+      <tr id="Q-MAIN-07"><td class="mono">Q-MAIN-07</td><td class="mono">MAIN-02</td><td>저장된 테마여행의 연결 콘텐츠를 바꾸는 방법이 없다. 콘텐츠 ID는 읽기 전용이고 콘텐츠를 고르는 길은 [추가](신규)뿐이다. 바꾸려면 삭제 후 다시 추가해야 하는지, 수정 폼에 콘텐츠 다시 고르기 버튼을 둘지.</td><td>6.2</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 수정 폼 콘텐츠 ID 옆 [콘텐츠 변경]으로 CMN-P01을 다시 엶([저장]해야 반영, 수정 권한이 없으면 숨김). MAIN-02 ⑱</td></tr>
+      <tr id="Q-MAIN-08"><td class="mono">Q-MAIN-08</td><td class="mono">MAIN-02</td><td>현행처럼 [취소]가 없어, [추가]로 연 신규 폼을 저장하지 않고 닫는 방법이 다른 카드 [상세정보]나 [추가]뿐이다. 신규 폼을 빈 안내로 되돌리는 방법이 필요한지.</td><td>6.2, T07</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 신규·수정 폼 모두 [취소](<a href="cmn.html#CR-24">CR-24</a> 배치). 신규면 빈 안내로, 수정 중이면 저장된 값으로. MAIN-02 ㉓</td></tr>
       <tr id="Q-MAIN-09"><td class="mono">Q-MAIN-09</td><td class="mono">MAIN-02</td><td>'타이틀' 검색 방식(포함 / 일치)이 적혀 있지 않다. MAIN-01 배너명은 '포함 검색'으로 정해져 있다.</td><td>6.1, 6.2</td><td><strong>정리됨(2026-11-30, 사용자 확정)</strong>: 포함 검색(대소문자 무시, 앞뒤 공백 제거)(R-05, <a href="cmn.html#CR-25">CR-25</a>). MAIN-02 ②</td></tr>
       <tr id="Q-MAIN-10"><td class="mono">Q-MAIN-10</td><td class="mono">MAIN-02</td><td>노출 시작일·종료일은 선택이고 '비우면 상시 노출'인데, 한쪽만 넣었을 때(시작일만 / 종료일만) 저장을 허용할지와 그 의미.</td><td>6.2, 1.3 A-06</td><td><strong>정리됨(2026-11-30, 사용자 확정)</strong>: 둘 다 비우거나 둘 다 입력, 한쪽만이면 "시작일과 종료일을 함께 입력하세요."(R-08, <a href="cmn.html#CR-28">CR-28</a>). MAIN-02 ⑳㉗</td></tr>
       <tr id="Q-EVT-01"><td class="mono">Q-EVT-01</td><td class="mono">EVT-01</td><td>'이벤트 제목(국문)' 검색 방식(포함 / 일치)이 적혀 있지 않다.</td><td>6.3</td><td><strong>정리됨(2026-11-30, 사용자 확정)</strong>: 포함 검색(대소문자 무시, 앞뒤 공백 제거)(R-05, <a href="cmn.html#CR-25">CR-25</a>). EVT-01 ③</td></tr>
-      <tr id="Q-EVT-02"><td class="mono">Q-EVT-02</td><td class="mono">EVT-01-P01</td><td>안내문은 '숫자가 낮을수록 앱에서 먼저 보입니다.'인데 목록 항목은 제목·기간·사용여부뿐이라 숫자(노출 순서 번호)가 보이지 않는다. 행마다 순서 번호를 보일지.</td><td>6.3, T08</td><td><strong>추천안 적용(확인 대기)</strong>: 행마다 맨 앞에 순서 번호(화면 위치 1부터, 옮기면 다시 매김). EVT-01-P01 ④</td></tr>
+      <tr id="Q-EVT-02"><td class="mono">Q-EVT-02</td><td class="mono">EVT-01-P01</td><td>안내문은 '숫자가 낮을수록 앱에서 먼저 보입니다.'인데 목록 항목은 제목·기간·사용여부뿐이라 숫자(노출 순서 번호)가 보이지 않는다. 행마다 순서 번호를 보일지.</td><td>6.3, T08</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 행마다 맨 앞에 순서 번호(화면 위치 1부터, 옮기면 다시 매김). EVT-01-P01 ④</td></tr>
       <tr id="Q-EVT-03"><td class="mono">Q-EVT-03</td><td class="mono">EVT-02</td><td>정해지지 않은 오류 문구: 국문 제목 누락, 이벤트 시작일/종료일 누락, 외부 URL일 때 링크 값 누락, 링크 형식 오류. 정해진 문구는 '본문 게시는 국문 이벤트 내용이 필요합니다.', '노출하는 언어는 제목을 입력해야 합니다.', 기간 역전뿐이다. 링크 형식은 배너용 문구(T07 '링크는 http:// 또는 https://로 시작해야 합니다.')를 같이 쓸지.</td><td>6.3, T08</td><td><strong>정리됨(2026-11-30, 사용자 확정)</strong>: "이벤트 제목을 입력하세요.", "이벤트 시작일/종료일을 입력하세요.", "링크 값을 입력하세요.", 형식은 "링크는 http:// 또는 https://로 시작해야 합니다."(R-01·R-02, <a href="cmn.html#CR-21">CR-21</a>·<a href="cmn.html#CR-22">CR-22</a>). EVT-02 ⑰㉑</td></tr>
       <tr id="Q-EVT-04"><td class="mono">Q-EVT-04</td><td class="mono">EVT-02</td><td>신규 등록 때 '사용여부(전체)'와 외부 URL의 '열기 방식' 기본값이 없다(배너·테마여행은 사용여부 Y, 열기 방식 현재 탭으로 정해져 있음).</td><td>6.3</td><td><strong>정리됨(2026-11-30, 사용자 확정)</strong>: 사용여부 Y, 열기 방식 '현재 탭'(R-06, <a href="cmn.html#CR-26">CR-26</a>). EVT-02 ⑩⑱</td></tr>
       <tr id="Q-EVT-05"><td class="mono">Q-EVT-05</td><td class="mono">EVT-02</td><td>공통 규칙 '신규였으면 수정 모드로(자동 생성 ID 표시)'인데 폼 항목에 이벤트 ID가 없다. 이벤트 ID를 보일지, 어디에.</td><td>4.5, 6.3</td><td><strong>정리됨(2026-11-30, 사용자 확정)</strong>: 폼 맨 위 읽기 전용 'ID' 행, 신규는 '저장 시 자동 생성'(R-03, <a href="cmn.html#CR-23">CR-23</a>). EVT-02 ②</td></tr>
@@ -1289,7 +1289,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.2 · 메인페이지·이벤트(MAIN · EVT) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.3 · 메인페이지·이벤트(MAIN · EVT) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>

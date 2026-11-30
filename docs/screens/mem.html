@@ -24,7 +24,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">회원 관리 (MEM)</span>
-  <span class="doc-head-meta">v0.2 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.3 · 2026-12-01</span>
 </header>
 
 <div class="doc-layout">
@@ -149,9 +149,9 @@
                         <thead><tr><th>번호</th><th><span class="mk mk--in">8</span>이름</th><th>생년</th><th>성별</th><th><span class="mk mk--in">9</span>연락처</th><th><span class="mk mk--in">10</span>국가</th><th>지역</th><th>레벨</th><th><span class="mk mk--in">11</span>유입경로</th><th>인증<br>회차</th><th>제주사랑<br>포인트</th><th><span class="mk mk--in">12</span>마케팅<br>동의</th><th>마케팅 동의<br>변경일</th><th><span class="mk mk--in">13</span>등록일자 ▼</th><th><span class="mk mk--in">14</span>회원키</th></tr></thead>
                         <tbody>
                           <tr><td>300</td><td><span class="wf-link">홍*동</span></td><td>1988</td><td>남</td><td>010-****-5821</td><td>-</td><td>제주</td><td>4</td><td>-</td><td>13</td><td class="r">4,600</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-30 10:12</td><td>2026-11-30 10:12</td><td class="mono">7c2e…b3e6</td></tr>
-                          <tr><td>299</td><td><span class="wf-link">김*수</span></td><td>1995</td><td>여</td><td>010-****-0937</td><td>-</td><td>서울</td><td>1</td><td>booth</td><td>4</td><td class="r">800</td><td><span class="wf-tag wf-tag--n">N</span></td><td>2026-11-30 08:47</td><td>2026-11-30 08:47</td><td class="mono">1a9d…04fc</td></tr>
-                          <tr><td>298</td><td><span class="wf-link">E**** C*****</span></td><td>1991</td><td>여</td><td>-</td><td>미국(US)</td><td>해외</td><td>0</td><td>instagram</td><td>2</td><td class="r">400</td><td>-</td><td>-</td><td>2026-11-29 21:03</td><td class="mono">e51b…9a27</td></tr>
-                          <tr><td>297</td><td><span class="wf-link">이*영</span></td><td>1979</td><td>남</td><td>010-****-4410</td><td>-</td><td>경기</td><td>2</td><td>airport_ad</td><td>7</td><td class="r">3,400</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-29 16:31</td><td>2026-11-29 16:25</td><td class="mono">6f30…c81d</td></tr>
+                          <tr><td>299</td><td><span class="wf-link">김*수</span></td><td>1995</td><td>여</td><td>010-****-0937</td><td>-</td><td>서울</td><td>1</td><td>부스</td><td>4</td><td class="r">800</td><td><span class="wf-tag wf-tag--n">N</span></td><td>2026-11-30 08:47</td><td>2026-11-30 08:47</td><td class="mono">1a9d…04fc</td></tr>
+                          <tr><td>298</td><td><span class="wf-link">E**** C*****</span></td><td>1991</td><td>여</td><td>-</td><td>미국(US)</td><td>해외</td><td>0</td><td>인스타그램</td><td>2</td><td class="r">400</td><td>-</td><td>-</td><td>2026-11-29 21:03</td><td class="mono">e51b…9a27</td></tr>
+                          <tr><td>297</td><td><span class="wf-link">이*영</span></td><td>1979</td><td>남</td><td>010-****-4410</td><td>-</td><td>경기</td><td>2</td><td>공항 광고</td><td>7</td><td class="r">3,400</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-29 16:31</td><td>2026-11-29 16:25</td><td class="mono">6f30…c81d</td></tr>
                           <tr><td colspan="15"><span class="wf-annot">10행 중 4행만 그림. 회원키는 32자리를 줄여 그림(실제 화면은 32자리 그대로)</span></td></tr>
                         </tbody>
                       </table>
@@ -238,14 +238,14 @@
       <tr><td><span class="mk">1</span></td><td>등록일</td><td>DateRangeFilter. 기간 입력(<code>YYYY-MM-DD</code>) + 빠른 선택(전체·오늘·어제·최근 7일·최근 15일·최근 30일·직접 선택, <a href="cmn.html#CR-07">CR-07</a>). <b>기본 전체</b>(기간 비움)</td><td>바꾸면 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). 빠른 선택을 고르면 기간 입력란이 그 범위로 채워짐. 날짜를 직접 고르면 빠른 선택이 '직접 선택'. 일시는 날짜 부분으로 비교(시작일 00:00 ~ 종료일 23:59)</td><td><code>VJ_DGT_RGD_ID.CREATED</code></td></tr>
       <tr><td><span class="mk">2</span></td><td>회원 구분</td><td>선택 상자 전체 / 내국인 / 외국인(⑰). <b>기본 전체</b></td><td>바꾸면 바로 반영. 시드 기준 외국인 30건, 내국인 270건</td><td><code>FRGN_YN</code>(내국인 N, 외국인 Y)</td></tr>
       <tr><td><span class="mk">3</span></td><td>마케팅 동의</td><td>선택 상자 전체 / 동의(Y) / 미동의(N) / 미응답(⑱). <b>기본 전체</b></td><td>바꾸면 바로 반영. 미응답 = 값 없음(null)</td><td><code>MARKETING_AGREE</code>(Y / N / null)</td></tr>
-      <tr><td><span class="mk">4</span></td><td>키워드</td><td>KeywordSearch: 필드 선택 이름 / 연락처 / 회원키(⑲, <b>기본 이름</b>) + 입력 + [×](aria-label '검색어 지우기') + [검색](aria-label '검색')</td><td>Enter·[검색]으로 반영, [×]는 지우고 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). <b>이름</b>: 원래 이름으로 포함 검색(대소문자 무시·앞뒤 공백 제거, cmn.html <a href="cmn.html#CR-25">CR-25(R-05)</a>). <b>연락처</b>: 입력값과 저장값을 숫자만 남겨 비교(예: <code>5821</code> → <code>010-0123-5821</code>을 찾음). 숫자가 없는 입력 → <a href="#Q-MEM-02">Q-MEM-02</a>. <b>회원키</b>: 기획서 6.4대로 포함 검색. R-05(ID는 일치 검색)와 다른 점 → <a href="#Q-MEM-01">Q-MEM-01</a>. 검색은 원래 값으로 하지만 원래 값은 어디에도 보이지 않음(<a href="cmn.html#CR-14">CR-14</a>)</td><td><code>NAME</code>, <code>MOBILE</code>, <code>ID</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>키워드</td><td>KeywordSearch: 필드 선택 이름 / 연락처 / 회원키(⑲, <b>기본 이름</b>) + 입력 + [×](aria-label '검색어 지우기') + [검색](aria-label '검색')</td><td>Enter·[검색]으로 반영, [×]는 지우고 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). <b>이름</b>: 원래 이름으로 포함 검색(대소문자 무시·앞뒤 공백 제거, cmn.html <a href="cmn.html#CR-25">CR-25(R-05)</a>). <b>연락처</b>: 입력값과 저장값을 숫자만 남겨 비교(예: <code>5821</code> → <code>010-0123-5821</code>을 찾음). 입력에 숫자가 없으면 검색하지 않고 입력란 아래 <span class="msg">연락처는 숫자로 입력하세요.</span>(<a href="#Q-MEM-02">Q-MEM-02</a>). <b>회원키</b>: 포함 검색 — <a href="cmn.html#CR-25">CR-25(R-05)</a>의 예외(운영자가 회원키 일부로 찾는 일이 잦음, <a href="#Q-MEM-01">Q-MEM-01</a>). 검색은 원래 값으로 하지만 원래 값은 어디에도 보이지 않음(<a href="cmn.html#CR-14">CR-14</a>)</td><td><code>NAME</code>, <code>MOBILE</code>, <code>ID</code></td></tr>
       <tr><td><span class="mk">5</span></td><td>[엑셀 다운로드]</td><td>ExcelButton(초록), 검색 줄 아래 오른쪽. fileBaseName <code>발급회원</code></td><td>누르면 <a href="cmn.html#CMN-P04">CMN-P04</a> 사유 입력 → 이력 1건 저장(화면 ID <code>MEM-01</code>) → <code>발급회원_YYYYMMDD_HHmmss.xlsx</code> 다운로드 → 팝업 닫힘 + <span class="msg">다운로드했습니다.</span>(<a href="cmn.html#Q-CMN-25">Q-CMN-25</a> 확정). 파일: 현재 검색 조건에 맞는 전체 행(페이지 무관), 표와 같은 15개 열·순서, 이름·연락처 마스킹(D-08, <a href="cmn.html#CR-15">CR-15</a>). 이력의 검색 조건 요약은 <code>항목=값; 항목=값</code> 형식으로 빈 조건은 넣지 않음(<a href="cmn.html#Q-CMN-24">Q-CMN-24</a> 확정. 예: <code>등록일=2026-11-01~2026-11-30; 회원 구분=외국인; 이름=김</code>). 0건이면 ㉑. 다운로드 권한이 없으면 버튼이 없음(㉒)</td><td><code>NWD_PRIVACY_LOG</code>(<code>SCREEN_ID</code> MEM-01, <code>ROW_COUNT</code>, <code>CONDITIONS</code>)</td></tr>
       <tr><td><span class="mk">6</span></td><td>총 n건</td><td>표 위 왼쪽, 검색 결과 건수(천 단위 쉼표, D-15①)</td><td>조건에 따라 바뀜</td><td>-</td></tr>
       <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열(이 순서): 번호, 이름, 생년, 성별, 연락처, 국가, 지역, 레벨, 유입경로, 인증회차, 제주사랑포인트, 마케팅 동의, 마케팅 동의 변경일, 등록일자, 회원키. 번호는 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 생년 <code>YYYY</code> 그대로, 성별 M → 남·F → 여 <span class="badge badge--assume">가정 A-04</span>, 지역 그대로(시·도 이름, 외국인 '해외'), 레벨·인증회차 숫자, 제주사랑포인트 천 단위 쉼표(<a href="cmn.html#CR-04">CR-04</a>)</td><td>행을 눌러도 아무 일 없음(회원 상세·수정 화면 없음). 개인정보 팝업은 이름 링크(⑧)로만 엶. 결과가 없으면 ⑳</td><td><code>BIRTHYEAR</code>, <code>GENDER</code>, <code>REGION</code>, <code>LVL</code>, <code>VERIFYCNT</code>, <code>JEJULOVEPOINT</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>이름</td><td>MaskedName: 2자 <code>홍*</code>, 3자 <code>홍*동</code>, 4자 이상은 첫·끝 글자만, 영문은 단어마다 첫 글자만(<code>E**** C*****</code>) (<a href="cmn.html#CR-14">CR-14</a>). 파란 링크</td><td>누르면 그 회원의 <a href="cmn.html#CMN-P03">CMN-P03</a> 회원 개인정보 팝업(마스킹)</td><td><code>NAME</code>, <code>ID</code>(팝업에 넘김)</td></tr>
       <tr><td><span class="mk">9</span></td><td>연락처</td><td>마스킹 <code>010-****-1234</code>. 외국인 이메일 회원은 <code>-</code> 그대로 <span class="badge badge--assume">가정 A-04</span></td><td>-</td><td><code>MOBILE</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>국가</td><td>외국인만 <code>미국(US)</code> 형식(한글 국가명 + 코드: US 미국, JP 일본, CN 중국, TW 대만, HK 홍콩, SG 싱가포르, VN 베트남, TH 태국, FR 프랑스, DE 독일). 내국인은 <code>-</code>(<a href="cmn.html#Q-CMN-22">Q-CMN-22</a> 확정과 같음)</td><td>-</td><td><code>NATION</code>, <code>FRGN_YN</code></td></tr>
-      <tr><td><span class="mk">11</span></td><td>유입경로</td><td>저장값 그대로, 없으면 <code>-</code>. 시드 값 airport_ad · booth · instagram · naver_blog(70%는 없음). 한글 이름으로 바꿀지 → <a href="#Q-MEM-03">Q-MEM-03</a></td><td>-</td><td><code>HAS_ROUTE_PARAM</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>유입경로</td><td>공통코드 <code>hasRouteParam</code>(유입경로)의 코드명으로 보임: airport_ad 공항 광고 · booth 부스 · instagram 인스타그램 · naver_blog 네이버 블로그. 코드에 없는 값은 저장값 그대로, 없으면 <code>-</code>(시드 70%는 없음, <a href="#Q-MEM-03">Q-MEM-03</a>)</td><td>-</td><td><code>HAS_ROUTE_PARAM</code>, <code>NWD_CODE</code>(hasRouteParam)</td></tr>
       <tr><td><span class="mk">12</span></td><td>마케팅 동의 · 마케팅 동의 변경일</td><td>동의 Y 파란 태그 · N 회색 태그 · 미응답 <code>-</code>(<a href="cmn.html#CR-05">CR-05</a>). 변경일 <code>YYYY-MM-DD HH:mm</code>, 미응답이면 <code>-</code></td><td>-</td><td><code>MARKETING_AGREE</code>, <code>MARKETING_AGREED_AT</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>등록일자 ▼</td><td><code>YYYY-MM-DD HH:mm</code>. 정렬할 수 있는 유일한 열. <b>기본 내림차순(▼)</b></td><td>머리글을 누를 때마다 내림차순 ▼ ↔ 오름차순 ▲. 정렬을 바꾸면 1페이지로</td><td><code>CREATED</code></td></tr>
       <tr><td><span class="mk">14</span></td><td>회원키</td><td>32자리 그대로(마스킹하지 않음)</td><td>-</td><td><code>ID</code></td></tr>
@@ -279,7 +279,7 @@
     </tbody>
   </table>
   </div>
-  <p class="screen-q">확인 필요: <a href="#Q-MEM-01">Q-MEM-01</a> · <a href="#Q-MEM-02">Q-MEM-02</a> · <a href="#Q-MEM-03">Q-MEM-03</a></p>
+  <p class="screen-q">확인 필요: 없음(정리됨: <a href="#Q-MEM-01">Q-MEM-01</a> · <a href="#Q-MEM-02">Q-MEM-02</a> · <a href="#Q-MEM-03">Q-MEM-03</a>)</p>
 </section>
 
 <!-- =====================================================================
@@ -431,7 +431,7 @@
       <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열(이 순서): 번호, 제휴처, 가맹점코드, 디지털 관광증 신청자, 등록일자, 수정일자, 회원키, 제휴처키. 번호는 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 가맹점코드 = QR TagID. 수정일자 <code>YYYY-MM-DD HH:mm</code>. 회원키(32자리)·제휴처키 그대로</td><td>행 클릭 동작 없음. 결과가 없으면 ⑮</td><td><code>STORECODE</code>, <code>CHANGED</code>, <code>VJ_DGT_RGD_ID</code>, <code>PARTNERID</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>제휴처</td><td>PARTNERID로 찾은 제휴처 표시명(국문 제휴처명 → 없으면 연결 콘텐츠명 → 둘 다 없으면 <span class="msg">(이름 없음)</span>). 제휴처를 찾지 못하면 <code>-</code>. 제휴처가 사용여부 N이어도 이름을 보임(인증 시점 기록)</td><td>-</td><td><code>PARTNERID</code> → <code>VJ_DGT_PARTNERS.PARTNERNAME_KR</code> / <code>CONTENTSID</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>디지털 관광증 신청자</td><td>마스킹 이름(<a href="cmn.html#CR-14">CR-14</a>). <b>링크 아님</b> <span class="badge badge--assume">가정 A-10</span></td><td>눌러도 팝업이 열리지 않음</td><td><code>VJ_DGT_RGD_ID</code> → <code>VJ_DGT_RGD_ID.NAME</code></td></tr>
-      <tr><td><span class="mk">10</span></td><td>등록일자 ▼</td><td><code>YYYY-MM-DD HH:mm</code>. <b>기본 내림차순(▼)</b>. 머리글을 눌러 정렬을 바꿀 수 있는지 → <a href="#Q-MEM-04">Q-MEM-04</a></td><td>-</td><td><code>CREATED</code></td></tr>
+      <tr><td><span class="mk">10</span></td><td>등록일자 ▼</td><td><code>YYYY-MM-DD HH:mm</code>. <b>최신순 고정(▼)</b>. 머리글을 눌러도 정렬이 바뀌지 않음(<a href="#Q-MEM-04">Q-MEM-04</a>)</td><td>-</td><td><code>CREATED</code></td></tr>
       <tr><td><span class="mk">11</span></td><td>목록개수</td><td>10·20·30·40·50·100, 기본 10(<a href="cmn.html#CR-08">CR-08</a>)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">12</span></td><td>페이지 이동</td><td>표 아래 오른쪽. 시드 기준 120페이지(10행)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">13</span></td><td>키워드 필드 선택지</td><td>가맹점코드 · 제휴처명 · 신청자명 · 회원키 · 제휴처키</td><td>-</td><td>-</td></tr>
@@ -457,7 +457,7 @@
     </tbody>
   </table>
   </div>
-  <p class="screen-q">확인 필요: <a href="#Q-MEM-04">Q-MEM-04</a></p>
+  <p class="screen-q">확인 필요: 없음(정리됨: <a href="#Q-MEM-04">Q-MEM-04</a>)</p>
 </section>
 
 <!-- =====================================================================
@@ -601,7 +601,7 @@
     <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
     <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
     <tbody>
-      <tr><td><span class="mk">1</span></td><td>승인적립요청타입</td><td>다중 선택 상자(고른 값은 작은 태그 + ×). 선택지 = 공통코드 aprvReqType의 사용 중 코드(⑭, 시드는 승인적립 1개) <span class="badge badge--assume">가정 A-03</span>. <b>기본 '승인적립'(SAVE)</b></td><td>바꾸면 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). 고른 타입 중 하나에 해당하는 신청만. 모두 지웠을 때 → <a href="#Q-MEM-05">Q-MEM-05</a></td><td><code>VJ_DGT_RGD_ID_APRV_REQ.APRV_REQ_TYPE</code>, <code>NWD_CODE</code>(aprvReqType)</td></tr>
+      <tr><td><span class="mk">1</span></td><td>승인적립요청타입</td><td>다중 선택 상자(고른 값은 작은 태그 + ×). 선택지 = 공통코드 aprvReqType의 사용 중 코드(⑭, 시드는 승인적립 1개) <span class="badge badge--assume">가정 A-03</span>. <b>기본 '승인적립'(SAVE)</b></td><td>바꾸면 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). 고른 타입 중 하나에 해당하는 신청만. 모두 지우면 전체로 봄(<a href="#Q-MEM-05">Q-MEM-05</a>)</td><td><code>VJ_DGT_RGD_ID_APRV_REQ.APRV_REQ_TYPE</code>, <code>NWD_CODE</code>(aprvReqType)</td></tr>
       <tr><td><span class="mk">2</span></td><td>요청상태</td><td>다중 선택 상자 대기 / 승인 / 거절 / 취소(⑮). <b>기본 비움 = 전체</b>, 자리 글자 '선택'</td><td>바꾸면 바로 반영. 고른 상태 중 하나에 해당하는 신청만(시드: 대기만 12건, 대기+거절 18건)</td><td><code>APRV_STS</code>(PEND / APRV / RJCT / CNCL)</td></tr>
       <tr><td><span class="mk">3</span></td><td>등록일</td><td>DateRangeFilter + 빠른 선택(<a href="cmn.html#CR-07">CR-07</a>). <b>기본 전체</b></td><td>바꾸면 바로 반영</td><td><code>CREATED</code></td></tr>
       <tr><td><span class="mk">4</span></td><td>조치일시</td><td>DateRangeFilter + 빠른 선택. <b>기본 전체</b></td><td>바꾸면 바로 반영. 기간을 넣으면 조치일시가 없는 대기 건은 빠짐</td><td><code>APRV_ACT_DTM</code></td></tr>
@@ -637,7 +637,7 @@
     </tbody>
   </table>
   </div>
-  <p class="screen-q">확인 필요: <a href="#Q-MEM-05">Q-MEM-05</a></p>
+  <p class="screen-q">확인 필요: 없음(정리됨: <a href="#Q-MEM-05">Q-MEM-05</a>)</p>
 </section>
 
 <!-- =====================================================================
@@ -678,7 +678,7 @@
               <dt><span class="mk mk--in">5</span>신청 포인트</dt><dd>2,000점</dd>
               <dt><span class="mk mk--in">6</span>비고(사용자입력)</dt><dd class="span3">기부 영수증과 탐나는 제주패스 화면을 함께 올립니다.</dd>
               <dt><span class="mk mk--in">7</span>첨부파일</dt><dd class="span3"><span class="wf-img wf-img--card">탐나는 제주패스 (견본)</span></dd>
-              <dt><span class="mk mk--in">8</span>거절 사유</dt><dd class="span3"><span class="wf-textarea w-full"></span></dd>
+              <dt><span class="mk mk--in">8</span>거절 사유</dt><dd class="span3"><span class="wf-textarea w-full"></span><span class="wf-counter">0/1000</span></dd>
               <dt><span class="mk mk--in">9</span>처리 상태</dt><dd>대기</dd>
               <dt><span class="mk mk--in">10</span>처리일시</dt><dd>-</dd>
             </dl>
@@ -724,7 +724,7 @@
             <p class="wf-mini-cap">거절 사유 없이 [거절](⑫)을 누른 상태</p>
             <div class="wf-box wf-v">
               <dl class="wf-desc wf-desc--1">
-                <dt>거절 사유</dt><dd><div class="wf-field"><span class="wf-textarea w-full is-error"></span><span class="wf-error"><span class="mk mk--l">17</span>거절 사유를 입력하세요.</span></div></dd>
+                <dt>거절 사유</dt><dd><div class="wf-field"><span class="wf-textarea w-full is-error"></span><span class="wf-counter">0/1000</span><span class="wf-error"><span class="mk mk--l">17</span>거절 사유를 입력하세요.</span></div></dd>
               </dl>
               <p class="wf-help"><span class="wf-annot">확인 창은 뜨지 않음</span></p>
             </div>
@@ -806,7 +806,7 @@
       <tr><td><span class="mk">5</span></td><td>신청 포인트</td><td><code>2,000점</code> 형식(천 단위 쉼표 + '점'). 모든 상태에서 같음 (D-15④)</td><td>승인 때 이 값만큼 적립</td><td><code>APRV_REQ_PNT</code></td></tr>
       <tr><td><span class="mk">6</span></td><td>비고(사용자입력)</td><td>사용자가 신청할 때 쓴 글 그대로, 없으면 <code>-</code>(시드 30%만 있음)</td><td>-</td><td><code>APRV_REQ_MEMO</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>첨부파일</td><td><b>대기</b>: 사용자가 올린 탐나는 제주패스 이미지(StoredImage, 너비 240). 시드 이미지는 <code>/dummy/tamna-pass-sample.svg</code>('탐나는 제주패스 (견본)'). <b>승인·거절</b>: <span class="msg">서류 파기됨(승인·거절 처리 후 자동 삭제)</span>(⑯·⑲). <b>취소</b>: <code>-</code>(⑳)</td><td>대기 이미지를 누르면 크게 보기(㉒). 승인·거절하면 이미지 경로를 지움(<code>FILEPATH</code> null). 업로드 파일(<code>upload://</code>)이면 그 파일 메타도 사용여부 N(파기 표시)</td><td><code>FILEPATH</code>, <code>NWD_FILE.USEYN</code></td></tr>
-      <tr><td><span class="mk">8</span></td><td>거절 사유</td><td><b>대기</b>: 여러 줄 입력, 최대 4000자(6.6). 비어 있음. 거절할 때만 <b>필수</b>. 글자 수 기준(글자 / 바이트)·표시 → <a href="#Q-MEM-06">Q-MEM-06</a>. <b>승인·취소</b>: <code>-</code>. <b>거절</b>: 저장된 사유. 거절 사유 코드 선택은 없음(<code>APRV_RJCT_CD</code> 제거)</td><td>수정 권한이 없으면 읽기 전용(㉑). 입력한 뒤 [승인]·[닫기]할 때 → <a href="#Q-MEM-07">Q-MEM-07</a></td><td><code>APRV_RJCT_RSN</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>거절 사유</td><td><b>대기</b>: 여러 줄 입력, <b>1,000자까지</b>(더 입력되지 않음, 아래 글자 수 <code>0/1000</code>. DB 4000바이트 안에 한글이 들어가는 범위, <a href="#Q-MEM-06">Q-MEM-06</a>). 비어 있음. 거절할 때만 <b>필수</b>. <b>승인·취소</b>: <code>-</code>. <b>거절</b>: 저장된 사유. 거절 사유 코드 선택은 없음(<code>APRV_RJCT_CD</code> 제거)</td><td>수정 권한이 없으면 읽기 전용(㉑). 사유를 입력한 채 [승인]하면 사유는 저장하지 않음. 입력이 있는데 [닫기]·×를 누르면 확인 창 <span class="msg">저장하지 않은 내용이 있습니다. 닫을까요?</span>(<a href="cmn.html#Q-CMN-10">Q-CMN-10</a>, <a href="#Q-MEM-07">Q-MEM-07</a>)</td><td><code>APRV_RJCT_RSN</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>처리 상태</td><td>대기 / 승인 / 거절 / 취소(공통코드 aprvSts 코드명). 글자만(태그 아님)</td><td>처리하면 바로 바뀜</td><td><code>APRV_STS</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>처리일시</td><td><code>YYYY-MM-DD HH:mm</code>. 대기는 <code>-</code>, 취소는 취소 시각</td><td>-</td><td><code>APRV_ACT_DTM</code></td></tr>
       <tr><td><span class="mk">11</span></td><td>[닫기]</td><td>모든 상태에 있음</td><td>팝업 닫힘. 목록은 처리 결과가 반영된 상태</td><td>-</td></tr>
@@ -843,7 +843,7 @@
     </tbody>
   </table>
   </div>
-  <p class="screen-q">확인 필요: <a href="#Q-MEM-06">Q-MEM-06</a> · <a href="#Q-MEM-07">Q-MEM-07</a></p>
+  <p class="screen-q">확인 필요: 없음(정리됨: <a href="#Q-MEM-06">Q-MEM-06</a> · <a href="#Q-MEM-07">Q-MEM-07</a>)</p>
 </section>
 
 <section id="questions" class="sec">
@@ -854,13 +854,13 @@
     <colgroup><col class="c-id"><col class="c-screen"><col><col class="c-ref"><col class="c-now"></colgroup>
     <thead><tr><th>번호</th><th>화면</th><th>확인할 내용</th><th>기획서</th><th>현재 그림·임시 처리</th></tr></thead>
     <tbody>
-      <tr id="Q-MEM-01"><td class="mono">Q-MEM-01</td><td class="mono">MEM-01</td><td>키워드 '회원키' 검색 방식. 기획서 6.4는 '이름·회원키는 포함 검색'인데, <a href="cmn.html#CR-25">CR-25(R-05)</a>는 'ID·코드 값은 일치 검색'이다. MEM-02의 회원키는 R-05대로 일치 검색이라 두 화면이 달라진다.</td><td>6.4, R-05</td><td>기획서 6.4대로 포함 검색으로 적음</td></tr>
-      <tr id="Q-MEM-02"><td class="mono">Q-MEM-02</td><td class="mono">MEM-01, BDG-03</td><td>연락처 검색은 입력값과 저장값을 숫자만 남겨 비교한다. 입력에 숫자가 하나도 없으면(예: 'abc', '-') 빈 값이 되어 모든 행이 맞게 된다. 이때 전체를 보일지, 0건으로 볼지, 안내 문구를 띄울지. BDG-03 연락처 검색도 같다.</td><td>6.4, 6.10</td><td>그림 없음. 동작 미기재</td></tr>
-      <tr id="Q-MEM-03"><td class="mono">Q-MEM-03</td><td class="mono">MEM-01</td><td>유입경로를 저장값(airport_ad, booth, instagram, naver_blog) 그대로 보일지, 한글 이름(예: 공항 광고)으로 바꿀지. 바꾼다면 공통코드 그룹이 필요하다(지금 시드에 없음).</td><td>6.4, 7.5, 7.6</td><td>저장값 그대로 그림</td></tr>
-      <tr id="Q-MEM-04"><td class="mono">Q-MEM-04</td><td class="mono">MEM-02</td><td>등록일자 머리글을 눌러 정렬을 바꿀 수 있는지. MEM-01은 '머리글을 눌러 정렬 전환'이 적혀 있고, MEM-02는 '기본 내림차순(▼)'만 적혀 있다.</td><td>6.4, 6.5, T03</td><td>▼ 표시만 그리고 전환 여부는 미기재</td></tr>
-      <tr id="Q-MEM-05"><td class="mono">Q-MEM-05</td><td class="mono">MEM-03</td><td>승인적립요청타입 다중 선택에서 선택을 모두 지웠을 때 전체로 볼지(요청상태처럼 '비움 = 전체'), 0건으로 볼지. 요청상태만 '비움 = 전체'가 정해져 있다.</td><td>6.6, T09</td><td>기본값('승인적립')만 그림. 모두 지운 상태는 그림 없음</td></tr>
-      <tr id="Q-MEM-06"><td class="mono">Q-MEM-06</td><td class="mono">MEM-03-P01</td><td>거절 사유 '최대 4000자'의 기준. DB 컬럼은 <code>VARCHAR(4000)</code>이고 공통 규칙 CR-02는 글자 수를 DB 바이트 기준으로 센다(그러면 한글 1,333자). 글자 기준이면 DB에 넘칠 수 있다. 바이트 카운터(ByteLimitInput)를 보일지, 넘으면 입력을 막을지 저장을 막을지도 정해지지 않았다.</td><td>6.6, 4.5, CR-02</td><td>카운터 없이 여러 줄 입력란만 그림</td></tr>
-      <tr id="Q-MEM-07"><td class="mono">Q-MEM-07</td><td class="mono">MEM-03-P01</td><td>대기 건에서 거절 사유를 입력한 채 ① [승인]하면 그 글을 버릴지(6.6의 승인 저장 항목에 거절 사유가 없음), ② [닫기]·×로 닫으면 경고할지. <a href="cmn.html#CR-30">CR-30(R-10)</a>의 '저장하지 않은 폼을 버리는 동작' 목록에 팝업 닫기는 없다.</td><td>6.6, R-10</td><td>승인 때 거절 사유는 저장하지 않고, 닫을 때 경고 없이 닫히는 것으로 적음</td></tr>
+      <tr id="Q-MEM-01"><td class="mono">Q-MEM-01</td><td class="mono">MEM-01</td><td>키워드 '회원키' 검색 방식. 기획서 6.4는 '이름·회원키는 포함 검색'인데, <a href="cmn.html#CR-25">CR-25(R-05)</a>는 'ID·코드 값은 일치 검색'이다. MEM-02의 회원키는 R-05대로 일치 검색이라 두 화면이 달라진다.</td><td>6.4, R-05</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 기획서대로 포함 검색. <a href="cmn.html#CR-25">CR-25(R-05)</a>의 예외로 적음(운영자가 회원키 일부로 찾는 일이 잦음). MEM-01 ④</td></tr>
+      <tr id="Q-MEM-02"><td class="mono">Q-MEM-02</td><td class="mono">MEM-01, BDG-03</td><td>연락처 검색은 입력값과 저장값을 숫자만 남겨 비교한다. 입력에 숫자가 하나도 없으면(예: 'abc', '-') 빈 값이 되어 모든 행이 맞게 된다. 이때 전체를 보일지, 0건으로 볼지, 안내 문구를 띄울지. BDG-03 연락처 검색도 같다.</td><td>6.4, 6.10</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 숫자가 없으면 검색하지 않고 "연락처는 숫자로 입력하세요." MEM-01 ④</td></tr>
+      <tr id="Q-MEM-03"><td class="mono">Q-MEM-03</td><td class="mono">MEM-01</td><td>유입경로를 저장값(airport_ad, booth, instagram, naver_blog) 그대로 보일지, 한글 이름(예: 공항 광고)으로 바꿀지. 바꾼다면 공통코드 그룹이 필요하다(지금 시드에 없음).</td><td>6.4, 7.5, 7.6</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 공통코드 그룹 <code>hasRouteParam</code>(유입경로)을 추가해 한글 이름으로 보임. 코드에 없는 값은 저장값 그대로. MEM-01 ⑪</td></tr>
+      <tr id="Q-MEM-04"><td class="mono">Q-MEM-04</td><td class="mono">MEM-02</td><td>등록일자 머리글을 눌러 정렬을 바꿀 수 있는지. MEM-01은 '머리글을 눌러 정렬 전환'이 적혀 있고, MEM-02는 '기본 내림차순(▼)'만 적혀 있다.</td><td>6.4, 6.5, T03</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 정렬 변경 없음(최신순 고정). MEM-02 ⑩</td></tr>
+      <tr id="Q-MEM-05"><td class="mono">Q-MEM-05</td><td class="mono">MEM-03</td><td>승인적립요청타입 다중 선택에서 선택을 모두 지웠을 때 전체로 볼지(요청상태처럼 '비움 = 전체'), 0건으로 볼지. 요청상태만 '비움 = 전체'가 정해져 있다.</td><td>6.6, T09</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 모두 지우면 전체로 봄. MEM-03 ①</td></tr>
+      <tr id="Q-MEM-06"><td class="mono">Q-MEM-06</td><td class="mono">MEM-03-P01</td><td>거절 사유 '최대 4000자'의 기준. DB 컬럼은 <code>VARCHAR(4000)</code>이고 공통 규칙 CR-02는 글자 수를 DB 바이트 기준으로 센다(그러면 한글 1,333자). 글자 기준이면 DB에 넘칠 수 있다. 바이트 카운터(ByteLimitInput)를 보일지, 넘으면 입력을 막을지 저장을 막을지도 정해지지 않았다.</td><td>6.6, 4.5, CR-02</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 1,000자까지, '0/1000' 글자 수 표시(DB 4000바이트 안에 한글이 들어가는 범위). MEM-03-P01 ⑧</td></tr>
+      <tr id="Q-MEM-07"><td class="mono">Q-MEM-07</td><td class="mono">MEM-03-P01</td><td>대기 건에서 거절 사유를 입력한 채 ① [승인]하면 그 글을 버릴지(6.6의 승인 저장 항목에 거절 사유가 없음), ② [닫기]·×로 닫으면 경고할지. <a href="cmn.html#CR-30">CR-30(R-10)</a>의 '저장하지 않은 폼을 버리는 동작' 목록에 팝업 닫기는 없다.</td><td>6.6, R-10</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: [승인]이면 사유는 저장하지 않음. 닫을 때 입력이 있으면 저장하지 않은 입력 경고("…닫을까요?"). MEM-03-P01 ⑧</td></tr>
     </tbody>
   </table>
   </div>
@@ -870,7 +870,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.2 · 회원 관리(MEM) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.3 · 회원 관리(MEM) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>

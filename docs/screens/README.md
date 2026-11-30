@@ -13,7 +13,7 @@
 ```
 docs/screens/
   index.html          표지·문서 정보·범례·전체 화면 목록·정보구조·화면 흐름·변경 이력
-  cmn.html            공통(CMN): CMN-01(+2단계 CMN-01-S2)~03, CMN-P01~P04 + 공통 규칙(CR-01~CR-31) + 공통 부품 표기
+  cmn.html            공통(CMN): CMN-01(+2단계 CMN-01-S2)~03, CMN-P01~P04 + 공통 규칙(CR-01~CR-34) + 공통 부품 표기
   main-evt.html       메인페이지 관리·나우다 이벤트 관리: MAIN-01, MAIN-02, EVT-01, EVT-01-P01, EVT-02
   mem.html            회원 관리: MEM-01, MEM-02, MEM-03, MEM-03-P01
   ptn.html            제휴처 관리: PTN-01, PTN-02, PTN-02-P01, PTN-03, PTN-04, PTN-05
