@@ -1,0 +1,320 @@
+// ───────── 공통 ─────────
+export type YN = 'y' | 'n';              // 나우다 신규 테이블(소문자)
+export type YNU = 'Y' | 'N';             // 회원 계열 테이블(대문자)
+export type YMD = string;                // 'YYYYMMDD'
+export type DateTime = string;           // 'YYYY-MM-DD HH:mm:ss'
+export type FilePath = string;           // '/dummy/xxx.svg' 또는 'upload://F00000001'
+export type LangCd = 'kr' | 'en' | 'jp' | 'cn' | 'zh';
+export type LangSuffix = 'KR' | 'EN' | 'JP' | 'CN' | 'ZH';
+export type LinkTarget = 'current' | 'new';
+
+/** 언어별 컬럼 묶음: PerLang<'TITLE', string | null> → TITLE_KR … TITLE_ZH */
+export type PerLang<P extends string, T> = { [K in `${P}_${LangSuffix}`]: T };
+
+export type Audit = { OWNER: string; CREATED: DateTime; MODIFIER: string; CHANGED: DateTime };
+export type TimeAudit = { CREATED: DateTime; CHANGED: DateTime };
+
+// ───────── 회원 계열 ─────────
+export type VjDgtRgdId = TimeAudit & {
+  ID: string;
+  NAME: string;
+  GENDER: 'M' | 'F';                     // [A-04]
+  BIRTHYEAR: string;                     // 'YYYY'
+  MOBILE: string;                        // '010-0123-4567', 외국인 '-'
+  REGION: string;                        // 시·도 이름, 외국인 '해외'
+  FRGN_YN: YNU;
+  NATION: string | null;                 // ISO 3166-1 alpha-2, 외국인만
+  LVL: number;
+  VERIFYCNT: number;
+  HAS_ROUTE_PARAM: string | null;
+  JEJULOVEPOINT: number;
+  MARKETING_AGREE: YNU | null;           // null = 미응답
+  MARKETING_AGREED_AT: DateTime | null;
+};
+
+export type VjDgtRgdIdVerificate = TimeAudit & {
+  ID: string;
+  STORECODE: string;
+  VJ_DGT_RGD_ID: string | null;
+  PARTNERID: string | null;              // 인증 시점 스냅샷
+  JEJULOVEPOINT: number;                 // 이 인증으로 받은 포인트
+};
+
+/** QR 대장(TagID). PARTNERID가 QR 연결의 기준(FK 제약 없음, L-01) */
+export type VjDgtRgdIdStore = TimeAudit & {
+  STORECODE: string;                     // TagID (PK)
+  STORENAME: string | null;
+  STORETYPE: string | null;              // 'QR'
+  PARTNERID: string | null;
+  USEYN: YN;
+};
+
+export type AprvSts = 'PEND' | 'APRV' | 'RJCT' | 'CNCL';
+export type VjDgtRgdIdAprvReq = TimeAudit & {
+  APRV_REQ_ID: string;
+  APRV_REQ_TYPE: string;                 // 코드 aprvReqType
+  VJ_DGT_RGD_ID: string;
+  APRV_REQ_PNT: number;
+  APRV_STS: AprvSts;
+  APRV_ACTOR_ID: string | null;
+  APRV_ACT_DTM: DateTime | null;
+  APRV_RJCT_RSN: string | null;
+  FILEPATH: FilePath | null;
+  APRV_REQ_FROM_TYPE: string | null;     // 코드 aprvReqFromType
+  APRV_REQ_MEMO: string | null;
+  VERIFICATE_ID: string | null;
+};
+
+// ───────── 제휴처·쿠폰 ─────────
+export type VjDgtPartner = Audit & {
+  PARTNERID: string;
+  CONTENTSID: string | null;
+  THUMBNAIL: FilePath | null;
+  LATITUDE: number | null;
+  LONGITUDE: number | null;
+  NAVER_PLACE_ID: string | null;
+  STDAY: YMD | null;
+  FNSDAY: YMD | null;
+  REWARDPOINT: number;
+  CATEGORY: string | null;               // 'tour,food'
+  SUCCESS_IMAGE: FilePath | null;
+  LOCATION_AUTHYN: YN;
+  AUTH_RADIUS: number | null;
+  USEYN: YN;
+} & PerLang<'PARTNERNAME', string | null>
+  & PerLang<'SUMMARY', string | null>
+  & PerLang<'DETAIL_DESCRIPTION', string | null>   // HTML
+  & PerLang<'BENEFIT_STEP1', string | null>
+  & PerLang<'BENEFIT_STEP2', string | null>
+  & PerLang<'USEYN', YN>;
+
+export type IssueType = 'common' | 'individual';
+export type VjDgtCoupon = Audit & {
+  COUPONID: string;
+  COUPON_NAME_KR: string;
+  PARTNERID: string;
+  LINK_URL: string | null;
+  STDAY: YMD;
+  FNSDAY: YMD;
+  ISSUE_TYPE: IssueType;
+  COMMON_CODE: string | null;
+  USEYN: YN;
+} & Omit<PerLang<'COUPON_NAME', string | null>, 'COUPON_NAME_KR'>
+  & PerLang<'DETAIL_DESCRIPTION', string | null>
+  & PerLang<'USEYN', YN>;
+
+export type CodeStatus = 'wait' | 'issued' | 'used';
+export type VjDgtCouponCode = Audit & {
+  CODEID: string;
+  COUPONID: string;
+  COUPON_CODE: string;
+  CODE_STATUS: CodeStatus;
+  VJ_DGT_RGD_ID: string | null;
+  ISSUED_DATE: DateTime | null;
+  USED_DATE: DateTime | null;            // 최초 사용 시각
+  USER_NAME: string | null;              // 발급 시점 이름 스냅샷
+  USE_COUNT: number;
+  LAST_USED_AT: DateTime | null;
+  USEYN: YN;
+};
+
+// ───────── 배지 ─────────
+export type GoodsType = 'none' | 'offline' | 'online';
+export type VjDgtBadgePolicy = Audit & {
+  BADGEID: string;
+  BADGE_NAME_KR: string;
+  STDAY: YMD;
+  FNSDAY: YMD;
+  MISSIONYN: YN;
+  GOODS_TYPE: GoodsType;
+  GOODS_URL: string | null;
+  GOAL_COUNT: number;
+  REWARDPOINT: number;
+  BADGE_IMAGE: FilePath | null;
+  TARGET_SCOPE: 'all' | 'select';
+  TARGET_PARTNERIDS: string[];           // 현행 TARGET_CONTENTSIDS. DB는 JSON 문자열
+  USEYN: YN;
+} & Omit<PerLang<'BADGE_NAME', string | null>, 'BADGE_NAME_KR'>
+  & PerLang<'DETAIL_DESCRIPTION', string | null>
+  & PerLang<'USEYN', YN>;
+
+export type VjDgtBadgeAcquire = Audit & {
+  ACQUIREID: string;
+  BADGEID: string;
+  VJ_DGT_RGD_ID: string;
+  USER_NAME: string | null;              // 획득 시점 스냅샷
+  USER_PHONE: string | null;             // 획득 시점 스냅샷
+  ACQUIRE_DATE: DateTime;
+  GOODS_RECEIVEYN: YN;
+  USEYN: YN;
+};
+
+// ───────── 메인페이지·이벤트 ─────────
+export type VjDgtBanner = Audit & {      // 물리 삭제 허용
+  BANNERID: string;
+  LANGCD: LangCd;
+  BANNER_NAME: string;
+  BANNER_SUBTITLE: string | null;
+  BANNER_IMAGE: FilePath | null;
+  STDAY: YMD | null;
+  FNSDAY: YMD | null;
+  LINK_VALUE: string | null;
+  LINK_TARGET: LinkTarget;
+  SORT_ORDER: number;
+  USEYN: YN;
+};
+
+export type VjDgtThemeTravel = Audit & { // 물리 삭제 허용
+  THEMEID: string;
+  LANGCD: LangCd;
+  TITLE: string;
+  CONTENTSID: string | null;
+  STDAY: YMD | null;
+  FNSDAY: YMD | null;
+  LINK_TARGET: LinkTarget;
+  SORT_ORDER: number;
+  USEYN: YN;
+};
+
+export type DetailType = 'content' | 'external';
+export type VjDgtEvent = Audit & {
+  EVENTID: string;
+  TITLE_KR: string;
+  BANNER_IMAGE: FilePath | null;
+  STDAY: YMD;
+  FNSDAY: YMD;
+  DETAIL_TYPE: DetailType;
+  LINK_VALUE: string | null;
+  LINK_TARGET: LinkTarget;
+  USEYN: YN;
+  SORT_ORDER: number;
+} & Omit<PerLang<'TITLE', string | null>, 'TITLE_KR'>
+  & PerLang<'CONTENT', string | null>    // HTML
+  & PerLang<'USEYN', YN>;
+
+// ───────── 공통 기능(신규) ─────────
+export type NwdAdmin = Audit & {
+  ADMIN_ID: string;
+  ADMIN_NAME: string;
+  PASSWORD: string;                      // 프로토타입 평문. 실제는 해시
+  EMAIL: string | null;                  // 필수·유일. 2차 인증번호 수신(D-16). 새 DB는 NOT NULL. 프로토타입 시드 시험 계정 noemail만 null(D-18)
+  ROLE_ID: string;                       // → NWD_ROLE
+  USEYN: YN;
+  LAST_LOGIN_AT: DateTime | null;
+};
+
+export type NwdRole = Audit & {
+  ROLE_ID: string;
+  ROLE_NAME: string;
+  DESCRIPTION: string | null;
+  SYSTEM_YN: YN;                         // 'y' = 최고관리자(모든 권한, 수정·삭제 불가)
+  USEYN: YN;                             // 'n' = 삭제된 권한
+};
+
+export type NwdRoleMenu = Audit & {
+  ROLE_ID: string;
+  MENU_ID: string;                       // 메뉴 레지스트리 MenuItem.id
+  READ_YN: YN;
+  UPDATE_YN: YN;                         // 수정
+  DOWNLOAD_YN: YN;                       // 다운로드(엑셀)
+};
+
+export type NwdCodeGroup = Audit & {
+  GROUP_ID: string;
+  GROUP_NAME: string;
+  DESCRIPTION: string | null;
+  SYSTEM_YN: YN;
+  USEYN: YN;
+};
+
+export type NwdCode = Audit & {
+  GROUP_ID: string;
+  CODE: string;
+  CODE_NAME: string;
+  SORT_ORDER: number;
+  USEYN: YN;
+};
+
+export type NwdFile = {
+  FILEID: string;
+  FILE_NAME: string;
+  FILE_SIZE: number;                     // byte
+  MIME_TYPE: string;
+  WIDTH: number | null;
+  HEIGHT: number | null;
+  UPLOADED_AT: DateTime;
+  UPLOADED_BY: string;
+  USEYN: YN;
+};                                       // 본문(data URL)은 IndexedDB 'file:{FILEID}'
+
+export type PrivacyReason = '상품 발송' | '민원 처리' | '운영 통계 작성' | '기타';
+export type NwdPrivacyLog = {
+  LOGID: string;
+  ADMIN_ID: string;
+  SCREEN_ID: string;                     // 'MEM-01' 등
+  REASON: PrivacyReason;
+  REASON_DETAIL: string | null;
+  ROW_COUNT: number;
+  CONDITIONS: string;                    // 검색 조건 요약
+  CREATED: DateTime;
+};
+
+/** 2차 인증번호(D-16). 확인은 관리자별 가장 최근 행만 */
+export type NwdAdminAuthCode = {
+  AUTH_ID: string;                       // 'AUT' + 8자리
+  ADMIN_ID: string;                      // → NWD_ADMIN
+  CODE_HASH: string;                     // 프로토타입은 번호 평문(숫자·영문 소문자 6자리). 실제는 해시
+  SENT_AT: DateTime;
+  EXPIRE_AT: DateTime;                   // SENT_AT + 5분
+  FAIL_CNT: number;                      // 5가 되면 무효
+  USED_YN: YN;                           // 'y' = 사용함(무효)
+  CHANNEL: 'email';                      // 나중에 'otp' 등 추가
+};
+
+export type LoginResult = 'success' | 'password_fail' | 'mfa_fail' | 'timeout';  // 성공 / 비밀번호 실패 / 2차 인증 실패 / 시간 초과
+
+/** 로그인·인증 결과 이력(D-16). 조회 화면은 범위 밖 */
+export type NwdLoginLog = {
+  LOG_ID: string;                        // 'LGN' + 8자리
+  ADMIN_ID: string;                      // 입력한 아이디(FK 없음)
+  LOGIN_AT: DateTime;
+  RESULT: LoginResult;
+  IP: string | null;                     // 프로토타입 null
+};
+
+/** 프로토타입 전용: 비짓제주 콘텐츠 흉내 */
+export type MockVjContent = {
+  CONTENTSID: string;
+  TITLE_KR: string;
+  CONTENTS_TYPE: '관광지' | '음식점' | '카페' | '쇼핑' | '숙박' | '테마여행';
+  ADDRESS: string;
+  LATITUDE: number;
+  LONGITUDE: number;
+  THUMBNAIL: FilePath;
+};
+
+export type DbTables = {
+  NWD_ADMIN: NwdAdmin[];
+  NWD_ROLE: NwdRole[];
+  NWD_ROLE_MENU: NwdRoleMenu[];
+  NWD_CODE_GROUP: NwdCodeGroup[];
+  NWD_CODE: NwdCode[];
+  NWD_FILE: NwdFile[];
+  NWD_PRIVACY_LOG: NwdPrivacyLog[];
+  NWD_ADMIN_AUTH_CODE: NwdAdminAuthCode[];
+  NWD_LOGIN_LOG: NwdLoginLog[];
+  MOCK_VJ_CONTENTS: MockVjContent[];
+  VJ_DGT_RGD_ID: VjDgtRgdId[];
+  VJ_DGT_RGD_ID_VERIFICATE: VjDgtRgdIdVerificate[];
+  VJ_DGT_RGD_ID_STORE: VjDgtRgdIdStore[];
+  VJ_DGT_RGD_ID_APRV_REQ: VjDgtRgdIdAprvReq[];
+  VJ_DGT_PARTNERS: VjDgtPartner[];
+  VJ_DGT_COUPON: VjDgtCoupon[];
+  VJ_DGT_COUPON_CODE: VjDgtCouponCode[];
+  VJ_DGT_BADGE_POLICY: VjDgtBadgePolicy[];
+  VJ_DGT_BADGE_ACQUIRE: VjDgtBadgeAcquire[];
+  VJ_DGT_BANNER: VjDgtBanner[];
+  VJ_DGT_THEME_TRAVEL: VjDgtThemeTravel[];
+  VJ_DGT_EVENT: VjDgtEvent[];
+};
+export type TableName = keyof DbTables;

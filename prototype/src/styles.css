@@ -1,0 +1,537 @@
+/* 나우다 전용 관리자 프로토타입 공통 스타일 (외부 CDN 글꼴 없음) */
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    '맑은 고딕', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  color: #1f2937;
+  background-color: #f2f4f7;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───────── 초기 로딩 ───────── */
+.app-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #4b5563;
+  background-color: #f2f4f7;
+}
+
+/* ───────── CMN-01 로그인 ───────── */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: #f2f4f7;
+}
+
+.login-wrap {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.login-card {
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
+  border-radius: 6px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.login-logo {
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.login-logo-brand {
+  color: #2d8fd5;
+  font-weight: 800;
+}
+
+.login-logo-sub {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.login-field {
+  margin-bottom: 14px;
+}
+
+.login-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.login-field-error {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #ff4d4f;
+  line-height: 1.4;
+}
+
+.login-form-error {
+  margin: 4px 0 10px;
+  font-size: 12px;
+  color: #ff4d4f;
+  line-height: 1.45;
+}
+
+.login-submit {
+  margin-top: 6px;
+}
+
+.mfa-subtitle {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.mfa-guide {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.mfa-timer {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.mfa-timer strong {
+  color: #2d8fd5;
+  font-variant-numeric: tabular-nums;
+}
+
+.mfa-timer strong.is-expired {
+  color: #ff4d4f;
+}
+
+.mfa-actions {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mfa-actions .ant-btn {
+  flex: 1;
+}
+
+.mfa-mock-box {
+  background: #fffbe6;
+  border: 1px solid #ffe58f;
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #5c4300;
+}
+
+.mfa-mock-tag {
+  margin-inline-end: 0;
+}
+
+.mfa-mock-text strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: #111827;
+}
+
+.login-footer-note {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* ───────── CMN-02 공통 레이아웃 ───────── */
+.app-shell {
+  min-width: 1280px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f2f4f7;
+}
+
+.app-header {
+  height: 52px;
+  background: #ffffff;
+  border-bottom: 1px solid #d9e1ea;
+  padding: 0 16px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.header-toggle-btn {
+  width: 36px;
+  height: 36px;
+  color: #374151;
+}
+
+.header-logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  border-right: 1px solid #e5e9f0;
+  margin-right: 4px;
+}
+
+.header-logo:hover .header-logo-sub {
+  color: #2d8fd5;
+}
+
+.header-logo-brand {
+  font-size: 17px;
+  font-weight: 800;
+  color: #2d8fd5;
+  letter-spacing: -0.02em;
+}
+
+.header-logo-sub {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  transition: color 0.15s ease;
+}
+
+.header-top-menu {
+  border-bottom: none !important;
+  line-height: 50px;
+  background: transparent;
+  min-width: 0;
+}
+
+.header-top-menu .ant-menu-item {
+  font-size: 14px;
+  font-weight: 600;
+  padding-inline: 16px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.header-env-tag {
+  margin-inline-end: 0;
+  background: #eef6fc;
+  border-color: #b7dcf6;
+  color: #1b6ca8;
+  font-weight: 500;
+}
+
+.header-user-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.header-user-caret {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.header-prev-login {
+  color: #4b5563;
+  font-size: 12px;
+  cursor: default;
+}
+
+/* ───────── 본문 영역 (좌측 메뉴 + 탭/콘텐츠) ───────── */
+.app-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.app-side {
+  width: 268px;
+  flex: 0 0 268px;
+  background: #ffffff;
+  border-right: 1px solid #d9e1ea;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-title {
+  padding: 12px 16px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+  border-bottom: 1px solid #f0f3f7;
+}
+
+.side-menu {
+  border-inline-end: none !important;
+  flex: 1;
+  padding: 4px 0 16px;
+}
+
+.side-menu .ant-menu-item {
+  height: auto !important;
+  min-height: 38px;
+  line-height: 1.4 !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  white-space: normal !important;
+}
+
+.side-menu .ant-menu-title-content {
+  white-space: normal;
+  line-height: 1.4;
+}
+
+.nav-item-privacy {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+
+.nav-item-text {
+  word-break: keep-all;
+}
+
+.nav-privacy-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.nav-lock-icon {
+  font-size: 11px;
+  color: #d97706;
+  margin-inline-end: 0 !important;
+}
+
+.nav-privacy-tag {
+  margin-inline-end: 0 !important;
+  padding: 0 4px !important;
+  font-size: 10px !important;
+  line-height: 16px !important;
+  border-radius: 3px !important;
+  background: #fff7ed !important;
+  border-color: #fed7aa !important;
+  color: #c2410c !important;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ───────── 탭 바 · 브레드크럼 ───────── */
+.app-tabs-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-tabs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-tabs > .app-tabs-nav {
+  margin: 0 !important;
+  padding: 6px 12px 0;
+  background: #e9eef4;
+  border-bottom: 1px solid #d5dde7;
+}
+
+.app-tabs .ant-tabs-tab {
+  background: #f5f7fa !important;
+  border-color: #d5dde7 !important;
+  padding: 4px 10px !important;
+  margin-right: 4px !important;
+}
+
+.app-tabs .ant-tabs-tab-active {
+  background: #ffffff !important;
+  border-bottom-color: #ffffff !important;
+}
+
+.app-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #2d8fd5 !important;
+  font-weight: 600;
+}
+
+.tab-label-trigger {
+  display: inline-block;
+  user-select: none;
+}
+
+.tab-bar-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 4px;
+  margin-left: 8px;
+}
+
+.tab-tools-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.app-breadcrumb {
+  padding: 8px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e9f0;
+  font-size: 12px;
+}
+
+.crumb-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #374151;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.crumb-home-btn:hover {
+  color: #2d8fd5;
+}
+
+.app-tabs .ant-tabs-content-holder {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-content {
+  padding: 16px;
+}
+
+/* ───────── CMN-03 첫 화면 · 자리표시 · 권한 없음 ───────── */
+.home-card {
+  border-color: #d9e1ea;
+}
+
+.home-title {
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+  color: #1f2937 !important;
+}
+
+.home-guides {
+  margin: 0 0 20px;
+  padding-left: 18px;
+  color: #4b5563;
+  line-height: 1.8;
+}
+
+.home-admin-info {
+  max-width: 380px;
+}
+
+.home-actions {
+  margin-top: 18px;
+}
+
+.not-ready-card,
+.no-permission-card {
+  border-color: #d9e1ea;
+}
+
+.no-permission-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4b5563;
+  padding: 12px 0;
+}
+
+.no-permission-icon {
+  font-size: 16px;
+  color: #d97706;
+}
+
+/* ───────── 꼬리말 ───────── */
+.app-footer {
+  height: 36px;
+  line-height: 36px;
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+  background: #ffffff;
+  border-top: 1px solid #d9e1ea;
+  flex-shrink: 0;
+}
