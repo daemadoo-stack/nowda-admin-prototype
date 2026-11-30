@@ -7,12 +7,14 @@
 #   scripts/implement.sh docs/tasks/T01_xxx.md docs/reviews/T01_xxx_r1.md   # 검증 보고서 반영 수정
 #
 # 모델을 바꾸려면 NOWDA_IMPL_MODEL 환경변수에 `agy models`의 표시명을 넣는다.
+# 한 번 실행은 플러그인 제한(10분)까지다. 앞선 실행이 중간에 멈췄으면 NOWDA_IMPL_RESUME=1로 이어서 하게 한다.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TASK="${1:-}"
 REVIEW="${2:-}"
 MODEL="${NOWDA_IMPL_MODEL:-Gemini 4 Neon (XHigh)}"
+RESUME="${NOWDA_IMPL_RESUME:-}"
 
 if [ -z "$TASK" ] || [ ! -f "$ROOT/$TASK" ]; then
   echo "작업 파일을 찾을 수 없습니다: ${TASK:-(없음)}" >&2
@@ -43,6 +45,10 @@ PROMPT="$(mktemp "${TMPDIR:-/tmp}/nowda-impl-XXXXXX")"
   if [ -n "$REVIEW" ]; then
     echo "- $REVIEW (검증 보고서: 이번에는 여기의 '수정 지시'를 모두 반영하는 것이 목표다)"
   fi
+  if [ -n "$RESUME" ]; then
+    echo ""
+    echo "앞선 실행이 시간 제한으로 중간에 멈췄다. prototype/의 현재 상태를 먼저 확인하고, 이미 된 부분은 다시 만들지 말고 남은 부분을 마저 완성해라. 한 번에 10분 안에 끝나지 않을 수 있으니 파일을 하나씩 완성하며 저장해라."
+  fi
   echo ""
   echo "규칙"
   echo "- 코드는 prototype/ 폴더 안에만 쓴다. docs/, 참고자료/, .claude/, scripts/, CLAUDE.md는 고치지 않는다."
@@ -53,5 +59,5 @@ PROMPT="$(mktemp "${TMPDIR:-/tmp}/nowda-impl-XXXXXX")"
 } > "$PROMPT"
 
 cd "$ROOT"
-echo "[implement] 작업: $TASK ${REVIEW:+/ 검증 반영: $REVIEW} / 모델: $MODEL"
+echo "[implement] 작업: $TASK ${REVIEW:+/ 검증 반영: $REVIEW} ${RESUME:+/ 이어서} / 모델: $MODEL"
 node "$COMPANION" task --prompt-file "$PROMPT" --write --model "$MODEL"
