@@ -39,6 +39,7 @@ PROMPT="$(mktemp "${TMPDIR:-/tmp}/nowda-impl-XXXXXX")"
   echo "- CLAUDE.md (팀 규칙 중 '구현 규칙')"
   echo "- docs/02_기획서.md (전체 기획서)"
   echo "- $TASK (이번 작업 단위)"
+  echo "- docs/screens/ 화면설계서 중 이번 작업 화면이 있는 그룹 html과 cmn.html(공통 규칙 CR-xx) — 화면 배치·문구·동작은 화면설계서를 따른다"
   if [ -n "$REVIEW" ]; then
     echo "- $REVIEW (검증 보고서: 이번에는 여기의 '수정 지시'를 모두 반영하는 것이 목표다)"
   fi
