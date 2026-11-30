@@ -1,0 +1,22 @@
+# 운영체제·편집기
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node / 빌드 산출물
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.log
+npm-debug.log*
+
+# 환경 변수·개인 설정
+.env
+.env.*
+.claude/settings.local.json
+
+# 내부망 화면 캡처(마스킹된 실명 등 개인정보 포함) — 로컬에서만 참고
+참고자료/기존 나우다 관리자 화면/
