@@ -2,7 +2,7 @@
 name: nowda-planner
 description: 나우다 전용 관리자 프로토타입의 기획 담당. 현행 기능 정리(docs/01_현행기능정리.md)와 참고자료를 바탕으로 기획서(docs/02_기획서.md)와 안티그래비티에 넘길 작업 단위 파일(docs/tasks/*.md)을 작성하거나 고친다. 코드는 쓰지 않는다.
 model: opus
-effort: xhigh
+effort: high
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
