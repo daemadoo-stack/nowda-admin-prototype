@@ -1,6 +1,8 @@
 import type React from 'react';
 import { MemberListPage } from '../features/member/MemberListPage';
+import { AdminPage } from '../features/system/admin/AdminPage';
 import { DummyDataPage } from '../features/system/dummyData/DummyDataPage';
+import { RolePage } from '../features/system/role/RolePage';
 import { ShowcasePage } from '../features/system/showcase/ShowcasePage';
 import { VerificationListPage } from '../features/verification/VerificationListPage';
 import { NotReady } from '../pages/NotReady';
@@ -104,7 +106,7 @@ export const MENU_TREE: TopMenu[] = [
         label: '관리자 계정 관리',
         leaf: true,
         items: [
-          { id: 'admin', screenId: 'SYS-01', label: '관리자 계정 관리', component: makeNotReady('SYS-01', '관리자 계정 관리', 'T05'), caps: { update: true, download: false }, taskId: 'T05' },
+          { id: 'admin', screenId: 'SYS-01', label: '관리자 계정 관리', component: AdminPage, caps: { update: true, download: false }, taskId: 'T05' },
         ],
       },
       {
@@ -112,7 +114,7 @@ export const MENU_TREE: TopMenu[] = [
         label: '권한 관리',
         leaf: true,
         items: [
-          { id: 'role', screenId: 'SYS-03', label: '권한 관리', component: makeNotReady('SYS-03', '권한 관리', 'T05'), caps: { update: true, download: false }, taskId: 'T05' },
+          { id: 'role', screenId: 'SYS-03', label: '권한 관리', component: RolePage, caps: { update: true, download: false }, taskId: 'T05' },
         ],
       },
       {

@@ -6,7 +6,7 @@ import { DOMParser as PMDOMParser } from '@tiptap/pm/model';
 import { type Editor, EditorContent, getHTMLFromFragment, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Button, Input, type InputRef, Modal } from 'antd';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { getMessageApi } from '../app/unsaved';
 import { fmtNumber } from '../lib/format';
 import { isHttpUrl, LINK_FORMAT_MSG, requiredMsg } from '../lib/messages';
@@ -154,7 +154,7 @@ export function WebEditor({
   const [editingExistingLink, setEditingExistingLink] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const linkInputRef = useRef<InputRef>(null);
+  const linkInputRef = useRef<InputRef | null>(null);
   const savedSelectionRef = useRef<{ from: number; to: number } | null>(null);
   const htmlDirtyRef = useRef(false);
   const lastEmittedRef = useRef<string>(value || '');
@@ -193,13 +193,21 @@ export function WebEditor({
     },
   });
 
-  // disabled 상태 동기화 (emitUpdate=false로 불필요한 onChange 방지)
+  // disabled·링크 팝업 상태 동기화 (emitUpdate=false로 불필요한 onChange 방지)
   useEffect(() => {
     if (!editor) return;
-    if (editor.isEditable !== !disabled) {
-      editor.setEditable(!disabled, false);
+    const shouldBeEditable = !disabled && !linkModalOpen;
+    if (editor.isEditable !== shouldBeEditable) {
+      editor.setEditable(shouldBeEditable, false);
     }
-  }, [editor, disabled]);
+  }, [editor, disabled, linkModalOpen]);
+
+  // disabled가 켜지면 열려 있는 링크 팝업을 닫는다
+  useEffect(() => {
+    if (!disabled || !linkModalOpen) return;
+    setLinkModalOpen(false);
+    savedSelectionRef.current = null;
+  }, [disabled, linkModalOpen]);
 
   // disabled가 켜지면 HTML 보기를 끄고 편집 중이던 내용을 반영
   useEffect(() => {
@@ -239,14 +247,34 @@ export function WebEditor({
     }
   }, [value, editor, htmlMode]);
 
-  // 링크 입력 모달이 열리면 초점을 '링크 URL' 입력란으로 이동
+  // 링크 입력 모달이 열리면 커밋 직후(useLayoutEffect·useEffect) 즉시 '링크 URL' 입력란에 초점 이동
+  useLayoutEffect(() => {
+    if (!linkModalOpen) return;
+    if (linkInputRef.current && document.activeElement !== linkInputRef.current.input) {
+      linkInputRef.current.focus();
+    }
+  }, [linkModalOpen]);
+
   useEffect(() => {
     if (!linkModalOpen) return;
-    const timer = window.setTimeout(() => {
-      linkInputRef.current?.focus();
-    }, 0);
-    return () => window.clearTimeout(timer);
+    const focusInput = () => {
+      const input = linkInputRef.current?.input;
+      if (input && input.isConnected && document.activeElement !== input) {
+        linkInputRef.current?.focus();
+      }
+    };
+    focusInput();
+    queueMicrotask(focusInput);
+    const rafId = window.requestAnimationFrame(focusInput);
+    return () => window.cancelAnimationFrame(rafId);
   }, [linkModalOpen]);
+
+  const handleLinkInputRef = (node: InputRef | null) => {
+    linkInputRef.current = node;
+    if (node && linkModalOpen && document.activeElement !== node.input) {
+      node.focus();
+    }
+  };
 
   const handleToggleHtmlMode = () => {
     if (!editor || disabled) return;
@@ -295,6 +323,12 @@ export function WebEditor({
   };
 
   const closeLinkModal = () => {
+    if (editor && !editor.isDestroyed) {
+      const shouldBeEditable = !disabled;
+      if (editor.isEditable !== shouldBeEditable) {
+        editor.setEditable(shouldBeEditable, false);
+      }
+    }
     setLinkModalOpen(false);
     savedSelectionRef.current = null;
   };
@@ -308,14 +342,15 @@ export function WebEditor({
   };
 
   const openLinkModal = () => {
-    if (!editor || disabled || htmlMode) return;
+    if (!editor || editor.isDestroyed || disabled || htmlMode) return;
     const { from, to } = editor.state.selection;
     savedSelectionRef.current = { from, to };
     const prevHref = String(editor.getAttributes('link').href ?? '');
     setLinkUrl(prevHref);
     setEditingExistingLink(Boolean(prevHref));
     setLinkError(null);
-    editor.commands.blur();
+    (editor.view.dom as HTMLElement).blur();
+    editor.setEditable(false, false);
     setLinkModalOpen(true);
   };
 
@@ -326,6 +361,9 @@ export function WebEditor({
 
     if (!trimmed) {
       if (editingExistingLink) {
+        if (!disabled && !editor.isEditable) {
+          editor.setEditable(true, false);
+        }
         const chain = editor.chain().focus();
         if (saved) chain.setTextSelection(saved);
         chain.extendMarkRange('link').unsetLink().run();
@@ -340,6 +378,10 @@ export function WebEditor({
       setLinkError(LINK_FORMAT_MSG);
       linkInputRef.current?.focus();
       return;
+    }
+
+    if (!disabled && !editor.isEditable) {
+      editor.setEditable(true, false);
     }
 
     const isEmptySelection = saved ? saved.from === saved.to : editor.state.selection.empty;
@@ -359,6 +401,9 @@ export function WebEditor({
   const handleRemoveLink = () => {
     if (!editor) return;
     const saved = getClampedSavedSelection();
+    if (!disabled && !editor.isEditable) {
+      editor.setEditable(true, false);
+    }
     const chain = editor.chain().focus();
     if (saved) chain.setTextSelection(saved);
     chain.extendMarkRange('link').unsetLink().run();
@@ -669,60 +714,64 @@ export function WebEditor({
 
       <div className="web-editor-footer">글자 수 {fmtNumber(charCount)}</div>
 
-      <Modal
-        title="링크 삽입"
-        open={linkModalOpen}
-        onCancel={closeLinkModal}
-        afterOpenChange={(opened) => {
-          if (opened && document.activeElement !== linkInputRef.current?.input) {
-            linkInputRef.current?.focus();
-          }
-        }}
-        closable={{ 'aria-label': '닫기' }}
-        closeIcon={<CloseOutlined aria-label="닫기" />}
-        destroyOnHidden
-        width={420}
-        footer={
-          <div className="form-footer" style={{ borderTop: 0, paddingTop: 0, marginTop: 0 }}>
-            <div className="form-footer-left">
-              {editingExistingLink && (
-                <Button danger onClick={handleRemoveLink}>
-                  링크 제거
+      {linkModalOpen && (
+        <Modal
+          title="링크 삽입"
+          open
+          transitionName=""
+          maskTransitionName=""
+          onCancel={closeLinkModal}
+          afterOpenChange={(opened) => {
+            if (opened && document.activeElement !== linkInputRef.current?.input) {
+              linkInputRef.current?.focus();
+            }
+          }}
+          closable={{ 'aria-label': '닫기' }}
+          closeIcon={<CloseOutlined aria-label="닫기" />}
+          width={420}
+          footer={
+            <div className="form-footer" style={{ borderTop: 0, paddingTop: 0, marginTop: 0 }}>
+              <div className="form-footer-left">
+                {editingExistingLink && (
+                  <Button danger onClick={handleRemoveLink}>
+                    링크 제거
+                  </Button>
+                )}
+              </div>
+              <div className="form-footer-right">
+                <Button onClick={closeLinkModal}>취소</Button>
+                <Button type="primary" onClick={handleApplyLink}>
+                  확인
                 </Button>
-              )}
+              </div>
             </div>
-            <div className="form-footer-right">
-              <Button onClick={closeLinkModal}>취소</Button>
-              <Button type="primary" onClick={handleApplyLink}>
-                확인
-              </Button>
-            </div>
+          }
+        >
+          <div className="web-editor-link-field">
+            <label htmlFor={linkInputId} className="web-editor-link-label">
+              링크 URL
+            </label>
+            <Input
+              ref={handleLinkInputRef}
+              id={linkInputId}
+              autoFocus
+              placeholder="https://example.com"
+              value={linkUrl}
+              status={linkError ? 'error' : undefined}
+              onChange={(e) => {
+                setLinkUrl(e.target.value);
+                setLinkError(null);
+              }}
+              onPressEnter={handleApplyLink}
+            />
+            {linkError && (
+              <div className="web-editor-link-error" role="alert">
+                {linkError}
+              </div>
+            )}
           </div>
-        }
-      >
-        <div className="web-editor-link-field">
-          <label htmlFor={linkInputId} className="web-editor-link-label">
-            링크 URL
-          </label>
-          <Input
-            ref={linkInputRef}
-            id={linkInputId}
-            placeholder="https://example.com"
-            value={linkUrl}
-            status={linkError ? 'error' : undefined}
-            onChange={(e) => {
-              setLinkUrl(e.target.value);
-              setLinkError(null);
-            }}
-            onPressEnter={handleApplyLink}
-          />
-          {linkError && (
-            <div className="web-editor-link-error" role="alert">
-              {linkError}
-            </div>
-          )}
-        </div>
-      </Modal>
+        </Modal>
+      )}
     </div>
   );
 }

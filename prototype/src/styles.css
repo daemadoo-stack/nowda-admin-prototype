@@ -1579,6 +1579,286 @@ body,
   gap: 8px;
 }
 
+/* ───────── SYS-01~04 관리자 계정 · 권한 관리 ───────── */
+.sys-antd-form {
+  width: 100%;
+}
+
+.sys-form-table {
+  border: 1px solid #e5e9f0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.sys-form-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid #e5e9f0;
+}
+
+.sys-form-row:last-child {
+  border-bottom: none;
+}
+
+.sys-form-th {
+  width: 160px;
+  flex: 0 0 160px;
+  padding: 11px 14px;
+  background: #f8fafc;
+  border-right: 1px solid #e5e9f0;
+  font-weight: 600;
+  color: #374151;
+  display: flex;
+  align-items: flex-start;
+  line-height: 30px;
+}
+
+.sys-form-th label {
+  cursor: pointer;
+}
+
+.sys-form-th.is-required label::after {
+  content: ' *';
+  color: #ff4d4f;
+}
+
+.sys-form-td {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+}
+
+.sys-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.sys-form-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sys-input-md {
+  width: 260px !important;
+  max-width: 100%;
+}
+
+.sys-input-lg {
+  width: 340px !important;
+  max-width: 100%;
+}
+
+.sys-input-xl {
+  width: 480px !important;
+  max-width: 100%;
+}
+
+.sys-form-help {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.45;
+}
+
+.sys-form-error {
+  font-size: 12px;
+  color: #ff4d4f;
+  line-height: 1.45;
+}
+
+.sys-form-protect-note {
+  font-size: 12px;
+  color: #b45309;
+  line-height: 1.45;
+}
+
+.sys-proto-notice {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: #fffbe6;
+  border: 1px solid #ffe58f;
+  border-radius: 4px;
+  color: #7c5800;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sys-role-top-notice {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.sys-deleted-banner {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background: #fff2f0;
+  border: 1px solid #ffccc7;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sys-deleted-text {
+  font-weight: 600;
+  color: #cf1322;
+  font-size: 13px;
+}
+
+.sys-deleted-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sys-delete-blocked {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* SYS-04 화면별 권한 표 */
+.sys-perm-section {
+  margin-top: 18px;
+}
+
+.sys-perm-section-title {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.perm-matrix-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.perm-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #d9e1ea;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.perm-matrix-table th,
+.perm-matrix-table td {
+  border: 1px solid #e5e9f0;
+  padding: 7px 10px;
+}
+
+.perm-matrix-table thead th {
+  background: #f5f7fa;
+  color: #1f2937;
+  font-weight: 600;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.perm-matrix-table thead th.perm-th-name {
+  text-align: left;
+}
+
+.perm-head-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.perm-head-cell .ant-checkbox-wrapper {
+  font-size: 12px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.perm-row-top td {
+  background: #eef4fa;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.perm-top-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.perm-top-cell .ant-checkbox-wrapper {
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.perm-row-group td {
+  background: #f8fafc;
+  color: #4b5563;
+  font-weight: 600;
+  padding-left: 22px;
+}
+
+.perm-cell-id {
+  text-align: center;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.perm-cell-name.is-leaf {
+  padding-left: 22px;
+}
+
+.perm-cell-name.is-child {
+  padding-left: 36px;
+}
+
+.perm-name-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.perm-privacy-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.perm-lock-icon {
+  font-size: 11px;
+  color: #d97706;
+}
+
+.perm-privacy-tag {
+  margin-inline-end: 0 !important;
+  padding: 0 5px !important;
+  font-size: 10px !important;
+  line-height: 16px !important;
+  border-radius: 3px !important;
+  background: #fff7ed !important;
+  border-color: #fed7aa !important;
+  color: #c2410c !important;
+}
+
+.perm-cell-check {
+  text-align: center;
+}
+
+.perm-dash {
+  color: #9ca3af;
+}
+
 /* ───────── 꼬리말 ───────── */
 .app-footer {
   height: 36px;

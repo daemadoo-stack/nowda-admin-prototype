@@ -2,7 +2,7 @@ import { createContext, useContext } from 'react';
 import { useDb } from '../data/db';
 import type { NwdAdmin, NwdRole, NwdRoleMenu } from '../data/types';
 import { useAuthStore } from './authStore';
-import { findMenu, MENU_TREE, type TopMenuId } from './menu';
+import { ALL_MENUS, findMenu, MENU_TREE, type MenuItem, type TopMenuId } from './menu';
 
 export type ScreenPerm = {
   read: boolean;
@@ -85,4 +85,235 @@ export function useMenuPerm(menuId: string): { menuId: string } & ScreenPerm {
 export function usePerm(): { menuId: string } & ScreenPerm {
   const menuId = useContext(MenuContext);
   return useMenuPerm(menuId);
+}
+
+// ───────── 권한 표(SYS-04)·요약(SYS-02·SYS-03) 계산 도우미 ─────────
+
+export type RolePermMap = Record<string, ScreenPerm>;
+export type PermColumn = 'read' | 'update' | 'download';
+
+/** 모든 메뉴의 권한을 끈 초기 맵 (신규 권한 기본값) */
+export function createEmptyPermMap(): RolePermMap {
+  const map: RolePermMap = {};
+  for (const menu of ALL_MENUS) {
+    map[menu.id] = { read: false, update: false, download: false };
+  }
+  return map;
+}
+
+/** 시스템 권한(최고관리자) 표시용 전체 허용 맵 */
+export function createFullPermMap(): RolePermMap {
+  const map: RolePermMap = {};
+  for (const menu of ALL_MENUS) {
+    map[menu.id] = {
+      read: true,
+      update: menu.caps.update,
+      download: menu.caps.download,
+    };
+  }
+  return map;
+}
+
+/** NWD_ROLE + NWD_ROLE_MENU에서 화면별 권한 맵 생성 */
+export function buildPermMapFromRole(
+  role: NwdRole | null | undefined,
+  roleMenus: NwdRoleMenu[]
+): RolePermMap {
+  if (!role) return createEmptyPermMap();
+  if (role.SYSTEM_YN === 'y') return createFullPermMap();
+
+  const rowMap = new Map<string, NwdRoleMenu>();
+  for (const row of roleMenus) {
+    if (row.ROLE_ID === role.ROLE_ID) {
+      rowMap.set(row.MENU_ID, row);
+    }
+  }
+
+  const map: RolePermMap = {};
+  for (const menu of ALL_MENUS) {
+    const rm = rowMap.get(menu.id);
+    const read = rm?.READ_YN === 'y';
+    map[menu.id] = {
+      read,
+      update: read && menu.caps.update && rm?.UPDATE_YN === 'y',
+      download: read && menu.caps.download && rm?.DOWNLOAD_YN === 'y',
+    };
+  }
+  return map;
+}
+
+/** 권한 요약(조회 가능 화면 수·개인정보 화면 포함 여부) 계산 */
+export function summarizeRolePerms(
+  role: NwdRole | null | undefined,
+  roleMenus: NwdRoleMenu[]
+): { isSystem: boolean; readableCount: number; hasPrivacy: boolean } {
+  if (!role) {
+    return { isSystem: false, readableCount: 0, hasPrivacy: false };
+  }
+  if (role.SYSTEM_YN === 'y') {
+    return {
+      isSystem: true,
+      readableCount: ALL_MENUS.length,
+      hasPrivacy: ALL_MENUS.some((m) => Boolean(m.privacy)),
+    };
+  }
+
+  const permMap = buildPermMapFromRole(role, roleMenus);
+  let readableCount = 0;
+  let hasPrivacy = false;
+  for (const menu of ALL_MENUS) {
+    if (permMap[menu.id]?.read) {
+      readableCount += 1;
+      if (menu.privacy) {
+        hasPrivacy = true;
+      }
+    }
+  }
+  return { isSystem: false, readableCount, hasPrivacy };
+}
+
+/** 개별 칸 토글 (D-11: 수정·다운로드 켜면 조회 켜짐, 조회 끄면 수정·다운로드 꺼짐) */
+export function toggleCellPerm(
+  map: RolePermMap,
+  menu: MenuItem,
+  col: PermColumn,
+  checked: boolean
+): RolePermMap {
+  const prev = map[menu.id] ?? { read: false, update: false, download: false };
+  let nextCell: ScreenPerm = prev;
+
+  if (col === 'read') {
+    nextCell = checked
+      ? { ...prev, read: true }
+      : { read: false, update: false, download: false };
+  } else if (col === 'update') {
+    if (!menu.caps.update) return map;
+    nextCell = checked ? { ...prev, read: true, update: true } : { ...prev, update: false };
+  } else if (col === 'download') {
+    if (!menu.caps.download) return map;
+    nextCell = checked ? { ...prev, read: true, download: true } : { ...prev, download: false };
+  }
+
+  return {
+    ...map,
+    [menu.id]: nextCell,
+  };
+}
+
+/** 열 '전체' 토글 (가능한 모든 칸에 규칙 적용) */
+export function toggleColumnPerm(
+  map: RolePermMap,
+  col: PermColumn,
+  checked: boolean
+): RolePermMap {
+  let next = map;
+  for (const menu of ALL_MENUS) {
+    if (col === 'read' || menu.caps[col]) {
+      next = toggleCellPerm(next, menu, col, checked);
+    }
+  }
+  return next;
+}
+
+/** 상단 메뉴 구분 행 '전체' 토글 */
+export function toggleTopMenuPerm(
+  map: RolePermMap,
+  topMenuId: TopMenuId,
+  checked: boolean
+): RolePermMap {
+  const top = MENU_TREE.find((t) => t.id === topMenuId);
+  if (!top) return map;
+
+  const next: RolePermMap = { ...map };
+  for (const group of top.groups) {
+    for (const menu of group.items) {
+      next[menu.id] = checked
+        ? {
+            read: true,
+            update: menu.caps.update,
+            download: menu.caps.download,
+          }
+        : { read: false, update: false, download: false };
+    }
+  }
+  return next;
+}
+
+/** 열 '전체' 체크 상태 계산 (checked / indeterminate — Q-SYS-07) */
+export function getColumnCheckState(
+  map: RolePermMap,
+  col: PermColumn
+): { checked: boolean; indeterminate: boolean } {
+  let total = 0;
+  let on = 0;
+  for (const menu of ALL_MENUS) {
+    if (col !== 'read' && !menu.caps[col]) continue;
+    total += 1;
+    if (map[menu.id]?.[col]) on += 1;
+  }
+  return {
+    checked: total > 0 && on === total,
+    indeterminate: on > 0 && on < total,
+  };
+}
+
+/** 상단 메뉴 행 '전체' 체크 상태 계산 (checked / indeterminate — Q-SYS-07) */
+export function getTopMenuCheckState(
+  map: RolePermMap,
+  topMenuId: TopMenuId
+): { checked: boolean; indeterminate: boolean } {
+  const top = MENU_TREE.find((t) => t.id === topMenuId);
+  if (!top) return { checked: false, indeterminate: false };
+
+  let total = 0;
+  let on = 0;
+  for (const group of top.groups) {
+    for (const menu of group.items) {
+      const cell = map[menu.id];
+      total += 1;
+      if (cell?.read) on += 1;
+      if (menu.caps.update) {
+        total += 1;
+        if (cell?.update) on += 1;
+      }
+      if (menu.caps.download) {
+        total += 1;
+        if (cell?.download) on += 1;
+      }
+    }
+  }
+  return {
+    checked: total > 0 && on === total,
+    indeterminate: on > 0 && on < total,
+  };
+}
+
+/** 두 권한 맵이 동일한지 비교 (저장하지 않은 입력 감지용) */
+export function isPermMapEqual(a: RolePermMap, b: RolePermMap): boolean {
+  for (const menu of ALL_MENUS) {
+    const ca = a[menu.id];
+    const cb = b[menu.id];
+    if (
+      Boolean(ca?.read) !== Boolean(cb?.read) ||
+      Boolean(ca?.update) !== Boolean(cb?.update) ||
+      Boolean(ca?.download) !== Boolean(cb?.download)
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** 권한 정렬 (SUPER 먼저, 그다음 CREATED 오름차순 — SYS-03·권한 선택지 공통) */
+export function sortRoles(roles: NwdRole[]): NwdRole[] {
+  return roles
+    .map((role, index) => ({ role, index }))
+    .sort((a, b) => {
+      const sysDiff = (a.role.SYSTEM_YN === 'y' ? 0 : 1) - (b.role.SYSTEM_YN === 'y' ? 0 : 1);
+      if (sysDiff !== 0) return sysDiff;
+      const createdDiff = a.role.CREATED.localeCompare(b.role.CREATED);
+      if (createdDiff !== 0) return createdDiff;
+      return a.index - b.index;
+    })
+    .map((x) => x.role);
 }
