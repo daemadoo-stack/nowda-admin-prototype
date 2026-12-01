@@ -26,6 +26,7 @@ export type SortableListProps<T> = {
   disabled?: boolean;
   disabledReason?: string;
   selectedId?: string | null;
+  showOrderNumber?: boolean;
 };
 
 type SortableRowProps = {
@@ -34,6 +35,7 @@ type SortableRowProps = {
   total: number;
   disabled: boolean;
   selected: boolean;
+  showOrderNumber: boolean;
   onMoveUp: () => void;
   onMoveDown: () => void;
   children: ReactNode;
@@ -45,6 +47,7 @@ function SortableRow({
   total,
   disabled,
   selected,
+  showOrderNumber,
   onMoveUp,
   onMoveDown,
   children,
@@ -70,6 +73,12 @@ function SortableRow({
       data-selected={selected ? 'true' : undefined}
       className={`sortable-row${isDragging ? ' is-dragging' : ''}${disabled ? ' is-disabled' : ''}${selected ? ' is-selected' : ''}`}
     >
+      {showOrderNumber && (
+        <span className="sortable-order-num" aria-label={`순서 ${index + 1}`}>
+          {index + 1}
+        </span>
+      )}
+
       <button
         type="button"
         className="sortable-handle"
@@ -119,6 +128,7 @@ export function SortableList<T>({
   disabled = false,
   disabledReason,
   selectedId = null,
+  showOrderNumber = false,
 }: SortableListProps<T>) {
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -174,6 +184,7 @@ export function SortableList<T>({
                     total={items.length}
                     disabled={disabled}
                     selected={selectedId !== null && id === selectedId}
+                    showOrderNumber={showOrderNumber}
                     onMoveUp={() => handleMove(index, index - 1)}
                     onMoveDown={() => handleMove(index, index + 1)}
                   >

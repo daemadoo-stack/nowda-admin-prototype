@@ -1382,6 +1382,19 @@ body,
   background-color: #f4faff;
 }
 
+.sortable-order-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
 .sortable-handle {
   display: inline-flex;
   align-items: center;
@@ -2210,6 +2223,71 @@ body,
 .split-content-missing {
   color: #6b7280;
   font-size: 13px;
+}
+
+/* ───────── EVT-01·EVT-02 나우다 이벤트 관리 ───────── */
+.event-sort-guide {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.event-sort-list-scroll {
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.event-sort-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.event-sort-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  color: #1f2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-sort-period {
+  font-size: 12px;
+  color: #6b7280;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.event-form-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.event-section-card {
+  border-color: #d9e1ea;
+}
+
+.event-section-card > .ant-card-head {
+  background: #f8fafc;
+  min-height: 38px;
+  padding: 0 14px;
+}
+
+.event-section-card > .ant-card-head .ant-card-head-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+  padding: 9px 0;
+}
+
+.event-section-card > .ant-card-body {
+  padding: 14px;
 }
 
 /* ───────── 꼬리말 ───────── */
