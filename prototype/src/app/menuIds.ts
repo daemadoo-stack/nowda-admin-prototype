@@ -18,6 +18,7 @@ export const ALL_MENU_IDS = [
   'role',
   'code',
   'privacyLog',
+  'privacyDeletion',
   'dummyData',
   'showcase',
 ] as const;

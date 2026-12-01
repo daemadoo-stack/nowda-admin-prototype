@@ -106,6 +106,11 @@ export const TABLE_META: Record<TableName, TableMetaItem> = {
     pk: ['LOGID'],
     audit: 'none',
   },
+  NWD_MEMBER_DAILY_STAT: {
+    label: '개인정보 삭제 내역',
+    pk: ['STAT_DATE'],
+    audit: 'none',
+  },
   NWD_ADMIN_AUTH_CODE: {
     label: '로그인(2차 인증번호)',
     pk: ['AUTH_ID'],

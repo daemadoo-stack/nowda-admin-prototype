@@ -5,6 +5,7 @@ import { MemberListPage } from '../features/member/MemberListPage';
 import { AdminPage } from '../features/system/admin/AdminPage';
 import { CodePage } from '../features/system/code/CodePage';
 import { DummyDataPage } from '../features/system/dummyData/DummyDataPage';
+import { PrivacyDeletionPage } from '../features/system/privacyDeletion/PrivacyDeletionPage';
 import { PrivacyLogPage } from '../features/system/privacyLog/PrivacyLogPage';
 import { RolePage } from '../features/system/role/RolePage';
 import { ShowcasePage } from '../features/system/showcase/ShowcasePage';
@@ -136,6 +137,14 @@ export const MENU_TREE: TopMenu[] = [
         leaf: true,
         items: [
           { id: 'privacyLog', screenId: 'SYS-06', label: '개인정보 다운로드 이력', component: PrivacyLogPage, caps: { update: false, download: false }, taskId: 'T06' },
+        ],
+      },
+      {
+        id: 'privacyDeletionGroup',
+        label: '개인정보 삭제 내역',
+        leaf: true,
+        items: [
+          { id: 'privacyDeletion', screenId: 'SYS-09', label: '개인정보 삭제 내역', component: PrivacyDeletionPage, caps: { update: false, download: true }, taskId: 'T21' },
         ],
       },
       {

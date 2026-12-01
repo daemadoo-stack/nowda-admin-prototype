@@ -1,6 +1,8 @@
+import dayjs from 'dayjs';
 import { ALL_MENU_IDS } from '../app/menuIds';
+import { computeMemberDailyStat } from './queries/computeMemberDailyStat';
 import { pkOf, TABLE_META, TABLE_ORDER } from './tableMeta';
-import type { Audit, DbTables } from './types';
+import { ERASED, WITHDRAWN_NAME, type Audit, type DbTables } from './types';
 
 export type IntegrityCheckResult = {
   id: string;
@@ -28,8 +30,8 @@ function makeCollector(id: string, desc: string) {
 }
 
 /**
- * 기획서 7.2절 정합성 점검 31개 규칙 실행:
- * F-01~F-22, L-01, U-01~U-07, IR-01
+ * 기획서 7.2절 정합성 점검 36개 규칙 실행:
+ * F-01~F-22, L-01, U-01~U-07, U-11, IR-01, IR-09~IR-12
  */
 export function runIntegrityChecks(
   tables: DbTables,
@@ -444,6 +446,20 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
+  // U-11: NWD_MEMBER_DAILY_STAT STAT_DATE(PK) 중복 없음
+  {
+    const c = makeCollector('U-11', '일별 회원 집계 대상일자 중복 없음');
+    const seen = new Set<string>();
+    for (const row of tables.NWD_MEMBER_DAILY_STAT) {
+      if (seen.has(row.STAT_DATE)) {
+        c.add(row.STAT_DATE);
+      } else {
+        seen.add(row.STAT_DATE);
+      }
+    }
+    results.push(c.result());
+  }
+
   // IR-01: VJ_DGT_RGD_ID.VERIFYCNT = 그 회원의 인증 이력 수
   {
     const c = makeCollector('IR-01', '회원 인증회차 = 그 회원의 인증 이력 수');
@@ -458,6 +474,147 @@ export function runIntegrityChecks(
         c.add(pkOf('VJ_DGT_RGD_ID', member));
       }
     }
+    results.push(c.result());
+  }
+
+  // IR-09: NWD_MEMBER_DAILY_STAT 각 행의 JOIN_CNT·WITHDRAW_CNT·TOTAL_CNT = 회원 테이블로 다시 센 값
+  {
+    const c = makeCollector('IR-09', '일별 회원 집계 = 회원 테이블로 다시 센 값');
+    for (const row of tables.NWD_MEMBER_DAILY_STAT) {
+      const expected = computeMemberDailyStat(tables.VJ_DGT_RGD_ID, row.STAT_DATE);
+      if (
+        row.JOIN_CNT !== expected.JOIN_CNT ||
+        row.WITHDRAW_CNT !== expected.WITHDRAW_CNT ||
+        row.TOTAL_CNT !== expected.TOTAL_CNT
+      ) {
+        c.add(row.STAT_DATE);
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-10: 일별 회원 집계 연속성 — 모든 STAT_DATE < 오늘, 빠진 날 없음,
+  //        이어지는 두 날에 TOTAL_CNT(D) = TOTAL_CNT(D-1) + JOIN_CNT(D) - WITHDRAW_CNT(D)
+  {
+    const c = makeCollector(
+      'IR-10',
+      '일별 회원 집계 연속성(오늘 이전·빠진 날 없음·총 보유수 연속)'
+    );
+    const todayYmd = dayjs().format('YYYYMMDD');
+    const byDate = new Map<string, (typeof tables.NWD_MEMBER_DAILY_STAT)[number]>();
+
+    for (const row of tables.NWD_MEMBER_DAILY_STAT) {
+      const validFormat =
+        /^\d{8}$/.test(row.STAT_DATE) &&
+        dayjs(row.STAT_DATE).isValid() &&
+        dayjs(row.STAT_DATE).format('YYYYMMDD') === row.STAT_DATE;
+      if (!validFormat || row.STAT_DATE >= todayYmd) {
+        c.add(row.STAT_DATE);
+      }
+      if (validFormat && !byDate.has(row.STAT_DATE)) {
+        byDate.set(row.STAT_DATE, row);
+      }
+    }
+
+    const sortedDates = Array.from(byDate.keys()).sort();
+    for (let i = 1; i < sortedDates.length; i++) {
+      const prevDate = sortedDates[i - 1];
+      const currDate = sortedDates[i];
+      const prevRow = byDate.get(prevDate)!;
+      const currRow = byDate.get(currDate)!;
+
+      let cursor = dayjs(prevDate).startOf('day').add(1, 'day');
+      let hasGap = false;
+      while (cursor.format('YYYYMMDD') < currDate) {
+        hasGap = true;
+        c.add(cursor.format('YYYYMMDD'));
+        cursor = cursor.add(1, 'day');
+      }
+
+      if (!hasGap) {
+        const expectedTotal = prevRow.TOTAL_CNT + currRow.JOIN_CNT - currRow.WITHDRAW_CNT;
+        if (currRow.TOTAL_CNT !== expectedTotal) {
+          c.add(currDate);
+        }
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-11: VJ_DGT_RGD_ID.WITHDRAWN_AT이 있으면 CREATED <= WITHDRAWN_AT <= 지금
+  {
+    const c = makeCollector('IR-11', '회원 탈퇴일시 ≥ 가입일시이고 현재 시각 이전');
+    const nowMs = Date.now();
+    for (const member of tables.VJ_DGT_RGD_ID) {
+      if (member.WITHDRAWN_AT == null) continue;
+      const createdDay = dayjs(member.CREATED);
+      const withdrawnDay = dayjs(member.WITHDRAWN_AT);
+      if (
+        !createdDay.isValid() ||
+        !withdrawnDay.isValid() ||
+        withdrawnDay.valueOf() < createdDay.valueOf() ||
+        withdrawnDay.valueOf() > nowMs
+      ) {
+        c.add(member.ID);
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-12: 탈퇴 회원 개인 식별 저장값('탈퇴회원'·'*') 및 쿠폰 코드·배지 획득 스냅샷
+  {
+    const c = makeCollector(
+      'IR-12',
+      "탈퇴 회원 개인 식별 저장값('탈퇴회원'·'*') 및 쿠폰·배지 스냅샷"
+    );
+    const withdrawnMemberIds = new Set<string>();
+
+    for (const member of tables.VJ_DGT_RGD_ID) {
+      const isWithdrawn = member.WITHDRAWN_AT != null;
+      if (isWithdrawn) {
+        withdrawnMemberIds.add(member.ID);
+        const validWithdrawn =
+          member.NAME === WITHDRAWN_NAME &&
+          member.GENDER === ERASED &&
+          member.BIRTHYEAR === ERASED &&
+          member.MOBILE === ERASED &&
+          member.REGION === ERASED &&
+          member.NATION === ERASED &&
+          member.MARKETING_AGREE === null &&
+          member.MARKETING_AGREED_AT === null;
+        if (!validWithdrawn) {
+          c.add(member.ID);
+        }
+      } else {
+        const hasErasedMarker =
+          member.NAME === WITHDRAWN_NAME ||
+          member.GENDER === ERASED ||
+          member.BIRTHYEAR === ERASED ||
+          member.MOBILE === ERASED ||
+          member.REGION === ERASED ||
+          member.NATION === ERASED;
+        if (hasErasedMarker) {
+          c.add(member.ID);
+        }
+      }
+    }
+
+    for (const code of tables.VJ_DGT_COUPON_CODE) {
+      if (code.VJ_DGT_RGD_ID != null && withdrawnMemberIds.has(code.VJ_DGT_RGD_ID)) {
+        if (code.USER_NAME !== WITHDRAWN_NAME) {
+          c.add(pkOf('VJ_DGT_COUPON_CODE', code));
+        }
+      }
+    }
+
+    for (const acq of tables.VJ_DGT_BADGE_ACQUIRE) {
+      if (withdrawnMemberIds.has(acq.VJ_DGT_RGD_ID)) {
+        if (acq.USER_NAME !== WITHDRAWN_NAME || acq.USER_PHONE !== ERASED) {
+          c.add(pkOf('VJ_DGT_BADGE_ACQUIRE', acq));
+        }
+      }
+    }
+
     results.push(c.result());
   }
 

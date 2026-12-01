@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Select, Table } from 'antd';
+import { Alert, Button, Card, Radio, Select, Table, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useMemo, useState } from 'react';
 import { usePerm } from '../../../app/permission';
@@ -6,8 +6,9 @@ import { useTabsStore } from '../../../app/tabsStore';
 import { confirmUnsaved, getMessageApi, getModalApi } from '../../../app/unsaved';
 import { useDb } from '../../../data/db';
 import { runIntegrityChecks, type IntegrityCheckResult } from '../../../data/integrity';
+import { runDailyMemberStat } from '../../../data/queries/memberDailyStat';
 import { pkOf, TABLE_META, TABLE_ORDER } from '../../../data/tableMeta';
-import type { TableName } from '../../../data/types';
+import { ERASED, WITHDRAWN_NAME, type TableName } from '../../../data/types';
 import { fmtDateTime, fmtNumber } from '../../../lib/format';
 import { maskName, maskPhone } from '../../../lib/masking';
 
@@ -28,14 +29,30 @@ function formatPreviewCell(tableName: TableName, col: string, raw: unknown): str
   if (raw == null) return '';
 
   // 개인정보 테이블 3종의 이름·연락처 마스킹 (기획서 6.15절, T02 5항, CR-14)
+  // 탈퇴 회원 저장값('탈퇴회원'·'*')은 개인 식별 정보가 아니므로 그대로 표시 (기획서 7.9절, T21)
   if (tableName === 'VJ_DGT_RGD_ID') {
-    if (col === 'NAME') return maskName(String(raw));
-    if (col === 'MOBILE') return maskPhone(String(raw));
+    if (col === 'NAME') {
+      const s = String(raw);
+      return s === WITHDRAWN_NAME ? WITHDRAWN_NAME : maskName(s);
+    }
+    if (col === 'MOBILE') {
+      const s = String(raw);
+      return s === ERASED ? ERASED : maskPhone(s);
+    }
   } else if (tableName === 'VJ_DGT_COUPON_CODE') {
-    if (col === 'USER_NAME') return maskName(String(raw));
+    if (col === 'USER_NAME') {
+      const s = String(raw);
+      return s === WITHDRAWN_NAME ? WITHDRAWN_NAME : maskName(s);
+    }
   } else if (tableName === 'VJ_DGT_BADGE_ACQUIRE') {
-    if (col === 'USER_NAME') return maskName(String(raw));
-    if (col === 'USER_PHONE') return maskPhone(String(raw));
+    if (col === 'USER_NAME') {
+      const s = String(raw);
+      return s === WITHDRAWN_NAME ? WITHDRAWN_NAME : maskName(s);
+    }
+    if (col === 'USER_PHONE') {
+      const s = String(raw);
+      return s === ERASED ? ERASED : maskPhone(s);
+    }
   }
 
   if (Array.isArray(raw) || typeof raw === 'object') {
@@ -51,6 +68,7 @@ export function DummyDataPage() {
 
   const [integrityResults, setIntegrityResults] = useState<IntegrityCheckResult[] | null>(null);
   const [selectedTable, setSelectedTable] = useState<TableName | null>(null);
+  const [previewSlice, setPreviewSlice] = useState<'head' | 'tail'>('head');
 
   const countRows: CountRow[] = useMemo(
     () =>
@@ -140,6 +158,16 @@ export function DummyDataPage() {
     setIntegrityResults(runIntegrityChecks(tables));
   };
 
+  const handleRunDailyStat = () => {
+    const { created, rerun } = runDailyMemberStat({ rerunYesterday: true });
+    if (integrityResults !== null) {
+      setIntegrityResults(runIntegrityChecks(useDb.getState().tables));
+    }
+    getMessageApi().success(
+      `일별 회원 집계를 실행했습니다(새로 집계 ${created}일, 다시 집계 ${rerun}일).`
+    );
+  };
+
   const tableOptions = useMemo(
     () =>
       TABLE_ORDER.map((tableName) => ({
@@ -152,7 +180,7 @@ export function DummyDataPage() {
   const previewData = useMemo(() => {
     if (!selectedTable) return null;
     const allRows = tables[selectedTable];
-    const sliced = allRows.slice(0, 20);
+    const sliced = previewSlice === 'tail' ? allRows.slice(-20) : allRows.slice(0, 20);
     const colKeys =
       sliced.length > 0 ? Object.keys(sliced[0] as Record<string, unknown>) : [];
 
@@ -180,7 +208,7 @@ export function DummyDataPage() {
       columns,
       dataSource,
     };
-  }, [selectedTable, tables]);
+  }, [selectedTable, tables, previewSlice]);
 
   const handleResetDummy = async () => {
     if (useTabsStore.getState().hasAnyDirty()) {
@@ -233,6 +261,15 @@ export function DummyDataPage() {
           />
         </Card>
 
+        {perm.update && (
+          <div className="dummy-stat-action-bar">
+            <Button onClick={handleRunDailyStat}>일별 회원 집계 모의 실행</Button>
+            <Tag color="orange" className="dummy-proto-tag">
+              프로토타입 전용
+            </Tag>
+          </div>
+        )}
+
         <Card size="small" className="dummy-sub-card">
           <div
             className={`dummy-integrity-bar${integrityResults !== null ? ' has-results' : ''}`}
@@ -275,11 +312,26 @@ export function DummyDataPage() {
               style={{ width: 380 }}
               options={tableOptions}
               value={selectedTable ?? undefined}
-              onChange={(val) => setSelectedTable(val ?? null)}
+              onChange={(val) => {
+                setSelectedTable(val ?? null);
+                setPreviewSlice('head');
+              }}
             />
+            {previewData && previewData.totalCount > 20 && (
+              <Radio.Group
+                size="small"
+                optionType="button"
+                value={previewSlice}
+                onChange={(e) => setPreviewSlice(e.target.value)}
+                options={[
+                  { value: 'head', label: '앞 20행' },
+                  { value: 'tail', label: '끝 20행' },
+                ]}
+              />
+            )}
             <span className="dummy-preview-hint">
               {previewData
-                ? `앞 20행 (전체 ${fmtNumber(previewData.totalCount)}건)`
+                ? `${previewSlice === 'tail' ? '끝' : '앞'} 20행 (전체 ${fmtNumber(previewData.totalCount)}건)`
                 : '앞 20행'}
             </span>
           </div>

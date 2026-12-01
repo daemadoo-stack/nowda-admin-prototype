@@ -6,11 +6,16 @@ import { buildContentsSeed } from './contents';
 import { buildCouponsSeed } from './coupons';
 import { buildMainAndEventSeed } from './main';
 import { buildMembersSeed } from './members';
+import {
+  buildMemberDailyStatSeed,
+  buildWithdrawnMembers,
+  MEMBER_STAT_SEED_NUMBER,
+} from './memberStat';
 import { buildPartnersAndStoresSeed } from './partners';
 import { createSeq, mulberry32 } from './random';
 import { buildPrivacyLogSeed, buildSystemSeed } from './system';
 
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 const SEED_NUMBER = 20261130;
 
 export type DbMeta = {
@@ -122,6 +127,23 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
   // 13) 개인정보 다운로드 이력 (6)
   const NWD_PRIVACY_LOG = buildPrivacyLogSeed(d0, seq);
 
+  // 14) 탈퇴 회원 (36) · 탈퇴 회원 인증 이력 (60) · 일별 회원 집계 (90) — 별도 난수(20261201)
+  const statRng = mulberry32(MEMBER_STAT_SEED_NUMBER);
+  const usedMemberIds = new Set(VJ_DGT_RGD_ID.map((m) => m.ID));
+  const usedVerifIds = new Set(VJ_DGT_RGD_ID_VERIFICATE.map((v) => v.ID));
+  const { withdrawnMembers, withdrawnVerifications } = buildWithdrawnMembers(
+    d0,
+    usedMemberIds,
+    VJ_DGT_PARTNERS,
+    VJ_DGT_RGD_ID_STORE,
+    usedVerifIds,
+    statRng
+  );
+  VJ_DGT_RGD_ID.push(...withdrawnMembers);
+  VJ_DGT_RGD_ID_VERIFICATE.push(...withdrawnVerifications);
+
+  const NWD_MEMBER_DAILY_STAT = buildMemberDailyStatSeed(VJ_DGT_RGD_ID, d0, statRng);
+
   const tables: DbTables = {
     NWD_ADMIN: system.NWD_ADMIN,
     NWD_ROLE: system.NWD_ROLE,
@@ -130,6 +152,7 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
     NWD_CODE: system.NWD_CODE,
     NWD_FILE: [],
     NWD_PRIVACY_LOG,
+    NWD_MEMBER_DAILY_STAT,
     NWD_ADMIN_AUTH_CODE: [],
     NWD_LOGIN_LOG: [],
     MOCK_VJ_CONTENTS,

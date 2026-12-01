@@ -149,6 +149,7 @@ export function buildMembersSeed(
       MARKETING_AGREED_AT: marketingAgreedAt,
       CREATED: created,
       CHANGED: changed,
+      WITHDRAWN_AT: null,
     });
   }
 
