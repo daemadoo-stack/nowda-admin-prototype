@@ -19,7 +19,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">목차</span>
-  <span class="doc-head-meta">v0.4 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.5 · 2026-12-01</span>
 </header>
 
 <div class="doc-layout">
@@ -61,13 +61,13 @@
   <table class="tbl">
     <tbody>
       <tr><th scope="row" class="nowrap">문서명</th><td>나우다 관리자 화면설계서</td></tr>
-      <tr><th scope="row">버전</th><td>0.4 <span class="badge badge--done">새 기능 3개 추가</span></td></tr>
+      <tr><th scope="row">버전</th><td>0.5 <span class="badge badge--done">개인정보 삭제 내역 추가</span></td></tr>
       <tr><th scope="row">작성일</th><td>2026-11-30 (최종 수정 2026-12-01)</td></tr>
       <tr><th scope="row">기준 문서</th><td><code>docs/02_기획서.md</code>(4장 공통 레이아웃, 5장 화면 목록, 6장 화면별 명세, 7장 데이터 구조), <code>docs/01_현행기능정리.md</code></td></tr>
-      <tr><th scope="row">함께 보는 문서</th><td><code>docs/tasks/T01~T20</code>(구현 작업 단위), <code>docs/screens/README.md</code>(이 문서의 작성 가이드)</td></tr>
+      <tr><th scope="row">함께 보는 문서</th><td><code>docs/tasks/T01~T22</code>(구현 작업 단위), <code>docs/screens/README.md</code>(이 문서의 작성 가이드)</td></tr>
       <tr><th scope="row">독자</th><td>2027 고도화 개발사, 프로토타입 구현 담당, 검증 담당</td></tr>
-      <tr><th scope="row">범위</th><td>화면·팝업 46개(기획서 5.3절). 46개를 모두 작성했습니다(v0.4에서 약관 관리 3개·페이지 관리 6개·게시판 4개 추가). 로그인 2단계(이메일 인증, CMN-01-S2)는 CMN-01 안의, 분류 입력 팝업 BRD-02-P01은 BRD-02 안의 하위 블록입니다.
-        <div class="progress mt-6"><span class="progress-bar" aria-hidden="true"><i style="width: 100%"></i></span>작성 46 / 46</div></td></tr>
+      <tr><th scope="row">범위</th><td>화면·팝업 47개(기획서 5.3절). 47개를 모두 작성했습니다(v0.4에서 약관 관리 3개·페이지 관리 6개·게시판 4개, v0.5에서 개인정보 삭제 내역 1개 추가). 로그인 2단계(이메일 인증, CMN-01-S2)는 CMN-01 안의, 분류 입력 팝업 BRD-02-P01은 BRD-02 안의 하위 블록입니다.
+        <div class="progress mt-6"><span class="progress-bar" aria-hidden="true"><i style="width: 100%"></i></span>작성 47 / 47</div></td></tr>
       <tr><th scope="row">기준 환경</th><td>내부망 기준. 개인정보 화면까지 모두 포함하며, 화면의 개인정보는 가상의 더미 값을 마스킹해 보여 줍니다.</td></tr>
       <tr><th scope="row">화면 ID</th><td>기획서 5.2절 체계(<code>{그룹}-{두 자리}</code>, 팝업 <code>-P{두 자리}</code>). 작업 단위·검증 보고서와 같은 값을 씁니다.</td></tr>
     </tbody>
@@ -94,7 +94,7 @@
       <tr><td><a href="trm.html"><code>trm.html</code></a></td><td>나우다 약관 관리(D-19)</td><td class="mono nowrap">TRM-01~02, TRM-01-P01</td><td>3</td><td><span class="badge badge--done">작성 0.4</span></td></tr>
       <tr><td><a href="pge.html"><code>pge.html</code></a></td><td>페이지 관리 — 블록형 페이지 편집(D-21)</td><td class="mono nowrap">PGE-01~02, PGE-02-P01~P04</td><td>6</td><td><span class="badge badge--done">작성 0.4</span></td></tr>
       <tr><td><a href="brd.html"><code>brd.html</code></a></td><td>게시판(D-20) — 시스템 관리의 게시판 관리 + 나우다 관리의 게시판(공지사항)</td><td class="mono nowrap">BRD-01~04 (BRD-02-P01)</td><td>4</td><td><span class="badge badge--done">작성 0.4</span></td></tr>
-      <tr><td><a href="sys.html"><code>sys.html</code></a></td><td>시스템 관리(프로토타입 전용 화면 포함)</td><td class="mono nowrap">SYS-01~08</td><td>8</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
+      <tr><td><a href="sys.html"><code>sys.html</code></a></td><td>시스템 관리(프로토타입 전용 화면 포함)</td><td class="mono nowrap">SYS-01~09</td><td>9</td><td><span class="badge badge--done">작성 0.5</span></td></tr>
     </tbody>
   </table>
   </div>
@@ -194,7 +194,7 @@
 <!-- ===================== 전체 화면 목록 ===================== -->
 <section id="screens" class="sec">
   <h2>전체 화면 목록</h2>
-  <p>기획서 5.3절의 46개 화면·팝업입니다. 화면 ID를 누르면 그 그룹 페이지의 화면 위치(<code>#화면ID</code>)로 갑니다. 공통코드 관리의 입력 팝업 SYS-05-P01·P02는 SYS-05 절 안에서 함께 다룹니다. 권한 칸은 메뉴(화면) 단위이며, 한 메뉴 안의 하위 화면·팝업은 그 메뉴의 권한을 따릅니다.</p>
+  <p>기획서 5.3절의 47개 화면·팝업입니다. 화면 ID를 누르면 그 그룹 페이지의 화면 위치(<code>#화면ID</code>)로 갑니다. 공통코드 관리의 입력 팝업 SYS-05-P01·P02는 SYS-05 절 안에서 함께 다룹니다. 권한 칸은 메뉴(화면) 단위이며, 한 메뉴 안의 하위 화면·팝업은 그 메뉴의 권한을 따릅니다.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="전체 화면 목록">
   <table class="tbl tbl--list">
     <thead>
@@ -218,8 +218,8 @@
       <tr><td class="mono nowrap"><a href="main-evt.html#EVT-02">EVT-02</a></td><td>나우다 이벤트 등록·수정</td><td>화면</td><td>나우다 관리 › 나우다 이벤트 관리 (event)</td><td>-</td><td>조회·수정</td><td>VJ_DGT_EVENT</td><td>6.3</td><td>T08</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
 
       <tr class="grp"><td colspan="10">회원 관리 (MEM) — <a href="mem.html">mem.html</a></td></tr>
-      <tr><td class="mono nowrap"><a href="mem.html#MEM-01">MEM-01</a></td><td>발급 회원 관리</td><td>화면</td><td>나우다 관리 › 회원 관리 › 발급 회원 관리 (member)</td><td>예</td><td>조회·다운로드</td><td>VJ_DGT_RGD_ID</td><td>6.4</td><td>T03</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
-      <tr><td class="mono nowrap"><a href="mem.html#MEM-02">MEM-02</a></td><td>회원 인증 관리(디지털 관광증 인증 목록)</td><td>화면</td><td>나우다 관리 › 회원 관리 › 회원 인증 관리 (verification)</td><td>예</td><td>조회·다운로드</td><td>VJ_DGT_RGD_ID_VERIFICATE</td><td>6.5</td><td>T03</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
+      <tr><td class="mono nowrap"><a href="mem.html#MEM-01">MEM-01</a></td><td>발급 회원 관리</td><td>화면</td><td>나우다 관리 › 회원 관리 › 발급 회원 관리 (member)</td><td>예</td><td>조회·다운로드</td><td>VJ_DGT_RGD_ID</td><td>6.4</td><td>T03, T22</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
+      <tr><td class="mono nowrap"><a href="mem.html#MEM-02">MEM-02</a></td><td>회원 인증 관리(디지털 관광증 인증 목록)</td><td>화면</td><td>나우다 관리 › 회원 관리 › 회원 인증 관리 (verification)</td><td>예</td><td>조회·다운로드</td><td>VJ_DGT_RGD_ID_VERIFICATE</td><td>6.5</td><td>T03, T22</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td class="mono nowrap"><a href="mem.html#MEM-03">MEM-03</a></td><td>고향사랑 기부 포인트 신청관리</td><td>화면</td><td>나우다 관리 › 회원 관리 › 고향사랑 기부 포인트 신청관리 (aprvReq)</td><td>예</td><td>조회·수정</td><td>VJ_DGT_RGD_ID_APRV_REQ</td><td>6.6</td><td>T09</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td class="mono nowrap"><a href="mem.html#MEM-03-P01">MEM-03-P01</a></td><td>승인/거절 처리 팝업</td><td>팝업</td><td>나우다 관리 › 회원 관리 › 고향사랑 기부 포인트 신청관리 (aprvReq)</td><td>예</td><td>조회(버튼은 수정)</td><td>VJ_DGT_RGD_ID_APRV_REQ, VJ_DGT_RGD_ID</td><td>6.6</td><td>T09</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
 
@@ -264,6 +264,7 @@
       <tr><td class="mono nowrap"><a href="sys.html#SYS-06">SYS-06</a></td><td>개인정보 다운로드 이력</td><td>화면</td><td>시스템 관리 › 개인정보 다운로드 이력 (privacyLog)</td><td>-</td><td>조회</td><td>NWD_PRIVACY_LOG</td><td>6.14</td><td>T06</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td class="mono nowrap"><a href="sys.html#SYS-07">SYS-07</a></td><td>더미 데이터 관리 <span class="badge badge--proto">프로토타입 전용</span></td><td>화면</td><td>시스템 관리 › 프로토타입 전용 › 더미 데이터 관리 (dummyData)</td><td>-</td><td>조회·수정(초기화)</td><td>전체</td><td>6.15</td><td>T02</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td class="mono nowrap"><a href="sys.html#SYS-08">SYS-08</a></td><td>공통 컴포넌트 견본 <span class="badge badge--proto">프로토타입 전용</span></td><td>화면</td><td>시스템 관리 › 프로토타입 전용 › 공통 컴포넌트 견본 (showcase)</td><td>-</td><td>조회</td><td>-</td><td>6.16</td><td>T04</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
+      <tr><td class="mono nowrap"><a href="sys.html#SYS-09">SYS-09</a></td><td>개인정보 삭제 내역(일별 회원 집계)</td><td>화면</td><td>시스템 관리 › 개인정보 삭제 내역 (privacyDeletion)</td><td>-</td><td>조회·다운로드</td><td>NWD_MEMBER_DAILY_STAT, VJ_DGT_RGD_ID</td><td>6.20</td><td>T21</td><td><span class="badge badge--done">작성 0.5</span></td></tr>
     </tbody>
   </table>
   </div>
@@ -326,6 +327,7 @@
         <li><span class="grpnode">공통코드 관리</span> <span class="faint small">(하위 없음)</span> <a class="sid" href="sys.html#SYS-05">SYS-05</a> <span class="mid">code</span></li>
         <li><span class="grpnode">게시판 관리</span> <span class="faint small">(하위 없음, 화면은 brd.html)</span> <a class="sid" href="brd.html#BRD-01">BRD-01</a><span class="sid">/</span><a class="sid" href="brd.html#BRD-02">BRD-02</a> <span class="mid">boardAdmin</span></li>
         <li><span class="grpnode">개인정보 다운로드 이력</span> <span class="faint small">(하위 없음)</span> <a class="sid" href="sys.html#SYS-06">SYS-06</a> <span class="mid">privacyLog</span></li>
+        <li><span class="grpnode">개인정보 삭제 내역</span> <span class="faint small">(하위 없음, v0.5)</span> <a class="sid" href="sys.html#SYS-09">SYS-09</a> <span class="mid">privacyDeletion</span></li>
         <li><span class="grpnode">프로토타입 전용</span> <span class="badge badge--proto">프로토타입 전용</span>
           <ul>
             <li><span class="node">더미 데이터 관리</span> <a class="sid" href="sys.html#SYS-07">SYS-07</a> <span class="mid">dummyData</span></li>
@@ -393,7 +395,8 @@
       <tr><td rowspan="2">게시판 관리 (boardAdmin)</td><td class="mono">BRD-01</td><td>[등록] / 행 클릭</td><td><span class="mono">BRD-02</span> 등록·수정</td></tr>
       <tr><td class="mono">BRD-02</td><td>[분류 추가] / [수정]</td><td><span class="mono">BRD-02-P01</span></td></tr>
       <tr><td>개인정보 다운로드 이력 (privacyLog)</td><td class="mono">SYS-06</td><td>조회만</td><td>-</td></tr>
-      <tr><td>더미 데이터 관리 (dummyData)</td><td class="mono">SYS-07</td><td>[정합성 점검] / [더미 데이터 초기화]</td><td>같은 화면 결과 표 / 확인 창</td></tr>
+      <tr><td>개인정보 삭제 내역 (privacyDeletion)</td><td class="mono">SYS-09</td><td>[엑셀 다운로드](사유 입력 없음)</td><td>-(바로 파일)</td></tr>
+      <tr><td>더미 데이터 관리 (dummyData)</td><td class="mono">SYS-07</td><td>[정합성 점검] / [더미 데이터 초기화] / [일별 회원 집계 모의 실행](v0.5)</td><td>같은 화면 결과 표 / 확인 창 / 안내 메시지</td></tr>
       <tr><td>공통 컴포넌트 견본 (showcase)</td><td class="mono">SYS-08</td><td>팝업 열기 버튼</td><td><span class="mono">CMN-P01</span>, <span class="mono">CMN-P02</span>(1건·여러 건)</td></tr>
     </tbody>
   </table>
@@ -420,6 +423,12 @@
   <table class="tbl tbl--wide">
     <thead><tr><th>버전</th><th>날짜</th><th>내용</th><th>작성</th></tr></thead>
     <tbody>
+      <tr>
+        <td class="mono">0.5</td>
+        <td class="nowrap">2026-12-01</td>
+        <td>새 기능 추가(사용자 요청, D-23 — 세부 Q-SYS-18~23 2026-12-01 사용자 확정): <b>개인정보 삭제 내역</b>(<a href="sys.html#SYS-09">SYS-09</a> — 매일 00:30(한국 시간) 배치가 전날의 가입자 수·탈퇴자 수(회원이 직접 탈퇴한 것만)·총 보유수를 하루 1행으로 정리, 집계일자·대상일자 검색, 엑셀 다운로드. 현행 비짓제주 CMS '사이트 관리 › 개인정보삭제내역' 중 '나우다 회원정보'만 옮김. 숫자만 있어 개인정보 화면이 아니라 엑셀 사유 입력 없음). <b>탈퇴 회원 표시</b>(Q-SYS-22, 추천안과 다른 안으로 확정): 탈퇴해도 회원 행·인증 기록을 남기고 <a href="mem.html#MEM-01">MEM-01</a>에 '탈퇴회원'·<code>*</code>로 표시, 상태·탈퇴일시 열과 '회원 상태' 검색 추가, <a href="mem.html#MEM-02">MEM-02</a> 신청자·<a href="cmn.html#CMN-P03">CMN-P03</a>도 같은 규칙. 화면 46개 → 47개. 함께 바뀜: 시스템 관리 좌측 메뉴(모든 그림), <a href="sys.html#SYS-07">SYS-07</a> ⑮ 모의 실행 버튼·새 테이블·정합성 규칙(U-11·IR-09~IR-12), <a href="sys.html#SYS-04">SYS-04</a> 새 메뉴 행. 작업 단위 T21(데이터·집계 화면)·T22(탈퇴 회원 표시, T03 보완). 정정: <a href="sys.html#SYS-06">SYS-06</a> 그림의 시드 이력 6건을 실제 T02 시드 값으로 바꾸고 '조건 없음' 예시 행을 BDG-03 → MEM-01로(T06 검증 L3). 모든 페이지 버전 0.5.</td>
+        <td class="nowrap">기획 담당</td>
+      </tr>
       <tr>
         <td class="mono">0.4</td>
         <td class="nowrap">2026-12-01</td>
@@ -453,7 +462,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.4 · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.5 · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>

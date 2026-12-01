@@ -32,7 +32,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">시스템 관리 (SYS)</span>
-  <span class="doc-head-meta">v0.4 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.5 · 2026-12-01</span>
 </header>
 
 <div class="doc-layout">
@@ -50,6 +50,7 @@
     <li><a href="#SYS-06"><span class="toc-id">SYS-06</span>개인정보 다운로드 이력</a></li>
     <li><a href="#SYS-07"><span class="toc-id">SYS-07</span>더미 데이터 관리</a></li>
     <li><a href="#SYS-08"><span class="toc-id">SYS-08</span>공통 컴포넌트 견본</a></li>
+    <li><a href="#SYS-09"><span class="toc-id">SYS-09</span>개인정보 삭제 내역</a></li>
   </ul>
   <p class="toc-title">기타</p>
   <ul>
@@ -68,7 +69,7 @@
 <section class="group-intro" id="top">
   <p class="eyebrow">그룹 페이지 · SYS</p>
   <h1>시스템 관리 (SYS)</h1>
-  <p class="lead">상단 메뉴 '시스템 관리' 아래의 화면입니다. 관리자 계정과 권한(역할)을 만들고 화면별 조회·수정·다운로드 권한을 정하는 화면, 공통코드와 개인정보 다운로드 이력 화면, 그리고 프로토타입에서만 쓰는 더미 데이터 관리·공통 컴포넌트 견본 화면입니다. 공통 레이아웃·공통 규칙·공통 팝업은 <a href="cmn.html">cmn.html</a>을 참조하고 여기서는 반복하지 않습니다.</p>
+  <p class="lead">상단 메뉴 '시스템 관리' 아래의 화면입니다. 관리자 계정과 권한(역할)을 만들고 화면별 조회·수정·다운로드 권한을 정하는 화면, 공통코드와 개인정보 다운로드 이력 화면, 일별 회원 집계를 보여 주는 개인정보 삭제 내역 화면(v0.5, D-23), 그리고 프로토타입에서만 쓰는 더미 데이터 관리·공통 컴포넌트 견본 화면입니다. 공통 레이아웃·공통 규칙·공통 팝업은 <a href="cmn.html">cmn.html</a>을 참조하고 여기서는 반복하지 않습니다.</p>
   <div class="table-scroll">
   <table class="tbl">
     <thead><tr><th>화면 ID</th><th>화면명</th><th>종류</th><th>개인정보</th><th>구현 작업</th></tr></thead>
@@ -81,18 +82,20 @@
       <tr><td class="mono"><a href="#SYS-06">SYS-06</a></td><td>개인정보 다운로드 이력</td><td>화면</td><td>-</td><td>T06</td></tr>
       <tr><td class="mono"><a href="#SYS-07">SYS-07</a></td><td>더미 데이터 관리 <span class="badge badge--proto">프로토타입 전용</span></td><td>화면</td><td>-</td><td>T02</td></tr>
       <tr><td class="mono"><a href="#SYS-08">SYS-08</a></td><td>공통 컴포넌트 견본 <span class="badge badge--proto">프로토타입 전용</span></td><td>화면</td><td>-</td><td>T04</td></tr>
+      <tr><td class="mono"><a href="#SYS-09">SYS-09</a></td><td>개인정보 삭제 내역(일별 회원 집계)</td><td>화면</td><td>-</td><td>T21</td></tr>
     </tbody>
   </table>
   </div>
   <div class="note">
     <p><b>이 그룹에서 지킬 원칙</b></p>
     <ul>
-      <li><b>메뉴</b>: 상단 메뉴 '시스템 관리'를 고르면 좌측 메뉴가 관리자 계정 관리 · 권한 관리 · 공통코드 관리 · 개인정보 다운로드 이력(모두 하위 없음) · 프로토타입 전용(더미 데이터 관리 · 공통 컴포넌트 견본)으로 바뀝니다(<a href="cmn.html#CMN-02">CMN-02</a> ㉕). 시드 권한 중에서는 최고관리자만 이 상단 메뉴를 봅니다.</li>
-      <li><b>권한</b>: 화면(메뉴)마다 조회·수정·다운로드 3칸입니다. 수정·다운로드를 켜면 조회가 자동으로 켜지고, 그 화면에 없는 기능은 '-'입니다. '최고관리자'(SUPER, 시스템 권한)는 모든 칸이 고정되어 고치거나 삭제할 수 없습니다(<a href="cmn.html#CR-01">CR-01</a>, D-10~D-12). 시스템 관리 6개 메뉴에는 다운로드 기능이 없습니다.</li>
+      <li><b>메뉴</b>: 상단 메뉴 '시스템 관리'를 고르면 좌측 메뉴가 관리자 계정 관리 · 권한 관리 · 공통코드 관리 · 게시판 관리(v0.4, 화면은 <a href="brd.html">brd.html</a>) · 개인정보 다운로드 이력 · 개인정보 삭제 내역(v0.5)(모두 하위 없음) · 프로토타입 전용(더미 데이터 관리 · 공통 컴포넌트 견본)으로 바뀝니다(<a href="cmn.html#CMN-02">CMN-02</a> ㉕). 시드 권한 중에서는 최고관리자만 이 상단 메뉴를 봅니다.</li>
+      <li><b>권한</b>: 화면(메뉴)마다 조회·수정·다운로드 3칸입니다. 수정·다운로드를 켜면 조회가 자동으로 켜지고, 그 화면에 없는 기능은 '-'입니다. '최고관리자'(SUPER, 시스템 권한)는 모든 칸이 고정되어 고치거나 삭제할 수 없습니다(<a href="cmn.html#CR-01">CR-01</a>, D-10~D-12). 시스템 관리 메뉴 중 다운로드 기능이 있는 것은 개인정보 삭제 내역(SYS-09) 하나이고, 이 화면은 숫자만 있어 개인정보 화면이 아니므로 엑셀 사유 입력이 없습니다.</li>
       <li><b>삭제</b>: 이 그룹에는 실제 삭제가 없습니다. 권한 [삭제]는 사용여부 N(소프트 삭제)이고, 관리자 계정·공통코드는 삭제 버튼 없이 사용여부 N으로 씁니다(<a href="cmn.html#CR-12">CR-12</a>).</li>
       <li><b>정해진 공통 규칙</b>: 필수 누락 문구, 폼 제목·버튼 배치, 검색 방식, 신규 기본값, 빈 목록 문구, 저장하지 않은 입력 경고 같은 반복 규칙은 기획서 4.5의 확정 공통 규칙 R-01~R-11(= cmn.html <a href="cmn.html#CR-21">CR-21</a>~<a href="cmn.html#CR-31">CR-31</a>)과 확정 공통 결정(Q-CMN-01~25, 기획서 1.4)을 따르며 화면마다 다시 묻지 않습니다. 이 페이지에서는 CR 번호로 가리킵니다. 정합성 점검 규칙(SYS-07, 기획서 7.2)은 이와 다른 번호 체계라 'IR-01'처럼 IR 접두어를 씁니다.</li>
       <li><b>코드값</b>: 언어(<code>langcd</code>)는 <code>kr</code> 한국어 · <code>en</code> 영어 · <code>jp</code> 일어 · <code>cn</code> 중국어_간체 · <code>zh</code> 중국어_번체 5개 고정, 스팟 분류(<code>nowdaSpotCategory</code>)는 <code>tour</code> 관광지 · <code>activity</code> 체험·레포츠 · <code>food</code> 식음료 · <code>shopping</code> 쇼핑·소품샵 · <code>etc</code> 기타(<a href="cmn.html#CR-20">CR-20</a>). 말레이시아어는 없습니다.</li>
       <li><b>가상 값</b>: 관리자는 기획서 3.5절의 시험용 계정(시스템관리자 admin, 운영담당자 operator, 콘텐츠담당자 content, 조회담당자 viewer, 이전담당자 retired)과 가상 이메일(<code>{아이디}@example.go.kr</code>)만 씁니다. 관리자 이름은 마스킹하지 않고(<a href="cmn.html#CR-14">CR-14</a>), 관리자 이메일은 목록에서만 마스킹합니다(D-16).</li>
+      <li><b>개인정보 삭제 내역·탈퇴 회원(v0.5)</b>: D-23과 세부 6건(<a href="#Q-SYS-18">Q-SYS-18</a>~<a href="#Q-SYS-23">Q-SYS-23</a>)은 2026-12-01 사용자가 확정했습니다. 배치는 매일 00:30(한국 시간), 탈퇴 회원은 행과 인증 기록을 남기고 이름 '탈퇴회원'·개인 식별 정보 <code>*</code>로 보입니다(Q-SYS-22는 추천안과 다른 안, 발급 회원 화면은 <a href="mem.html#MEM-01">mem.html MEM-01</a>).</li>
       <li><b>로그인 2차 인증</b>: 관리자는 아이디·비밀번호 뒤에 계정 이메일로 받은 인증번호를 넣어야 로그인됩니다(D-16). 로그인 화면과 2단계 '이메일 인증'·모의 발송은 <a href="cmn.html#CMN-01">CMN-01</a>·<a href="cmn.html#CMN-01-S2">CMN-01-S2</a>에서 그리고, 이 그룹에서는 이메일 관리(SYS-01·02)와 데이터 확인(SYS-07)만 다룹니다.</li>
     </ul>
   </div>
@@ -142,6 +145,7 @@
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
                   <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
+                  <li class="wf-nav-group is-leaf">개인정보 삭제 내역</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
               </div>
@@ -319,6 +323,7 @@
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
                   <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
+                  <li class="wf-nav-group is-leaf">개인정보 삭제 내역</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
               </div>
@@ -590,6 +595,7 @@
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
                   <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
+                  <li class="wf-nav-group is-leaf">개인정보 삭제 내역</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
               </div>
@@ -752,6 +758,7 @@
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
                   <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
+                  <li class="wf-nav-group is-leaf">개인정보 삭제 내역</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
               </div>
@@ -935,7 +942,7 @@
       <tr><td><span class="mk">7</span></td><td>열 '전체'</td><td>조회·수정·다운로드 열 머리글마다 '전체' 체크 상자. 그 열의 모든 가능한 칸(‘-’ 제외)을 켜고 끔. 모두 켜지면 체크, 일부만 켜지면 일부 선택 표시(가로줄), 모두 꺼지면 빈 상자. 그림의 운영자는 조회·수정 열이 일부 선택, 다운로드 열이 체크(<a href="#Q-SYS-07">Q-SYS-07</a>)</td><td>수정·다운로드 열 '전체'를 켜면 해당 행의 조회도 켜짐. 조회 열 '전체'를 끄면 모든 수정·다운로드도 꺼짐</td><td>-</td></tr>
       <tr><td><span class="mk">8</span></td><td>상단 메뉴 행 '전체'</td><td>'나우다 관리'·'시스템 관리' 구분 행의 '전체' 체크 상자. 그 상단 메뉴에 속한 모든 화면의 가능한 칸(조회·수정·다운로드)을 한꺼번에 켜고 끔. 그림: 운영자는 나우다 관리의 가능한 칸이 모두 켜져 체크됨</td><td>일부만 켜지면 일부 선택 표시(가로줄). 그림의 '시스템 관리'는 모두 꺼져 빈 상자(<a href="#Q-SYS-07">Q-SYS-07</a>)</td><td>-</td></tr>
       <tr><td><span class="mk">9</span></td><td>그룹 행</td><td>그룹 이름만 보이는 구분 행(체크 상자 없음). 하위 없는 그룹(나우다 이벤트 관리, 관리자 계정 관리 등)은 그룹 행 없이 화면 행이 바로 옴</td><td>-</td><td>메뉴 레지스트리 <code>MenuGroup.leaf</code></td></tr>
-      <tr><td><span class="mk">10</span></td><td>'–' 칸</td><td>그 화면에 없는 기능(<code>MenuItem.caps</code>)은 체크 상자 대신 '–'. 수정 없음: 발급 회원 관리·회원 인증 관리·개인정보 다운로드 이력·공통 컴포넌트 견본. 다운로드 있음: 발급 회원 관리·회원 인증 관리·제휴처 쿠폰 관리·배지 획득 통계뿐</td><td>저장할 때 'n'으로 저장</td><td><code>MenuItem.caps</code></td></tr>
+      <tr><td><span class="mk">10</span></td><td>'–' 칸</td><td>그 화면에 없는 기능(<code>MenuItem.caps</code>)은 체크 상자 대신 '–'. 수정 없음: 발급 회원 관리·회원 인증 관리·개인정보 다운로드 이력·공통 컴포넌트 견본. 다운로드 있음: 발급 회원 관리·회원 인증 관리·제휴처 쿠폰 관리·배지 획득 통계, 그리고 v0.5의 개인정보 삭제 내역(수정은 '–')</td><td>저장할 때 'n'으로 저장</td><td><code>MenuItem.caps</code></td></tr>
       <tr><td><span class="mk">11</span></td><td>개인정보 화면 표시</td><td>화면명 옆 자물쇠 + '개인정보' 태그. 대상: 발급 회원 관리, 회원 인증 관리, 고향사랑 기부 포인트 신청관리, 제휴처 쿠폰 관리, 배지 획득 통계</td><td>표시만. 개인정보 화면 접근도 이 표의 조회 칸으로 막음(별도 설정 없음, <a href="cmn.html#CR-01">CR-01</a>)</td><td><code>MenuItem.privacy</code></td></tr>
       <tr><td><span class="mk">12</span></td><td>[삭제]</td><td>폼 아래 왼쪽 끝(<a href="cmn.html#CR-24">CR-24</a>). 수정 모드에서만, 최고관리자 제외. 수정 권한이 없으면 숨김</td><td>이 권한의 사용여부 Y 관리자가 있으면 ⑳, 없으면 확인 창 ㉑ → [확인] → 사용여부 N(소프트 삭제) → SYS-03으로 + <span class="msg">권한을 삭제했습니다.</span></td><td><code>USEYN</code> → 'n', <code>NWD_ADMIN.ROLE_ID</code>·<code>USEYN</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>[취소]</td><td>폼 아래 오른쪽, [저장] 왼쪽</td><td>SYS-03으로(검색 조건·페이지 유지). 저장하지 않은 입력·체크가 있으면 <span class="msg">저장하지 않은 내용이 있습니다. 이동할까요?</span>(<a href="cmn.html#CR-30">CR-30</a>). 수정 권한이 없어도 보임</td><td>-</td></tr>
@@ -972,6 +979,7 @@
       <tr><td>조회만 있음(읽기 전용)</td><td>㉕. 입력·체크 비활성, [취소]만.</td></tr>
       <tr><td>실제 개발(2027)</td><td>메뉴 레지스트리 대신 메뉴 테이블과 권한 테이블을 두고, 화면 숨김과 별도로 서버에서 권한을 검사해야 합니다(기획서 9장).</td></tr>
       <tr><td>새 메뉴(v0.4)</td><td>권한 표는 메뉴 레지스트리로 만들어 새 메뉴가 자동으로 들어갑니다: 나우다 관리 끝에 TRM-01 나우다 약관 관리·PGE-01 페이지 관리, 게시판 그룹 아래 게시판마다 BRD-03 행(사용여부 Y 게시판만, 시드 공지사항), 시스템 관리에 BRD-01 게시판 관리. 저장은 그때 보이는 메뉴의 행만 만들거나 고치고, 삭제된 게시판의 행은 건드리지 않습니다(기획서 4.4, <a href="brd.html#BRD-02">BRD-02</a>).</td></tr>
+      <tr><td>새 메뉴(v0.5)</td><td>시스템 관리의 개인정보 다운로드 이력 다음에 <a href="#SYS-09">SYS-09</a> 개인정보 삭제 내역 행이 생깁니다. 조회·다운로드는 체크 상자, 수정은 '–'이고 개인정보 표시(자물쇠)는 없습니다. 시드 권한(운영자·콘텐츠 관리자·조회 전용)은 모두 꺼져 있습니다(T21).</td></tr>
     </tbody>
   </table>
   </div>
@@ -1022,6 +1030,7 @@
                   <li class="wf-nav-group is-leaf is-active">공통코드 관리</li>
                   <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
+                  <li class="wf-nav-group is-leaf">개인정보 삭제 내역</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
               </div>
@@ -1351,7 +1360,7 @@
 
   <h3>와이어프레임</h3>
   <figure class="wf-frame">
-    <figcaption><b>SYS-06 · 처음 열기</b> — 시드 이력 6건이 최신순으로 보이는 상태. 검색 조건 열은 길면 말줄임으로 그렸습니다.</figcaption>
+    <figcaption><b>SYS-06 · 처음 열기</b> — 시드 이력 6건이 최신순으로 보이는 상태. 값은 T02 시드(<code>buildPrivacyLogSeed</code>)를 시드 기준일 D0 = 2026-12-01로 계산한 것입니다(조건 없는 행 = MEM-01 운영 통계 작성 300건). 검색 조건 열은 길면 말줄임으로 그렸습니다.</figcaption>
     <div class="wf-scroll" tabindex="0" role="region" aria-label="SYS-06 개인정보 다운로드 이력 와이어프레임">
       <div class="wf wf--w1120">
           <div class="wf-app">
@@ -1372,6 +1381,7 @@
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
                   <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf is-active">개인정보 다운로드 이력</li>
+                  <li class="wf-nav-group is-leaf">개인정보 삭제 내역</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
               </div>
@@ -1398,12 +1408,12 @@
                       <table class="wf-table">
                         <thead><tr><th>번호</th><th>다운로드 일시</th><th>관리자</th><th class="l">화면</th><th>사유</th><th class="l">상세 사유</th><th>건수</th><th class="l">검색 조건</th></tr></thead>
                         <tbody>
-                          <tr><td>6</td><td>2026-11-29 15:20</td><td>시스템관리자(admin)</td><td class="l">MEM-01 발급 회원 관리</td><td>상품 발송</td><td class="l">-</td><td class="r">128</td><td class="l"><span class="pg-ellip">회원구분=내국인; 마케팅 동의=동의(Y)</span></td></tr>
-                          <tr><td>5</td><td>2026-11-26 10:42</td><td>운영담당자(operator)</td><td class="l">PTN-05 업체 제공 코드 관리</td><td>상품 발송</td><td class="l">-</td><td class="r">9</td><td class="l"><span class="pg-ellip">쿠폰=CPN000004; 코드 상태=발행 완료</span></td></tr>
-                          <tr><td>4</td><td>2026-11-21 14:05</td><td>운영담당자(operator)</td><td class="l">MEM-02 회원 인증 관리</td><td>민원 처리</td><td class="l">-</td><td class="r">17</td><td class="l"><span class="pg-ellip">등록일=2026-11-14~2026-11-20; 가맹점코드=NWDQR00012</span></td></tr>
-                          <tr><td>3</td><td>2026-11-15 09:31</td><td>시스템관리자(admin)</td><td class="l">BDG-03 배지 획득 통계</td><td>운영 통계 작성</td><td class="l">-</td><td class="r">250</td><td class="l">조건 없음</td></tr>
-                          <tr><td>2</td><td>2026-11-08 17:12</td><td>운영담당자(operator)</td><td class="l">MEM-01 발급 회원 관리</td><td>운영 통계 작성</td><td class="l">-</td><td class="r">30</td><td class="l"><span class="pg-ellip">회원구분=외국인</span></td></tr>
-                          <tr><td>1</td><td>2026-11-03 11:48</td><td>시스템관리자(admin)</td><td class="l">BDG-03 배지 획득 통계</td><td>기타</td><td class="l">배지 상품 재발송 대상 확인</td><td class="r">12</td><td class="l"><span class="pg-ellip">획득 배지명=감귤 챌린지; 획득일시=2026-10-01~2026-10-31</span></td></tr>
+                          <tr><td>6</td><td>2026-11-30 15:12</td><td>시스템관리자(admin)</td><td class="l">BDG-03 배지 획득 통계</td><td>상품 발송</td><td class="l">-</td><td class="r">24</td><td class="l"><span class="pg-ellip">획득 배지명=감귤 챌린지; 사용여부=Y</span></td></tr>
+                          <tr><td>5</td><td>2026-11-26 09:27</td><td>운영담당자(operator)</td><td class="l">MEM-01 발급 회원 관리</td><td>기타</td><td class="l">제주관광공사 내부 감사 자료 제출용</td><td class="r">30</td><td class="l"><span class="pg-ellip">회원 구분=외국인</span></td></tr>
+                          <tr><td>4</td><td>2026-11-21 16:48</td><td>시스템관리자(admin)</td><td class="l">PTN-05 업체 제공 코드 관리</td><td>운영 통계 작성</td><td class="l">-</td><td class="r">30</td><td class="l"><span class="pg-ellip">코드 상태=사용 완료</span></td></tr>
+                          <tr><td>3</td><td>2026-11-16 11:04</td><td>운영담당자(operator)</td><td class="l">BDG-03 배지 획득 통계</td><td>상품 발송</td><td class="l">-</td><td class="r">19</td><td class="l"><span class="pg-ellip">획득 배지명=제주 탐험가; 사용여부=Y</span></td></tr>
+                          <tr><td>2</td><td>2026-11-10 14:32</td><td>운영담당자(operator)</td><td class="l">MEM-02 회원 인증 관리</td><td>민원 처리</td><td class="l">-</td><td class="r">48</td><td class="l"><span class="pg-ellip">제휴처명=애월</span></td></tr>
+                          <tr><td>1</td><td>2026-11-05 10:15</td><td>시스템관리자(admin)</td><td class="l">MEM-01 발급 회원 관리</td><td>운영 통계 작성</td><td class="l">-</td><td class="r">300</td><td class="l">조건 없음</td></tr>
                         </tbody>
                       </table>
                     </div>
@@ -1455,8 +1465,8 @@
           <div>
             <p class="wf-mini-cap">검색 조건 칸에 마우스를 올린 상태</p>
             <div class="wf-v" style="gap:4px">
-              <span class="pg-ellip">획득 배지명=감귤 챌린지; 획득일시=2026-10-01~2026-10-31</span>
-              <span class="pg-tip"><span class="mk mk--tl">12</span>획득 배지명=감귤 챌린지; 획득일시=2026-10-01~2026-10-31</span>
+              <span class="pg-ellip">획득 배지명=제주 탐험가; 사용여부=Y</span>
+              <span class="pg-tip"><span class="mk mk--tl">12</span>획득 배지명=제주 탐험가; 사용여부=Y</span>
             </div>
           </div>
           <div>
@@ -1485,7 +1495,7 @@
       <tr><td><span class="mk">6</span></td><td>목록 표</td><td>열: 번호, 다운로드 일시, 관리자, 화면, 사유, 상세 사유, 건수, 검색 조건(이 순서). 번호는 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 다운로드 일시 <code>YYYY-MM-DD HH:mm</code>. 관리자 <code>이름(아이디)</code>(관리자 이름은 마스킹하지 않음). 화면 <code>MEM-01 발급 회원 관리</code> 형식. 상세 사유가 없으면 <code>-</code>. 건수는 천 단위 쉼표(<a href="cmn.html#CR-04">CR-04</a>). 검색 조건은 <code>항목=값; 항목=값</code> 형식(<a href="cmn.html#Q-CMN-24">Q-CMN-24</a>)이며 길면 말줄임(⑫). 정렬 다운로드 일시 내림차순(고정)</td><td>행을 눌러도 아무 화면도 열리지 않음(조회만). 검색 조건이 빈 이력은 '조건 없음'(<a href="#Q-SYS-13">Q-SYS-13</a>). 검색 조건에 이름·연락처 값이 들어간 경우 이력에는 마스킹한 값으로 저장(예 <code>이름=홍*동</code>, <code>연락처=010-****-5821</code>, <a href="#Q-SYS-14">Q-SYS-14</a>)</td><td><code>CREATED</code>, <code>ADMIN_ID</code>, <code>SCREEN_ID</code>, <code>REASON</code>, <code>REASON_DETAIL</code>, <code>ROW_COUNT</code>, <code>CONDITIONS</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>목록개수</td><td>10·20·30·40·50·100, 기본 10(<a href="cmn.html#CR-08">CR-08</a>)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">8</span></td><td>페이지 이동</td><td>표 아래 오른쪽</td><td>-</td><td>-</td></tr>
-      <tr><td><span class="mk">9</span></td><td>관리자 선택지</td><td>전체 · 시스템관리자(admin) · 운영담당자(operator) · 콘텐츠담당자(content) · 조회담당자(viewer) · 이전담당자(retired)</td><td>-</td><td><code>NWD_ADMIN.ADMIN_NAME</code>, <code>ADMIN_ID</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>관리자 선택지</td><td>전체 · 시스템관리자(admin) · 운영담당자(operator) · 콘텐츠담당자(content) · 조회담당자(viewer) · 이전담당자(retired)(중지) · 메일미등록(noemail)</td><td>-</td><td><code>NWD_ADMIN.ADMIN_NAME</code>, <code>ADMIN_ID</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>화면 선택지</td><td>전체 · MEM-01 발급 회원 관리 · MEM-02 회원 인증 관리 · PTN-05 업체 제공 코드 관리 · BDG-03 배지 획득 통계</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">11</span></td><td>사유 선택지</td><td>전체 · 상품 발송 · 민원 처리 · 운영 통계 작성 · 기타(CMN-P04와 같은 고정 값, <a href="cmn.html#CR-20">CR-20</a>)</td><td>-</td><td><code>PrivacyReason</code></td></tr>
       <tr><td><span class="mk">12</span></td><td>검색 조건 전체 보기</td><td>말줄임된 칸에 마우스를 올리면 전체 글이 툴팁으로 보임</td><td>-</td><td><code>CONDITIONS</code></td></tr>
@@ -1500,7 +1510,7 @@
     <colgroup><col class="c-case"><col></colgroup>
     <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
     <tbody>
-      <tr><td>처음 열기</td><td>시드 6건(admin·operator가 최근 30일 동안 MEM-01·MEM-02·PTN-05·BDG-03에서 내려받은 이력, 사유 4종, '기타' 1건은 상세 사유 있음)이 최신순으로 보입니다. 그림의 날짜·조건 값은 예시입니다(시드는 기준일 D0에 상대적으로 만듦).</td></tr>
+      <tr><td>처음 열기</td><td>시드 6건(admin·operator가 최근 30일 동안 MEM-01·MEM-02·PTN-05·BDG-03에서 내려받은 이력, 사유 4종, '기타' 1건은 상세 사유 있음)이 최신순으로 보입니다. 그림은 T02 시드 값 그대로이고 날짜만 기준일 D0에 따라 달라집니다(D0-1·5·10·15·21·26일). 검색 조건이 빈 행은 가장 오래된 MEM-01 운영 통계 작성 300건 1건뿐입니다(2026-12-01 정정 — 처음에는 BDG-03으로 그렸음, T06 검증 L3).</td></tr>
       <tr><td>새 이력 반영</td><td>다른 탭(예: 발급 회원 관리)에서 사유 '민원 처리'로 엑셀을 내려받은 뒤 이 탭으로 돌아오면 맨 위에 그 이력(사유 민원 처리, 건수 = 내려받은 행 수)이 있습니다(T06).</td></tr>
       <tr><td>결과 없음</td><td>⑬.</td></tr>
       <tr><td>조회만</td><td>이 화면에는 수정·다운로드 기능이 없어(권한 칸 '-') 등록·수정·삭제·엑셀 버튼이 없습니다. 이력을 고치거나 지우는 기능은 만들지 않습니다(T06).</td></tr>
@@ -1557,6 +1567,7 @@
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
                   <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
+                  <li class="wf-nav-group is-leaf">개인정보 삭제 내역</li>
                   <li class="wf-nav-group is-open">프로토타입 전용</li>
                   <li class="wf-nav-item is-active">더미 데이터 관리</li>
                   <li class="wf-nav-item">공통 컴포넌트 견본</li>
@@ -1702,6 +1713,14 @@
               <p class="wf-help">건수 표·[정합성 점검]·미리보기는 그대로 씀</p>
             </div>
           </div>
+          <div>
+            <p class="wf-mini-cap">건수 표(③) 아래 — 일별 회원 집계 모의 실행(v0.5, T21)</p>
+            <div class="wf-v">
+              <div class="wf-h"><span class="wf-btn"><span class="mk mk--tl">15</span>일별 회원 집계 모의 실행</span><span class="wf-tag">프로토타입 전용</span></div>
+              <span class="pg-msg">일별 회원 집계를 실행했습니다(새로 집계 0일, 다시 집계 1일).</span>
+              <p class="wf-help">건수 표에 NWD_MEMBER_DAILY_STAT 90(개인정보 삭제 내역)이 NWD_PRIVACY_LOG 다음 행에 생김</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1726,7 +1745,8 @@
       <tr><td><span class="mk">11</span></td><td>초기화 확인 창</td><td><span class="msg">모든 변경 내용과 업로드 파일이 지워지고 처음 더미 데이터로 돌아갑니다. 초기화할까요?</span> [취소] [확인](<a href="cmn.html#Q-CMN-14">Q-CMN-14</a>)</td><td>[취소] → 아무것도 바뀌지 않음</td><td>-</td></tr>
       <tr><td><span class="mk">12</span></td><td>초기화 완료</td><td><span class="msg">더미 데이터를 초기화했습니다.</span> 로그인은 유지되고 열린 탭은 '메인'만 남음(이 탭도 닫힘)</td><td>시드는 고정 난수라 건수와 첫 행 값이 처음 시드와 같음(날짜만 새 기준일)</td><td>-</td></tr>
       <tr><td><span class="mk">13</span></td><td>관리자 테이블 미리보기</td><td>시험용 계정의 가상 이메일(그대로 보여도 됨, T02)과 비밀번호(시험용 값 <code>nowda1234!</code>, 기획서 3.5에 공개) 중 비밀번호는 <code>********</code>로 가려 보임(<a href="#Q-SYS-16">Q-SYS-16</a>)</td><td>-</td><td><code>NWD_ADMIN.EMAIL</code>, <code>PASSWORD</code></td></tr>
-      <tr><td><span class="mk">14</span></td><td>조회만 있을 때</td><td>[더미 데이터 초기화]만 숨김</td><td>건수 표·정합성 점검·미리보기는 조회 동작이라 그대로 씀</td><td>-</td></tr>
+      <tr><td><span class="mk">14</span></td><td>조회만 있을 때</td><td>[더미 데이터 초기화]만 숨김(v0.5부터 ⑮도 숨김)</td><td>건수 표·정합성 점검·미리보기는 조회 동작이라 그대로 씀</td><td>-</td></tr>
+      <tr><td><span class="mk">15</span></td><td>[일별 회원 집계 모의 실행] <span class="badge badge--proto">프로토타입 전용</span></td><td>건수 표(③) 아래, 정합성 점검 위. 수정 권한이 있을 때만 보임. 실제 스케줄러 대신 <a href="#SYS-09">SYS-09</a>의 모의 배치를 바로 돌림(D-23, T21)</td><td>확인 창 없이 ① 마지막 대상일자 다음 날~어제 빠진 날을 새로 집계 ② 어제 행을 다시 집계해 덮어쓰고 집계 일시를 지금으로 → <span class="msg">일별 회원 집계를 실행했습니다(새로 집계 {n}일, 다시 집계 1일).</span> 대상일자가 PK라 행 수는 늘지 않음(재실행·중복 방지 시연). 건수 표 갱신</td><td><code>runDailyMemberStat({ rerunYesterday: true })</code>, <code>NWD_MEMBER_DAILY_STAT</code></td></tr>
     </tbody>
   </table>
   </div>
@@ -1746,6 +1766,7 @@
       <tr><td>조회만 있음</td><td>⑭. [더미 데이터 초기화]만 없습니다.</td></tr>
       <tr><td>접근</td><td>시드 권한 중 최고관리자만 봅니다. viewer로 로그인하면 시스템 관리 상단 메뉴가 없습니다(T02).</td></tr>
       <tr><td>실제 개발(2027)</td><td>이 화면은 만들지 않습니다. 데이터는 서버·DB에 두고(기획서 9장), 정합성 규칙은 DB 제약과 서버 검증으로 지킵니다.</td></tr>
+      <tr><td>새 테이블·규칙(v0.5)</td><td>T21이 건수 표에 NWD_MEMBER_DAILY_STAT 90('개인정보 삭제 내역', NWD_PRIVACY_LOG 바로 다음)을 더하고, VJ_DGT_RGD_ID는 탈퇴 회원 36명이 끝에 붙어 336(미리보기에 WITHDRAWN_AT 열, 앞 20행은 빈 값, 끝쪽 탈퇴 회원은 NAME '탈퇴회원'·<code>*</code>), VJ_DGT_RGD_ID_VERIFICATE는 탈퇴 회원의 인증 60건이 붙어 1,260, NWD_ROLE_MENU는 +3. 정합성 규칙 U-11(대상일자 중복 없음)·IR-09(집계 = 회원 테이블로 다시 센 값)·IR-10(빠진 날 없음·총 보유수 연속성)·IR-11(탈퇴일시 ≥ 가입일시)·IR-12(탈퇴 회원 개인 식별 값 지움)를 더합니다(기획서 7.2·7.6). 버튼 ⑮.</td></tr>
       <tr><td>새 테이블(v0.4)</td><td>T16~T19가 건수 표·미리보기·정합성 점검에 테이블과 규칙을 더합니다: NWD_TERMS_VERSION, NWD_PAGE, NWD_PAGE_REVISION, NWD_BOARD_POST, NWD_BOARD_ATTACH(나우다 관리 메뉴 순서), NWD_BOARD, NWD_BOARD_CATEGORY(공통코드 관리 다음). 규칙 F-23~F-31, L-02, U-08~U-10, IR-02~IR-08(기획서 7.2). 건수는 각 작업 단위의 완료 기준을 따릅니다.</td></tr>
     </tbody>
   </table>
@@ -1798,6 +1819,7 @@
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
                   <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
+                  <li class="wf-nav-group is-leaf">개인정보 삭제 내역</li>
                   <li class="wf-nav-group is-open">프로토타입 전용</li>
                   <li class="wf-nav-item">더미 데이터 관리</li>
                   <li class="wf-nav-item is-active">공통 컴포넌트 견본</li>
@@ -1989,11 +2011,199 @@
 </section>
 
 <!-- =====================================================================
+     SYS-09 개인정보 삭제 내역(일별 회원 집계) — v0.5, D-23(2026-12-01 확정)
+     ===================================================================== -->
+<section class="screen" id="SYS-09" aria-labelledby="SYS-09-t">
+  <header class="screen-head">
+    <p class="screen-id">SYS-09</p>
+    <h2 id="SYS-09-t">개인정보 삭제 내역(일별 회원 집계)</h2>
+    <span class="badge badge--kind">화면</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">SYS-09</td><th scope="row">화면명</th><td>개인정보 삭제 내역</td></tr>
+      <tr><th scope="row">종류</th><td>화면(조회·엑셀 전용)</td><th scope="row">메뉴 경로</th><td>시스템 관리 › 개인정보 삭제 내역 (privacyDeletion). 개인정보 다운로드 이력 바로 다음(<a href="#Q-SYS-21">Q-SYS-21</a>)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '개인정보 삭제 내역' · 주소 <code>#/privacyDeletion</code>. 행은 배치(프로토타입은 모의 배치)만 만듦</td><th scope="row">개인정보</th><td>아니오(날짜별 숫자만. 이름·명단 없음, D-23④)</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b>–</b></span><span>다운로드 <b class="on">●</b></span></span></td><th scope="row">관련 테이블</th><td><code>NWD_MEMBER_DAILY_STAT</code>(새 테이블), <code>VJ_DGT_RGD_ID</code>(<code>CREATED</code>·<code>WITHDRAWN_AT</code> — 모의 배치가 셈)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.20, 1.1 D-23, 1.6 Q-SYS-18~23, 7.2 U-11·IR-09~IR-11, 7.6, 9장 '일별 회원 집계 배치 개발 메모'</td><th scope="row">구현 작업</th><td>T21</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>SYS-09 · 처음 열기</b> — 시드 기준일 D0 = 2026-12-01에 초기화하고 연 상태(최근 90일 = 2026-09-02~2026-11-30, 90건). 표의 숫자는 시드 규칙(기획서 7.6)을 따른 예시이며, 이어지는 두 행끼리 '총 보유수 = 전날 총 보유수 + 가입자 수 − 탈퇴자 수'가 맞게 그렸습니다. 현행 캡처의 실제 건수는 옮기지 않았습니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="SYS-09 개인정보 삭제 내역 와이어프레임">
+      <div class="wf wf--w1120">
+          <div class="wf-app">
+            <div class="wf-header">
+              <span class="wf-iconbtn">≡</span>
+              <span class="wf-logo"><b>NOWDA</b>나우다 관리자</span>
+              <span class="wf-topmenu"><span>나우다 관리</span><span class="is-active">시스템 관리</span></span>
+              <span class="wf-spacer"></span>
+              <span class="wf-tag">내부망 · 프로토타입</span>
+              <span class="wf-user">시스템관리자(최고관리자) ▾</span>
+            </div>
+            <div class="wf-body">
+              <div class="wf-side">
+                <p class="wf-side-title">NAVIGATION</p>
+                <ul class="wf-nav">
+                  <li class="wf-nav-group is-leaf">관리자 계정 관리</li>
+                  <li class="wf-nav-group is-leaf">권한 관리</li>
+                  <li class="wf-nav-group is-leaf">공통코드 관리</li>
+                  <li class="wf-nav-group is-leaf">게시판 관리</li>
+                  <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
+                  <li class="wf-nav-group is-leaf is-active">개인정보 삭제 내역</li>
+                  <li class="wf-nav-group">프로토타입 전용</li>
+                </ul>
+              </div>
+              <div class="wf-main">
+                <div class="wf-tabs">
+                  <span class="wf-tab">메인</span>
+                  <span class="wf-tab is-active">개인정보 삭제 내역 <span class="wf-x">×</span></span>
+                  <span class="wf-spacer"></span>
+                  <span class="wf-tabs-tools"><span class="wf-btn wf-btn--sm">‹</span><span class="wf-btn wf-btn--sm">›</span><span class="wf-btn wf-btn--sm">탭 ▾</span></span>
+                </div>
+                <div class="wf-crumb"><b>⌂ 홈</b> / 시스템 관리 / 개인정보 삭제 내역</div>
+                <div class="wf-content">
+                <div class="wf-panel">
+                  <div class="wf-panel-title">개인정보 삭제 내역</div>
+                  <div class="wf-panel-body">
+                    <p class="wf-help"><span class="mk mk--in">1</span>매일 0시 30분에 전날 하루의 가입자 수·탈퇴자 수와 그날 끝 기준 총 보유수를 자동으로 집계합니다. 오늘 자료는 내일 0시 30분 이후에 생깁니다.</p>
+                    <p class="wf-help"><span class="mk mk--in">2</span>구분: 나우다 회원정보 · 마지막 집계: 대상일자 2026-11-30 · 실행 2026-12-01 00:30</p>
+                    <div class="wf-search">
+                      <div class="wf-search-item"><span class="mk mk--tl">3</span><span class="wf-label">집계일자</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">4</span><span class="wf-label">대상일자</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
+                    </div>
+                    <div class="wf-h wf-end"><span class="wf-btn wf-btn--excel"><span class="mk mk--tl">5</span>엑셀 다운로드</span></div>
+                    <p class="wf-total"><span class="mk mk--in">6</span>총 <b>90</b>건</p>
+                    <div><span class="mk mk--tl">7</span>
+                      <table class="wf-table">
+                        <thead><tr><th>대상일자</th><th><span class="mk mk--in">8</span>가입자 수</th><th><span class="mk mk--in">9</span>탈퇴자 수</th><th><span class="mk mk--in">10</span>총 보유수</th><th><span class="mk mk--in">11</span>집계 일시</th></tr></thead>
+                        <tbody>
+                          <tr><td>2026-11-30</td><td class="r">1</td><td class="r">0</td><td class="r">300</td><td>2026-12-01 00:30</td></tr>
+                          <tr><td>2026-11-29</td><td class="r">0</td><td class="r">2</td><td class="r">299</td><td>2026-11-30 00:30</td></tr>
+                          <tr><td>2026-11-28</td><td class="r">2</td><td class="r">1</td><td class="r">301</td><td>2026-11-29 00:30</td></tr>
+                          <tr><td>2026-11-27</td><td class="r">0</td><td class="r">0</td><td class="r">300</td><td>2026-11-28 00:30</td></tr>
+                          <tr><td>2026-11-26</td><td class="r">1</td><td class="r">0</td><td class="r">300</td><td>2026-11-27 09:30</td></tr>
+                          <tr><td>2026-11-25</td><td class="r">0</td><td class="r">1</td><td class="r">299</td><td>2026-11-26 00:30</td></tr>
+                          <tr><td colspan="5"><span class="wf-annot">10행 중 6행만 그림. 2026-11-26 행의 09:30은 실패 뒤 다시 실행한 예시(시드 D0-5일 행). 번호 열 없음(현행과 같음)</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="wf-pager">
+                      <span class="wf-h"><span class="mk mk--in">12</span><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+                      <span class="wf-pages"><span class="mk mk--tl">13</span><span>‹</span><span class="is-active">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>…</span><span>9</span><span>›</span></span>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</div>
+          </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>SYS-09 · 다른 상태</b> — 위 그림의 일부를 따로 그렸습니다(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="SYS-09 다른 상태 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid">
+          <div>
+            <p class="wf-mini-cap">검색 결과가 없을 때(예: 대상일자 '오늘')</p>
+            <div class="wf-v">
+              <p class="wf-total">총 <b>0</b>건</p>
+              <table class="wf-table"><tbody><tr><td class="wf-empty"><span class="mk mk--tl">14</span>표시할 데이터가 없습니다.</td></tr></tbody></table>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">다운로드 권한이 없을 때(조회만)</p>
+            <div class="wf-box"><span class="mk mk--tl">15</span>
+              <div class="wf-h wf-end"><span class="wf-annot">[엑셀 다운로드] 없음</span></div>
+              <p class="wf-help">검색·목록은 그대로. 등록·수정 버튼은 원래 없음</p>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">내려받은 엑셀(시트 '개인정보 삭제 내역')</p>
+            <div class="wf-v"><span class="mk mk--tl">16</span>
+              <table class="wf-table">
+                <thead><tr><th>대상일자</th><th>가입자 수</th><th>탈퇴자 수</th><th>총 보유수</th><th>집계 일시</th></tr></thead>
+                <tbody>
+                  <tr><td>2026-11-30</td><td class="r">1</td><td class="r">0</td><td class="r">300</td><td>2026-12-01 00:30</td></tr>
+                  <tr><td colspan="5"><span class="wf-annot">사유 입력 팝업 없이 바로 내려받음. 파일명 개인정보삭제내역_20261201_101530.xlsx(예)</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">집계된 날이 하나도 없을 때</p>
+            <div class="wf-v">
+              <p class="wf-help"><span class="mk mk--in">17</span>구분: 나우다 회원정보 · 아직 집계된 날이 없습니다.</p>
+              <p class="wf-help">모의 배치가 앱을 열 때 어제 포함 최근 90일을 채우므로 보통은 보이지 않음</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="SYS-09 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>집계 안내</td><td>패널 맨 위 회색 글자 <span class="msg">매일 0시 30분에 전날 하루의 가입자 수·탈퇴자 수와 그날 끝 기준 총 보유수를 자동으로 집계합니다. 오늘 자료는 내일 0시 30분 이후에 생깁니다.</span></td><td>표시만</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>구분·마지막 집계</td><td>회색 글자 <code>구분: 나우다 회원정보 · 마지막 집계: 대상일자 {YYYY-MM-DD} · 실행 {YYYY-MM-DD HH:mm}</code>. 현행의 '구분' 선택 상자 대신 고정 표시(나우다 회원정보 하나뿐, D-23②). 마지막 집계는 검색 조건과 관계없이 대상일자가 가장 늦은 행</td><td>모의 실행(<a href="#SYS-07">SYS-07</a> ⑮) 뒤에는 실행 시각이 바뀜. 행이 없으면 ⑰</td><td><code>NWD_MEMBER_DAILY_STAT.STAT_DATE</code>, <code>RUN_AT</code>(최댓값 행)</td></tr>
+      <tr><td><span class="mk">3</span></td><td>집계일자</td><td>DateRangeFilter + 기간 빠른 선택(<a href="cmn.html#CR-07">CR-07</a>). 기본 전체. 현행 '파기일자'. 검색 순서도 현행처럼 이것이 먼저</td><td>바꾸면 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). 집계 일시의 날짜 부분으로 비교. 예: '오늘' → 어제 행 1건</td><td><code>RUN_AT</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>대상일자</td><td>DateRangeFilter + 기간 빠른 선택. 기본 전체</td><td>바꾸면 바로 반영. <code>YYYYMMDD</code>를 <code>YYYY-MM-DD</code>로 바꿔 비교. 예: '최근 7일'(오늘 포함) → 6건(오늘 행은 없음)</td><td><code>STAT_DATE</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>[엑셀 다운로드]</td><td>초록 버튼, 표 위 오른쪽(다른 목록 화면과 같은 자리. 현행은 표 아래). 다운로드 권한이 있을 때만 보임</td><td>현재 검색 조건의 전체 행을 xlsx로: 파일명 <code>개인정보삭제내역_{YYYYMMDD_HHmmss}.xlsx</code>, 시트 '개인정보 삭제 내역', 열은 표와 같은 5개·같은 순서(⑯). 개인정보 화면이 아니라 <a href="cmn.html#CMN-P04">CMN-P04</a> 사유 입력이 없고 <a href="#SYS-06">SYS-06</a> 이력도 남지 않음(D-23④). 0건이면 <span class="msg">내려받을 데이터가 없습니다.</span>(<a href="cmn.html#CR-15">CR-15</a>)</td><td>-</td></tr>
+      <tr><td><span class="mk">6</span></td><td>총 n건</td><td>표 위 왼쪽(D-15①)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열: 대상일자, 가입자 수, 탈퇴자 수, 총 보유수, 집계 일시(이 순서). 번호 열 없음(현행과 같음). 대상일자 <code>YYYY-MM-DD</code>. 정렬 대상일자 내림차순(고정). 현행의 '구분' 열은 없음</td><td>행을 눌러도 아무 화면도 열리지 않음(조회만). 날짜별 명단 보기 없음(<a href="#Q-SYS-20">Q-SYS-20</a>)</td><td><code>STAT_DATE</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>가입자 수</td><td>그날(대상일자) 가입한 회원 수. 그날 가입했다가 그날 탈퇴한 회원도 셈. 천 단위 쉼표, 오른쪽 정렬. 현행 '신규건수'</td><td>-</td><td><code>JOIN_CNT</code> ← <code>VJ_DGT_RGD_ID.CREATED</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>탈퇴자 수</td><td>그날 탈퇴한 회원 수. 천 단위 쉼표. 현행 '삭제건수'. 탈퇴만 셈(<a href="#Q-SYS-18">Q-SYS-18</a>)</td><td>-</td><td><code>WITHDRAW_CNT</code> ← <code>WITHDRAWN_AT</code></td></tr>
+      <tr><td><span class="mk">10</span></td><td>총 보유수</td><td>그날 23:59:59 기준 탈퇴하지 않은 회원 수. 천 단위 쉼표. 현행 '결과건수'. 이어지는 두 날에 '총 보유수 = 전날 총 보유수 + 가입자 수 − 탈퇴자 수'(IR-10)</td><td>시드 기준 어제 행은 300 = <a href="mem.html#MEM-01">MEM-01</a> '회원 상태: 정상' 300건. MEM-01 기본(전체)은 탈퇴 회원까지 336건이라 다름(<a href="#Q-SYS-22">Q-SYS-22</a>)</td><td><code>TOTAL_CNT</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>집계 일시</td><td><code>YYYY-MM-DD HH:mm</code>. 현행 '파기일자'(날짜만)를 일시로 바꿔 재실행을 알아볼 수 있게 함(<a href="#Q-SYS-19">Q-SYS-19</a>). 보통 대상일자 다음 날 00:30</td><td>다시 집계하면 그 시각으로 바뀜</td><td><code>RUN_AT</code></td></tr>
+      <tr><td><span class="mk">12</span></td><td>목록개수</td><td>10·20·30·40·50·100, 기본 10(<a href="cmn.html#CR-08">CR-08</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">13</span></td><td>페이지 이동</td><td>표 아래 오른쪽. 시드 90건이면 9쪽</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">14</span></td><td>결과 없음</td><td><span class="msg">표시할 데이터가 없습니다.</span>, '총 0건'(<a href="cmn.html#CR-29">CR-29</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">15</span></td><td>다운로드 권한 없음</td><td>[엑셀 다운로드]만 숨김(<a href="cmn.html#CR-01">CR-01</a>)</td><td>수정 기능이 없어 조회만 있어도 화면은 같음</td><td>-</td></tr>
+      <tr><td><span class="mk">16</span></td><td>엑셀 파일</td><td>머리글 5개 = 표 열. 대상일자·집계 일시는 글자, 세 건수는 숫자 셀. 구분 열 없음</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">17</span></td><td>집계 없음 안내</td><td>행이 하나도 없으면 ②가 <span class="msg">구분: 나우다 회원정보 · 아직 집계된 날이 없습니다.</span>로 바뀜</td><td>앱을 열 때 모의 배치가 어제 포함 최근 90일을 채우므로 실제로는 거의 보이지 않음</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>처음 열기</td><td>초기화 직후 '총 90건'. 첫 행은 어제, 마지막 행은 D0-90일. 어제 행의 집계 일시는 오늘 00:30, D0-5일 행만 다음 날 09:30(재실행 예시). 시드 탈퇴 회원 36명이 이 90일 안에 흩어져 있어 탈퇴자 수 합계는 36, D0-2일에는 2명 이상, D0-20일에는 가입한 날 탈퇴한 1명이 가입자·탈퇴자 양쪽에 셈(기획서 7.6).</td></tr>
+      <tr><td>모의 배치 <span class="badge badge--proto">프로토타입 전용</span></td><td>실제 스케줄러 대신 앱을 열 때(저장소 준비 직후)와 이 화면을 열 때 마지막 대상일자 다음 날부터 어제까지 빠진 날을 채웁니다(안내 없음). 며칠 뒤 열면 그만큼 행이 늘고, 프로토타입에는 가입·탈퇴가 새로 생기지 않으므로 새 행은 가입자 0·탈퇴자 0·총 보유수 그대로입니다. 오늘·미래 날짜 행은 만들지 않습니다. 수동 실행은 <a href="#SYS-07">SYS-07</a> ⑮.</td></tr>
+      <tr><td>개인정보 아님</td><td>메뉴에 자물쇠·'내부망' 표시가 없고 패널 제목 옆 '내부망 전용 · 개인정보' 태그도 없습니다. 엑셀은 사유 입력 없이 내려받고 다운로드 이력에 남지 않습니다(D-23④). 날짜별 명단은 보여 주지 않습니다(<a href="#Q-SYS-20">Q-SYS-20</a>).</td></tr>
+      <tr><td>조회만 · 다운로드 없음</td><td>수정 기능이 없어 권한 표 수정 칸은 '–'. 다운로드가 없으면 ⑮.</td></tr>
+      <tr><td>접근</td><td>시드 권한 중 최고관리자만 봅니다(시스템 관리 기본값). 운영자 등에게 보이려면 <a href="#SYS-04">SYS-04</a>에서 이 화면의 조회(엑셀은 다운로드도)를 켭니다. 권한이 없는데 주소 <code>#/privacyDeletion</code>으로 들어오면 <span class="msg">이 화면에 접근할 권한이 없습니다.</span></td></tr>
+      <tr><td>현행 화면과의 대응</td><td>현행 비짓제주 CMS '사이트 관리 › 개인정보삭제내역'의 파기일자 → 집계일자(⑪은 일시), 대상일자 → 대상일자, 신규건수 → 가입자 수, 삭제건수 → 탈퇴자 수, 결과건수 → 총 보유수. 구분 선택 상자·구분 열·키워드 검색은 없앰(나우다 회원정보만 옮김, 축제/행사 신청·회원정보·칭찬해요·지도요청은 범위 밖). 목록개수·페이지 이동·엑셀은 유지(기획서 6.20 대응 표).</td></tr>
+      <tr><td>메뉴 위치</td><td>시스템 관리로 확정(개인정보 처리 기록끼리, 현행도 사이트 관리, <a href="#Q-SYS-21">Q-SYS-21</a>). 검토한 비교안(나우다 관리 › 회원 관리)과의 비교는 기획서 6.20 표.</td></tr>
+      <tr><td>MEM-01 건수와의 관계</td><td>총 보유수는 탈퇴 회원을 빼고 셉니다. 발급 회원 관리(<a href="mem.html#MEM-01">MEM-01</a>)는 탈퇴 회원도 '탈퇴회원'으로 보여 주므로 기본 '총 n건'(시드 336)이 더 크고, '회원 상태: 정상'으로 고른 건수(시드 300)가 어제 행 총 보유수와 같습니다(오늘 가입·탈퇴만큼 다를 수 있음, <a href="#Q-SYS-22">Q-SYS-22</a>).</td></tr>
+      <tr><td>실제 개발(2027)</td><td>매일 00:30(한국 시간) 서버 배치가 전날을 원본 회원 테이블에서 직접 세고, 대상일자 PK로 중복을 막고, 실패하면 다시 시도하고 다음 실행 때 빠진 날을 채웁니다. 여러 서버면 한 대만 돕니다. 현행 CMS 배치의 나우다 구분은 멈추고 과거 행을 옮깁니다(기획서 9장 '일별 회원 집계 배치 개발 메모').</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: 없음(정리됨: <a href="#Q-SYS-18">Q-SYS-18</a> · <a href="#Q-SYS-19">Q-SYS-19</a> · <a href="#Q-SYS-20">Q-SYS-20</a> · <a href="#Q-SYS-21">Q-SYS-21</a> · <a href="#Q-SYS-22">Q-SYS-22</a> · <a href="#Q-SYS-23">Q-SYS-23</a>)</p>
+</section>
+
+<!-- =====================================================================
      확인 필요
      ===================================================================== -->
 <section id="questions" class="sec">
   <h2>확인 필요</h2>
-  <p>기획서(확정 결정 D-01~D-17, 1.4 화면설계 공통 결정, 4.5 R-01~R-11)에 없거나 해석이 갈리는 부분입니다. 지어내지 않고 '현재 그림' 열의 임시 표기로 그렸습니다. 결정되면 기획서를 먼저 고친 뒤 이 페이지를 고칩니다. 여러 그룹에 걸친 것은 <a href="cmn.html#questions">cmn.html의 확인 필요</a>를 따릅니다.</p>
+  <p>기획서(확정 결정 D-01~D-17, 1.4 화면설계 공통 결정, 4.5 R-01~R-11)에 없거나 해석이 갈리는 부분입니다. Q-SYS-01~17은 2026-12-01 정리되었고, Q-SYS-18~23은 v0.5에서 추가한 개인정보 삭제 내역(D-23)의 항목으로, 2026-12-01 사용자가 확정했습니다(기획서 1.6절과 번호·내용이 같음). 지어내지 않고 '현재 그림' 열의 임시 표기로 그렸습니다. 결정되면 기획서를 먼저 고친 뒤 이 페이지를 고칩니다. 여러 그룹에 걸친 것은 <a href="cmn.html#questions">cmn.html의 확인 필요</a>를 따릅니다.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="확인 필요 목록">
   <table class="tbl q">
     <colgroup><col class="c-id"><col class="c-screen"><col><col class="c-ref"><col class="c-now"></colgroup>
@@ -2016,6 +2226,12 @@
       <tr id="Q-SYS-15"><td class="mono">Q-SYS-15</td><td class="mono">SYS-07</td><td>건수 표 '설명'(TABLE_META.label)의 글이 기획서에 없고, 표의 테이블 순서도 정해져 있지 않다.</td><td>6.15, T01, T02</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 메뉴 순서와 같게, 이름은 화면 메뉴명(같은 메뉴의 보조 테이블은 괄호, 메뉴가 없는 테이블은 끝). SYS-07 ③</td></tr>
       <tr id="Q-SYS-16"><td class="mono">Q-SYS-16</td><td class="mono">SYS-07</td><td>미리보기에서 NWD_ADMIN의 비밀번호(평문)를 그대로 보일지(T02는 이메일·인증번호만 '그대로 보여도 된다'고 정함). 테이블을 고르기 전 미리보기 영역의 모습.</td><td>6.15, 3.5, T02</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 비밀번호는 '********', 테이블 선택 전에는 "테이블을 고르세요." SYS-07 ⑦⑬</td></tr>
       <tr id="Q-SYS-17"><td class="mono">Q-SYS-17</td><td class="mono">SYS-08</td><td>견본 버튼 글자(영역 8·9의 팝업 여는 버튼, 영역 12 [오류 표시]만 정해짐)와 영역 11 폼 견본의 [취소] 동작(입력 비우기 / 아무 동작 없음, 확인 창 여부). T04는 FormFooter([취소] [저장])만 정한다.</td><td>6.16, T04</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 실제 화면과 같은 글자([장소 검색]·[제휴처 검색]), 폼 견본 [취소]는 입력을 처음 값으로 되돌림. SYS-08 ⑧⑨⑪</td></tr>
+      <tr id="Q-SYS-18"><td class="mono">Q-SYS-18</td><td class="mono">SYS-09</td><td>탈퇴자 수(현행 '삭제건수')에 무엇을 셀지. 탈퇴 말고 장기 미이용 파기 같은 다른 삭제 사유가 운영에 있는지.</td><td>1.6, 6.20, 7.2 IR-09</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 회원이 직접 탈퇴한 것만 셈(<code>WITHDRAWN_AT</code>이 그날인 회원). SYS-09 ⑨</td></tr>
+      <tr id="Q-SYS-19"><td class="mono">Q-SYS-19</td><td class="mono">SYS-09</td><td>대상일자와 집계(현행 '파기') 일시의 관계와 배치 실행 시각.</td><td>1.6, 6.20, 9장</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 배치는 매일 00:30(한국 시간) 실행, 대상일자는 실행일의 전날. 집계 일시는 실제 실행 시각(시:분까지). SYS-09 ①⑪</td></tr>
+      <tr id="Q-SYS-20"><td class="mono">Q-SYS-20</td><td class="mono">SYS-09</td><td>날짜별 가입자·탈퇴자 명단을 펼쳐 보는 기능을 둘지.</td><td>1.6, 6.20</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 두지 않음(숫자만). 가입자는 MEM-01 등록일 검색, 탈퇴자는 MEM-01 '회원 상태: 탈퇴'로 볼 수 있음. SYS-09 ⑦</td></tr>
+      <tr id="Q-SYS-21"><td class="mono">Q-SYS-21</td><td class="mono">SYS-09</td><td>메뉴 위치: 시스템 관리 / 나우다 관리 › 회원 관리.</td><td>1.6, 5.1, 6.20 비교 표</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 시스템 관리 › 개인정보 다운로드 이력 바로 다음. 화면 정보 '메뉴 경로'</td></tr>
+      <tr id="Q-SYS-22"><td class="mono">Q-SYS-22</td><td class="mono">MEM-01, MEM-02, SYS-09</td><td>발급 회원 관리에 탈퇴 회원을 보일지(처음 추천: 보이지 않음).</td><td>1.6, 6.4, 6.5, 4.7</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: <b>추천안과 다름 — 보인다.</b> 사용자 답 "목록에 탈퇴회원으로 표기해. 기존 인증기록 때문에 가입자가 탈퇴해도 탈퇴회원으로 회원명 바꾸고 그 외 개인 식별 정보는 *로 처리. 인증기록이 남도록 해야 함". 회원 행·인증 기록을 지우지 않음, 이름 '탈퇴회원', 생년·성별·연락처·국가·지역 <code>*</code>, MEM-01에 상태·탈퇴일시 열과 '회원 상태' 검색(기본 전체), MEM-02 신청자도 '탈퇴회원'. MEM-01 기본 건수(336)와 SYS-09 총 보유수(300)는 다름. <a href="mem.html#MEM-01">MEM-01</a> ㉓~㉗, SYS-09 상태 표, T22</td></tr>
+      <tr id="Q-SYS-23"><td class="mono">Q-SYS-23</td><td class="mono">SYS-09(데이터)</td><td>새 데이터 구조에서 탈퇴 회원 행에 남길 값.</td><td>1.6, 7.6, 9장</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 이름은 '탈퇴회원', 개인 식별 항목(생년·성별·연락처·지역·국가·이메일·SNS ID·마케팅 동의)은 지움. 회원키·가입일시·탈퇴일시·외국인 여부와 활동 기록(인증 이력·인증회차·레벨·포인트·유입경로)은 남김. 화면은 '탈퇴회원'과 <code>*</code>. IR-12</td></tr>
     </tbody>
   </table>
   </div>
@@ -2025,7 +2241,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.4 · 시스템 관리(SYS) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md, 공통 결정(2026-11-30) · 화면의 모든 이름·이메일·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.5 · 시스템 관리(SYS) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md, 공통 결정(2026-11-30) · 화면의 모든 이름·이메일·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>

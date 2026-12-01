@@ -24,7 +24,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">회원 관리 (MEM)</span>
-  <span class="doc-head-meta">v0.4 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.5 · 2026-12-01</span>
 </header>
 
 <div class="doc-layout">
@@ -92,7 +92,7 @@
       <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 회원 관리 › 발급 회원 관리 (member)</td></tr>
       <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '발급 회원 관리' · 주소 <code>#/member</code></td><th scope="row">개인정보</th><td>예</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b>–</b></span><span>다운로드 <b class="on">●</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID</code>, <code>NWD_PRIVACY_LOG</code>(엑셀 이력)</td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.4, 4.5(마스킹·엑셀), 4.7(CMN-P03·P04), 1.3 A-04·A-07·A-09·A-10, D-08·D-09</td><th scope="row">구현 작업</th><td>T03</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.4, 4.5(마스킹·엑셀), 4.7(CMN-P03·P04), 1.3 A-04·A-07·A-09·A-10, D-08·D-09, 1.6 Q-SYS-22·23(탈퇴 회원, v0.5)</td><th scope="row">구현 작업</th><td>T03, T22(탈퇴 회원 표시)</td></tr>
     </tbody>
   </table>
 
@@ -232,6 +232,30 @@
     </div>
   </figure>
 
+  <figure class="wf-frame">
+    <figcaption><b>MEM-01 · 탈퇴 회원 표시(v0.5, T22)</b> — 확정 Q-SYS-22·23. 탈퇴해도 회원 행과 인증 기록이 남아 목록에 '탈퇴회원'으로 보입니다. 검색 줄과 표의 바뀐 부분만 그렸습니다(번호는 이어짐). 위 그림의 검색 줄에는 마케팅 동의(③) 다음에 '회원 상태'가, 표에는 등록일자(⑬) 다음에 상태·탈퇴일시 열이 더해집니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-01 탈퇴 회원 표시 와이어프레임">
+      <div class="wf wf--w1120">
+        <div class="wf-v">
+          <div class="wf-search">
+            <div class="wf-search-item"><span class="wf-label">마케팅 동의</span><span class="wf-select w-80">전체</span></div>
+            <div class="wf-search-item"><span class="mk mk--tl">23</span><span class="wf-label">회원 상태</span><span class="wf-select w-80">전체</span></div>
+            <div class="wf-search-item"><span class="wf-select w-80">이름</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
+          </div>
+          <p class="wf-total">총 <b>336</b>건 <span class="wf-help"><span class="mk mk--in">24</span>총 건수에는 탈퇴 회원이 포함됩니다. 보유 회원 수는 '회원 상태: 정상'으로 보세요.</span></p>
+          <table class="wf-table">
+            <thead><tr><th>번호</th><th>이름</th><th>생년</th><th>성별</th><th>연락처</th><th>국가</th><th>지역</th><th>레벨</th><th>유입경로</th><th>인증<br>회차</th><th>제주사랑<br>포인트</th><th>마케팅<br>동의</th><th>마케팅 동의<br>변경일</th><th>등록일자 ▼</th><th><span class="mk mk--in">25</span>상태</th><th><span class="mk mk--in">26</span>탈퇴일시</th><th>회원키</th></tr></thead>
+            <tbody>
+              <tr><td>336</td><td><span class="wf-link">홍*동</span></td><td>1988</td><td>남</td><td>010-****-5821</td><td>-</td><td>제주</td><td>4</td><td>-</td><td>13</td><td class="r">4,600</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-30 10:12</td><td>2026-11-30 10:12</td><td>정상</td><td>-</td><td class="mono">7c2e…b3e6</td></tr>
+              <tr><td>335</td><td><span class="mk mk--in">27</span>탈퇴회원</td><td>*</td><td>*</td><td>*</td><td>*</td><td>*</td><td>1</td><td>부스</td><td>3</td><td class="r">600</td><td>-</td><td>-</td><td>2026-11-02 14:20</td><td><span class="wf-tag wf-tag--n">탈퇴</span></td><td>2026-11-21 19:05</td><td class="mono">9b41…7d02</td></tr>
+              <tr><td colspan="17"><span class="wf-annot">탈퇴 회원 행 예시. 이름은 링크가 아니고 마스킹하지 않음. 레벨·유입경로·인증회차·포인트·등록일자·회원키는 활동 기록이라 그대로</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </figure>
+
   <h3>번호별 설명</h3>
   <div class="table-scroll" tabindex="0" role="region" aria-label="MEM-01 번호별 설명">
   <table class="tbl desc">
@@ -260,6 +284,11 @@
       <tr><td><span class="mk">20</span></td><td>결과 없음</td><td>'총 0건' + <span class="msg">표시할 데이터가 없습니다.</span>(cmn.html <a href="cmn.html#CR-29">CR-29(R-09)</a>)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">21</span></td><td>0건 엑셀 안내</td><td><span class="msg">내려받을 데이터가 없습니다.</span></td><td>사유 팝업을 띄우지 않고 이력도 남기지 않음(<a href="cmn.html#CR-15">CR-15</a>)</td><td>-</td></tr>
       <tr><td><span class="mk">22</span></td><td>다운로드 권한 없음</td><td>member 메뉴의 다운로드 칸이 꺼진 권한</td><td>[엑셀 다운로드](⑤)를 그리지 않음. 나머지 검색·목록·팝업은 같음</td><td><code>NWD_ROLE_MENU.DOWNLOAD_YN</code></td></tr>
+      <tr><td><span class="mk">23</span></td><td>회원 상태 <span class="badge badge--fixed">v0.5</span></td><td>선택 상자 전체 / 정상 / 탈퇴. <b>기본 전체</b>. 마케팅 동의 다음, 키워드 앞(확정 <a href="sys.html#Q-SYS-22">Q-SYS-22</a>)</td><td>바꾸면 바로 반영. 시드 기준 정상 300건, 탈퇴 36건. 엑셀 이력의 검색 조건에 <code>회원 상태=탈퇴</code> 형식으로 남음</td><td><code>WITHDRAWN_AT</code>(정상 = 값 없음)</td></tr>
+      <tr><td><span class="mk">24</span></td><td>건수 안내</td><td>회원 상태가 '전체'일 때만 회색 글자 <span class="msg">총 건수에는 탈퇴 회원이 포함됩니다. 보유 회원 수는 '회원 상태: 정상'으로 보세요.</span></td><td>정상으로 고른 건수가 <a href="sys.html#SYS-09">SYS-09</a> 어제 행 총 보유수와 같음(시드 300, 오늘 가입·탈퇴가 있으면 그만큼 다름)</td><td>-</td></tr>
+      <tr><td><span class="mk">25</span></td><td>상태</td><td>'정상' 글자 / '탈퇴' 회색 태그. 등록일자 다음 열</td><td>엑셀에도 같은 글자</td><td><code>WITHDRAWN_AT</code> 유무</td></tr>
+      <tr><td><span class="mk">26</span></td><td>탈퇴일시</td><td><code>YYYY-MM-DD HH:mm</code>, 정상 회원은 <code>-</code></td><td>-</td><td><code>WITHDRAWN_AT</code></td></tr>
+      <tr><td><span class="mk">27</span></td><td>탈퇴 회원 행</td><td>이름 '탈퇴회원'(마스킹하지 않음, 링크 없음), 생년·성별·연락처·국가·지역 <code>*</code>, 마케팅 동의·변경일 <code>-</code>. 레벨·유입경로·인증회차·제주사랑포인트·등록일자·회원키는 그대로(확정 <a href="sys.html#Q-SYS-23">Q-SYS-23</a>)</td><td>이름을 눌러도 팝업이 열리지 않음. 키워드 '이름'에 <code>탈퇴회원</code>을 넣으면 탈퇴 회원만 나옴. 엑셀도 같은 값</td><td><code>NAME</code>='탈퇴회원', 지운 항목은 저장값도 <code>*</code>·null(기획서 7.6, IR-12)</td></tr>
     </tbody>
   </table>
   </div>
@@ -270,7 +299,7 @@
     <colgroup><col class="c-case"><col></colgroup>
     <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
     <tbody>
-      <tr><td>처음 열기</td><td>시드 기준 '총 300건', 첫 행 번호 300, 등록일자가 가장 최근인 회원이 첫 행입니다.</td></tr>
+      <tr><td>처음 열기</td><td>시드 기준 '총 300건', 첫 행 번호 300, 등록일자가 가장 최근인 회원이 첫 행입니다(T03 기준 그림. T21·T22 뒤에는 탈퇴 회원 36명이 더해져 '총 336건', 첫 행 번호 336).</td></tr>
       <tr><td>결과 없음</td><td>'총 0건'과 <span class="msg">표시할 데이터가 없습니다.</span>(⑳).</td></tr>
       <tr><td>마스킹</td><td>이름·연락처만 가리고 생년·성별·지역·회원키는 그대로입니다. 엑셀도 같은 마스킹입니다(D-08). 원래 이름·연락처는 검색 비교에만 씁니다(<a href="cmn.html#CR-14">CR-14</a>).</td></tr>
       <tr><td>수정 기능 없음</td><td>이 화면에는 등록·수정·삭제가 없어 권한 칸 '수정'이 '-'입니다. 행 클릭 동작도 없습니다.</td></tr>
@@ -279,6 +308,7 @@
       <tr><td>엑셀 사유 팝업 [취소]</td><td>파일도 이력도 남지 않습니다(<a href="cmn.html#CMN-P04">CMN-P04</a>).</td></tr>
       <tr><td>포인트 갱신</td><td>MEM-03-P01에서 승인하면 그 회원의 제주사랑포인트가 신청 포인트만큼 늘어 이 목록과 CMN-P03에 바로 보입니다(같은 저장소).</td></tr>
       <tr><td>실제 개발(2027)</td><td>마스킹·엑셀 생성·다운로드 이력은 서버에서 합니다. 개인정보 화면은 내부망 접근 통제가 필요합니다(기획서 9장).</td></tr>
+      <tr><td>탈퇴 회원(v0.5, T22)</td><td>확정 <a href="sys.html#Q-SYS-22">Q-SYS-22</a>(추천안과 다름): 탈퇴해도 회원 행과 인증 기록이 남아 목록에 '탈퇴회원'으로 보입니다(㉓~㉗). 시드 직후 기본 '총 336건'(탈퇴 36 포함), '회원 상태: 정상'이면 300건 = <a href="sys.html#SYS-09">SYS-09</a> 어제 행 총 보유수. T21만 끝나고 T22 전에는 탈퇴 회원 이름이 마스킹되어 '탈**원'으로 보일 수 있습니다.</td></tr>
     </tbody>
   </table>
   </div>
@@ -303,7 +333,7 @@
       <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 회원 관리 › 회원 인증 관리 (verification)</td></tr>
       <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '회원 인증 관리' · 주소 <code>#/verification</code></td><th scope="row">개인정보</th><td>예</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b>–</b></span><span>다운로드 <b class="on">●</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID_VERIFICATE</code>, <code>VJ_DGT_PARTNERS</code>(제휴처 표시명), <code>VJ_DGT_RGD_ID</code>(신청자 이름), <code>MOCK_VJ_CONTENTS</code>(표시명 대체), <code>NWD_PRIVACY_LOG</code></td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.5, 4.5, 4.7(CMN-P04), 7.2 F-01·F-02·F-03, 1.3 A-10</td><th scope="row">구현 작업</th><td>T03</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.5, 4.5, 4.7(CMN-P04), 7.2 F-01·F-02·F-03, 1.3 A-10, 1.6 Q-SYS-22(탈퇴 회원, v0.5)</td><th scope="row">구현 작업</th><td>T03, T21(탈퇴 회원 인증 시드), T22(표시)</td></tr>
     </tbody>
   </table>
 
@@ -436,7 +466,7 @@
       <tr><td><span class="mk">6</span></td><td>총 n건</td><td>표 위 왼쪽(D-15①). 시드 1,200건</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열(이 순서): 번호, 제휴처, 가맹점코드, 디지털 관광증 신청자, 등록일자, 수정일자, 회원키, 제휴처키. 번호는 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 가맹점코드 = QR TagID. 수정일자 <code>YYYY-MM-DD HH:mm</code>. 회원키(32자리)·제휴처키 그대로</td><td>행 클릭 동작 없음. 결과가 없으면 ⑮</td><td><code>STORECODE</code>, <code>CHANGED</code>, <code>VJ_DGT_RGD_ID</code>, <code>PARTNERID</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>제휴처</td><td>PARTNERID로 찾은 제휴처 표시명(국문 제휴처명 → 없으면 연결 콘텐츠명 → 둘 다 없으면 <span class="msg">(이름 없음)</span>). 제휴처를 찾지 못하면 <code>-</code>. 제휴처가 사용여부 N이어도 이름을 보임(인증 시점 기록)</td><td>-</td><td><code>PARTNERID</code> → <code>VJ_DGT_PARTNERS.PARTNERNAME_KR</code> / <code>CONTENTSID</code></td></tr>
-      <tr><td><span class="mk">9</span></td><td>디지털 관광증 신청자</td><td>마스킹 이름(<a href="cmn.html#CR-14">CR-14</a>). <b>링크 아님</b> <span class="badge badge--assume">가정 A-10</span></td><td>눌러도 팝업이 열리지 않음</td><td><code>VJ_DGT_RGD_ID</code> → <code>VJ_DGT_RGD_ID.NAME</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>디지털 관광증 신청자</td><td>마스킹 이름(<a href="cmn.html#CR-14">CR-14</a>). <b>링크 아님</b> <span class="badge badge--assume">가정 A-10</span> [v0.5, T22] 탈퇴 회원의 인증 기록은 지우지 않고 남으며 신청자는 '탈퇴회원'(마스킹하지 않음, 확정 <a href="sys.html#Q-SYS-22">Q-SYS-22</a>)</td><td>눌러도 팝업이 열리지 않음</td><td><code>VJ_DGT_RGD_ID</code> → <code>VJ_DGT_RGD_ID.NAME</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>등록일자 ▼</td><td><code>YYYY-MM-DD HH:mm</code>. <b>최신순 고정(▼)</b>. 머리글을 눌러도 정렬이 바뀌지 않음(<a href="#Q-MEM-04">Q-MEM-04</a>)</td><td>-</td><td><code>CREATED</code></td></tr>
       <tr><td><span class="mk">11</span></td><td>목록개수</td><td>10·20·30·40·50·100, 기본 10(<a href="cmn.html#CR-08">CR-08</a>)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">12</span></td><td>페이지 이동</td><td>표 아래 오른쪽. 시드 기준 120페이지(10행)</td><td>-</td><td>-</td></tr>
@@ -456,6 +486,7 @@
       <tr><td>처음 열기</td><td>시드 기준 '총 1,200건', 등록일자 최신순. 1,200건이라 회원·제휴처 이름은 한 번에 찾아 둔 표(Map)로 붙입니다(T03).</td></tr>
       <tr><td>결과 없음</td><td>'총 0건'과 <span class="msg">표시할 데이터가 없습니다.</span>.</td></tr>
       <tr><td>마스킹</td><td>신청자 이름만 가립니다. 화면과 엑셀이 같습니다(D-08).</td></tr>
+      <tr><td>탈퇴 회원의 인증 기록(v0.5)</td><td>회원이 탈퇴해도 인증 기록은 남습니다(확정 <a href="sys.html#Q-SYS-22">Q-SYS-22</a>). T21 뒤 시드는 탈퇴 회원 24명의 인증 60건이 더해져 '총 1,260건'이고, 그 행의 신청자는 T22부터 '탈퇴회원'(마스킹 없음)으로 보입니다. 키워드 '신청자명'에 <code>탈퇴회원</code>을 넣으면 60건. 엑셀도 같습니다.</td></tr>
       <tr><td>수정 기능 없음</td><td>인증 이력은 조회만 합니다. 권한 칸 '수정'이 '-'입니다.</td></tr>
       <tr><td>다운로드 권한 없음</td><td>[엑셀 다운로드]가 없습니다.</td></tr>
       <tr><td>조회 권한 없음</td><td>메뉴가 보이지 않습니다(시드: 콘텐츠 관리자·조회 전용). 주소로 들어오면 권한 없음 안내(<a href="cmn.html#CR-01">CR-01</a>).</td></tr>
@@ -879,7 +910,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.4 · 회원 관리(MEM) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.5 · 회원 관리(MEM) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
