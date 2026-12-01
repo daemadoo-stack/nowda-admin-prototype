@@ -9,11 +9,62 @@ import { PagePanel } from '../../../components/PagePanel';
 import { SaveButton, useSaveState } from '../../../components/SaveButton';
 import { YnRadio } from '../../../components/YnRadio';
 import { useDb } from '../../../data/db';
-import type { NwdAdmin, YN } from '../../../data/types';
+import type { NwdAdmin, NwdRole, YN } from '../../../data/types';
 import { dupMsg, formatMsg, requiredMsg } from '../../../lib/messages';
 
 const ADMIN_ID_REGEX = /^[a-z0-9]{4,20}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const SUPER_ADMIN_ONLY_MSG = '최고관리자만 할 수 있는 변경입니다.';
+
+/**
+ * D-22② 최고관리자 보호 저장 검사
+ * - 로그인한 관리자가 최고관리자(NWD_ROLE.SYSTEM_YN 'y')가 아니면:
+ *   1) 새 ROLE_ID가 최고관리자이고 저장 전 값과 다름(신규 포함)
+ *   2) 대상이 최고관리자 계정이고 비밀번호·권한·사용여부 중 하나라도 바뀜
+ */
+export function isSuperAdminChangeBlocked(params: {
+  actorAdminId: string | null;
+  mode: 'create' | 'edit';
+  prevAdmin: NwdAdmin | null;
+  nextRoleId: string;
+  nextUseYn: YN;
+  hasPasswordChange: boolean;
+  admins: readonly NwdAdmin[];
+  roles: readonly NwdRole[];
+}): boolean {
+  const superIds = new Set(
+    params.roles.filter((r) => r.SYSTEM_YN === 'y').map((r) => r.ROLE_ID)
+  );
+  const actor = params.actorAdminId
+    ? params.admins.find((a) => a.ADMIN_ID === params.actorAdminId) ?? null
+    : null;
+  if (actor && superIds.has(actor.ROLE_ID)) {
+    return false;
+  }
+
+  const prevRoleId =
+    params.mode === 'edit' ? (params.prevAdmin?.ROLE_ID ?? null) : null;
+  if (superIds.has(params.nextRoleId) && params.nextRoleId !== prevRoleId) {
+    return true;
+  }
+
+  const targetIsSuper = Boolean(
+    params.mode === 'edit' &&
+      params.prevAdmin &&
+      superIds.has(params.prevAdmin.ROLE_ID)
+  );
+  if (targetIsSuper && params.prevAdmin) {
+    if (
+      params.hasPasswordChange ||
+      params.nextRoleId !== params.prevAdmin.ROLE_ID ||
+      params.nextUseYn !== params.prevAdmin.USEYN
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
 
 type AdminFormValues = {
   adminId: string;
@@ -119,12 +170,29 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
   // D-12⑤: 본인 계정 보호
   const isSelf = mode === 'edit' && adminId != null && adminId === currentAdminId;
 
-  // D-12⑥: 사용여부 Y인 최고관리자 계정이 1개뿐일 때 보호
+  // 최고관리자 권한 = NWD_ROLE.SYSTEM_YN 'y'
   const superRoleIds = useMemo(
     () => new Set(roles.filter((r) => r.SYSTEM_YN === 'y').map((r) => r.ROLE_ID)),
     [roles]
   );
 
+  // D-22②: 로그인한 관리자의 최고관리자 여부 및 대상 계정의 최고관리자 여부
+  const currentAdmin = useMemo(
+    () =>
+      currentAdminId
+        ? admins.find((a) => a.ADMIN_ID === currentAdminId) ?? null
+        : null,
+    [admins, currentAdminId]
+  );
+  const isCurrentUserSuper = Boolean(
+    currentAdmin && superRoleIds.has(currentAdmin.ROLE_ID)
+  );
+  const isTargetSuper = Boolean(
+    mode === 'edit' && targetAdmin && superRoleIds.has(targetAdmin.ROLE_ID)
+  );
+  const isSuperAccountProtected = !isCurrentUserSuper && isTargetSuper;
+
+  // D-12⑥: 사용여부 Y인 최고관리자 계정이 1개뿐일 때 보호
   const isLastActiveSuper = useMemo(() => {
     if (mode !== 'edit' || !targetAdmin) return false;
     if (targetAdmin.USEYN !== 'y' || !superRoleIds.has(targetAdmin.ROLE_ID)) return false;
@@ -134,7 +202,11 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
     return activeSuperCount <= 1;
   }, [mode, targetAdmin, admins, superRoleIds]);
 
-  const roleUseYnLocked = !canEdit || isSelf || isLastActiveSuper;
+  const isPasswordLocked = isSuperAccountProtected;
+  const roleUseYnLocked =
+    !canEdit || isSelf || isLastActiveSuper || isSuperAccountProtected;
+  const showSuperRoleOptionNotice =
+    canEdit && !isCurrentUserSuper && !roleUseYnLocked;
 
   // 권한 선택지: 사용여부 Y 권한만 (현재 지정된 권한이 삭제된 권한이면 이름 표시용 비활성 항목을 끝에 추가)
   const activeRoles = useMemo(
@@ -149,7 +221,11 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
 
   const roleSelectOptions = useMemo(() => {
     const options: { value: string; label: string; disabled?: boolean }[] = activeRoles.map(
-      (r) => ({ value: r.ROLE_ID, label: r.ROLE_NAME })
+      (r) => ({
+        value: r.ROLE_ID,
+        label: r.ROLE_NAME,
+        disabled: !isCurrentUserSuper && r.SYSTEM_YN === 'y',
+      })
     );
     if (selectedRole && selectedRole.USEYN !== 'y') {
       options.push({
@@ -159,7 +235,7 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
       });
     }
     return options;
-  }, [activeRoles, selectedRole]);
+  }, [activeRoles, selectedRole, isCurrentUserSuper]);
 
   const roleSummaryText = useMemo(() => {
     if (!selectedRole || selectedRole.USEYN !== 'y') return null;
@@ -228,6 +304,30 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
   const handleSave = () => {
     if (!canEdit) return;
 
+    const latestTables = useDb.getState().tables;
+    const latestTargetAdmin =
+      mode === 'edit' && adminId
+        ? latestTables.NWD_ADMIN.find((a) => a.ADMIN_ID === adminId) ?? null
+        : null;
+
+    // D-22② 최고관리자 보호 저장 검사 (화면 제한을 거치지 않은 변경까지 차단)
+    if (
+      isSuperAdminChangeBlocked({
+        actorAdminId: currentAdminId,
+        mode,
+        prevAdmin: latestTargetAdmin,
+        nextRoleId: values.roleId,
+        nextUseYn: values.useYn,
+        hasPasswordChange:
+          values.password.length > 0 || values.passwordConfirm.length > 0,
+        admins: latestTables.NWD_ADMIN,
+        roles: latestTables.NWD_ROLE,
+      })
+    ) {
+      getMessageApi().error(SUPER_ADMIN_ONLY_MSG);
+      return;
+    }
+
     const nextErrors: AdminFormErrors = {};
     const rawId = values.adminId;
     const trimmedName = values.adminName.trim();
@@ -274,7 +374,7 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
     }
 
     // 4. 비밀번호 (신규 필수, 8자 이상 + 영문·숫자 포함 / 수정 시 입력한 경우만)
-    const hasPwInput = pw.length > 0;
+    const hasPwInput = !isPasswordLocked && pw.length > 0;
     if (mode === 'create' && !hasPwInput) {
       nextErrors.password = requiredMsg('비밀번호', 'input');
     } else if (hasPwInput) {
@@ -291,17 +391,21 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
       } else if (pwConfirm !== pw) {
         nextErrors.passwordConfirm = '비밀번호가 일치하지 않습니다.';
       }
-    } else if (pwConfirm.length > 0) {
+    } else if (!isPasswordLocked && pwConfirm.length > 0) {
       nextErrors.passwordConfirm = '비밀번호가 일치하지 않습니다.';
     }
 
     // 6. 권한 (필수)
     const effectiveRoleId =
-      mode === 'edit' && targetAdmin && (isSelf || isLastActiveSuper)
+      mode === 'edit' &&
+      targetAdmin &&
+      (isSelf || isLastActiveSuper || isSuperAccountProtected)
         ? targetAdmin.ROLE_ID
         : values.roleId;
     const effectiveUseYn: YN =
-      mode === 'edit' && targetAdmin && (isSelf || isLastActiveSuper)
+      mode === 'edit' &&
+      targetAdmin &&
+      (isSelf || isLastActiveSuper || isSuperAccountProtected)
         ? targetAdmin.USEYN
         : values.useYn;
 
@@ -394,13 +498,17 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
   };
 
   const panelTitle = mode === 'create' ? '관리자 계정 등록' : '관리자 계정 수정';
-  const protectionNotice = !canEdit
+  const d12Notice = !canEdit
     ? null
     : isSelf
       ? '본인 계정은 바꿀 수 없습니다.'
       : isLastActiveSuper
         ? '최고관리자 계정이 최소 1개 있어야 합니다.'
         : null;
+  const d22RoleUseYnNotice =
+    canEdit && isSuperAccountProtected
+      ? '최고관리자 계정의 권한·사용여부는 최고관리자만 바꿀 수 있습니다.'
+      : null;
 
   return (
     <PagePanel title={panelTitle}>
@@ -502,16 +610,34 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
             </div>
             <div className="sys-form-td">
               <div className="sys-form-field">
-                <Input.Password
-                  ref={passwordRef}
-                  id={pwInputId}
-                  value={values.password}
-                  status={errors.password ? 'error' : undefined}
-                  onChange={(e) => updateField('password', e.target.value)}
-                  placeholder={mode === 'edit' ? '바꿀 때만 입력' : '8자 이상, 영문·숫자 포함'}
-                  autoComplete="new-password"
-                  className="sys-input-md"
-                />
+                <div className="sys-form-inline">
+                  <Input.Password
+                    ref={passwordRef}
+                    id={pwInputId}
+                    value={isPasswordLocked ? '' : values.password}
+                    disabled={!canEdit || isPasswordLocked}
+                    readOnly={isPasswordLocked}
+                    status={errors.password ? 'error' : undefined}
+                    onChange={(e) => {
+                      if (isPasswordLocked) return;
+                      updateField('password', e.target.value);
+                    }}
+                    placeholder={
+                      isPasswordLocked
+                        ? undefined
+                        : mode === 'edit'
+                          ? '바꿀 때만 입력'
+                          : '8자 이상, 영문·숫자 포함'
+                    }
+                    autoComplete="new-password"
+                    className="sys-input-md"
+                  />
+                  {canEdit && isPasswordLocked && (
+                    <span className="sys-form-help">
+                      최고관리자 계정의 비밀번호는 최고관리자만 바꿀 수 있습니다.
+                    </span>
+                  )}
+                </div>
                 {errors.password && (
                   <div className="sys-form-error" role="alert">
                     {errors.password}
@@ -531,9 +657,14 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
                 <Input.Password
                   ref={passwordConfirmRef}
                   id={pwConfirmInputId}
-                  value={values.passwordConfirm}
+                  value={isPasswordLocked ? '' : values.passwordConfirm}
+                  disabled={!canEdit || isPasswordLocked}
+                  readOnly={isPasswordLocked}
                   status={errors.passwordConfirm ? 'error' : undefined}
-                  onChange={(e) => updateField('passwordConfirm', e.target.value)}
+                  onChange={(e) => {
+                    if (isPasswordLocked) return;
+                    updateField('passwordConfirm', e.target.value);
+                  }}
                   autoComplete="new-password"
                   className="sys-input-md"
                 />
@@ -565,6 +696,11 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
                   onChange={(val) => updateField('roleId', val)}
                   className="sys-input-md"
                 />
+                {showSuperRoleOptionNotice && (
+                  <div className="sys-form-help">
+                    최고관리자 권한은 최고관리자만 지정할 수 있습니다.
+                  </div>
+                )}
                 {roleSummaryText && (
                   <div className="sys-form-help">{roleSummaryText}</div>
                 )}
@@ -593,8 +729,15 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
                     disabled={roleUseYnLocked}
                   />
                   <span className="sys-form-help">N이면 로그인할 수 없습니다.</span>
-                  {protectionNotice && (
-                    <span className="sys-form-protect-note">{protectionNotice}</span>
+                  {(d12Notice || d22RoleUseYnNotice) && (
+                    <div className="sys-form-field" style={{ width: 'auto', gap: 2 }}>
+                      {d12Notice && (
+                        <span className="sys-form-protect-note">{d12Notice}</span>
+                      )}
+                      {d22RoleUseYnNotice && (
+                        <span className="sys-form-help">{d22RoleUseYnNotice}</span>
+                      )}
+                    </div>
                   )}
                 </div>
                 {errors.useYn && (

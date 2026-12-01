@@ -169,6 +169,7 @@ export function buildCouponsSeed(
   VJ_DGT_COUPON_CODE: VjDgtCouponCode[];
 } {
   const prevDayEnd = dayEndOffset(d0, -1);
+  const d0Ymd = ymdOffset(d0, 0);
   const activeGeneralPartners = partners.filter((p) => p.USEYN === 'y' && p.CATEGORY !== 'etc');
   const chosenPartners = sampleN(rng, activeGeneralPartners, COUPON_SPECS.length);
 
@@ -231,19 +232,17 @@ export function buildCouponsSeed(
     const stdayStart = ymdToDtStart(stday);
     const fnsdayEnd = ymdToDtEnd(fnsday);
     const maxIssue = fnsdayEnd < prevDayEnd ? fnsdayEnd : prevDayEnd;
-    // 운영 예정 쿠폰(SHOP3000)은 기획서 7.6의 공통 쿠폰 발급 건수 유지(향후 기획 확인 필요),
-    // 상한만 전날 끝(prevDayEnd)으로 제한해 미래 시각 생성을 막는다.
-    const isUpcoming = spec.periodKind === 'upcoming';
-    const issueMaxDt = isUpcoming ? prevDayEnd : maxIssue;
-    const eligibleMembers = isUpcoming
-      ? members
-      : members.filter((m) => m.CREATED <= issueMaxDt);
+    const isUpcoming = spec.periodKind === 'upcoming' || stday > d0Ymd;
 
     if (spec.issueType === 'individual') {
       indSeqIdx += 1;
       const prefix = `IND${String(indSeqIdx).padStart(2, '0')}`;
-      // 개별 쿠폰마다 30개: 대기 15 · 발급 9 · 사용 6 (발급·사용은 서로 다른 회원 15명)
-      const pickedMembers = sampleN(rng, eligibleMembers, 15);
+      // 개별 쿠폰마다 30개: 운영 예정(STDAY > D0)이면 발행 대기(wait) 30개만 생성,
+      // 그 외에는 대기 15 · 발급 9 · 사용 6 (발급·사용은 서로 다른 회원 15명)
+      const eligibleMembers = isUpcoming
+        ? []
+        : members.filter((m) => m.CREATED <= maxIssue);
+      const pickedMembers = isUpcoming ? [] : sampleN(rng, eligibleMembers, 15);
 
       for (let i = 0; i < 30; i++) {
         const codeStr = `${prefix}-${String(i + 1).padStart(4, '0')}`;
@@ -251,7 +250,7 @@ export function buildCouponsSeed(
 
         let status: CodeStatus;
         let member: VjDgtRgdId | null = null;
-        if (i < 15) {
+        if (isUpcoming || i < 15) {
           status = 'wait';
         } else if (i < 24) {
           status = 'issued';
@@ -268,10 +267,10 @@ export function buildCouponsSeed(
 
         if (member) {
           const baseMin = member.CREATED > created ? member.CREATED : created;
-          const minIssue = !isUpcoming && stdayStart > baseMin ? stdayStart : baseMin;
-          issuedDate = dtBetween(rng, minIssue, issueMaxDt);
+          const minIssue = stdayStart > baseMin ? stdayStart : baseMin;
+          issuedDate = dtBetween(rng, minIssue, maxIssue);
           if (status === 'used') {
-            usedDate = dtBetween(rng, issuedDate, issueMaxDt);
+            usedDate = dtBetween(rng, issuedDate, maxIssue);
             lastUsedAt = usedDate;
             useCount = 1;
           }
@@ -296,13 +295,19 @@ export function buildCouponsSeed(
         });
       }
     } else {
-      // 공통 쿠폰마다 회원 8~15명에게 {COMMON_CODE}-{대문자 16진수 10자리}
-      // 발급 60%, 사용 40%. 사용은 USE_COUNT 1~3, 발급 중 20%는 USE_COUNT 1~2
-      const count = int(rng, 8, 15);
-      const pickedMembers = sampleN(rng, eligibleMembers, count);
-      const issuedLimit = Math.round(count * 0.6);
+      // D-22①: 운영 예정 공통 쿠폰(STDAY > D0, 시드 SHOP3000)에는 코드를 만들지 않는다.
+      if (isUpcoming) {
+        return;
+      }
 
-      for (let i = 0; i < count; i++) {
+      // 운영 예정이 아닌 공통 쿠폰마다 회원 10~18명에게 {COMMON_CODE}-{대문자 16진수 10자리}
+      // 발급 60%, 사용 40%. 사용은 USE_COUNT 1~3, 발급 중 20%는 USE_COUNT 1~2
+      const eligibleMembers = members.filter((m) => m.CREATED <= maxIssue);
+      const count = int(rng, 10, 18);
+      const pickedMembers = sampleN(rng, eligibleMembers, count);
+      const issuedLimit = Math.round(pickedMembers.length * 0.6);
+
+      for (let i = 0; i < pickedMembers.length; i++) {
         const member = pickedMembers[i];
         let codeStr = `${spec.commonCode}-${hexStr(rng, 10, true)}`;
         while (usedCodesInCoupon.has(codeStr)) {
@@ -312,8 +317,8 @@ export function buildCouponsSeed(
 
         const status: CodeStatus = i < issuedLimit ? 'issued' : 'used';
         const baseMin = member.CREATED > created ? member.CREATED : created;
-        const minIssue = !isUpcoming && stdayStart > baseMin ? stdayStart : baseMin;
-        const issuedDate = dtBetween(rng, minIssue, issueMaxDt);
+        const minIssue = stdayStart > baseMin ? stdayStart : baseMin;
+        const issuedDate = dtBetween(rng, minIssue, maxIssue);
 
         let usedDate: string | null = null;
         let lastUsedAt: string | null = null;
@@ -321,18 +326,18 @@ export function buildCouponsSeed(
 
         if (status === 'used') {
           useCount = int(rng, 1, 3);
-          usedDate = dtBetween(rng, issuedDate, issueMaxDt);
+          usedDate = dtBetween(rng, issuedDate, maxIssue);
           lastUsedAt =
             useCount > 1
-              ? addMinutes(usedDate, int(rng, 60, 4320), issueMaxDt)
+              ? addMinutes(usedDate, int(rng, 60, 4320), maxIssue)
               : usedDate;
         } else if (chance(rng, 0.2)) {
           // A-13: 사용 후 다시 받아 발급 완료 상태이면서 사용 횟수가 남아 있는 경우
           useCount = int(rng, 1, 2);
-          usedDate = dtBetween(rng, issuedDate, issueMaxDt);
+          usedDate = dtBetween(rng, issuedDate, maxIssue);
           lastUsedAt =
             useCount > 1
-              ? addMinutes(usedDate, int(rng, 60, 1440), issueMaxDt)
+              ? addMinutes(usedDate, int(rng, 60, 1440), maxIssue)
               : usedDate;
         }
 
