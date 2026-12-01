@@ -2,7 +2,7 @@
 
 나우다 관리자 화면설계서(`docs/screens/`)를 이어서 쓰는 사람을 위한 안내입니다. 공통(CMN) 페이지 `cmn.html`이 기준 견본입니다. 다른 그룹 페이지는 이 가이드와 `cmn.html`의 형식을 그대로 따릅니다.
 
-- 기준 문서: `docs/02_기획서.md`(4장 공통 레이아웃, 5장 화면 목록, 6장 화면별 명세, 7장 데이터 구조), `docs/01_현행기능정리.md`, `docs/tasks/T01~T15`, `CLAUDE.md`
+- 기준 문서: `docs/02_기획서.md`(4장 공통 레이아웃, 5장 화면 목록, 6장 화면별 명세, 7장 데이터 구조), `docs/01_현행기능정리.md`, `docs/tasks/T01~T20`, `CLAUDE.md`
 - 독자: 2027 고도화 개발사, 구현 담당, 검증 담당
 - 이 문서는 공유 링크로도 게시합니다. 아래 '웹 페이지 규칙'을 반드시 지킵니다.
 
@@ -18,6 +18,9 @@ docs/screens/
   mem.html            회원 관리: MEM-01, MEM-02, MEM-03, MEM-03-P01
   ptn.html            제휴처 관리: PTN-01, PTN-02, PTN-02-P01, PTN-03, PTN-04, PTN-05
   bdg.html            배지 관리: BDG-01, BDG-02, BDG-03
+  trm.html            나우다 약관 관리: TRM-01, TRM-01-P01, TRM-02 (v0.4)
+  pge.html            페이지 관리: PGE-01, PGE-02, PGE-02-P01~P04 (v0.4)
+  brd.html            게시판: BRD-01, BRD-02(+BRD-02-P01), BRD-03, BRD-04 (v0.4. BRD-01·02는 시스템 관리 소속이지만 여기 둠)
   sys.html            시스템 관리: SYS-01~SYS-08 (SYS-05 안에 SYS-05-P01·P02)
   assets/screens.css  공통 스타일(색 토큰, 문서 틀, 와이어프레임 부품, 번호 주석, 표)
   assets/screens.js   페이지 안 목차의 현재 위치 강조(없어도 문서는 동작)
@@ -31,6 +34,9 @@ docs/screens/
 | `mem.html` | MEM-01, MEM-02, MEM-03, MEM-03-P01 | T03, T09 | `Q-MEM-` |
 | `ptn.html` | PTN-01, PTN-02, PTN-02-P01, PTN-03, PTN-04, PTN-05 | T10~T13 | `Q-PTN-` |
 | `bdg.html` | BDG-01, BDG-02, BDG-03 | T14, T15 | `Q-BDG-` |
+| `trm.html` | TRM-01, TRM-01-P01, TRM-02 | T16 | `Q-TRM-` |
+| `pge.html` | PGE-01, PGE-02, PGE-02-P01, PGE-02-P02, PGE-02-P03, PGE-02-P04 | T18, T20 | `Q-PGE-` |
+| `brd.html` | BRD-01, BRD-02(+BRD-02-P01), BRD-03, BRD-04 | T17 | `Q-BRD-` |
 | `sys.html` | SYS-01, SYS-02, SYS-03, SYS-04, SYS-05(+SYS-05-P01, SYS-05-P02), SYS-06, SYS-07, SYS-08 | T02, T04~T06 | `Q-SYS-` |
 
 - 파일 이름과 화면 ID는 바꾸지 않습니다. `index.html`이 이미 `{파일}#{화면 ID}`로 링크를 걸어 두었습니다.
@@ -384,7 +390,7 @@ SYS-05-P01·P02처럼 기획서 5.3절에 독립 행이 없는 팝업은 부모 
 
 - **기준**: 기획서가 기준입니다. 이 문서와 기획서가 다르면 기획서를 따르고, 다른 점은 확인 필요에 올립니다. 화면 ID는 기획서 5.2·5.3절 값 그대로.
 - **현행 유지**: `docs/01`의 현행 항목·버튼·규칙을 빠짐없이 그립니다.
-- **확정 결정**: D-01~D-15는 모두 확정입니다. D-07(스팟 분류 필수·목록 열/검색), D-12⑤⑥(본인 계정·마지막 최고관리자 보호), D-14(정합성 보호), D-15(총 n건, ↑↓ 버튼, 쿠폰 제휴처 필터 기본 '전체', 신청 포인트 표시, 쿠폰 위치 안내, 첫 오류 이동)도 **제안 표시 없이** 확정 사양으로 그립니다.
+- **확정 결정**: D-01~D-22는 모두 확정입니다(D-19 약관 관리, D-20 게시판, D-21 페이지 관리, D-22 최고관리자 보호·쿠폰 시드 보완은 v0.4). 그 세부 9건(기획서 1.5절)도 추천안대로 확정되었습니다(2026-12-01). D-07(스팟 분류 필수·목록 열/검색), D-12⑤⑥(본인 계정·마지막 최고관리자 보호), D-14(정합성 보호), D-15(총 n건, ↑↓ 버튼, 쿠폰 제휴처 필터 기본 '전체', 신청 포인트 표시, 쿠폰 위치 안내, 첫 오류 이동)도 **제안 표시 없이** 확정 사양으로 그립니다.
 - **언어**: KO·EN·JP·ZH_CN·ZH_TW 5개. 말레이시아어는 어디에도 넣지 않습니다.
 - **코드값**: `cmn.html` CR-20 표를 씁니다. 언어 코드명은 운영 확인값(`kr` 한국어, `en` 영어, `jp` 일어, `zh` 중국어_번체, `cn` 중국어_간체), 스팟 분류는 `tour` 관광지, `activity` 체험·레포츠, `food` 식음료, `shopping` 쇼핑·소품샵, `etc` 기타. 언어 선택지의 글자·순서가 기획서 6.1·7.5와 다른 점은 Q-CMN-26으로 가리킵니다.
 - **넣지 않는 컬럼·값**: 이벤트 `MAIN_EXPOSEYN`, 이벤트 `DETAIL_TYPE`의 internal, 배너 `LINK_TYPE`, 쿠폰 `LOCATION_CHECKYN`·`LOCATION_RADIUS`·`CONTENTSID`, 제휴처 `TAG`·`QRKEYS`, 고향사랑 `APRV_RJCT_CD`, 테이블 `VJ_DGT_PARTNER_STAT`, 그리고 기획서 7.7절 생략 컬럼. 배지 대상은 `TARGET_PARTNERIDS`(현행 `TARGET_CONTENTSIDS`)로 씁니다. QR 연결은 `VJ_DGT_RGD_ID_STORE.PARTNERID` 기준.

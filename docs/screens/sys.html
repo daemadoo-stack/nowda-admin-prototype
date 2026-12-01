@@ -32,7 +32,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">시스템 관리 (SYS)</span>
-  <span class="doc-head-meta">v0.3 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.4 · 2026-12-01</span>
 </header>
 
 <div class="doc-layout">
@@ -140,6 +140,7 @@
                   <li class="wf-nav-group is-leaf is-active">관리자 계정 관리</li>
                   <li class="wf-nav-group is-leaf">권한 관리</li>
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
+                  <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
@@ -267,6 +268,7 @@
       <tr><td>로그인 2차 인증</td><td>관리자는 아이디·비밀번호 확인 뒤 이 이메일로 받은 인증번호를 넣어야 로그인됩니다. 로그인 화면은 <a href="cmn.html#CMN-01">CMN-01</a>·<a href="cmn.html#CMN-01-S2">CMN-01-S2</a>를 봅니다. 이메일이 없는 계정은 로그인할 수 없습니다(D-16).</td></tr>
       <tr><td>사용여부 N 계정</td><td>목록에 그대로 남고 로그인할 수 없습니다. 로그인 화면에서 <span class="msg">사용이 중지된 계정입니다.</span>(<a href="cmn.html#CMN-01">CMN-01</a>). 삭제 기능은 없습니다.</td></tr>
       <tr><td>시드 권한별 접근</td><td>최고관리자만 '시스템 관리' 상단 메뉴를 봅니다. 운영자·콘텐츠 관리자·조회 전용은 시드 상태에서 이 화면이 보이지 않습니다(기획서 7.6).</td></tr>
+      <tr><td>최고관리자 보호(D-22)</td><td>목록은 그대로입니다. 최고관리자가 아닌 관리자가 이 메뉴를 쓸 때의 제한(최고관리자 지정 불가, 최고관리자 계정의 비밀번호·권한·사용여부 변경 불가)은 <a href="#SYS-02">SYS-02</a> ㉚㉛.</td></tr>
     </tbody>
   </table>
   </div>
@@ -290,7 +292,7 @@
       <tr><th scope="row">종류</th><td>화면(SYS-01과 같은 탭 안에서 바뀜, <a href="cmn.html#CR-09">CR-09</a>)</td><th scope="row">메뉴 경로</th><td>시스템 관리 › 관리자 계정 관리 (admin)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="#SYS-01">SYS-01</a> [등록](등록) · SYS-01 행 클릭(수정)</td><th scope="row">개인정보</th><td>아니오</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span> 메뉴 admin의 권한을 따름</td><th scope="row">관련 테이블</th><td><code>NWD_ADMIN</code>(<code>EMAIL</code> 포함), <code>NWD_ROLE</code>(권한 선택지), <code>NWD_ROLE_MENU</code>(권한 요약 계산)</td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.11, D-12⑤⑥, 3.5, 9장, D-16(이메일 2차 인증)</td><th scope="row">구현 작업</th><td>T05</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.11, D-12⑤⑥, 3.5, 9장, D-16(이메일 2차 인증), D-22②(최고관리자 보호)</td><th scope="row">구현 작업</th><td>T05, T19(D-22 보완)</td></tr>
     </tbody>
   </table>
 
@@ -315,6 +317,7 @@
                   <li class="wf-nav-group is-leaf is-active">관리자 계정 관리</li>
                   <li class="wf-nav-group is-leaf">권한 관리</li>
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
+                  <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
@@ -455,6 +458,24 @@
               <div class="wf-h wf-end"><span class="wf-btn">취소</span><span class="wf-annot">[저장] 없음</span></div>
             </div>
           </div>
+          <div>
+            <p class="wf-mini-cap">최고관리자가 아닌 관리자가 [등록]으로 연 권한 선택지(D-22)</p>
+            <div class="wf-field"><span class="mk mk--tl">30</span><span class="wf-select w-200">권한 선택</span>
+              <div class="wf-options">
+                <div class="is-disabled">최고관리자</div><div>운영자</div><div>콘텐츠 관리자</div><div>조회 전용</div>
+              </div>
+              <span class="wf-help">최고관리자 권한은 최고관리자만 지정할 수 있습니다.</span>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">최고관리자가 아닌 관리자가 최고관리자 계정(admin)을 연 상태(D-22)</p>
+            <div class="wf-form"><span class="mk mk--tl">31</span>
+              <div class="wf-row"><div class="wf-th">비밀번호</div><div class="wf-td"><span class="wf-input w-160 is-readonly"></span><span class="wf-help">최고관리자 계정의 비밀번호는 최고관리자만 바꿀 수 있습니다.</span></div></div>
+              <div class="wf-row"><div class="wf-th">비밀번호 확인</div><div class="wf-td"><span class="wf-input w-160 is-readonly"></span></div></div>
+              <div class="wf-row"><div class="wf-th wf-req">권한</div><div class="wf-td"><span class="wf-select w-160 is-disabled">최고관리자</span></div></div>
+              <div class="wf-row"><div class="wf-th wf-req">사용여부</div><div class="wf-td"><span class="wf-radio is-on is-disabled">Y</span><span class="wf-radio is-disabled">N</span><span class="wf-help">최고관리자 계정의 권한·사용여부는 최고관리자만 바꿀 수 있습니다.</span></div></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -495,6 +516,8 @@
       <tr><td><span class="mk">27</span></td><td>저장 성공 메시지</td><td>화면 위쪽에 잠깐 뜨는 안내. 신규 <span class="msg">관리자 계정을 등록했습니다.</span> / 수정 <span class="msg">관리자 계정을 저장했습니다.</span></td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">28</span></td><td>저장하지 않은 입력 경고</td><td><span class="msg">저장하지 않은 내용이 있습니다. 이동할까요?</span> [취소] [확인](<a href="cmn.html#CR-30">CR-30</a>, <a href="cmn.html#Q-CMN-14">Q-CMN-14</a>)</td><td>[확인] → 입력을 버리고 SYS-01로. [취소] → 폼에 머묾</td><td>-</td></tr>
       <tr><td><span class="mk">29</span></td><td>읽기 전용</td><td>수정 권한이 없으면 모든 입력이 비활성이고 [저장]이 없음(<a href="cmn.html#CR-01">CR-01</a>)</td><td>[취소]로 목록에 돌아감</td><td>-</td></tr>
+      <tr><td><span class="mk">30</span></td><td>최고관리자 지정 제한</td><td>로그인한 관리자가 최고관리자가 아니면 권한 선택지의 '최고관리자'가 <b>비활성</b>(숨기지 않음)이고 선택 상자 아래 회색 <span class="msg">최고관리자 권한은 최고관리자만 지정할 수 있습니다.</span>(D-22②). 최고관리자가 로그인했으면 제한 없음</td><td>저장 함수도 다시 확인해 화면을 거치지 않은 변경이면 <span class="msg">최고관리자만 할 수 있는 변경입니다.</span>를 띄우고 저장하지 않음</td><td>로그인 관리자 <code>ROLE_ID</code> → <code>NWD_ROLE.SYSTEM_YN</code></td></tr>
+      <tr><td><span class="mk">31</span></td><td>최고관리자 계정 보호</td><td>최고관리자가 아닌 관리자가 최고관리자 계정을 열면 비밀번호·비밀번호 확인이 읽기 전용(빈 칸) + 옆 <span class="msg">최고관리자 계정의 비밀번호는 최고관리자만 바꿀 수 있습니다.</span>, 권한·사용여부가 비활성 + 옆 <span class="msg">최고관리자 계정의 권한·사용여부는 최고관리자만 바꿀 수 있습니다.</span> 이름·이메일은 고칠 수 있음(D-22②. 권한·사용여부까지 막는 것은 권한을 먼저 내린 뒤 비밀번호를 바꾸는 우회를 막기 위함)</td><td>D-12⑤⑥(㉔㉕)과 함께 걸리면 둘 다 막고 D-12 문구를 먼저 보임. 저장 함수도 같은 조건 확인</td><td><code>PASSWORD</code>, <code>ROLE_ID</code>, <code>USEYN</code></td></tr>
     </tbody>
   </table>
   </div>
@@ -510,6 +533,7 @@
       <tr><td>검증 실패</td><td>필수 누락·아이디 형식·중복·이메일 형식·중복·비밀번호 규칙·불일치·글자 수 초과면 저장하지 않습니다. 오류 입력란 빨간 테두리 + 아래 문구, 버튼 'Validation..', 첫 오류 입력란으로 이동(<a href="cmn.html#CR-10">CR-10</a>, <a href="cmn.html#CR-21">CR-21</a>).</td></tr>
       <tr><td>저장 성공</td><td>메시지(㉗) + '설정 저장 완료' 2초. 폼에 머물고, 신규는 수정 모드로 바뀝니다. 새 계정은 바로 로그인할 수 있습니다(예: test01 / test1234).</td></tr>
       <tr><td>본인 계정</td><td>권한·사용여부 비활성 + <span class="msg">본인 계정은 바꿀 수 없습니다.</span>(㉔). 자기 계정을 사용 중지하거나 권한을 낮춰 관리할 수 없게 되는 일을 막습니다.</td></tr>
+      <tr><td>최고관리자가 아닌 관리자(D-22)</td><td>관리자 계정 관리 수정 권한이 있어도 최고관리자 권한을 지정할 수 없고(㉚), 최고관리자 계정의 비밀번호·권한·사용여부를 바꿀 수 없습니다(㉛). 시드에서는 최고관리자만 이 메뉴를 쓰므로, 확인하려면 SYS-04에서 다른 권한에 관리자 계정 관리 수정을 켭니다(T19).</td></tr>
       <tr><td>마지막 최고관리자</td><td>권한 변경·사용 중지를 저장할 수 없습니다(㉕). 최고관리자 계정을 하나 더 만든 뒤에는 바꿀 수 있습니다.</td></tr>
       <tr><td>이메일 변경</td><td>저장하면 다음 로그인부터 새 주소로 인증번호를 보냅니다. 이미 로그인한 세션에는 영향이 없습니다. 2차 인증 흐름과 모의 발송은 <a href="cmn.html#CMN-01-S2">CMN-01-S2</a>.</td></tr>
       <tr><td>권한 변경 반영</td><td>다른 관리자의 권한을 바꿔 저장하면 그 관리자에게 바로 적용됩니다(D-12④, <a href="cmn.html#CR-01">CR-01</a>). 사용 중지·비밀번호 변경을 저장하면 그 관리자는 다음 화면 이동 때 로그아웃되어 로그인 화면으로 갑니다. 이메일 변경은 세션을 유지하고 다음 로그인부터 새 주소로 보냅니다(<a href="#Q-SYS-06">Q-SYS-06</a>).</td></tr>
@@ -564,6 +588,7 @@
                   <li class="wf-nav-group is-leaf">관리자 계정 관리</li>
                   <li class="wf-nav-group is-leaf is-active">권한 관리</li>
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
+                  <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
@@ -725,6 +750,7 @@
                   <li class="wf-nav-group is-leaf">관리자 계정 관리</li>
                   <li class="wf-nav-group is-leaf is-active">권한 관리</li>
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
+                  <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
@@ -945,6 +971,7 @@
       <tr><td>복구</td><td>[복구] → 사용여부 Y, 다시 선택지에 나타납니다.</td></tr>
       <tr><td>조회만 있음(읽기 전용)</td><td>㉕. 입력·체크 비활성, [취소]만.</td></tr>
       <tr><td>실제 개발(2027)</td><td>메뉴 레지스트리 대신 메뉴 테이블과 권한 테이블을 두고, 화면 숨김과 별도로 서버에서 권한을 검사해야 합니다(기획서 9장).</td></tr>
+      <tr><td>새 메뉴(v0.4)</td><td>권한 표는 메뉴 레지스트리로 만들어 새 메뉴가 자동으로 들어갑니다: 나우다 관리 끝에 TRM-01 나우다 약관 관리·PGE-01 페이지 관리, 게시판 그룹 아래 게시판마다 BRD-03 행(사용여부 Y 게시판만, 시드 공지사항), 시스템 관리에 BRD-01 게시판 관리. 저장은 그때 보이는 메뉴의 행만 만들거나 고치고, 삭제된 게시판의 행은 건드리지 않습니다(기획서 4.4, <a href="brd.html#BRD-02">BRD-02</a>).</td></tr>
     </tbody>
   </table>
   </div>
@@ -993,6 +1020,7 @@
                   <li class="wf-nav-group is-leaf">관리자 계정 관리</li>
                   <li class="wf-nav-group is-leaf">권한 관리</li>
                   <li class="wf-nav-group is-leaf is-active">공통코드 관리</li>
+                  <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
@@ -1342,6 +1370,7 @@
                   <li class="wf-nav-group is-leaf">관리자 계정 관리</li>
                   <li class="wf-nav-group is-leaf">권한 관리</li>
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
+                  <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf is-active">개인정보 다운로드 이력</li>
                   <li class="wf-nav-group">프로토타입 전용</li>
                 </ul>
@@ -1526,6 +1555,7 @@
                   <li class="wf-nav-group is-leaf">관리자 계정 관리</li>
                   <li class="wf-nav-group is-leaf">권한 관리</li>
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
+                  <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
                   <li class="wf-nav-group is-open">프로토타입 전용</li>
                   <li class="wf-nav-item is-active">더미 데이터 관리</li>
@@ -1716,6 +1746,7 @@
       <tr><td>조회만 있음</td><td>⑭. [더미 데이터 초기화]만 없습니다.</td></tr>
       <tr><td>접근</td><td>시드 권한 중 최고관리자만 봅니다. viewer로 로그인하면 시스템 관리 상단 메뉴가 없습니다(T02).</td></tr>
       <tr><td>실제 개발(2027)</td><td>이 화면은 만들지 않습니다. 데이터는 서버·DB에 두고(기획서 9장), 정합성 규칙은 DB 제약과 서버 검증으로 지킵니다.</td></tr>
+      <tr><td>새 테이블(v0.4)</td><td>T16~T19가 건수 표·미리보기·정합성 점검에 테이블과 규칙을 더합니다: NWD_TERMS_VERSION, NWD_PAGE, NWD_PAGE_REVISION, NWD_BOARD_POST, NWD_BOARD_ATTACH(나우다 관리 메뉴 순서), NWD_BOARD, NWD_BOARD_CATEGORY(공통코드 관리 다음). 규칙 F-23~F-31, L-02, U-08~U-10, IR-02~IR-08(기획서 7.2). 건수는 각 작업 단위의 완료 기준을 따릅니다.</td></tr>
     </tbody>
   </table>
   </div>
@@ -1765,6 +1796,7 @@
                   <li class="wf-nav-group is-leaf">관리자 계정 관리</li>
                   <li class="wf-nav-group is-leaf">권한 관리</li>
                   <li class="wf-nav-group is-leaf">공통코드 관리</li>
+                  <li class="wf-nav-group is-leaf">게시판 관리</li>
                   <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
                   <li class="wf-nav-group is-open">프로토타입 전용</li>
                   <li class="wf-nav-item">더미 데이터 관리</li>
@@ -1993,7 +2025,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.3 · 시스템 관리(SYS) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md, 공통 결정(2026-11-30) · 화면의 모든 이름·이메일·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.4 · 시스템 관리(SYS) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md, 공통 결정(2026-11-30) · 화면의 모든 이름·이메일·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
