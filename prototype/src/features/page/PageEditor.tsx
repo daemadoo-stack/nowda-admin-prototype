@@ -25,14 +25,28 @@ import { AddSectionModal } from './AddSectionModal';
 import {
   createDefaultSection,
   makeErrorDomKey,
+  mergeTranslatedSection,
   nextItemId,
   sectionHasKrText,
   translateAllSections,
+  translateSection,
   validateSectionForSave,
   validateSectionsForSave,
   type SectionFieldError,
 } from './blocks/defs';
+import { HistoryModal } from './HistoryModal';
 import { PagePublishStateTag } from './PageList';
+import { PreviewModal } from './PreviewModal';
+import {
+  formatPublishErrorLine,
+  isSamePageData,
+  nextPageRevNo,
+  NO_PUBLISH_DIFF_MSG,
+  publishPageRevision,
+  validatePublish,
+  type PublishFieldError,
+} from './publish';
+import { PublishModal } from './PublishModal';
 import { SectionEditor } from './SectionEditor';
 import { SectionList } from './SectionList';
 
@@ -89,7 +103,7 @@ export type PageEditorProps = {
 };
 
 /**
- * PGE-02 페이지 등록 · 편집 (기획서 6.19절 · 7.8절 · pge.html PGE-02)
+ * PGE-02 페이지 등록 · 편집 (기획서 6.19절 · 7.8절 · pge.html PGE-02 · T18 · T20)
  */
 export function PageEditor({
   mode,
@@ -128,10 +142,16 @@ export function PageEditor({
   );
   const [activeLang, setActiveLang] = useState<LangCd>('kr');
   const [addModalOpen, setAddModalOpen] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [publishModalOpen, setPublishModalOpen] = useState(false);
 
   const [pageIdError, setPageIdError] = useState<string | null>(null);
   const [pageNameError, setPageNameError] = useState<string | null>(null);
   const [sectionErrors, setSectionErrors] = useState<SectionFieldError[]>([]);
+  const [publishGlobalError, setPublishGlobalError] = useState<string | null>(null);
+  const [publishErrors, setPublishErrors] = useState<PublishFieldError[]>([]);
+
   const [forceExpand, setForceExpand] = useState<{
     itemId: string;
     nonce: number;
@@ -162,28 +182,51 @@ export function PageEditor({
 
   const loadKey = mode === 'edit' ? `edit:${targetPageId ?? ''}` : 'create';
   const loadedKeyRef = useRef<string>(loadKey);
+  const draftEpochRef = useRef<number>(0);
+  const sectionsRef = useRef<PageSection[]>(sections);
+  sectionsRef.current = sections;
+  const langsRef = useRef<LangCd[]>(langs);
+  langsRef.current = langs;
+
+  useEffect(() => {
+    return () => {
+      draftEpochRef.current += 1;
+    };
+  }, []);
+
+  const applyDraftFromPage = useCallback(
+    (page: NwdPage | null) => {
+      const next = buildDraftFromPage(page);
+      draftEpochRef.current += 1;
+      sectionsRef.current = next.sections;
+      langsRef.current = next.langs;
+      setDraftPageId(next.pageId);
+      setPageName(next.pageName);
+      setDescription(next.description);
+      setLangs(next.langs);
+      setSections(next.sections);
+      setSavedSnapshotJson(JSON.stringify(next));
+      setSelectedSectionId(next.sections[0]?.id ?? null);
+      setActiveLang('kr');
+      setPageIdError(null);
+      setPageNameError(null);
+      setSectionErrors([]);
+      setPublishGlobalError(null);
+      setPublishErrors([]);
+      setForceExpand(null);
+      setErrorFocusRequest(null);
+      setTranslatedFlags({});
+      resetSaveState();
+    },
+    [resetSaveState]
+  );
 
   // 다른 페이지로 전환된 경우에만 폼 상태 재초기화 (신규 저장 직후 create → edit 전환은 유지)
   useEffect(() => {
     if (loadedKeyRef.current === loadKey) return;
     loadedKeyRef.current = loadKey;
-    const next = buildDraftFromPage(mode === 'edit' ? targetPage : null);
-    setDraftPageId(next.pageId);
-    setPageName(next.pageName);
-    setDescription(next.description);
-    setLangs(next.langs);
-    setSections(next.sections);
-    setSavedSnapshotJson(JSON.stringify(next));
-    setSelectedSectionId(next.sections[0]?.id ?? null);
-    setActiveLang('kr');
-    setPageIdError(null);
-    setPageNameError(null);
-    setSectionErrors([]);
-    setForceExpand(null);
-    setErrorFocusRequest(null);
-    setTranslatedFlags({});
-    resetSaveState();
-  }, [loadKey, mode, targetPage, resetSaveState]);
+    applyDraftFromPage(mode === 'edit' ? targetPage : null);
+  }, [loadKey, mode, targetPage, applyDraftFromPage]);
 
   const isDeleted = mode === 'edit' && targetPage?.USEYN === 'n';
   const canEdit = perm.update && !isDeleted;
@@ -203,7 +246,16 @@ export function PageEditor({
   const dirty = canEdit && currentSnapshotJson !== savedSnapshotJson;
   useUnsavedGuard(dirty);
 
-  // 검증 실패 후 첫 섹션 오류 입력란으로 스크롤·포커스 (접힌 카드 펼침과 탭 전환 반영 뒤 실행)
+  const currentPageData = useMemo<PageData>(
+    () => ({
+      schemaVersion: 1,
+      langs: normalizeLangs(langs),
+      sections,
+    }),
+    [langs, sections]
+  );
+
+  // 검증 실패 후 해당 섹션 오류 입력란으로 스크롤·포커스 (접힌 카드 펼침과 탭 전환 반영 뒤 실행)
   useEffect(() => {
     if (!errorFocusRequest) return;
     const { domKey } = errorFocusRequest;
@@ -227,7 +279,7 @@ export function PageEditor({
         if (!targetEl) return;
         targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         const focusable = targetEl.querySelector<HTMLElement>(
-          'input:not([disabled]), textarea:not([disabled])'
+          'input:not([disabled]):not([type="file"]):not([type="hidden"]), textarea:not([disabled]), button:not([disabled])'
         );
         focusable?.focus({ preventScroll: true });
       });
@@ -238,18 +290,73 @@ export function PageEditor({
     };
   }, [errorFocusRequest]);
 
-  // 수정 권한이 사라지면 섹션 추가 팝업 닫기
+  // 수정 권한이 사라지면 편집용 팝업 닫기
   useEffect(() => {
-    if (!canEdit && addModalOpen) {
-      setAddModalOpen(false);
+    if (!canEdit) {
+      if (addModalOpen) setAddModalOpen(false);
+      if (publishModalOpen) setPublishModalOpen(false);
     }
-  }, [canEdit, addModalOpen]);
+  }, [canEdit, addModalOpen, publishModalOpen]);
 
   const resetInvalidState = useCallback(() => {
     if (saveBtnState === 'invalid') {
       resetSaveState();
     }
   }, [saveBtnState, resetSaveState]);
+
+  const canEditRef = useRef<boolean>(canEdit);
+  canEditRef.current = canEdit;
+  const publishErrorActiveRef = useRef<boolean>(false);
+  publishErrorActiveRef.current =
+    publishErrors.length > 0 || Boolean(publishGlobalError);
+  const resetInvalidStateRef = useRef<() => void>(resetInvalidState);
+  resetInvalidStateRef.current = resetInvalidState;
+
+  /** 게시 검증 오류가 떠 있는 상태에서 입력·언어·숨김을 바꾸면 오류 상태를 즉시 재계산 (R-07) */
+  const refreshPublishErrorsIfActive = useCallback(
+    (nextLangs: LangCd[], nextSections: PageSection[]) => {
+      if (publishErrors.length === 0 && !publishGlobalError) return;
+      const recheck = validatePublish({
+        schemaVersion: 1,
+        langs: normalizeLangs(nextLangs),
+        sections: nextSections,
+      });
+      setPublishGlobalError(recheck.globalError);
+      setPublishErrors(recheck.errors);
+    },
+    [publishErrors.length, publishGlobalError]
+  );
+
+  const navigateToSectionError = useCallback((err: SectionFieldError) => {
+    setSelectedSectionId(err.sectionId);
+    if (err.lang) {
+      setActiveLang(err.lang);
+    }
+    if (err.itemId) {
+      setForceExpand({ itemId: err.itemId, nonce: Date.now() });
+    }
+    setErrorFocusRequest({
+      domKey: makeErrorDomKey(err.sectionId, err.fieldKey, err.lang),
+      nonce: Date.now(),
+    });
+  }, []);
+
+  const allSectionErrors = useMemo<SectionFieldError[]>(() => {
+    if (publishErrors.length === 0) return sectionErrors;
+    if (sectionErrors.length === 0) return publishErrors;
+    const seen = new Set(
+      sectionErrors.map((e) => makeErrorDomKey(e.sectionId, e.fieldKey, e.lang))
+    );
+    const merged: SectionFieldError[] = [...sectionErrors];
+    for (const pe of publishErrors) {
+      const k = makeErrorDomKey(pe.sectionId, pe.fieldKey, pe.lang);
+      if (!seen.has(k)) {
+        seen.add(k);
+        merged.push(pe);
+      }
+    }
+    return merged;
+  }, [sectionErrors, publishErrors]);
 
   const selectedSectionIndex = useMemo(
     () => sections.findIndex((s) => s.id === selectedSectionId),
@@ -260,16 +367,16 @@ export function PageEditor({
     selectedSectionIndex >= 0 ? sections[selectedSectionIndex] : null;
 
   const errorSectionIds = useMemo(
-    () => new Set(sectionErrors.map((e) => e.sectionId)),
-    [sectionErrors]
+    () => new Set(allSectionErrors.map((e) => e.sectionId)),
+    [allSectionErrors]
   );
 
   const selectedSectionErrors = useMemo(
     () =>
       selectedSection
-        ? sectionErrors.filter((e) => e.sectionId === selectedSection.id)
+        ? allSectionErrors.filter((e) => e.sectionId === selectedSection.id)
         : [],
-    [sectionErrors, selectedSection]
+    [allSectionErrors, selectedSection]
   );
 
   const currentRevision = useMemo(
@@ -288,48 +395,61 @@ export function PageEditor({
     [targetPage, tables.NWD_PAGE_REVISION]
   );
 
+  const nextRevNo = useMemo(() => {
+    const pid = mode === 'edit' ? targetPage?.PAGEID : draftPageId.trim();
+    if (!pid) return 1;
+    return nextPageRevNo(tables.NWD_PAGE_REVISION, pid);
+  }, [mode, targetPage, draftPageId, tables.NWD_PAGE_REVISION]);
+
   const handleToggleLang = (code: LangCd, checked: boolean) => {
     if (!canEdit || code === 'kr') return;
     resetInvalidState();
-    setLangs((prev) => {
-      const next = checked
-        ? [...prev, code]
-        : prev.filter((item) => item !== code);
-      return normalizeLangs(next);
-    });
+    const nextLangs = normalizeLangs(
+      checked ? [...langs, code] : langs.filter((item) => item !== code)
+    );
+    setLangs(nextLangs);
+    refreshPublishErrorsIfActive(nextLangs, sections);
   };
 
   const handleAddSection = (type: BlockType) => {
     if (!canEdit) return;
     resetInvalidState();
-    const newSec = createDefaultSection(type, sections);
-    setSections((prev) => {
-      const idx = prev.findIndex((s) => s.id === selectedSectionId);
-      if (idx >= 0) {
-        const copy = [...prev];
-        copy.splice(idx + 1, 0, newSec);
-        return copy;
+    const reservedIds = new Set<string>();
+    if (mode === 'edit' && targetPage) {
+      for (const rev of tables.NWD_PAGE_REVISION) {
+        if (rev.PAGEID !== targetPage.PAGEID) continue;
+        for (const sec of rev.DATA.sections) {
+          reservedIds.add(sec.id);
+        }
       }
-      return [...prev, newSec];
-    });
+    }
+    const newSec = createDefaultSection(type, sections, reservedIds);
+    const idx = sections.findIndex((s) => s.id === selectedSectionId);
+    const nextSections =
+      idx >= 0
+        ? [...sections.slice(0, idx + 1), newSec, ...sections.slice(idx + 1)]
+        : [...sections, newSec];
+    setSections(nextSections);
     setSelectedSectionId(newSec.id);
     setAddModalOpen(false);
+    refreshPublishErrorsIfActive(langs, nextSections);
   };
 
   const handleReorderSections = (nextSections: PageSection[]) => {
     if (!canEdit) return;
     resetInvalidState();
     setSections(nextSections);
+    refreshPublishErrorsIfActive(langs, nextSections);
   };
 
   const handleToggleHidden = (sectionId: string) => {
     if (!canEdit) return;
     resetInvalidState();
-    setSections((prev) =>
-      prev.map((sec) =>
-        sec.id === sectionId ? { ...sec, hidden: !sec.hidden } : sec
-      )
+    const nextSections = sections.map((sec) =>
+      sec.id === sectionId ? { ...sec, hidden: !sec.hidden } : sec
     );
+    setSections(nextSections);
+    refreshPublishErrorsIfActive(langs, nextSections);
   };
 
   const handleDeleteSection = (sectionId: string) => {
@@ -342,20 +462,33 @@ export function PageEditor({
       okText: '확인',
       centered: true,
       onOk: () => {
-        resetInvalidState();
-        const idx = sections.findIndex((s) => s.id === sectionId);
-        const nextSections = sections.filter((s) => s.id !== sectionId);
+        if (!canEditRef.current) return;
+        resetInvalidStateRef.current();
+        const latestSections = sectionsRef.current;
+        const idx = latestSections.findIndex((s) => s.id === sectionId);
+        const nextSections = latestSections.filter((s) => s.id !== sectionId);
+        sectionsRef.current = nextSections;
         setSections(nextSections);
         setSectionErrors((prev) => prev.filter((e) => e.sectionId !== sectionId));
-        if (selectedSectionId === sectionId) {
-          if (idx > 0 && nextSections[idx - 1]) {
-            setSelectedSectionId(nextSections[idx - 1].id);
-          } else if (nextSections.length > 0) {
-            setSelectedSectionId(nextSections[0].id);
-          } else {
-            setSelectedSectionId(null);
-          }
+        if (publishErrorActiveRef.current) {
+          const recheck = validatePublish({
+            schemaVersion: 1,
+            langs: normalizeLangs(langsRef.current),
+            sections: nextSections,
+          });
+          setPublishGlobalError(recheck.globalError);
+          setPublishErrors(recheck.errors);
         }
+        setSelectedSectionId((prevSelected) => {
+          if (prevSelected !== sectionId) return prevSelected;
+          if (idx > 0 && nextSections[idx - 1]) {
+            return nextSections[idx - 1].id;
+          }
+          if (nextSections.length > 0) {
+            return nextSections[0].id;
+          }
+          return null;
+        });
       },
     });
   };
@@ -363,9 +496,10 @@ export function PageEditor({
   const handleUpdateSection = (nextSection: PageSection) => {
     if (!canEdit) return;
     resetInvalidState();
-    setSections((prev) =>
-      prev.map((sec) => (sec.id === nextSection.id ? nextSection : sec))
+    const nextSections = sections.map((sec) =>
+      sec.id === nextSection.id ? nextSection : sec
     );
+    setSections(nextSections);
     // 오류가 표시된 상태면 수정 즉시 해당 섹션 오류를 다시 계산해 해결된 빨간 점 제거 (R-07)
     setSectionErrors((prev) => {
       if (!prev.some((e) => e.sectionId === nextSection.id)) return prev;
@@ -373,36 +507,107 @@ export function PageEditor({
       const updated = validateSectionForSave(nextSection);
       return [...others, ...updated];
     });
+    refreshPublishErrorsIfActive(langs, nextSections);
   };
 
-  const handleMarkTranslated = useCallback((sectionId: string, lang: LangCd) => {
-    setTranslatedFlags((prev) => ({ ...prev, [`${sectionId}:${lang}`]: true }));
-  }, []);
-
-  const handleTranslateAllSections = async (lang: LangCd): Promise<void> => {
-    if (!canEdit) return;
-    const translated = await translateAllSections(sections, lang);
-    resetInvalidState();
-    setSections(translated);
-    setTranslatedFlags((prev) => {
-      const next = { ...prev };
-      for (const sec of sections) {
-        if (sectionHasKrText(sec)) {
-          next[`${sec.id}:${lang}`] = true;
+  const applyTranslatedSections = useCallback(
+    (
+      translatedList: readonly PageSection[],
+      lang: LangCd,
+      isAllSections: boolean
+    ) => {
+      const translatedById = new Map<string, PageSection>(
+        translatedList.map((sec) => [sec.id, sec])
+      );
+      const nextSections = sectionsRef.current.map((sec) => {
+        const tr = translatedById.get(sec.id);
+        return tr ? mergeTranslatedSection(sec, tr, lang) : sec;
+      });
+      sectionsRef.current = nextSections;
+      setSections((prev) =>
+        prev.map((sec) => {
+          const tr = translatedById.get(sec.id);
+          return tr ? mergeTranslatedSection(sec, tr, lang) : sec;
+        })
+      );
+      resetInvalidStateRef.current();
+      setTranslatedFlags((prev) => {
+        const next = { ...prev };
+        for (const sec of nextSections) {
+          const tr = translatedById.get(sec.id);
+          if (tr && tr.type === sec.type && sectionHasKrText(tr)) {
+            next[`${sec.id}:${lang}`] = true;
+          }
         }
+        return next;
+      });
+      setSectionErrors((prev) => {
+        if (prev.length === 0) return prev;
+        if (isAllSections) {
+          return validateSectionsForSave(nextSections);
+        }
+        if (!prev.some((e) => translatedById.has(e.sectionId))) return prev;
+        const others = prev.filter((e) => !translatedById.has(e.sectionId));
+        const revalidated = nextSections
+          .filter((sec) => translatedById.has(sec.id))
+          .flatMap((sec) => validateSectionForSave(sec));
+        return [...others, ...revalidated];
+      });
+      if (publishErrorActiveRef.current) {
+        const recheck = validatePublish({
+          schemaVersion: 1,
+          langs: normalizeLangs(langsRef.current),
+          sections: nextSections,
+        });
+        setPublishGlobalError(recheck.globalError);
+        setPublishErrors(recheck.errors);
       }
-      return next;
-    });
-    setSectionErrors((prev) =>
-      prev.length > 0 ? validateSectionsForSave(translated) : prev
-    );
-  };
+    },
+    []
+  );
+
+  const applyTranslatedSection = useCallback(
+    (sectionId: string, translated: PageSection, lang: LangCd) => {
+      if (translated.id !== sectionId) return;
+      applyTranslatedSections([translated], lang, false);
+    },
+    [applyTranslatedSections]
+  );
+
+  const handleTranslateSection = useCallback(
+    async (sectionId: string, lang: LangCd): Promise<void> => {
+      if (!canEditRef.current) return;
+      const startEpoch = draftEpochRef.current;
+      const target = sectionsRef.current.find((sec) => sec.id === sectionId);
+      if (!target) return;
+      const translated = await translateSection(target, lang);
+      if (!canEditRef.current || draftEpochRef.current !== startEpoch) return;
+      applyTranslatedSection(sectionId, translated, lang);
+    },
+    [applyTranslatedSection]
+  );
+
+  const handleTranslateAllSections = useCallback(
+    async (lang: LangCd): Promise<void> => {
+      if (!canEditRef.current) return;
+      const startEpoch = draftEpochRef.current;
+      const snapshot = sectionsRef.current;
+      const translated = await translateAllSections(snapshot, lang);
+      if (!canEditRef.current || draftEpochRef.current !== startEpoch) return;
+      applyTranslatedSections(translated, lang, true);
+    },
+    [applyTranslatedSections]
+  );
 
   const allocItemId = useCallback(() => nextItemId(sections), [sections]);
 
-  const handleSave = () => {
-    if (!canEdit) return;
-
+  /** T18 저장 검증 (페이지 정보 + 바이트 초과·링크 형식·숫자 범위) */
+  const runSaveValidation = useCallback((): {
+    ok: boolean;
+    trimmedId: string;
+    trimmedName: string;
+    trimmedDesc: string;
+  } => {
     const trimmedId = draftPageId.trim();
     const trimmedName = pageName.trim();
     const trimmedDesc = description.trim();
@@ -445,25 +650,30 @@ export function PageEditor({
         });
         pageNameRef.current?.focus();
       } else if (nextSecErrors[0]) {
-        const firstErr = nextSecErrors[0];
-        setSelectedSectionId(firstErr.sectionId);
-        if (firstErr.lang) {
-          setActiveLang(firstErr.lang);
-        }
-        if (firstErr.itemId) {
-          setForceExpand({ itemId: firstErr.itemId, nonce: Date.now() });
-        }
-        setErrorFocusRequest({
-          domKey: makeErrorDomKey(
-            firstErr.sectionId,
-            firstErr.fieldKey,
-            firstErr.lang
-          ),
-          nonce: Date.now(),
-        });
+        navigateToSectionError(nextSecErrors[0]);
       }
-      return;
+      return { ok: false, trimmedId, trimmedName, trimmedDesc };
     }
+
+    return { ok: true, trimmedId, trimmedName, trimmedDesc };
+  }, [
+    draftPageId,
+    pageName,
+    description,
+    mode,
+    tables.NWD_PAGE,
+    sections,
+    setSaveInvalid,
+    navigateToSectionError,
+  ]);
+
+  const handleSave = () => {
+    if (!canEdit) return;
+    setPublishGlobalError(null);
+    setPublishErrors([]);
+
+    const check = runSaveValidation();
+    if (!check.ok) return;
 
     const normalizedLangs = normalizeLangs(langs);
     const clonedSections = cloneSections(sections);
@@ -475,7 +685,113 @@ export function PageEditor({
     const now = nowStr();
 
     const nextSnapshot: DraftSnapshot = {
-      pageId: mode === 'create' ? trimmedId : targetPage!.PAGEID,
+      pageId: mode === 'create' ? check.trimmedId : targetPage!.PAGEID,
+      pageName: check.trimmedName,
+      description: check.trimmedDesc,
+      langs: normalizedLangs,
+      sections: clonedSections,
+    };
+
+    if (mode === 'create') {
+      insert('NWD_PAGE', {
+        PAGEID: check.trimmedId,
+        PAGE_NAME: check.trimmedName,
+        DESCRIPTION: check.trimmedDesc || null,
+        DRAFT_DATA: draftData,
+        DRAFT_CHANGED: now,
+        PUBLISHED_REV: null,
+        USEYN: 'y',
+      });
+      loadedKeyRef.current = `edit:${check.trimmedId}`;
+      setDraftPageId(check.trimmedId);
+      setPageName(check.trimmedName);
+      setDescription(check.trimmedDesc);
+      setLangs(normalizedLangs);
+      setSections(clonedSections);
+      setSavedSnapshotJson(JSON.stringify(nextSnapshot));
+      setSaveSaved();
+      onCreated(check.trimmedId);
+    } else if (targetPage) {
+      update('NWD_PAGE', targetPage.PAGEID, {
+        PAGE_NAME: check.trimmedName,
+        DESCRIPTION: check.trimmedDesc || null,
+        DRAFT_DATA: draftData,
+        DRAFT_CHANGED: now,
+      });
+      setPageName(check.trimmedName);
+      setDescription(check.trimmedDesc);
+      setLangs(normalizedLangs);
+      setSections(clonedSections);
+      setSavedSnapshotJson(JSON.stringify(nextSnapshot));
+      setSaveSaved();
+    }
+  };
+
+  /** PGE-02 [게시] → 저장 검증 + 게시 검증 + 변경 비교 → PGE-02-P04 */
+  const handlePublishClick = () => {
+    if (!canEdit) return;
+
+    const saveCheck = runSaveValidation();
+    if (!saveCheck.ok) {
+      setPublishGlobalError(null);
+      setPublishErrors([]);
+      return;
+    }
+
+    const pubCheck = validatePublish(currentPageData);
+    if (!pubCheck.ok) {
+      setPublishGlobalError(pubCheck.globalError);
+      setPublishErrors(pubCheck.errors);
+      if (pubCheck.errors[0]) {
+        navigateToSectionError(pubCheck.errors[0]);
+      } else {
+        containerRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }
+      return;
+    }
+
+    setPublishGlobalError(null);
+    setPublishErrors([]);
+
+    if (
+      mode === 'edit' &&
+      currentRevision &&
+      isSamePageData(currentPageData, currentRevision.DATA)
+    ) {
+      getMessageApi().info(NO_PUBLISH_DIFF_MSG);
+      return;
+    }
+
+    setPublishModalOpen(true);
+  };
+
+  const handleConfirmPublish = (memo: string) => {
+    if (!canEdit) return;
+    const trimmedId = mode === 'create' ? draftPageId.trim() : targetPage!.PAGEID;
+    const trimmedName = pageName.trim();
+    const trimmedDesc = description.trim();
+    const normalizedLangs = normalizeLangs(langs);
+    const clonedSections = cloneSections(sections);
+    const draftData: PageData = {
+      schemaVersion: 1,
+      langs: normalizedLangs,
+      sections: clonedSections,
+    };
+
+    publishPageRevision({
+      mode,
+      pageId: trimmedId,
+      pageName: trimmedName,
+      description: trimmedDesc || null,
+      draftData,
+      memo,
+    });
+
+    const nextSnapshot: DraftSnapshot = {
+      pageId: trimmedId,
       pageName: trimmedName,
       description: trimmedDesc,
       langs: normalizedLangs,
@@ -483,15 +799,6 @@ export function PageEditor({
     };
 
     if (mode === 'create') {
-      insert('NWD_PAGE', {
-        PAGEID: trimmedId,
-        PAGE_NAME: trimmedName,
-        DESCRIPTION: trimmedDesc || null,
-        DRAFT_DATA: draftData,
-        DRAFT_CHANGED: now,
-        PUBLISHED_REV: null,
-        USEYN: 'y',
-      });
       loadedKeyRef.current = `edit:${trimmedId}`;
       setDraftPageId(trimmedId);
       setPageName(trimmedName);
@@ -499,23 +806,32 @@ export function PageEditor({
       setLangs(normalizedLangs);
       setSections(clonedSections);
       setSavedSnapshotJson(JSON.stringify(nextSnapshot));
-      setSaveSaved();
+      resetSaveState();
+      setPublishModalOpen(false);
       onCreated(trimmedId);
-    } else if (targetPage) {
-      update('NWD_PAGE', targetPage.PAGEID, {
-        PAGE_NAME: trimmedName,
-        DESCRIPTION: trimmedDesc || null,
-        DRAFT_DATA: draftData,
-        DRAFT_CHANGED: now,
-      });
+    } else {
       setPageName(trimmedName);
       setDescription(trimmedDesc);
       setLangs(normalizedLangs);
       setSections(clonedSections);
       setSavedSnapshotJson(JSON.stringify(nextSnapshot));
-      setSaveSaved();
+      resetSaveState();
+      setPublishModalOpen(false);
     }
+
+    getMessageApi().success('게시했습니다.');
   };
+
+  /** 게시 이력에서 [되돌리기] 완료 후 저장된 NWD_PAGE로 편집 화면 재로딩(dirty 해제) */
+  const handleRestoredFromHistory = useCallback(() => {
+    if (!targetPageId) return;
+    const latestPage =
+      useDb.getState().tables.NWD_PAGE.find((p) => p.PAGEID === targetPageId) ??
+      null;
+    if (latestPage) {
+      applyDraftFromPage(latestPage);
+    }
+  }, [targetPageId, applyDraftFromPage]);
 
   const handleDeletePage = () => {
     if (mode !== 'edit' || !targetPage || !canEdit) return;
@@ -556,13 +872,47 @@ export function PageEditor({
       <div ref={containerRef} className="pge-editor-root">
         {/* ② 도구 줄 (패널 제목줄 아래 오른쪽) */}
         <div className="pge-editor-toolbar">
-          <Button disabled title="T20에서 구현됩니다.">
-            미리보기
-          </Button>
-          <Button disabled title="T20에서 구현됩니다.">
-            게시 이력
-          </Button>
+          <Button onClick={() => setPreviewOpen(true)}>미리보기</Button>
+          <Button onClick={() => setHistoryOpen(true)}>게시 이력</Button>
         </div>
+
+        {/* 게시 검증 오류 요약 상자 (T20 §3 · pge.html #30) */}
+        {publishGlobalError && (
+          <Alert
+            type="error"
+            showIcon
+            className="pge-publish-error-alert"
+            message={publishGlobalError}
+          />
+        )}
+
+        {publishErrors.length > 0 && (
+          <Alert
+            type="error"
+            showIcon
+            className="pge-publish-error-alert"
+            message={`게시할 수 없습니다. 비어 있는 필수 항목 ${publishErrors.length}건`}
+            description={
+              <div className="pge-publish-error-list">
+                {publishErrors.slice(0, 10).map((err, idx) => (
+                  <button
+                    key={`${err.sectionId}:${err.fieldKey}:${err.lang ?? 'common'}:${idx}`}
+                    type="button"
+                    className="pge-publish-error-link"
+                    onClick={() => navigateToSectionError(err)}
+                  >
+                    {formatPublishErrorLine(err)}
+                  </button>
+                ))}
+                {publishErrors.length > 10 && (
+                  <div className="pge-publish-error-more">
+                    … 외 {publishErrors.length - 10}건
+                  </div>
+                )}
+              </div>
+            }
+          />
+        )}
 
         {/* 삭제된 페이지 안내 + 복구 */}
         {isDeleted && (
@@ -754,12 +1104,12 @@ export function PageEditor({
             onActiveLangChange={setActiveLang}
             disabled={!canEdit}
             onChangeSection={handleUpdateSection}
+            onTranslateSection={handleTranslateSection}
             onTranslateAllSections={handleTranslateAllSections}
             allocItemId={allocItemId}
             sectionErrors={selectedSectionErrors}
             forceExpand={forceExpand}
             translatedFlags={translatedFlags}
-            onMarkTranslated={handleMarkTranslated}
           />
         </div>
 
@@ -776,9 +1126,7 @@ export function PageEditor({
           <Button onClick={() => void handleCancel()}>취소</Button>
           {canEdit && (
             <>
-              <Button disabled title="T20에서 구현됩니다.">
-                게시
-              </Button>
+              <Button onClick={handlePublishClick}>게시</Button>
               <SaveButton state={saveBtnState} onClick={handleSave} />
             </>
           )}
@@ -790,6 +1138,34 @@ export function PageEditor({
         open={addModalOpen}
         onClose={() => setAddModalOpen(false)}
         onAdd={handleAddSection}
+      />
+
+      {/* PGE-02-P02 미리보기 팝업 (현재 작성 중 내용, 저장 전 포함) */}
+      <PreviewModal
+        open={previewOpen}
+        data={currentPageData}
+        targetLabel="작성 중 내용(저장 전 포함)"
+        onClose={() => setPreviewOpen(false)}
+      />
+
+      {/* PGE-02-P03 게시 이력 팝업 */}
+      <HistoryModal
+        open={historyOpen}
+        pageId={mode === 'edit' ? targetPage?.PAGEID ?? null : null}
+        publishedRev={targetPage?.PUBLISHED_REV ?? null}
+        canRestore={canEdit}
+        onClose={() => setHistoryOpen(false)}
+        onRestored={handleRestoredFromHistory}
+      />
+
+      {/* PGE-02-P04 게시 확인 팝업 */}
+      <PublishModal
+        open={publishModalOpen}
+        nextRevNo={nextRevNo}
+        draftData={currentPageData}
+        currentRevisionData={currentRevision?.DATA ?? null}
+        onCancel={() => setPublishModalOpen(false)}
+        onConfirm={handleConfirmPublish}
       />
     </PagePanel>
   );

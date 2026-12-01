@@ -15,10 +15,10 @@ import {
   isDataBlock,
   sectionHasKrText,
   sectionHasLangText,
-  translateSection,
   type SectionFieldError,
 } from './blocks/defs';
 import { BlockEditorDispatcher } from './blocks/editors';
+import { SectionTabActiveContext } from './blocks/fields';
 
 export type SectionEditorProps = {
   section: PageSection | null;
@@ -28,12 +28,12 @@ export type SectionEditorProps = {
   onActiveLangChange: (lang: LangCd) => void;
   disabled: boolean;
   onChangeSection: (next: PageSection) => void;
+  onTranslateSection: (sectionId: string, lang: LangCd) => Promise<void>;
   onTranslateAllSections: (lang: LangCd) => Promise<void>;
   allocItemId: () => string;
   sectionErrors: readonly SectionFieldError[];
   forceExpand?: { itemId: string; nonce: number } | null;
   translatedFlags: Readonly<Record<string, boolean>>;
-  onMarkTranslated: (sectionId: string, lang: LangCd) => void;
 };
 
 function confirmModal(content: string): Promise<boolean> {
@@ -62,12 +62,12 @@ export function SectionEditor({
   onActiveLangChange,
   disabled,
   onChangeSection,
+  onTranslateSection,
   onTranslateAllSections,
   allocItemId,
   sectionErrors,
   forceExpand,
   translatedFlags,
-  onMarkTranslated,
 }: SectionEditorProps) {
   const tables = useDb((s) => s.tables);
   const openTab = useTabsStore((s) => s.openTab);
@@ -138,9 +138,7 @@ export function SectionEditor({
       const ok = await confirmModal('기존 내용을 덮어씁니다. 계속할까요?');
       if (!ok) return;
     }
-    const translated = await translateSection(section, lang.code);
-    onChangeSection(translated);
-    onMarkTranslated(section.id, lang.code);
+    await onTranslateSection(section.id, lang.code);
   };
 
   const handleTranslateAllClick = async (lang: LangInfo): Promise<void> => {
@@ -252,6 +250,18 @@ export function SectionEditor({
           </Button>
         )}
         render={(lang) => {
+          const isActiveTab = lang.code === activeLang;
+          const getTabError = (
+            fieldKey: string,
+            errLang?: LangCd | null
+          ): string | undefined => {
+            // 공통 필드(이미지·링크·옵션) 오류는 현재 보이는 탭 패널에만 그려 DOM 중복을 막는다
+            if (errLang === null && !isActiveTab) {
+              return undefined;
+            }
+            return getError(fieldKey, errLang);
+          };
+
           const tabErrorItemIds = new Set<string>();
           for (const err of sectionErrors) {
             if (err.itemId && (err.lang === null || err.lang === lang.code)) {
@@ -263,20 +273,22 @@ export function SectionEditor({
             Boolean(translatedFlags[`${section.id}:${lang.code}`]);
 
           return (
-            <div className="pge-lang-pane-body">
-              {showMockNotice && <MockTranslateNotice />}
-              <BlockEditorDispatcher
-                key={section.id}
-                section={section}
-                lang={lang.code}
-                disabled={disabled}
-                onChange={onChangeSection}
-                allocItemId={allocItemId}
-                getError={getError}
-                errorItemIds={tabErrorItemIds}
-                forceExpand={forceExpand}
-              />
-            </div>
+            <SectionTabActiveContext.Provider value={isActiveTab}>
+              <div className="pge-lang-pane-body">
+                {showMockNotice && <MockTranslateNotice />}
+                <BlockEditorDispatcher
+                  key={section.id}
+                  section={section}
+                  lang={lang.code}
+                  disabled={disabled}
+                  onChange={onChangeSection}
+                  allocItemId={allocItemId}
+                  getError={getTabError}
+                  errorItemIds={tabErrorItemIds}
+                  forceExpand={forceExpand}
+                />
+              </div>
+            </SectionTabActiveContext.Provider>
           );
         }}
       />

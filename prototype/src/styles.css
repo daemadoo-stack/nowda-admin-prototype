@@ -4098,3 +4098,1220 @@ body,
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ───────── T20 페이지 관리 ② 미리보기 · 게시 · 게시 이력 · 블록 템플릿 ───────── */
+
+/* 게시 검증 오류 요약 상자 (PGE-02) */
+.pge-publish-error-alert {
+  margin-bottom: 0;
+}
+
+.pge-publish-error-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.pge-publish-error-link {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #cf1322;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pge-publish-error-link:hover {
+  color: #a8071a;
+}
+
+.pge-publish-error-more {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: #8c8c8c;
+}
+
+/* PGE-02-P04 게시 확인 팝업 */
+.pge-publish-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.pge-publish-lead {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.pge-publish-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.pge-publish-summary-row {
+  line-height: 1.5;
+}
+
+.pge-publish-summary-label {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.pge-publish-memo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pge-publish-memo-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* PGE-02-P03 게시 이력 팝업 */
+.pge-hist-rev-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pge-hist-memo-cell {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pge-hist-restore-tag {
+  margin-inline-end: 0 !important;
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #64748b !important;
+  font-size: 11.5px;
+}
+
+.pge-hist-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* PGE-02-P02 미리보기 팝업 */
+.pge-preview-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pge-preview-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.pge-preview-lang-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pge-preview-lang-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.pge-preview-target {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.pge-preview-viewport {
+  max-height: 68vh;
+  min-height: 360px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px;
+  background: #eef2f6;
+  border: 1px solid #d9e1ea;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.pge-preview-pc-outer {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.pge-preview-pc-canvas {
+  background: #ffffff;
+}
+
+.pge-preview-mobile-shell {
+  width: 375px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
+}
+
+.pge-preview-mobile-canvas {
+  width: 100%;
+  background: #ffffff;
+}
+
+.pge-preview-footnote {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* ───────── 블록 템플릿 렌더러 (PC · 모바일 device 값 기준 분기) ───────── */
+
+.pge-pv-root {
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    'Segoe UI', Roboto, sans-serif;
+  color: #1f2937;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.pge-pv-root *,
+.pge-pv-root *::before,
+.pge-pv-root *::after {
+  box-sizing: border-box;
+}
+
+.pge-pv-empty-page {
+  padding: 64px 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.pge-pv-section {
+  width: 100%;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.pge-pv-section:last-child {
+  border-bottom: 0;
+}
+
+.pge-pv-section.is-pc {
+  padding: 48px;
+}
+
+.pge-pv-section.is-mobile {
+  padding: 24px;
+}
+
+.pge-pv-section.is-fullbleed {
+  padding: 0;
+}
+
+.pge-pv-section.is-white {
+  background: #ffffff;
+}
+
+.pge-pv-section.is-tint {
+  background: #f5f7fa;
+}
+
+.pge-pv-inner {
+  width: 100%;
+  max-width: 1184px;
+  margin: 0 auto;
+}
+
+.pge-pv-preline {
+  white-space: pre-line;
+}
+
+.pge-pv-missing {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px dashed #ef4444;
+  border-radius: 4px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 0.9em;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.pge-pv-empty-data {
+  padding: 28px 16px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.pge-pv-head {
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.pge-pv-head.is-mobile {
+  margin-bottom: 18px;
+}
+
+.pge-pv-section-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.pge-pv-section.is-mobile .pge-pv-section-title {
+  font-size: 19px;
+}
+
+.pge-pv-section-desc {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.pge-pv-section.is-mobile .pge-pv-section-desc {
+  font-size: 13.5px;
+}
+
+/* 1) 소개 문단 (intro) */
+.pge-pv-intro {
+  width: 100%;
+  max-width: 720px;
+}
+
+.pge-pv-intro.is-center {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pge-pv-intro.is-left {
+  margin: 0;
+  text-align: left;
+}
+
+.pge-pv-intro-eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2d8fd5;
+  letter-spacing: 0.02em;
+}
+
+.pge-pv-intro-title {
+  margin: 0 0 14px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.pge-pv-intro.is-mobile .pge-pv-intro-title {
+  font-size: 21px;
+}
+
+.pge-pv-intro-body {
+  margin: 0;
+  font-size: 16px;
+  color: #334155;
+  line-height: 1.7;
+}
+
+.pge-pv-intro.is-mobile .pge-pv-intro-body {
+  font-size: 14px;
+}
+
+/* 2) 이미지+문단 (imageText) */
+.pge-pv-imgtext.is-pc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  align-items: center;
+}
+
+.pge-pv-imgtext.is-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pge-pv-imgtext-media {
+  width: 100%;
+}
+
+.pge-pv-imgtext-img {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.pge-pv-imgtext-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pge-pv-imgtext-body {
+  margin: 0;
+  font-size: 15.5px;
+  color: #334155;
+  line-height: 1.75;
+}
+
+.pge-pv-imgtext.is-mobile .pge-pv-imgtext-body {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* 3) 혜택 레벨 카드 (levelCards) */
+.pge-pv-level-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.pge-pv-level-grid.is-mobile {
+  gap: 14px;
+}
+
+.pge-pv-level-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.pge-pv-level-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.pge-pv-level-icon {
+  margin-bottom: 4px;
+}
+
+.pge-pv-level-icon .stored-image {
+  border: 0;
+  background: transparent;
+  object-fit: contain;
+}
+
+.pge-pv-level-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e6f4ff;
+  color: #1677ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pge-pv-level-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pge-pv-level-cond {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.pge-pv-level-benefits {
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.65;
+  text-align: left;
+}
+
+/* 4) 단계 카드 (stepCards) */
+.pge-pv-step-flow.is-pc {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.pge-pv-step-flow.is-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.pge-pv-step-card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.pge-pv-step-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2d8fd5;
+  letter-spacing: 0.02em;
+}
+
+.pge-pv-step-media {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pge-pv-step-img {
+  border-radius: 8px;
+}
+
+.pge-pv-step-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.pge-pv-step-body {
+  margin: 0;
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.pge-pv-step-note {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.pge-pv-step-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #2d8fd5;
+}
+
+.pge-pv-step-arrow.is-mobile {
+  font-size: 18px;
+  padding: 2px 0;
+}
+
+/* 5) 아이콘 항목 그리드 (iconGrid) */
+.pge-pv-icon-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.pge-pv-icon-grid.is-mobile {
+  gap: 12px;
+}
+
+.pge-pv-icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 16px 12px;
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 10px;
+}
+
+.pge-pv-icon-thumb {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pge-pv-icon-thumb .stored-image {
+  border: 0;
+  background: transparent;
+  object-fit: contain;
+}
+
+.pge-pv-icon-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.pge-pv-icon-text {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* 6) 안내 박스 (notice) */
+.pge-pv-notice {
+  width: 100%;
+  padding: 18px 22px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pge-pv-notice.is-mobile {
+  padding: 14px 16px;
+}
+
+.pge-pv-notice.is-info {
+  background: #e6f4ff;
+  border-color: #91caff;
+  color: #0958d9;
+}
+
+.pge-pv-notice.is-warning {
+  background: #fffbe6;
+  border-color: #ffe58f;
+  color: #ad6800;
+}
+
+.pge-pv-notice-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pge-pv-notice-body {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #1f2937;
+}
+
+/* 7) 버튼 (button) */
+.pge-pv-btn-wrap {
+  display: flex;
+  width: 100%;
+}
+
+.pge-pv-btn-wrap.is-center {
+  justify-content: center;
+}
+
+.pge-pv-btn-wrap.is-left {
+  justify-content: flex-start;
+}
+
+.pge-pv-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.pge-pv-cta.is-mobile {
+  width: 100%;
+}
+
+.pge-pv-cta.is-primary {
+  background: #2d8fd5;
+  border: 1px solid #2d8fd5;
+  color: #ffffff;
+}
+
+.pge-pv-cta.is-primary:hover {
+  background: #2279b8;
+  border-color: #2279b8;
+}
+
+.pge-pv-cta.is-secondary {
+  background: #ffffff;
+  border: 1.5px solid #2d8fd5;
+  color: #2d8fd5;
+}
+
+.pge-pv-cta.is-secondary:hover {
+  background: #f0f8ff;
+}
+
+/* 8) 바로가기 메뉴 (quickLinks) */
+.pge-pv-quicklinks.is-pc {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.pge-pv-quicklinks.is-mobile {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.pge-pv-quicklink-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  background: #f8fafc;
+  border: 1px solid #d9e1ea;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pge-pv-quicklink-btn:hover {
+  border-color: #2d8fd5;
+  color: #2d8fd5;
+  background: #f0f8ff;
+}
+
+.pge-pv-quicklink-btn.is-mobile {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  font-size: 13.5px;
+}
+
+/* 9) 배너 슬라이드 (bannerSlide) */
+.pge-pv-banner {
+  width: 100%;
+}
+
+.pge-pv-banner-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 6;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.pge-pv-banner.is-mobile .pge-pv-banner-stage {
+  min-height: 180px;
+}
+
+.pge-pv-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0 !important;
+  border-radius: 0 !important;
+  object-fit: cover;
+}
+
+.pge-pv-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(15, 23, 42, 0.18) 55%,
+    rgba(15, 23, 42, 0.04) 100%
+  );
+  pointer-events: none;
+}
+
+.pge-pv-banner-caption {
+  position: absolute;
+  left: 60px;
+  right: 170px;
+  bottom: 30px;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.pge-pv-banner-caption.is-mobile {
+  left: 16px;
+  right: 16px;
+  bottom: 40px;
+}
+
+.pge-pv-banner-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.pge-pv-banner-caption.is-mobile .pge-pv-banner-title {
+  font-size: 16px;
+}
+
+.pge-pv-banner-subtitle {
+  margin: 8px 0 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.pge-pv-banner-caption.is-mobile .pge-pv-banner-subtitle {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.pge-pv-banner-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.45);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pge-pv-banner-nav.is-prev {
+  left: 14px;
+}
+
+.pge-pv-banner-nav.is-next {
+  right: 14px;
+}
+
+.pge-pv-banner-nav:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.pge-pv-banner-nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pge-pv-banner-controls {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pge-pv-banner-controls.is-mobile {
+  right: 12px;
+  bottom: 10px;
+}
+
+.pge-pv-banner-counter {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pge-pv-banner-playbtn {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pge-pv-banner-playbtn:hover {
+  background: rgba(15, 23, 42, 0.85);
+}
+
+/* 10~12) 데이터 연결 목록 공통 (partnerList · eventList · themeList) */
+.pge-pv-data-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.pge-pv-data-head.is-mobile {
+  margin-bottom: 14px;
+}
+
+.pge-pv-data-head-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.pge-pv-data-head-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pge-pv-sort-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: #f1f5f9;
+  border-radius: 999px;
+}
+
+.pge-pv-sort-tab {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pge-pv-sort-tab.is-active {
+  background: #2d8fd5;
+  color: #ffffff;
+}
+
+.pge-pv-pager-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pge-pv-arrow-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pge-pv-arrow-btn:hover:not(:disabled) {
+  border-color: #2d8fd5;
+  color: #2d8fd5;
+}
+
+.pge-pv-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pge-pv-pager-num {
+  min-width: 36px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.pge-pv-more-btn {
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #2d8fd5;
+  cursor: pointer;
+}
+
+.pge-pv-more-btn:hover {
+  text-decoration: underline;
+}
+
+.pge-pv-carousel {
+  width: 100%;
+}
+
+.pge-pv-carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.pge-pv-carousel-track {
+  display: flex;
+  flex-direction: row;
+  transition: transform 0.25s ease;
+}
+
+.pge-pv-card-page {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.pge-pv-card-page.is-mobile {
+  gap: 10px;
+}
+
+.pge-pv-partner-card,
+.pge-pv-theme-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.pge-pv-card-thumb {
+  width: 100%;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.pge-pv-card-img {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.pge-pv-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+}
+
+.pge-pv-card-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.pge-pv-card-benefit {
+  margin: 0;
+  font-size: 12.5px;
+  color: #2d8fd5;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pge-pv-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.pge-pv-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.pge-pv-dot.is-active {
+  width: 20px;
+  border-radius: 999px;
+  background: #2d8fd5;
+}
+
+/* 11) 이벤트 목록 (eventList) */
+.pge-pv-event {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pge-pv-event-main {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.pge-pv-event-main-img {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.pge-pv-event-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(15, 23, 42, 0.14) 55%,
+    rgba(15, 23, 42, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.pge-pv-event-caption {
+  position: absolute;
+  left: 28px;
+  right: 170px;
+  bottom: 22px;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.pge-pv-event-caption.is-mobile {
+  left: 14px;
+  right: 14px;
+  bottom: 38px;
+}
+
+.pge-pv-event-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.pge-pv-event-caption.is-mobile .pge-pv-event-title {
+  font-size: 15px;
+}
+
+.pge-pv-event-period {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.pge-pv-event-caption.is-mobile .pge-pv-event-period {
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+.pge-pv-event-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.pge-pv-event-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pge-pv-event-thumb:hover {
+  border-color: #91caff;
+}
+
+.pge-pv-event-thumb.is-active {
+  border-color: #2d8fd5;
+  background: #f0f8ff;
+}
+
+.pge-pv-event-thumb-media {
+  width: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pge-pv-event-thumb-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1f2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

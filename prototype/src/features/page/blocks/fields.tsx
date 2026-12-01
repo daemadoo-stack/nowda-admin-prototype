@@ -22,11 +22,17 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { Button, Checkbox } from 'antd';
 import type { ReactNode } from 'react';
-import { useEffect, useId, useState } from 'react';
+import { createContext, useContext, useEffect, useId, useState } from 'react';
 import { getMessageApi } from '../../../app/unsaved';
 import { ByteLimitInput } from '../../../components/ByteLimitInput';
 import type { L10n, MoreLink } from '../../../data/pageSchema';
 import type { LangCd } from '../../../data/types';
+
+/**
+ * 현재 언어 탭 패널이 화면에 보이는 활성 탭인지 전달하는 컨텍스트.
+ * 숨은 언어 탭 패널의 오류 문구에는 `role="alert"`를 붙이지 않아 스크린리더 중복 안내를 막는다.
+ */
+export const SectionTabActiveContext = createContext<boolean>(true);
 
 // ───────── 공통 폼 행 ─────────
 
@@ -78,6 +84,8 @@ export function FieldRow({
   errorKey,
   children,
 }: FieldRowProps) {
+  const isTabActive = useContext(SectionTabActiveContext);
+
   return (
     <div className="sys-form-row">
       <div className={`sys-form-th${required ? ' is-required' : ''}`}>
@@ -88,7 +96,10 @@ export function FieldRow({
           {children}
           {help && <div className="sys-form-help">{help}</div>}
           {error && (
-            <div className="sys-form-error" role="alert">
+            <div
+              className="sys-form-error"
+              role={isTabActive ? 'alert' : undefined}
+            >
               {error}
             </div>
           )}
@@ -244,6 +255,7 @@ export function LinkInput({
   'aria-label': ariaLabel,
 }: LinkInputProps) {
   const inputId = useId();
+  const isTabActive = useContext(SectionTabActiveContext);
 
   const control = (
     <ByteLimitInput
@@ -263,7 +275,10 @@ export function LinkInput({
       <div className="pge-link-bare" data-error-key={errorKey}>
         {control}
         {error && (
-          <div className="sys-form-error" role="alert">
+          <div
+            className="sys-form-error"
+            role={isTabActive ? 'alert' : undefined}
+          >
             {error}
           </div>
         )}
@@ -488,6 +503,7 @@ export function ItemListEditor<T extends { id: string }>({
   errorItemIds,
   forceExpand,
 }: ItemListEditorProps<T>) {
+  const isTabActive = useContext(SectionTabActiveContext);
   // 첫 번째 카드·항목은 기본적으로 펼쳐 둔다 (pge.html 와이어프레임 · T18 완료 기준)
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>(() => {
     const init: Record<string, boolean> = {};
@@ -608,7 +624,10 @@ export function ItemListEditor<T extends { id: string }>({
       </DndContext>
 
       {minWarnMsg && (
-        <div className="sys-form-error pge-item-warn" role="alert">
+        <div
+          className="sys-form-error pge-item-warn"
+          role={isTabActive ? 'alert' : undefined}
+        >
           {minWarnMsg}
         </div>
       )}
