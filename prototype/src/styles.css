@@ -2758,3 +2758,26 @@ body,
   border-top: 1px solid #d9e1ea;
   flex-shrink: 0;
 }
+
+/* ───────── BDG-01·BDG-02 배지 정책 관리 ───────── */
+.badge-target-wrap {
+  margin-top: 12px;
+}
+.badge-target-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.badge-target-count {
+  font-size: 13px;
+  color: #374151;
+}
+.badge-target-count strong {
+  color: #111827;
+  font-weight: 700;
+}
+.badge-target-error {
+  margin-top: 6px;
+}
