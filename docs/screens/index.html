@@ -424,6 +424,12 @@
     <thead><tr><th>버전</th><th>날짜</th><th>내용</th><th>작성</th></tr></thead>
     <tbody>
       <tr>
+        <td class="mono">0.5 보완 3</td>
+        <td class="nowrap">2026-12-01</td>
+        <td>T21·T22 검증 후속: 탈퇴 회원 표시 규칙을 공통 규칙 <a href="cmn.html#CR-36">CR-36</a>으로 두고 남은 화면에 넓힘 — <a href="mem.html#MEM-03">MEM-03</a>·<a href="mem.html#MEM-03-P01">MEM-03-P01</a>(신청자 '탈퇴회원', 탈퇴 회원 대기 신청은 [승인] 비활성), <a href="ptn.html#PTN-05">PTN-05</a>·<a href="bdg.html#BDG-03">BDG-03</a>(스냅샷 '탈퇴회원'·<code>*</code> 그대로). <a href="cmn.html#CMN-P04">CMN-P04</a> 검색 조건의 '탈퇴회원' 검색어 마스킹 예외, <a href="sys.html#SYS-07">SYS-07</a> 미리보기 '앞 20행 / 끝 20행' 전환과 탈퇴 회원 저장값 마스킹 예외. 기획서 4.6 DataTable <code>totalHint</code>, 9장 개인정보 담당자 확인 항목(탈퇴 뒤 활동 기록 보관 근거). 작업 단위 T09·T13·T15에 반영.</td>
+        <td class="nowrap">기획 담당</td>
+      </tr>
+      <tr>
         <td class="mono">0.5 보완 2</td>
         <td class="nowrap">2026-12-01</td>
         <td>이미지 업로드 webp 허용(사용자 결정 D-24 — T08 검증 때 운영 이벤트 이미지가 대부분 webp로 확인됨): 이미지를 받는 모든 곳의 기본 형식을 jpg·png·webp로 하고 형식 목록을 한 곳(<code>lib/imageFormats.ts</code>)에 둠. 공통 규칙 <a href="cmn.html#CR-35">CR-35</a> 추가. 형식 오류 "jpg, png, webp 파일만 올릴 수 있습니다."(웹 에디터는 "…삽입할 수 있습니다."). 바뀐 화면: <a href="main-evt.html#EVT-02">EVT-02</a> 대표 이미지(jpg·png → webp 추가), <a href="bdg.html#BDG-02">BDG-02</a> 배지 아이콘(png → png·webp), <a href="ptn.html#PTN-02">PTN-02</a> 인증 완료 화면 이미지, <a href="brd.html#BRD-04">BRD-04</a> 첨부파일 허용 형식에도 webp(Q-BRD-02 보완), <a href="cmn.html#parts">공통 부품 표기</a>·<a href="sys.html#SYS-08">SYS-08</a> 견본. 용량·권장 크기는 그대로. 통과한 T04·T07·T08의 코드 변경은 T22 '공통 보완'.</td>
