@@ -142,7 +142,7 @@ export function CodePage() {
         title: '시스템',
         dataIndex: 'SYSTEM_YN',
         key: 'SYSTEM_YN',
-        width: 56,
+        width: 48,
         align: 'center',
         render: (val: string) =>
           val === 'y' ? <Tag style={{ marginInlineEnd: 0 }}>시스템</Tag> : null,
@@ -151,7 +151,7 @@ export function CodePage() {
         title: '사용여부',
         dataIndex: 'USEYN',
         key: 'USEYN',
-        width: 58,
+        width: 54,
         align: 'center',
         render: (val: string) => <YnTag value={val} />,
       },
@@ -161,7 +161,7 @@ export function CodePage() {
       base.push({
         title: '관리',
         key: 'action',
-        width: 52,
+        width: 42,
         align: 'center',
         render: (_val, record) => (
           <Button

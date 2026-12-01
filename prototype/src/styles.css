@@ -1019,6 +1019,11 @@ body,
   padding: 6px 12px;
 }
 
+.image-upload-dragger.is-error,
+.image-upload-dragger.is-error .ant-upload-drag {
+  border-color: #ff4d4f !important;
+}
+
 .image-upload-dragger-icon {
   margin: 0 0 4px;
   font-size: 26px;
@@ -1371,6 +1376,12 @@ body,
   background: #f8fafc;
 }
 
+.sortable-row.is-selected {
+  border-color: #2d8fd5;
+  box-shadow: 0 0 0 1px #2d8fd5;
+  background-color: #f4faff;
+}
+
 .sortable-handle {
   display: inline-flex;
   align-items: center;
@@ -1618,7 +1629,8 @@ body,
   cursor: pointer;
 }
 
-.sys-form-th.is-required label::after {
+.sys-form-th.is-required > label::after,
+.sys-form-th.is-required > span::after {
   content: ' *';
   color: #ff4d4f;
 }
@@ -1875,25 +1887,32 @@ body,
 }
 
 .code-pane-left {
-  flex: 0 0 46%;
-  max-width: 48%;
+  flex: 0 0 40%;
+  padding: 12px 10px;
 }
 
 .code-pane-right {
-  flex: 1 1 54%;
+  flex: 1 1 60%;
+}
+
+.code-pane-left .ant-table-content {
+  overflow-x: auto;
 }
 
 .code-pane-left .ant-table-cell {
-  padding: 6px 6px !important;
-  font-size: 12.5px;
+  padding: 6px 4px !important;
 }
 
-.code-pane-left .mono-text {
-  font-size: 12px;
+.code-pane-left .ant-tag {
+  padding-inline: 4px;
+}
+
+.code-pane-left .ant-btn-sm {
+  padding-inline: 5px;
 }
 
 .code-group-id-cell {
-  word-break: break-all;
+  white-space: nowrap;
 }
 
 .code-group-name-cell {
@@ -2003,14 +2022,194 @@ body,
 
 .privacy-log-detail {
   display: inline-block;
-  max-width: 140px;
+  max-width: 100%;
   white-space: normal;
   word-break: break-word;
 }
 
 .ant-typography.privacy-log-conditions {
   display: block;
-  max-width: 164px;
+  max-width: 100%;
+}
+
+/* ───────── MAIN-01 메인 배너 · MAIN-02 테마여행 (좌측 카드 목록 + 우측 상세) ───────── */
+.split-list-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.split-list-pane {
+  flex: 0 0 42%;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e5e9f0;
+  border-radius: 4px;
+  padding: 12px 10px;
+}
+
+.split-detail-pane {
+  flex: 1 1 58%;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e5e9f0;
+  border-radius: 4px;
+  padding: 16px;
+}
+
+.split-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.split-list-total {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.split-list-total strong {
+  color: #111827;
+  font-weight: 700;
+}
+
+.split-list-pane .sortable-row {
+  gap: 4px;
+  padding: 8px 6px;
+}
+
+.split-list-pane .sortable-controls {
+  gap: 2px;
+}
+
+.split-list-pane .sortable-controls .ant-btn-sm {
+  padding-inline: 5px;
+  min-width: 22px;
+}
+
+.split-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.split-card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.split-card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.split-card-title {
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.split-card-meta {
+  font-size: 11.5px;
+  color: #6b7280;
+  line-height: 1.4;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+.split-card-action {
+  flex-shrink: 0;
+}
+
+.split-card-action .ant-btn-sm {
+  padding-inline: 6px;
+}
+
+.split-detail-empty {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 20px;
+  color: #6b7280;
+  font-size: 13px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 4px;
+}
+
+.split-detail-title {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e9f0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.split-detail-pane .record-id-label {
+  width: 150px;
+}
+
+.split-detail-pane .sys-form-th {
+  width: 150px;
+  flex: 0 0 150px;
+}
+
+.split-input-sm {
+  width: 150px !important;
+  max-width: 100%;
+}
+
+.split-input-content-id {
+  width: 220px !important;
+  max-width: 100%;
+}
+
+.split-content-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #d9e1ea;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.split-content-thumb {
+  flex-shrink: 0;
+}
+
+.split-content-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.split-content-title {
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.4;
+}
+
+.split-content-missing {
+  color: #6b7280;
+  font-size: 13px;
 }
 
 /* ───────── 꼬리말 ───────── */

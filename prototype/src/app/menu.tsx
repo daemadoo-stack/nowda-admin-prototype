@@ -1,4 +1,5 @@
 import type React from 'react';
+import { BannerPage } from '../features/banner/BannerPage';
 import { MemberListPage } from '../features/member/MemberListPage';
 import { AdminPage } from '../features/system/admin/AdminPage';
 import { CodePage } from '../features/system/code/CodePage';
@@ -6,6 +7,7 @@ import { DummyDataPage } from '../features/system/dummyData/DummyDataPage';
 import { PrivacyLogPage } from '../features/system/privacyLog/PrivacyLogPage';
 import { RolePage } from '../features/system/role/RolePage';
 import { ShowcasePage } from '../features/system/showcase/ShowcasePage';
+import { ThemePage } from '../features/theme/ThemePage';
 import { VerificationListPage } from '../features/verification/VerificationListPage';
 import { NotReady } from '../pages/NotReady';
 import type { MenuId } from './menuIds';
@@ -60,8 +62,8 @@ export const MENU_TREE: TopMenu[] = [
         id: 'mainPage',
         label: '메인페이지 관리',
         items: [
-          { id: 'banner', screenId: 'MAIN-01', label: '메인 배너 관리', component: makeNotReady('MAIN-01', '메인 배너 관리', 'T07'), caps: { update: true, download: false }, taskId: 'T07' },
-          { id: 'theme', screenId: 'MAIN-02', label: '테마여행 관리', component: makeNotReady('MAIN-02', '테마여행 관리', 'T07'), caps: { update: true, download: false }, taskId: 'T07' },
+          { id: 'banner', screenId: 'MAIN-01', label: '메인 배너 관리', component: BannerPage, caps: { update: true, download: false }, taskId: 'T07' },
+          { id: 'theme', screenId: 'MAIN-02', label: '테마여행 관리', component: ThemePage, caps: { update: true, download: false }, taskId: 'T07' },
         ],
       },
       {
