@@ -2320,6 +2320,72 @@ body,
   padding: 14px;
 }
 
+/* ───────── MEM-03 고향사랑 기부 포인트 신청관리 ───────── */
+.aprv-check-btn {
+  background-color: #1f8a4c !important;
+  border-color: #1f8a4c !important;
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+.aprv-check-btn:hover,
+.aprv-check-btn:focus {
+  background-color: #18723e !important;
+  border-color: #18723e !important;
+  color: #ffffff !important;
+}
+
+.aprv-check-btn:active {
+  background-color: #135b31 !important;
+  border-color: #135b31 !important;
+  color: #ffffff !important;
+}
+
+.aprv-multiline-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.55;
+}
+
+.aprv-reject-field {
+  width: 100%;
+  padding-bottom: 20px;
+}
+
+.aprv-reject-field.has-error {
+  padding-bottom: 0;
+}
+
+.aprv-reject-field .field-error-text {
+  margin-top: 4px;
+  padding-right: 84px;
+}
+
+.aprv-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.aprv-modal-footer-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aprv-withdrawn-note {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.aprv-not-found {
+  margin: 16px 0;
+  color: #4b5563;
+}
+
 /* ───────── 꼬리말 ───────── */
 .app-footer {
   height: 36px;

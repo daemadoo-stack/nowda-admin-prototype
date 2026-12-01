@@ -1,4 +1,5 @@
 import type React from 'react';
+import { AprvReqPage } from '../features/aprvReq/AprvReqPage';
 import { BannerPage } from '../features/banner/BannerPage';
 import { EventPage } from '../features/event/EventPage';
 import { MemberListPage } from '../features/member/MemberListPage';
@@ -82,7 +83,7 @@ export const MENU_TREE: TopMenu[] = [
         items: [
           { id: 'member', screenId: 'MEM-01', label: '발급 회원 관리', component: MemberListPage, privacy: true, caps: { update: false, download: true }, taskId: 'T03' },
           { id: 'verification', screenId: 'MEM-02', label: '회원 인증 관리', component: VerificationListPage, privacy: true, caps: { update: false, download: true }, taskId: 'T03' },
-          { id: 'aprvReq', screenId: 'MEM-03', label: '고향사랑 기부 포인트 신청관리', component: makeNotReady('MEM-03', '고향사랑 기부 포인트 신청관리', 'T09'), privacy: true, caps: { update: true, download: false }, taskId: 'T09' },
+          { id: 'aprvReq', screenId: 'MEM-03', label: '고향사랑 기부 포인트 신청관리', component: AprvReqPage, privacy: true, caps: { update: true, download: false }, taskId: 'T09' },
         ],
       },
       {
