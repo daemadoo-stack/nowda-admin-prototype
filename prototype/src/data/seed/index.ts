@@ -13,11 +13,12 @@ import {
   MEMBER_STAT_SEED_NUMBER,
 } from './memberStat';
 import { buildPartnersAndStoresSeed } from './partners';
+import { buildPagesSeed } from './pages';
 import { createSeq, mulberry32 } from './random';
 import { buildPrivacyLogSeed, buildSystemSeed } from './system';
 import { buildTermsSeed } from './terms';
 
-export const SEED_VERSION = 6;
+export const SEED_VERSION = 7;
 const SEED_NUMBER = 20261130;
 
 export type DbMeta = {
@@ -153,6 +154,9 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
   const { NWD_BOARD, NWD_BOARD_CATEGORY, NWD_BOARD_POST, NWD_BOARD_ATTACH } =
     buildBoardsSeed(d0, seq);
 
+  // 17) 페이지 (2) · 게시 이력 (3)
+  const { NWD_PAGE, NWD_PAGE_REVISION } = buildPagesSeed(d0, seq);
+
   const tables: DbTables = {
     NWD_ADMIN: system.NWD_ADMIN,
     NWD_ROLE: system.NWD_ROLE,
@@ -182,6 +186,8 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
     NWD_BOARD_CATEGORY,
     NWD_BOARD_POST,
     NWD_BOARD_ATTACH,
+    NWD_PAGE,
+    NWD_PAGE_REVISION,
   };
 
   const meta: DbMeta = {

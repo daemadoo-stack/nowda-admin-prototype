@@ -1191,6 +1191,8 @@ body,
 .lang-translate-toolbar {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .mock-translate-notice {
@@ -3363,4 +3365,736 @@ body,
   width: 72px;
   text-align: center;
   white-space: nowrap;
+}
+
+/* ───────── PGE-01 · PGE-02 · PGE-02-P01 페이지 관리 (블록 편집) ───────── */
+.pge-status-tag {
+  margin-inline-end: 0 !important;
+}
+
+.pge-status-published {
+  background: #e6f4ff !important;
+  border-color: #91caff !important;
+  color: #0958d9 !important;
+}
+
+.pge-status-modified {
+  background: #ffffff !important;
+  border-color: #2d8fd5 !important;
+  color: #1677ff !important;
+}
+
+.pge-status-unpublished {
+  background: #f5f5f5 !important;
+  border-color: #d9d9d9 !important;
+  color: #595959 !important;
+}
+
+.pge-editor-root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pge-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pge-deleted-alert {
+  margin-bottom: 0;
+}
+
+.pge-info-card {
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
+  border-radius: 4px;
+}
+
+.pge-info-card-title {
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.pge-langs-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.pge-status-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pge-status-meta {
+  font-size: 13px;
+  color: #4b5563;
+  font-variant-numeric: tabular-nums;
+}
+
+.pge-builder-split {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* 왼쪽 섹션 목록 (폭 320px) */
+.pge-section-list-pane {
+  flex: 0 0 320px;
+  width: 320px;
+  min-width: 0;
+  padding: 12px 10px;
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pge-section-count {
+  font-size: 13px;
+  color: #374151;
+}
+
+.pge-section-count strong {
+  color: #111827;
+  font-weight: 700;
+}
+
+.pge-section-empty {
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #6b7280;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+.pge-section-sortable .sortable-row {
+  align-items: flex-start;
+  gap: 5px;
+  padding: 7px 6px;
+}
+
+.pge-section-sortable .sortable-handle {
+  margin-top: 2px;
+  padding: 0 2px;
+}
+
+.pge-section-sortable .sortable-controls {
+  gap: 2px;
+  margin-top: 1px;
+}
+
+.pge-section-sortable .sortable-controls .ant-btn-sm {
+  padding-inline: 4px;
+  min-width: 22px;
+}
+
+.pge-section-readonly-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pge-section-readonly-row {
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
+  border-radius: 4px;
+}
+
+.pge-section-readonly-row.is-selected {
+  border-color: #2d8fd5;
+  box-shadow: 0 0 0 1px #2d8fd5;
+  background-color: #f4faff;
+}
+
+.pge-section-row-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pge-section-row-inner.is-hidden .pge-section-select-btn {
+  opacity: 0.58;
+}
+
+.pge-section-select-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.pge-section-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+
+.pge-section-order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
+
+.pge-section-type {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.pge-section-title {
+  width: 100%;
+  font-size: 12.5px;
+  color: #4b5563;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pge-mini-tag {
+  margin-inline-end: 0 !important;
+  font-size: 11px !important;
+  line-height: 16px !important;
+  padding: 0 5px !important;
+}
+
+.pge-data-tag {
+  background: #f3f4f6 !important;
+  border-color: #d1d5db !important;
+  color: #4b5563 !important;
+}
+
+.pge-hidden-tag {
+  background: #f5f5f5 !important;
+  border-color: #d9d9d9 !important;
+  color: #6b7280 !important;
+}
+
+.pge-error-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  flex-shrink: 0;
+}
+
+.pge-section-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pge-section-row-actions .ant-btn-sm {
+  height: 22px;
+  padding-inline: 7px;
+  font-size: 11.5px;
+}
+
+.pge-add-section-btn {
+  margin-top: 2px;
+}
+
+/* 오른쪽 섹션 편집 */
+.pge-section-editor-pane {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pge-section-editor-empty {
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 20px;
+  font-size: 13px;
+  color: #6b7280;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 4px;
+}
+
+.pge-section-editor-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e9f0;
+}
+
+.pge-section-editor-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pge-section-editor-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.pge-section-editor-desc {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.pge-data-banner-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pge-data-count {
+  font-size: 13px;
+  color: #374151;
+}
+
+.pge-data-count strong {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.pge-bg-option-table {
+  margin-bottom: 2px;
+}
+
+.pge-lang-pane-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pge-block-editor-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pge-link-bare {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.pge-more-link-row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  width: 100%;
+}
+
+.pge-more-link-row > .ant-checkbox-wrapper {
+  margin-top: 5px;
+}
+
+/* 카드·항목 순서 편집 목록 (ItemListEditor) */
+.pge-item-list-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pge-item-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pge-item-list-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.pge-item-list-hint {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.pge-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pge-item-card {
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.pge-item-card.is-dragging {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  border-color: #2d8fd5;
+  z-index: 2;
+}
+
+.pge-item-card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: #f8fafc;
+}
+
+.pge-item-card.is-expanded .pge-item-card-head {
+  border-bottom: 1px solid #e5e9f0;
+}
+
+.pge-item-handle {
+  flex-shrink: 0;
+}
+
+.pge-item-toggle {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: #1f2937;
+}
+
+.pge-item-caret {
+  font-size: 11px;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.pge-item-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1f2937;
+  white-space: nowrap;
+}
+
+.pge-item-sep {
+  color: #9ca3af;
+}
+
+.pge-item-title {
+  font-size: 12.5px;
+  color: #4b5563;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pge-item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.pge-item-actions .ant-btn-sm {
+  padding-inline: 6px;
+}
+
+.pge-item-card-body {
+  padding: 12px;
+  background: #ffffff;
+}
+
+.pge-item-warn {
+  margin-top: 2px;
+}
+
+.pge-item-list-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.pge-item-limit-msg {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* PGE-02-P01 섹션 추가 팝업 */
+.pge-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pge-block-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 4px 0;
+}
+
+.pge-block-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pge-block-group-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.pge-block-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pge-block-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.pge-block-card:hover {
+  border-color: #91caff;
+  background: #f8fbff;
+}
+
+.pge-block-card.is-selected {
+  border-color: #2d8fd5;
+  box-shadow: 0 0 0 2px rgba(45, 143, 213, 0.25);
+  background: #f0f8ff;
+}
+
+.pge-block-card-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.3;
+}
+
+.pge-block-card-summary {
+  font-size: 11.5px;
+  color: #6b7280;
+  line-height: 1.35;
+}
+
+/* 블록 미니 도식 아이콘 */
+.pge-thumb {
+  height: 54px;
+  padding: 7px 8px;
+  background: #f8fafc;
+  border: 1px solid #e5e9f0;
+  border-radius: 4px;
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.pge-thumb-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pge-thumb-row {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+}
+
+.pge-thumb-center {
+  align-items: center;
+  justify-content: center;
+}
+
+.pge-thumb-center-v {
+  align-items: center;
+}
+
+.pge-thumb-between {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pge-thumb-grow {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pge-thumb-half {
+  flex: 0 0 44%;
+  height: 100%;
+}
+
+.pge-thumb-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.pge-th-bar {
+  display: block;
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+
+.pge-th-bar.is-dark {
+  background: #94a3b8;
+}
+
+.pge-th-bar.w-25 { width: 25%; }
+.pge-th-bar.w-30 { width: 30%; }
+.pge-th-bar.w-35 { width: 35%; }
+.pge-th-bar.w-40 { width: 40%; }
+.pge-th-bar.w-45 { width: 45%; }
+.pge-th-bar.w-55 { width: 55%; }
+.pge-th-bar.w-65 { width: 65%; }
+.pge-th-bar.w-70 { width: 70%; }
+.pge-th-bar.w-80 { width: 80%; }
+.pge-th-bar.w-85 { width: 85%; }
+.pge-th-bar.w-full { width: 100%; }
+
+.pge-th-bar.h-4 { height: 4px; }
+.pge-th-bar.h-5 { height: 5px; }
+.pge-th-bar.h-6 { height: 6px; }
+.pge-th-bar.h-7 { height: 7px; }
+
+.pge-th-box {
+  display: block;
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.pge-th-card {
+  flex: 1 1 0;
+  height: 100%;
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+}
+
+.pge-th-arrow {
+  font-size: 10px;
+  line-height: 1;
+  color: #94a3b8;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pge-th-dot-box {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.pge-th-notice {
+  width: 100%;
+  padding: 6px 8px;
+  background: #e6f4ff;
+  border: 1px solid #91caff;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pge-th-btn-pill {
+  width: 56%;
+  height: 18px;
+  background: #94a3b8;
+  border-radius: 999px;
+}
+
+.pge-th-chip {
+  flex: 1 1 0;
+  height: 18px;
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+
+.pge-th-banner {
+  width: 100%;
+  height: 100%;
+  padding: 0 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+@media (max-width: 1024px) {
+  .pge-builder-split {
+    flex-direction: column;
+  }
+
+  .pge-section-list-pane {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .pge-section-editor-pane {
+    width: 100%;
+  }
+
+  .pge-block-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
