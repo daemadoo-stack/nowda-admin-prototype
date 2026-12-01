@@ -24,7 +24,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">회원 관리 (MEM)</span>
-  <span class="doc-head-meta">v0.4 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.5 · 2026-12-01</span>
 </header>
 
 <div class="doc-layout">
@@ -279,6 +279,7 @@
       <tr><td>엑셀 사유 팝업 [취소]</td><td>파일도 이력도 남지 않습니다(<a href="cmn.html#CMN-P04">CMN-P04</a>).</td></tr>
       <tr><td>포인트 갱신</td><td>MEM-03-P01에서 승인하면 그 회원의 제주사랑포인트가 신청 포인트만큼 늘어 이 목록과 CMN-P03에 바로 보입니다(같은 저장소).</td></tr>
       <tr><td>실제 개발(2027)</td><td>마스킹·엑셀 생성·다운로드 이력은 서버에서 합니다. 개인정보 화면은 내부망 접근 통제가 필요합니다(기획서 9장).</td></tr>
+      <tr><td>탈퇴 회원(v0.5, T21) <span class="badge badge--q">결정 대기</span></td><td>탈퇴 회원(<code>WITHDRAWN_AT</code> 값 있음)은 목록·'총 n건'·엑셀에서 뺍니다(보유 회원만, <a href="sys.html#Q-SYS-22">Q-SYS-22</a> 추천안). 시드에는 탈퇴 회원 36명이 더 있지만 빠지므로 계속 '총 300건'이고, 이 값은 <a href="sys.html#SYS-09">SYS-09</a> 개인정보 삭제 내역의 어제 행 총 보유수와 같습니다. 이름 '탈퇴회원'으로 검색해도 0건입니다.</td></tr>
     </tbody>
   </table>
   </div>
@@ -879,7 +880,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.4 · 회원 관리(MEM) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.5 · 회원 관리(MEM) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>

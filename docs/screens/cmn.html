@@ -19,7 +19,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">공통 (CMN)</span>
-  <span class="doc-head-meta">v0.4 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.5 · 2026-12-01</span>
 </header>
 
 <div class="doc-layout">
@@ -362,6 +362,7 @@
                 <li class="wf-nav-group is-leaf">공통코드 관리</li>
                 <li class="wf-nav-group is-leaf">게시판 관리</li>
                 <li class="wf-nav-group is-leaf">개인정보 다운로드 이력</li>
+                <li class="wf-nav-group is-leaf">개인정보 삭제 내역</li>
                 <li class="wf-nav-group is-open">프로토타입 전용</li>
                 <li class="wf-nav-item">더미 데이터 관리</li>
                 <li class="wf-nav-item">공통 컴포넌트 견본</li>
@@ -407,7 +408,7 @@
       <tr><td><span class="mk">4</span></td><td>'내부망 · 프로토타입' 태그</td><td>고정 표시. 프로토타입은 내부망으로 간주해 개인정보 화면까지 모두 동작합니다</td><td>동작 없음. 외부망 모드 전환은 범위 밖(기획서 2.2)</td><td>-</td></tr>
       <tr><td><span class="mk">5</span></td><td>관리자 이름(권한명) ▾</td><td><code>{관리자 이름}({권한명})</code>, 예: 시스템관리자(최고관리자). 관리자 이름은 마스킹하지 않음</td><td>누르면 펼침 메뉴(㉑~㉓)</td><td><code>NWD_ADMIN.ADMIN_NAME</code>, <code>NWD_ROLE.ROLE_NAME</code></td></tr>
       <tr><td><span class="mk">6</span></td><td>좌측 메뉴</td><td>제목 'NAVIGATION'. 고른 상단 메뉴의 그룹을 메뉴 레지스트리 순서로 보여 줌(나우다 관리: 메인페이지 관리 · 나우다 이벤트 관리 · 회원 관리 · 제휴처 관리 · 배지 관리)</td><td>그룹을 누르면 펼침·접힘, 하위 메뉴를 누르면 그 탭을 열거나 이미 있으면 그 탭으로 이동. 조회 권한이 없는 메뉴는 숨기고, 하위가 모두 숨으면 그룹도 숨김. 활성 탭의 메뉴를 강조하고 그 그룹을 자동으로 펼침. 다른 그룹도 직접 펼쳐 둘 수 있고 자동으로 접지 않음(<a href="#Q-CMN-08">Q-CMN-08</a>)</td><td>메뉴 레지스트리, <code>NWD_ROLE_MENU.READ_YN</code></td></tr>
-      <tr><td><span class="mk">7</span></td><td>하위 없는 그룹</td><td>그룹 줄 자체가 메뉴(예: 나우다 이벤트 관리, 시스템 관리의 관리자 계정 관리·권한 관리·공통코드 관리·개인정보 다운로드 이력)</td><td>누르면 탭을 엶</td><td><code>MenuGroup.leaf</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>하위 없는 그룹</td><td>그룹 줄 자체가 메뉴(예: 나우다 이벤트 관리, 시스템 관리의 관리자 계정 관리·권한 관리·공통코드 관리·개인정보 다운로드 이력·개인정보 삭제 내역)</td><td>누르면 탭을 엶</td><td><code>MenuGroup.leaf</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>개인정보 메뉴 표시</td><td>메뉴명 옆 자물쇠 아이콘 + 작은 '내부망' 태그. 대상 5개: 발급 회원 관리, 회원 인증 관리, 고향사랑 기부 포인트 신청관리, 제휴처 쿠폰 관리, 배지 획득 통계</td><td>표시만 함. 접근은 화면별 권한으로 막음(별도 '개인정보 접근' 설정 없음, <a href="#CR-01">CR-01</a>)</td><td><code>MenuItem.privacy</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>'메인' 탭</td><td>탭 바 첫 자리 고정, × 없음</td><td>누르면 <a href="#CMN-03">CMN-03</a>. '전체 탭 닫기' 뒤에도 남음. 권한과 관계없이 모두 봄</td><td>(메뉴 ID <code>home</code>, 권한 대상 아님)</td></tr>
       <tr><td><span class="mk">10</span></td><td>화면 탭</td><td>탭 이름 = 메뉴명. 같은 메뉴는 탭 1개. 두 상단 메뉴가 같은 탭 바를 씀(예: '권한 관리' 탭이 함께 있음)</td><td>
@@ -435,7 +436,7 @@
       <tr><td><span class="mk">22</span></td><td>[더미 데이터 초기화] <span class="badge badge--proto">프로토타입 전용</span></td><td>펼침 메뉴 항목. SYS-07(<code>dummyData</code>) <b>수정 권한</b>이 있을 때만 보임(시드에서는 최고관리자만, <a href="#Q-CMN-12">Q-CMN-12</a>)</td><td>저장하지 않은 입력이 있는 탭이 있으면 먼저 ㉙ → 확인 창(㉘) → 모든 테이블·업로드 파일·열린 탭을 지우고 시드로 되돌림 → <span class="msg">더미 데이터를 초기화했습니다.</span> 로그인은 유지, 탭은 '메인'만</td><td>IndexedDB <code>nowda-admin-db</code>, <code>file:{FILEID}</code></td></tr>
       <tr><td><span class="mk">23</span></td><td>[로그아웃]</td><td>펼침 메뉴 항목</td><td>저장하지 않은 입력이 있는 탭이 있으면 먼저 ㉙. 세션·열린 탭을 지우고 로그인 화면(<a href="#CMN-01">CMN-01</a>)</td><td>sessionStorage <code>nowda-admin-session</code>, <code>nowda-admin-tabs</code></td></tr>
       <tr><td><span class="mk">24</span></td><td>탭 메뉴</td><td>'다른 탭 닫기', '전체 탭 닫기'</td><td>'전체 탭 닫기' = '메인'만 남김. '다른 탭 닫기' = 기준 탭과 '메인'만 남기고 기준 탭이 활성. 기준 탭은 오른쪽 클릭 메뉴면 <b>오른쪽 클릭한 탭</b>, [탭 ▾]면 활성 탭(<a href="#Q-CMN-09">Q-CMN-09</a>). 닫힐 탭 중 저장하지 않은 입력이 있는 탭이 있으면 먼저 ㉙</td><td>-</td></tr>
-      <tr><td><span class="mk">25</span></td><td>시스템 관리 좌측 메뉴</td><td>관리자 계정 관리 · 권한 관리 · 공통코드 관리 · 개인정보 다운로드 이력(하위 없음) · 프로토타입 전용(더미 데이터 관리 · 공통 컴포넌트 견본)</td><td>⑥과 같음</td><td>메뉴 레지스트리</td></tr>
+      <tr><td><span class="mk">25</span></td><td>시스템 관리 좌측 메뉴</td><td>관리자 계정 관리 · 권한 관리 · 공통코드 관리 · 게시판 관리(v0.4) · 개인정보 다운로드 이력 · 개인정보 삭제 내역(v0.5, D-23 결정 대기, <a href="sys.html#SYS-09">SYS-09</a>)(하위 없음) · 프로토타입 전용(더미 데이터 관리 · 공통 컴포넌트 견본)</td><td>⑥과 같음</td><td>메뉴 레지스트리</td></tr>
       <tr><td><span class="mk">26</span></td><td>권한 없음 본문</td><td><span class="msg">이 화면에 접근할 권한이 없습니다.</span></td><td>조회 권한이 없는 메뉴가 주소 해시·복원된 탭으로 열렸을 때, 또는 열려 있던 탭의 조회 권한이 없어졌을 때 탭 본문이 이 안내로 바뀜</td><td><code>NWD_ROLE_MENU.READ_YN</code></td></tr>
       <tr><td><span class="mk">27</span></td><td>미구현 자리표시 <span class="badge badge--proto">프로토타입 전용</span></td><td><code>{화면 ID} {화면명} — 작업 단위 {Txx}에서 구현됩니다.</code></td><td>아직 구현하지 않은 메뉴를 열면 표시</td><td>메뉴 레지스트리</td></tr>
       <tr><td><span class="mk">28</span></td><td>초기화 확인 창</td><td><span class="msg">모든 변경 내용과 업로드 파일이 지워지고 처음 더미 데이터로 돌아갑니다. 초기화할까요?</span> 버튼은 오른쪽 [취소] [확인](<a href="#CR-11">CR-11</a>)</td><td>[확인] → ㉒ 동작. [취소] → 아무것도 바뀌지 않음</td><td>-</td></tr>
@@ -1339,7 +1340,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.4 · 공통(CMN) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.5 · 공통(CMN) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
