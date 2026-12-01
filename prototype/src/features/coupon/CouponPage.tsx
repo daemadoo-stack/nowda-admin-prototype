@@ -1,11 +1,8 @@
-import { Button } from 'antd';
 import { useEffect, useState } from 'react';
 import { usePerm } from '../../app/permission';
 import { useCrumbSuffix } from '../../app/tabsStore';
-import { FormFooter } from '../../components/FormFooter';
-import { PagePanel } from '../../components/PagePanel';
 import { useDb } from '../../data/db';
-import { NotReady } from '../../pages/NotReady';
+import { CouponCodeLog } from './CouponCodeLog';
 import { CouponForm } from './CouponForm';
 import { CouponList } from './CouponList';
 
@@ -20,9 +17,8 @@ type CouponView =
   | { mode: 'log'; couponId: string; returnTo: LogReturnTarget };
 
 /**
- * PTN-03·PTN-04·PTN-05 제휴처 쿠폰 관리 (목록 ↔ 등록·수정 폼 ↔ 로그 전환)
- * - PTN-05 본체는 작업 단위 T13에서 구현하며, 이번에는 NotReady 자리표시 + [닫기]를 둔다.
- * - [확정 D-18 Q-PTN-09] PTN-04의 [로그]로 들어가면 [닫기]가 그 쿠폰 수정 화면으로, 목록에서 들어가면 목록(검색 조건 유지)으로 돌아온다.
+ * PTN-03·PTN-04·PTN-05 제휴처 쿠폰 관리 (목록 ↔ 등록·수정 폼 ↔ 업체 제공 코드 관리 [로그] 전환)
+ * - [확정 D-18 Q-PTN-09] PTN-04의 [로그]로 들어가면 [닫기]가 그 쿠폰 수정 화면으로, 목록에서 들어가면 목록(검색 조건·페이지 유지)으로 돌아온다.
  */
 export function CouponPage() {
   const perm = usePerm();
@@ -55,11 +51,6 @@ export function CouponPage() {
       setView({ mode: 'list' });
     }
   }, [coupons, view]);
-
-  const logCoupon =
-    view.mode === 'log'
-      ? coupons.find((c) => c.COUPONID === view.couponId) ?? null
-      : null;
 
   return (
     <>
@@ -96,23 +87,11 @@ export function CouponPage() {
       )}
 
       {view.mode === 'log' && (
-        <PagePanel
-          title={
-            logCoupon
-              ? `${logCoupon.COUPON_NAME_KR} — 업체 제공 코드 관리`
-              : '업체 제공 코드 관리'
-          }
-          privacy
-        >
-          <NotReady
-            screenId="PTN-05"
-            label="업체 제공 코드 관리"
-            taskId="T13"
-          />
-          <FormFooter>
-            <Button onClick={() => setView(view.returnTo)}>닫기</Button>
-          </FormFooter>
-        </PagePanel>
+        <CouponCodeLog
+          key={view.couponId}
+          couponId={view.couponId}
+          onClose={() => setView(view.returnTo)}
+        />
       )}
     </>
   );

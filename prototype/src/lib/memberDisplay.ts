@@ -98,3 +98,31 @@ export function memberCells(member: VjDgtRgdId): MemberDisplayCells {
     createdAt,
   };
 }
+
+/**
+ * 다른 테이블의 이름 스냅샷 표시 (기획서 4.5 '탈퇴 회원 표시', 4.6절, PTN-05·BDG-03)
+ * - null·빈 값이면 '-'
+ * - '탈퇴회원'(WITHDRAWN_NAME)이면 마스킹하지 않고 그대로
+ * - 그 외에는 maskName 적용
+ */
+export function displaySnapshotName(name: string | null | undefined): string {
+  if (name == null) return '-';
+  const trimmed = name.trim();
+  if (!trimmed) return '-';
+  if (trimmed === WITHDRAWN_NAME) return WITHDRAWN_NAME;
+  return maskName(trimmed) || '-';
+}
+
+/**
+ * 다른 테이블의 연락처 스냅샷 표시 (기획서 4.5 '탈퇴 회원 표시', 4.6절, BDG-03)
+ * - null·빈 값이면 '-'
+ * - '*'(ERASED)이면 마스킹하지 않고 그대로
+ * - 그 외에는 maskPhone 적용
+ */
+export function displaySnapshotPhone(phone: string | null | undefined): string {
+  if (phone == null) return '-';
+  const trimmed = phone.trim();
+  if (!trimmed) return '-';
+  if (trimmed === ERASED) return ERASED;
+  return maskPhone(trimmed) || '-';
+}
