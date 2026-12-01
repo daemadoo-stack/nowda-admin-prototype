@@ -1116,6 +1116,7 @@
       <tr id="CR-32"><td class="mono">CR-32</td><td>형식 오류·중복 문구 <span class="badge badge--fixed">확정 2026-12-01</span></td><td>형식 오류는 <span class="msg">{항목명}은(는) {규칙}으로 입력하세요.</span>(예: <span class="msg">아이디는 영문 소문자·숫자 4~20자로 입력하세요.</span>), 중복은 <span class="msg">이미 있는 {항목명}입니다.</span>(예: <span class="msg">이미 있는 권한 ID입니다.</span>). 은/는·을/를은 받침에 따라 하나만. 입력란 아래 빨간 글자 + 빨간 테두리. 화면 명세에 정한 문구가 있으면 그 문구(예: 관리자 이메일 <span class="msg">이메일 형식이 맞지 않습니다.</span>, <span class="msg">이미 있는 이메일입니다.</span>).</td><td>4.5, D-18</td></tr>
       <tr id="CR-33"><td class="mono">CR-33</td><td>숫자 범위 위반 <span class="badge badge--fixed">확정 2026-12-01</span></td><td>숫자 입력 상자는 범위 밖·소수·음수 입력을 막음(최소·최대·소수 자릿수 설정). 그래도 들어온 값(붙여 넣기 등)은 저장 때 <a href="#CR-32">CR-32</a> 형식 오류 문구(예: <span class="msg">인증 시 부여 포인트는 0 이상 정수로 입력하세요.</span>).</td><td>4.5, D-18</td></tr>
       <tr id="CR-34"><td class="mono">CR-34</td><td>짧은 이메일 마스킹 <span class="badge badge--fixed">확정 2026-12-01</span></td><td>이메일은 @ 앞 2자만 보이고 나머지는 같은 수의 <code>*</code>(예 <code>ad***@example.go.kr</code>). @ 앞이 2자 이하이면 첫 글자만 보이고 나머지 <code>*</code>(예 <code>a*@example.go.kr</code>). 값이 없으면 <code>-</code>.</td><td>4.5, D-16, D-18</td></tr>
+      <tr id="CR-35"><td class="mono">CR-35</td><td>이미지 형식 <span class="badge badge--fixed">확정 2026-12-01</span></td><td>이미지를 받는 모든 곳(ImageUpload, 웹 에디터 본문 이미지)의 기본 형식은 jpg(jpeg 확장자 포함)·png·<b>webp</b>. 형식 목록은 <code>lib/imageFormats.ts</code>의 <code>IMAGE_FORMATS</code> 한 곳에서 정한다. 형식 오류 <span class="msg">jpg, png, webp 파일만 올릴 수 있습니다.</span>, 웹 에디터는 <span class="msg">jpg, png, webp 파일만 삽입할 수 있습니다.</span> 화면별 예외: 배지 아이콘 png·webp(<span class="msg">png, webp 파일만 올릴 수 있습니다.</span>), 페이지 블록 이미지 jpg·png·webp·svg. gif는 받지 않는다. 용량·권장 크기는 화면 명세대로(사용자 결정 — 운영 이미지가 대부분 webp)</td><td>4.5, 4.6, D-24</td></tr>
     </tbody>
   </table>
   </div>
@@ -1193,17 +1194,17 @@
           <div>
             <p class="wf-mini-cap">이미지 업로드 <span class="mono">ImageUpload · StoredImage</span></p>
             <div class="wf-box wf-v">
-              <div class="wf-dragger"><span class="wf-annot">끌어 놓기·클릭 영역</span><br><span class="wf-help">권장 크기 1920×758px</span></div>
+              <div class="wf-dragger"><span class="wf-annot">끌어 놓기·클릭 영역</span><br><span class="wf-help">jpg·png·webp, 5MB 이하 · 권장 크기 1920×758px</span></div>
               <div class="wf-h wf-h--nowrap" style="align-items:flex-start">
                 <span class="wf-img wf-img--card">미리보기</span>
                 <div class="wf-v" style="gap:4px">
-                  <span>banner-spring.png</span>
+                  <span>banner-spring.webp</span>
                   <span class="wf-help">245KB · 2026-11-30 10:20</span>
                   <span><span class="wf-btn wf-btn--sm">삭제</span></span>
                 </div>
               </div>
               <p class="wf-notice">권장 크기와 다릅니다(실제 1000×400px).</p>
-              <p class="wf-help">형식·용량 위반은 거부(예: <span class="wf-error">5MB 이하 파일만 올릴 수 있습니다.</span>), 크기 차이는 경고만 하고 저장됨.</p>
+              <p class="wf-help">형식·용량 위반은 거부(예: <span class="wf-error">jpg, png, webp 파일만 올릴 수 있습니다.</span>, <span class="wf-error">5MB 이하 파일만 올릴 수 있습니다.</span>, <a href="#CR-35">CR-35</a>), 크기 차이는 경고만 하고 저장됨.</p>
             </div>
           </div>
           <div>

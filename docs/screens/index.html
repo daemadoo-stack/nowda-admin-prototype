@@ -424,6 +424,12 @@
     <thead><tr><th>버전</th><th>날짜</th><th>내용</th><th>작성</th></tr></thead>
     <tbody>
       <tr>
+        <td class="mono">0.5 보완 2</td>
+        <td class="nowrap">2026-12-01</td>
+        <td>이미지 업로드 webp 허용(사용자 결정 D-24 — T08 검증 때 운영 이벤트 이미지가 대부분 webp로 확인됨): 이미지를 받는 모든 곳의 기본 형식을 jpg·png·webp로 하고 형식 목록을 한 곳(<code>lib/imageFormats.ts</code>)에 둠. 공통 규칙 <a href="cmn.html#CR-35">CR-35</a> 추가. 형식 오류 "jpg, png, webp 파일만 올릴 수 있습니다."(웹 에디터는 "…삽입할 수 있습니다."). 바뀐 화면: <a href="main-evt.html#EVT-02">EVT-02</a> 대표 이미지(jpg·png → webp 추가), <a href="bdg.html#BDG-02">BDG-02</a> 배지 아이콘(png → png·webp), <a href="ptn.html#PTN-02">PTN-02</a> 인증 완료 화면 이미지, <a href="brd.html#BRD-04">BRD-04</a> 첨부파일 허용 형식에도 webp(Q-BRD-02 보완), <a href="cmn.html#parts">공통 부품 표기</a>·<a href="sys.html#SYS-08">SYS-08</a> 견본. 용량·권장 크기는 그대로. 통과한 T04·T07·T08의 코드 변경은 T22 '공통 보완'.</td>
+        <td class="nowrap">기획 담당</td>
+      </tr>
+      <tr>
         <td class="mono">0.5 보완</td>
         <td class="nowrap">2026-12-01</td>
         <td>사용자 추가 지시("개인 식별값에 *로 들어가도록 해야해") 반영: 탈퇴 회원의 개인 식별 항목은 화면에서만 가리지 않고 <b>저장값 자체를 <code>*</code></b>로 바꿈(이름만 '탈퇴회원'). 성별(타입에 '*' 허용)·국가(내국인도)·생년·연락처·지역과 새 DB의 이메일·SNS ID·NFT 사용자 키·기기 코드·탐나는전 연계키가 대상. 마케팅 동의·비밀번호·연계 일시는 식별 정보가 아니라 null. 쿠폰 코드·배지 획득 스냅샷도 이름 '탈퇴회원'·연락처 <code>*</code>. 기획서 새 7.9절(컬럼별 규칙), IR-12 확장. 바뀐 설명: <a href="mem.html#MEM-01">MEM-01</a> ㉗, <a href="cmn.html#CMN-P03">CMN-P03</a> 상태 표, <a href="sys.html#Q-SYS-23">Q-SYS-23</a>·<a href="sys.html#SYS-07">SYS-07</a> 상태 표. 작업 단위 T21·T22.</td>
