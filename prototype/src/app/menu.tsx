@@ -3,6 +3,7 @@ import { AprvReqPage } from '../features/aprvReq/AprvReqPage';
 import { BannerPage } from '../features/banner/BannerPage';
 import { EventPage } from '../features/event/EventPage';
 import { MemberListPage } from '../features/member/MemberListPage';
+import { PartnerPage } from '../features/partner/PartnerPage';
 import { AdminPage } from '../features/system/admin/AdminPage';
 import { CodePage } from '../features/system/code/CodePage';
 import { DummyDataPage } from '../features/system/dummyData/DummyDataPage';
@@ -90,7 +91,7 @@ export const MENU_TREE: TopMenu[] = [
         id: 'partnerGroup',
         label: '제휴처 관리',
         items: [
-          { id: 'partner', screenId: 'PTN-01', label: '제휴처 정보/혜택 관리', component: makeNotReady('PTN-01', '제휴처 정보/혜택 관리', 'T10'), caps: { update: true, download: false }, taskId: 'T10' },
+          { id: 'partner', screenId: 'PTN-01', label: '제휴처 정보/혜택 관리', component: PartnerPage, caps: { update: true, download: false }, taskId: 'T10' },
           { id: 'coupon', screenId: 'PTN-03', label: '제휴처 쿠폰 관리', component: makeNotReady('PTN-03', '제휴처 쿠폰 관리', 'T12'), privacy: true, caps: { update: true, download: true }, taskId: 'T12' },
         ],
       },

@@ -201,7 +201,7 @@ export function AprvReqModal({ reqId, open, onClose }: AprvReqModalProps) {
       return (
         <StoredImage
           src={req.FILEPATH}
-          alt="탐나는 제주패스 (견본)"
+          alt="첨부 이미지"
           width={240}
           preview={{
             visible: previewOpen,
@@ -334,23 +334,36 @@ export function AprvReqModal({ reqId, open, onClose }: AprvReqModalProps) {
       ]
     : [];
 
+  const showWithdrawnNotice = isPending && canUpdate && withdrawn;
+
+  const approveButton = (
+    <Button
+      type="primary"
+      disabled={withdrawn || !member}
+      aria-describedby={showWithdrawnNotice ? 'aprv-withdrawn-note' : undefined}
+      onClick={handleApproveClick}
+    >
+      승인
+    </Button>
+  );
+
   const footer = (
     <div className="aprv-modal-footer">
-      {isPending && canUpdate && withdrawn && (
-        <span className="aprv-withdrawn-note">{WITHDRAWN_APPROVE_NOTICE}</span>
-      )}
       <div className="aprv-modal-footer-btns">
         <Button onClick={() => void handleRequestClose()}>닫기</Button>
         {isPending && canUpdate && (
           <>
             <Button onClick={handleRejectClick}>거절</Button>
-            <Button
-              type="primary"
-              disabled={withdrawn || !member}
-              onClick={handleApproveClick}
-            >
-              승인
-            </Button>
+            {showWithdrawnNotice ? (
+              <span className="aprv-approve-group">
+                <span id="aprv-withdrawn-note" className="aprv-withdrawn-note">
+                  {WITHDRAWN_APPROVE_NOTICE}
+                </span>
+                {approveButton}
+              </span>
+            ) : (
+              approveButton
+            )}
           </>
         )}
       </div>
