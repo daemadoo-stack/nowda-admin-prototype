@@ -233,7 +233,7 @@
   </figure>
 
   <figure class="wf-frame">
-    <figcaption><b>MEM-01 · 탈퇴 회원 표시(v0.5, T22)</b> — 확정 Q-SYS-22·23. 탈퇴해도 회원 행과 인증 기록이 남아 목록에 '탈퇴회원'으로 보입니다. 검색 줄과 표의 바뀐 부분만 그렸습니다(번호는 이어짐). 위 그림의 검색 줄에는 마케팅 동의(③) 다음에 '회원 상태'가, 표에는 등록일자(⑬) 다음에 상태·탈퇴일시 열이 더해집니다.</figcaption>
+    <figcaption><b>MEM-01 · 탈퇴 회원 표시(v0.5, T22)</b> — 확정 Q-SYS-22·23. 탈퇴해도 회원 행과 인증 기록이 남아 목록에 '탈퇴회원'으로 보입니다. <code>*</code>는 화면에서 가린 것이 아니라 저장값 자체입니다(기획서 7.9). 검색 줄과 표의 바뀐 부분만 그렸습니다(번호는 이어짐). 위 그림의 검색 줄에는 마케팅 동의(③) 다음에 '회원 상태'가, 표에는 등록일자(⑬) 다음에 상태·탈퇴일시 열이 더해집니다.</figcaption>
     <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-01 탈퇴 회원 표시 와이어프레임">
       <div class="wf wf--w1120">
         <div class="wf-v">
@@ -288,7 +288,7 @@
       <tr><td><span class="mk">24</span></td><td>건수 안내</td><td>회원 상태가 '전체'일 때만 회색 글자 <span class="msg">총 건수에는 탈퇴 회원이 포함됩니다. 보유 회원 수는 '회원 상태: 정상'으로 보세요.</span></td><td>정상으로 고른 건수가 <a href="sys.html#SYS-09">SYS-09</a> 어제 행 총 보유수와 같음(시드 300, 오늘 가입·탈퇴가 있으면 그만큼 다름)</td><td>-</td></tr>
       <tr><td><span class="mk">25</span></td><td>상태</td><td>'정상' 글자 / '탈퇴' 회색 태그. 등록일자 다음 열</td><td>엑셀에도 같은 글자</td><td><code>WITHDRAWN_AT</code> 유무</td></tr>
       <tr><td><span class="mk">26</span></td><td>탈퇴일시</td><td><code>YYYY-MM-DD HH:mm</code>, 정상 회원은 <code>-</code></td><td>-</td><td><code>WITHDRAWN_AT</code></td></tr>
-      <tr><td><span class="mk">27</span></td><td>탈퇴 회원 행</td><td>이름 '탈퇴회원'(마스킹하지 않음, 링크 없음), 생년·성별·연락처·국가·지역 <code>*</code>, 마케팅 동의·변경일 <code>-</code>. 레벨·유입경로·인증회차·제주사랑포인트·등록일자·회원키는 그대로(확정 <a href="sys.html#Q-SYS-23">Q-SYS-23</a>)</td><td>이름을 눌러도 팝업이 열리지 않음. 키워드 '이름'에 <code>탈퇴회원</code>을 넣으면 탈퇴 회원만 나옴. 엑셀도 같은 값</td><td><code>NAME</code>='탈퇴회원', 지운 항목은 저장값도 <code>*</code>·null(기획서 7.6, IR-12)</td></tr>
+      <tr><td><span class="mk">27</span></td><td>탈퇴 회원 행</td><td>저장값을 그대로 보임: 이름 '탈퇴회원'(마스킹하지 않음, 링크 없음), 생년·성별·연락처·국가·지역 <code>*</code>, 마케팅 동의·변경일 <code>-</code>. 레벨·유입경로·인증회차·제주사랑포인트·등록일자·회원키는 그대로(확정 <a href="sys.html#Q-SYS-23">Q-SYS-23</a>, 사용자 추가 지시 "개인 식별값에 *로 들어가도록 해야해")</td><td>이름을 눌러도 팝업이 열리지 않음. 키워드 '이름'에 <code>탈퇴회원</code>을 넣으면 탈퇴 회원만 나옴. 엑셀도 같은 값. <code>*</code>를 남·여·국가명으로 바꾸지 않음</td><td>저장값: <code>NAME</code>='탈퇴회원', <code>GENDER</code>·<code>BIRTHYEAR</code>·<code>MOBILE</code>·<code>REGION</code>·<code>NATION</code>=<code>*</code>, <code>MARKETING_AGREE</code>·<code>MARKETING_AGREED_AT</code>=null(기획서 7.9, IR-12)</td></tr>
     </tbody>
   </table>
   </div>
