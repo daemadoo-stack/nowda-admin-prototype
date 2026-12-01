@@ -1,7 +1,9 @@
 import type React from 'react';
 import { MemberListPage } from '../features/member/MemberListPage';
 import { AdminPage } from '../features/system/admin/AdminPage';
+import { CodePage } from '../features/system/code/CodePage';
 import { DummyDataPage } from '../features/system/dummyData/DummyDataPage';
+import { PrivacyLogPage } from '../features/system/privacyLog/PrivacyLogPage';
 import { RolePage } from '../features/system/role/RolePage';
 import { ShowcasePage } from '../features/system/showcase/ShowcasePage';
 import { VerificationListPage } from '../features/verification/VerificationListPage';
@@ -122,7 +124,7 @@ export const MENU_TREE: TopMenu[] = [
         label: '공통코드 관리',
         leaf: true,
         items: [
-          { id: 'code', screenId: 'SYS-05', label: '공통코드 관리', component: makeNotReady('SYS-05', '공통코드 관리', 'T06'), caps: { update: true, download: false }, taskId: 'T06' },
+          { id: 'code', screenId: 'SYS-05', label: '공통코드 관리', component: CodePage, caps: { update: true, download: false }, taskId: 'T06' },
         ],
       },
       {
@@ -130,7 +132,7 @@ export const MENU_TREE: TopMenu[] = [
         label: '개인정보 다운로드 이력',
         leaf: true,
         items: [
-          { id: 'privacyLog', screenId: 'SYS-06', label: '개인정보 다운로드 이력', component: makeNotReady('SYS-06', '개인정보 다운로드 이력', 'T06'), caps: { update: false, download: false }, taskId: 'T06' },
+          { id: 'privacyLog', screenId: 'SYS-06', label: '개인정보 다운로드 이력', component: PrivacyLogPage, caps: { update: false, download: false }, taskId: 'T06' },
         ],
       },
       {
