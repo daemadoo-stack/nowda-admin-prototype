@@ -31,6 +31,7 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     role: '',
     code: '',
     privacyLog: '',
+    privacyDeletion: '',
     dummyData: '',
     showcase: '',
   },
@@ -49,6 +50,7 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     role: '',
     code: '',
     privacyLog: '',
+    privacyDeletion: '',
     dummyData: '',
     showcase: '',
   },
@@ -67,6 +69,7 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     role: '',
     code: '',
     privacyLog: '',
+    privacyDeletion: '',
     dummyData: '',
     showcase: '',
   },
@@ -189,7 +192,7 @@ export function buildSystemSeed(seededAt: string): {
     },
   ];
 
-  // 기획서 7.6절 시드 권한별 화면 권한 (OPERATOR·CONTENT·VIEWER × 16개 메뉴 = 48건)
+  // 기획서 7.6절 시드 권한별 화면 권한 (OPERATOR·CONTENT·VIEWER × 17개 메뉴 = 51건)
   const NWD_ROLE_MENU: NwdRoleMenu[] = [];
   for (const roleId of ['OPERATOR', 'CONTENT', 'VIEWER'] as const) {
     const perms = ROLE_MENU_MATRIX[roleId];

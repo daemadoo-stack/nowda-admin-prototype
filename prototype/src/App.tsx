@@ -4,6 +4,7 @@ import { AppLayout } from './app/AppLayout';
 import { useAuthStore } from './app/authStore';
 import { setFeedbackApi, validateSession } from './app/unsaved';
 import { useDb } from './data/db';
+import { runDailyMemberStat } from './data/queries/memberDailyStat';
 import { LoginPage } from './pages/LoginPage';
 
 export function App() {
@@ -13,10 +14,17 @@ export function App() {
   const consumeVersionResetNotice = useDb((s) => s.consumeVersionResetNotice);
   const session = useAuthStore((s) => s.session);
   const versionNotifiedRef = useRef(false);
+  const dailyStatRanRef = useRef(false);
 
   useEffect(() => {
     setFeedbackApi(modal, message);
   }, [modal, message]);
+
+  useEffect(() => {
+    if (!hydrated || dailyStatRanRef.current) return;
+    dailyStatRanRef.current = true;
+    runDailyMemberStat({ rerunYesterday: false });
+  }, [hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;

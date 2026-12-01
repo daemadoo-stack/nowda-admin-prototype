@@ -647,6 +647,30 @@ body,
   padding-top: 4px;
 }
 
+.dummy-stat-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dummy-proto-tag {
+  margin-inline-end: 0;
+}
+
+/* ───────── SYS-09 개인정보 삭제 내역 ───────── */
+.privacy-deletion-notices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.privacy-deletion-notice-line {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 /* ───────── T03 목록 공통 컴포넌트 ───────── */
 .page-panel {
   background: #ffffff;

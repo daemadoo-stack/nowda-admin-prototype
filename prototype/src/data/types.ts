@@ -14,22 +14,27 @@ export type PerLang<P extends string, T> = { [K in `${P}_${LangSuffix}`]: T };
 export type Audit = { OWNER: string; CREATED: DateTime; MODIFIER: string; CHANGED: DateTime };
 export type TimeAudit = { CREATED: DateTime; CHANGED: DateTime };
 
+/** 탈퇴 회원의 개인 식별 항목에 넣는 저장값(7.9절). 이름만은 WITHDRAWN_NAME */
+export const ERASED = '*';
+export const WITHDRAWN_NAME = '탈퇴회원';
+
 // ───────── 회원 계열 ─────────
 export type VjDgtRgdId = TimeAudit & {
   ID: string;
   NAME: string;
-  GENDER: 'M' | 'F';                     // [A-04]
+  GENDER: 'M' | 'F' | '*';               // [A-04]. '*' = 탈퇴 회원(T21, 7.9절)
   BIRTHYEAR: string;                     // 'YYYY'
   MOBILE: string;                        // '010-0123-4567', 외국인 '-'
   REGION: string;                        // 시·도 이름, 외국인 '해외'
   FRGN_YN: YNU;
-  NATION: string | null;                 // ISO 3166-1 alpha-2, 외국인만
+  NATION: string | null;                 // ISO 3166-1 alpha-2, 외국인만. 탈퇴 회원은 '*'(내국인·외국인 모두, 7.9절)
   LVL: number;
   VERIFYCNT: number;
   HAS_ROUTE_PARAM: string | null;
   JEJULOVEPOINT: number;
   MARKETING_AGREE: YNU | null;           // null = 미응답
   MARKETING_AGREED_AT: DateTime | null;
+  WITHDRAWN_AT: DateTime | null;         // [T21, D-23] 탈퇴일시. null = 보유 회원
 };
 
 export type VjDgtRgdIdVerificate = TimeAudit & {
@@ -293,6 +298,15 @@ export type MockVjContent = {
   THUMBNAIL: FilePath;
 };
 
+/** 일별 회원 집계(개인정보 삭제 내역, D-23, T21). 하루 1행, 배치만 쓴다. 정의는 6.20절 */
+export type NwdMemberDailyStat = {
+  STAT_DATE: YMD;                        // 대상일자 'YYYYMMDD' (PK)
+  JOIN_CNT: number;                      // 가입자 수
+  WITHDRAW_CNT: number;                  // 탈퇴자 수
+  TOTAL_CNT: number;                     // 그날 끝 기준 총 보유수
+  RUN_AT: DateTime;                      // 집계(재집계) 실행 일시 'YYYY-MM-DD HH:mm:ss'
+};
+
 export type DbTables = {
   NWD_ADMIN: NwdAdmin[];
   NWD_ROLE: NwdRole[];
@@ -301,6 +315,7 @@ export type DbTables = {
   NWD_CODE: NwdCode[];
   NWD_FILE: NwdFile[];
   NWD_PRIVACY_LOG: NwdPrivacyLog[];
+  NWD_MEMBER_DAILY_STAT: NwdMemberDailyStat[];
   NWD_ADMIN_AUTH_CODE: NwdAdminAuthCode[];
   NWD_LOGIN_LOG: NwdLoginLog[];
   MOCK_VJ_CONTENTS: MockVjContent[];

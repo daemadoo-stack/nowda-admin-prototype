@@ -49,6 +49,10 @@ PROMPT="$(mktemp "${TMPDIR:-/tmp}/nowda-impl-XXXXXX")"
     echo ""
     echo "앞선 실행이 시간 제한으로 중간에 멈췄다. prototype/의 현재 상태를 먼저 확인하고, 이미 된 부분은 다시 만들지 말고 남은 부분을 마저 완성해라. 한 번에 10분 안에 끝나지 않을 수 있으니 파일을 하나씩 완성하며 저장해라."
   fi
+  if [ -n "${NOWDA_IMPL_NOTE:-}" ]; then
+    echo ""
+    echo "$NOWDA_IMPL_NOTE"
+  fi
   echo ""
   echo "규칙"
   echo "- 코드는 prototype/ 폴더 안에만 쓴다. docs/, 참고자료/, .claude/, scripts/, CLAUDE.md는 고치지 않는다."
