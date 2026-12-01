@@ -2365,14 +2365,23 @@ body,
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 8px 12px;
 }
 
 .aprv-modal-footer-btns {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.aprv-approve-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: 8px;
 }
 
 .aprv-withdrawn-note {
@@ -2384,6 +2393,121 @@ body,
 .aprv-not-found {
   margin: 16px 0;
   color: #4b5563;
+}
+
+/* ───────── PTN-01·PTN-02·PTN-02-P01 제휴처 정보/혜택 관리 ───────── */
+.partner-content-name-badge {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.partner-category-tag-inactive {
+  color: #6b7280 !important;
+  background: #f3f4f6 !important;
+  border-color: #d1d5db !important;
+}
+
+.partner-readonly-id {
+  display: inline-flex;
+  align-items: center;
+  min-width: 180px;
+  min-height: 32px;
+  padding: 4px 11px;
+  background: #f5f5f5;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #1f2937;
+}
+
+.partner-linked-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #d9e1ea;
+  border-radius: 4px;
+  max-width: 560px;
+}
+
+.partner-linked-thumb {
+  flex-shrink: 0;
+}
+
+.partner-linked-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.partner-linked-title {
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.4;
+}
+
+.partner-linked-id {
+  font-size: 12px;
+  color: #374151;
+}
+
+.partner-linked-actions {
+  margin-top: 4px;
+}
+
+.partner-unit-text {
+  font-size: 13px;
+  color: #374151;
+}
+
+.partner-tag-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.partner-t11-placeholder {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.partner-input-md {
+  width: 240px !important;
+  max-width: 100%;
+}
+
+.spot-category-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.spot-category-modal-guide {
+  margin: 0;
+  font-size: 12.5px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.spot-category-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e5e9f0;
+  border-radius: 4px;
+}
+
+.spot-category-check-inactive {
+  color: #6b7280;
 }
 
 /* ───────── 꼬리말 ───────── */
