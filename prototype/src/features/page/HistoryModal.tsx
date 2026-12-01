@@ -182,7 +182,7 @@ export function HistoryModal({
         width={1000}
         style={{ maxWidth: 'calc(100vw - 32px)' }}
         centered
-        destroyOnClose
+        destroyOnHidden
         onCancel={onClose}
         footer={
           <div className="pge-modal-footer">

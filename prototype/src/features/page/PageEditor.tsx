@@ -414,7 +414,16 @@ export function PageEditor({
   const handleAddSection = (type: BlockType) => {
     if (!canEdit) return;
     resetInvalidState();
-    const newSec = createDefaultSection(type, sections);
+    const reservedIds = new Set<string>();
+    if (mode === 'edit' && targetPage) {
+      for (const rev of tables.NWD_PAGE_REVISION) {
+        if (rev.PAGEID !== targetPage.PAGEID) continue;
+        for (const sec of rev.DATA.sections) {
+          reservedIds.add(sec.id);
+        }
+      }
+    }
+    const newSec = createDefaultSection(type, sections, reservedIds);
     const idx = sections.findIndex((s) => s.id === selectedSectionId);
     const nextSections =
       idx >= 0

@@ -95,7 +95,7 @@ export function PreviewModal({
       title="미리보기"
       width={1160}
       style={{ top: 20, maxWidth: 'calc(100vw - 32px)' }}
-      destroyOnClose
+      destroyOnHidden
       afterOpenChange={(visible) => {
         if (visible && device === 'pc') {
           measurePc();

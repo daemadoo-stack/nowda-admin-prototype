@@ -355,12 +355,12 @@ export function isSamePageData(
 }
 
 /**
- * 현재 게시본과 섹션 id 기준 비교 (기획서 6.19·T20 §3):
- * - 추가: 지금만 있는 id
- * - 삭제: 게시본에만 있는 id
- * - 숨김 바뀜: 같은 id의 hidden 다름
- * - 내용 바뀜: hidden을 뺀 나머지 JSON이 다름
- * - 순서 바뀜: 공통 id의 순서가 다름
+ * 현재 게시본과 섹션 id(+ type 일치) 기준 비교 (기획서 6.19·T20 §3):
+ * - 추가: 지금만 있는 id(또는 같은 id라도 블록 type이 바뀐 경우)
+ * - 삭제: 게시본에만 있는 id(또는 같은 id라도 블록 type이 바뀐 경우)
+ * - 숨김 바뀜: 같은 id·type의 hidden 다름
+ * - 내용 바뀜: 같은 id·type에서 hidden을 뺀 나머지 JSON이 다름
+ * - 순서 바뀜: 공통 id(같은 id·type)의 순서가 다름
  */
 export function computePageDiff(
   prevData: PageData | null,
@@ -381,13 +381,15 @@ export function computePageDiff(
   let removed = 0;
   let hiddenChanged = 0;
   let contentChanged = 0;
+  const commonIds = new Set<string>();
 
   for (const sec of nextData.sections) {
     const prev = prevMap.get(sec.id);
-    if (!prev) {
+    if (!prev || prev.type !== sec.type) {
       added += 1;
       continue;
     }
+    commonIds.add(sec.id);
     if (prev.hidden !== sec.hidden) {
       hiddenChanged += 1;
     }
@@ -397,16 +399,17 @@ export function computePageDiff(
   }
 
   for (const sec of prevData.sections) {
-    if (!nextMap.has(sec.id)) {
+    const next = nextMap.get(sec.id);
+    if (!next || next.type !== sec.type) {
       removed += 1;
     }
   }
 
   const prevCommonOrder = prevData.sections
-    .filter((s) => nextMap.has(s.id))
+    .filter((s) => commonIds.has(s.id))
     .map((s) => s.id);
   const nextCommonOrder = nextData.sections
-    .filter((s) => prevMap.has(s.id))
+    .filter((s) => commonIds.has(s.id))
     .map((s) => s.id);
 
   let orderChanged = false;

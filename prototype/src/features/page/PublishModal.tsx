@@ -49,7 +49,7 @@ export function PublishModal({
       title="페이지 게시"
       width={540}
       centered
-      destroyOnClose
+      destroyOnHidden
       onCancel={onCancel}
       footer={
         <div className="pge-modal-footer">

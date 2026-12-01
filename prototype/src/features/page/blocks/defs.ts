@@ -175,14 +175,25 @@ export function isDataBlock(type: BlockType): boolean {
   return BLOCK_DEFS[type].group === 'data';
 }
 
-/** 페이지 데이터 안의 sec_번호 최대값 + 1 생성 */
-export function nextSectionId(sections: readonly PageSection[]): string {
+/** 페이지 데이터 및 게시 이력(reservedIds) 안의 sec_번호 최대값 + 1 생성 */
+export function nextSectionId(
+  sections: readonly PageSection[],
+  reservedIds?: Iterable<string>
+): string {
   let max = 0;
-  for (const sec of sections) {
-    const m = /^sec_(\d+)$/.exec(sec.id);
+  const check = (id: string) => {
+    const m = /^sec_(\d+)$/.exec(id);
     if (m) {
       const n = Number(m[1]);
       if (n > max) max = n;
+    }
+  };
+  for (const sec of sections) {
+    check(sec.id);
+  }
+  if (reservedIds) {
+    for (const id of reservedIds) {
+      check(id);
     }
   }
   return `sec_${max + 1}`;
@@ -263,9 +274,10 @@ export function createQuickLink(id: string): QuickLink {
 /** 기획서 7.8절 '새 섹션 기본값'대로 새 섹션 객체 생성 */
 export function createDefaultSection(
   type: BlockType,
-  existingSections: readonly PageSection[]
+  existingSections: readonly PageSection[],
+  reservedIds?: Iterable<string>
 ): PageSection {
-  const id = nextSectionId(existingSections);
+  const id = nextSectionId(existingSections, reservedIds);
   let itemSeq = maxItemNumber(existingSections);
   const allocItem = () => {
     itemSeq += 1;
