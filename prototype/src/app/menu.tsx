@@ -1,5 +1,6 @@
 import type React from 'react';
 import { AprvReqPage } from '../features/aprvReq/AprvReqPage';
+import { BadgePage } from '../features/badge/BadgePage';
 import { BannerPage } from '../features/banner/BannerPage';
 import { EventPage } from '../features/event/EventPage';
 import { MemberListPage } from '../features/member/MemberListPage';
@@ -99,7 +100,7 @@ export const MENU_TREE: TopMenu[] = [
         id: 'badgeGroup',
         label: '배지 관리',
         items: [
-          { id: 'badge', screenId: 'BDG-01', label: '배지 정책 관리', component: makeNotReady('BDG-01', '배지 정책 관리', 'T14'), caps: { update: true, download: false }, taskId: 'T14' },
+          { id: 'badge', screenId: 'BDG-01', label: '배지 정책 관리', component: BadgePage, caps: { update: true, download: false }, taskId: 'T14' },
           { id: 'badgeAcquire', screenId: 'BDG-03', label: '배지 획득 통계', component: makeNotReady('BDG-03', '배지 획득 통계', 'T15'), privacy: true, caps: { update: true, download: true }, taskId: 'T15' },
         ],
       },
