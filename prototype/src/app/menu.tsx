@@ -1,5 +1,6 @@
 import type React from 'react';
 import { BannerPage } from '../features/banner/BannerPage';
+import { EventPage } from '../features/event/EventPage';
 import { MemberListPage } from '../features/member/MemberListPage';
 import { AdminPage } from '../features/system/admin/AdminPage';
 import { CodePage } from '../features/system/code/CodePage';
@@ -71,7 +72,7 @@ export const MENU_TREE: TopMenu[] = [
         label: '나우다 이벤트 관리',
         leaf: true,
         items: [
-          { id: 'event', screenId: 'EVT-01', label: '나우다 이벤트 관리', component: makeNotReady('EVT-01', '나우다 이벤트 관리', 'T08'), caps: { update: true, download: false }, taskId: 'T08' },
+          { id: 'event', screenId: 'EVT-01', label: '나우다 이벤트 관리', component: EventPage, caps: { update: true, download: false }, taskId: 'T08' },
         ],
       },
       {

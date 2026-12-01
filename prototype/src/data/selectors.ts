@@ -6,6 +6,7 @@ import type {
   NwdCode,
   NwdRole,
   VjDgtBadgePolicy,
+  VjDgtEvent,
   VjDgtPartner,
   VjDgtRgdId,
   VjDgtRgdIdStore,
@@ -231,4 +232,22 @@ export function progressStatus(
   if (todayYmd < stday) return 'upcoming';
   if (todayYmd > fnsday) return 'ended';
   return 'active';
+}
+
+export type EventStatus = 'scheduled' | 'ongoing' | 'ended';
+
+/**
+ * 이벤트 진행상태 계산 (기획서 6.3절, T08):
+ * 오늘(YYYYMMDD) < STDAY → 'scheduled'(예정),
+ * STDAY ≤ 오늘 ≤ FNSDAY → 'ongoing'(진행중),
+ * 오늘 > FNSDAY → 'ended'(종료)
+ */
+export function eventStatus(
+  event: Pick<VjDgtEvent, 'STDAY' | 'FNSDAY'>,
+  today: string = dayjs().format('YYYYMMDD')
+): EventStatus {
+  const normalizedToday = today.replace(/\D/g, '');
+  if (normalizedToday < event.STDAY) return 'scheduled';
+  if (normalizedToday > event.FNSDAY) return 'ended';
+  return 'ongoing';
 }
