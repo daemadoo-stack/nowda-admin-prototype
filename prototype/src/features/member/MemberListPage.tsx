@@ -1,4 +1,4 @@
-import { Select } from 'antd';
+import { Select, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useMemo, useState } from 'react';
 import { DataTable, sortRowsBy, type DataTableSort } from '../../components/DataTable';
@@ -20,11 +20,13 @@ import {
   maskPhoneQuery,
   type DateRange,
 } from '../../lib/filters';
-import { fmtDateTime, fmtNation, fmtNumber } from '../../lib/format';
-import { maskName, maskPhone } from '../../lib/masking';
+import { fmtNumber } from '../../lib/format';
+import { maskName } from '../../lib/masking';
+import { isWithdrawn, memberCells, WITHDRAWN_NAME } from '../../lib/memberDisplay';
 
 type FrgnFilter = 'all' | 'N' | 'Y';
 type MarketingFilter = 'all' | 'Y' | 'N' | 'none';
+type MemberStatusFilter = 'all' | 'active' | 'withdrawn';
 type MemberKeywordField = 'name' | 'mobile' | 'id';
 
 const FRGN_OPTIONS: Array<{ value: FrgnFilter; label: string }> = [
@@ -40,6 +42,15 @@ const MARKETING_OPTIONS: Array<{ value: MarketingFilter; label: string }> = [
   { value: 'none', label: '미응답' },
 ];
 
+const MEMBER_STATUS_OPTIONS: Array<{ value: MemberStatusFilter; label: string }> = [
+  { value: 'all', label: '전체' },
+  { value: 'active', label: '정상' },
+  { value: 'withdrawn', label: '탈퇴' },
+];
+
+const WITHDRAWN_TOTAL_HINT =
+  "총 건수에는 탈퇴 회원이 포함됩니다. 보유 회원 수는 '회원 상태: 정상'으로 보세요.";
+
 const KEYWORD_FIELDS: KeywordFieldOption[] = [
   { value: 'name', label: '이름' },
   { value: 'mobile', label: '연락처' },
@@ -52,7 +63,7 @@ const DEFAULT_SORT: DataTableSort = {
 };
 
 /**
- * MEM-01 발급 회원 관리 (기획서 6.4절, mem.html MEM-01)
+ * MEM-01 발급 회원 관리 (기획서 6.4절, mem.html MEM-01, T22)
  */
 export function MemberListPage() {
   const members = useDb((s) => s.tables.VJ_DGT_RGD_ID);
@@ -61,6 +72,7 @@ export function MemberListPage() {
   const [dateRange, setDateRange] = useState<DateRange>([null, null]);
   const [frgnFilter, setFrgnFilter] = useState<FrgnFilter>('all');
   const [marketingFilter, setMarketingFilter] = useState<MarketingFilter>('all');
+  const [statusFilter, setStatusFilter] = useState<MemberStatusFilter>('all');
   const [keyword, setKeyword] = useState<{ field: MemberKeywordField; text: string }>({
     field: 'name',
     text: '',
@@ -104,6 +116,9 @@ export function MemberListPage() {
       if (marketingFilter === 'N' && m.MARKETING_AGREE !== 'N') return false;
       if (marketingFilter === 'none' && m.MARKETING_AGREE != null) return false;
 
+      if (statusFilter === 'active' && isWithdrawn(m)) return false;
+      if (statusFilter === 'withdrawn' && !isWithdrawn(m)) return false;
+
       if (kwText) {
         if (keyword.field === 'name') {
           if (!includesText(m.NAME, kwText)) return false;
@@ -117,7 +132,7 @@ export function MemberListPage() {
 
       return true;
     });
-  }, [members, dateRange, frgnFilter, marketingFilter, keyword]);
+  }, [members, dateRange, frgnFilter, marketingFilter, statusFilter, keyword]);
 
   const routeMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -138,7 +153,11 @@ export function MemberListPage() {
         width: 110,
         align: 'center',
         render: (_val: string, record: VjDgtRgdId) => (
-          <MaskedName name={record.NAME} memberId={record.ID} />
+          <MaskedName
+            name={record.NAME}
+            memberId={record.ID}
+            withdrawn={isWithdrawn(record)}
+          />
         ),
       },
       {
@@ -147,7 +166,7 @@ export function MemberListPage() {
         key: 'BIRTHYEAR',
         width: 72,
         align: 'center',
-        render: (val: string) => val || '-',
+        render: (_val: string, record: VjDgtRgdId) => memberCells(record).birthyear,
       },
       {
         title: '성별',
@@ -155,7 +174,8 @@ export function MemberListPage() {
         key: 'GENDER',
         width: 64,
         align: 'center',
-        render: (val: 'M' | 'F') => (val === 'M' ? '남' : val === 'F' ? '여' : '-'),
+        render: (_val: VjDgtRgdId['GENDER'], record: VjDgtRgdId) =>
+          memberCells(record).gender,
       },
       {
         title: '연락처',
@@ -163,7 +183,7 @@ export function MemberListPage() {
         key: 'MOBILE',
         width: 128,
         align: 'center',
-        render: (val: string) => (val ? maskPhone(val) : '-'),
+        render: (_val: string, record: VjDgtRgdId) => memberCells(record).mobile,
       },
       {
         title: '국가',
@@ -171,8 +191,7 @@ export function MemberListPage() {
         key: 'NATION',
         width: 100,
         align: 'center',
-        render: (_val: string | null, record: VjDgtRgdId) =>
-          fmtNation(record.NATION, record.FRGN_YN === 'Y'),
+        render: (_val: string | null, record: VjDgtRgdId) => memberCells(record).nation,
       },
       {
         title: '지역',
@@ -180,7 +199,7 @@ export function MemberListPage() {
         key: 'REGION',
         width: 76,
         align: 'center',
-        render: (val: string) => val || '-',
+        render: (_val: string, record: VjDgtRgdId) => memberCells(record).region,
       },
       {
         title: '레벨',
@@ -219,7 +238,9 @@ export function MemberListPage() {
         key: 'MARKETING_AGREE',
         width: 90,
         align: 'center',
-        render: (val: string | null) => <YnTag value={val} />,
+        render: (_val: string | null, record: VjDgtRgdId) => (
+          <YnTag value={isWithdrawn(record) ? null : record.MARKETING_AGREE} />
+        ),
       },
       {
         title: '마케팅 동의 변경일',
@@ -227,7 +248,8 @@ export function MemberListPage() {
         key: 'MARKETING_AGREED_AT',
         width: 138,
         align: 'center',
-        render: (val: string | null) => fmtDateTime(val),
+        render: (_val: string | null, record: VjDgtRgdId) =>
+          memberCells(record).marketingAgreedAt,
       },
       {
         title: '등록일자',
@@ -236,7 +258,30 @@ export function MemberListPage() {
         width: 138,
         align: 'center',
         sorter: (a: VjDgtRgdId, b: VjDgtRgdId) => a.CREATED.localeCompare(b.CREATED),
-        render: (val: string) => fmtDateTime(val),
+        render: (_val: string, record: VjDgtRgdId) => memberCells(record).createdAt,
+      },
+      {
+        title: '상태',
+        key: 'STATUS',
+        width: 72,
+        align: 'center',
+        render: (_val: unknown, record: VjDgtRgdId) =>
+          isWithdrawn(record) ? (
+            <Tag color="default" style={{ marginInlineEnd: 0 }}>
+              탈퇴
+            </Tag>
+          ) : (
+            '정상'
+          ),
+      },
+      {
+        title: '탈퇴일시',
+        dataIndex: 'WITHDRAWN_AT',
+        key: 'WITHDRAWN_AT',
+        width: 138,
+        align: 'center',
+        render: (_val: string | null, record: VjDgtRgdId) =>
+          memberCells(record).withdrawnAt,
       },
       {
         title: '회원키',
@@ -258,18 +303,12 @@ export function MemberListPage() {
   const excelColumns: ExcelColumn<VjDgtRgdId>[] = useMemo(
     () => [
       { header: '번호', value: (_row, index) => exportRows.length - index },
-      { header: '이름', value: (row) => maskName(row.NAME) || '-' },
-      { header: '생년', value: (row) => row.BIRTHYEAR || '-' },
-      {
-        header: '성별',
-        value: (row) => (row.GENDER === 'M' ? '남' : row.GENDER === 'F' ? '여' : '-'),
-      },
-      { header: '연락처', value: (row) => (row.MOBILE ? maskPhone(row.MOBILE) : '-') },
-      {
-        header: '국가',
-        value: (row) => fmtNation(row.NATION, row.FRGN_YN === 'Y'),
-      },
-      { header: '지역', value: (row) => row.REGION || '-' },
+      { header: '이름', value: (row) => memberCells(row).name },
+      { header: '생년', value: (row) => memberCells(row).birthyear },
+      { header: '성별', value: (row) => memberCells(row).gender },
+      { header: '연락처', value: (row) => memberCells(row).mobile },
+      { header: '국가', value: (row) => memberCells(row).nation },
+      { header: '지역', value: (row) => memberCells(row).region },
       { header: '레벨', value: (row) => row.LVL },
       {
         header: '유입경로',
@@ -280,12 +319,14 @@ export function MemberListPage() {
       },
       { header: '인증회차', value: (row) => row.VERIFYCNT },
       { header: '제주사랑포인트', value: (row) => row.JEJULOVEPOINT },
-      { header: '마케팅 동의', value: (row) => row.MARKETING_AGREE ?? '-' },
+      { header: '마케팅 동의', value: (row) => memberCells(row).marketingAgree },
       {
         header: '마케팅 동의 변경일',
-        value: (row) => fmtDateTime(row.MARKETING_AGREED_AT),
+        value: (row) => memberCells(row).marketingAgreedAt,
       },
-      { header: '등록일자', value: (row) => fmtDateTime(row.CREATED) },
+      { header: '등록일자', value: (row) => memberCells(row).createdAt },
+      { header: '상태', value: (row) => memberCells(row).status },
+      { header: '탈퇴일시', value: (row) => memberCells(row).withdrawnAt },
       { header: '회원키', value: (row) => row.ID },
     ],
     [routeMap, exportRows.length]
@@ -302,18 +343,28 @@ export function MemberListPage() {
           : marketingFilter === 'none'
             ? '미응답'
             : null;
+    const statusLabel =
+      statusFilter === 'active'
+        ? '정상'
+        : statusFilter === 'withdrawn'
+          ? '탈퇴'
+          : null;
 
     const pairs: Array<[string, string | null]> = [
       ['등록일', formatDateRangeCondition(dateRange)],
       ['회원 구분', frgnLabel],
       ['마케팅 동의', marketingLabel],
+      ['회원 상태', statusLabel],
     ];
 
     const trimmedKw = keyword.text.trim();
     if (trimmedKw) {
       if (keyword.field === 'name') {
-        // Q-SYS-14: 개인정보 다운로드 이력 CONDITIONS의 이름은 마스킹 저장
-        pairs.push(['이름', maskName(trimmedKw)]);
+        // Q-SYS-14: 개인정보 다운로드 이력 CONDITIONS의 이름은 마스킹 저장('탈퇴회원'은 제외)
+        pairs.push([
+          '이름',
+          trimmedKw === WITHDRAWN_NAME ? WITHDRAWN_NAME : maskName(trimmedKw),
+        ]);
       } else if (keyword.field === 'mobile') {
         // Q-SYS-14: 전체 연락처는 마스킹, 일부 숫자는 숫자만 유지
         pairs.push(['연락처', maskPhoneQuery(trimmedKw)]);
@@ -323,7 +374,7 @@ export function MemberListPage() {
     }
 
     return buildConditions(pairs);
-  }, [dateRange, frgnFilter, marketingFilter, keyword]);
+  }, [dateRange, frgnFilter, marketingFilter, statusFilter, keyword]);
 
   return (
     <PagePanel title="발급 회원 관리" privacy>
@@ -347,6 +398,15 @@ export function MemberListPage() {
             options={MARKETING_OPTIONS}
             onChange={setMarketingFilter}
             style={{ width: 106 }}
+          />
+        </SearchItem>
+        <SearchItem label="회원 상태">
+          <Select<MemberStatusFilter>
+            aria-label="회원 상태"
+            value={statusFilter}
+            options={MEMBER_STATUS_OPTIONS}
+            onChange={setStatusFilter}
+            style={{ width: 92 }}
           />
         </SearchItem>
         <SearchItem>
@@ -373,6 +433,7 @@ export function MemberListPage() {
         rows={filteredRows}
         rowKey="ID"
         numbered
+        totalHint={statusFilter === 'all' ? WITHDRAWN_TOTAL_HINT : undefined}
         defaultSort={DEFAULT_SORT}
         onSortChange={setSortState}
       />

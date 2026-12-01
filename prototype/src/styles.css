@@ -843,6 +843,12 @@ body,
   font-weight: 700;
 }
 
+.data-table-total-hint {
+  margin-left: 10px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
 .data-table-wrap .ant-table-thead > tr > th {
   background-color: #f5f7fa !important;
   color: #1f2937;

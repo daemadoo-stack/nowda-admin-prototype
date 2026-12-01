@@ -9,7 +9,7 @@ import { PagePanel } from '../../components/PagePanel';
 import { SearchBar, SearchItem } from '../../components/SearchBar';
 import { useDb } from '../../data/db';
 import { buildContentsMap, partnerDisplayName } from '../../data/selectors';
-import type { VjDgtRgdIdVerificate } from '../../data/types';
+import type { VjDgtRgdId, VjDgtRgdIdVerificate } from '../../data/types';
 import {
   buildConditions,
   equalsId,
@@ -20,6 +20,11 @@ import {
 } from '../../lib/filters';
 import { fmtDateTime } from '../../lib/format';
 import { maskName } from '../../lib/masking';
+import {
+  displayMemberName,
+  isWithdrawn,
+  WITHDRAWN_NAME,
+} from '../../lib/memberDisplay';
 
 type VerifKeywordField =
   | 'storecode'
@@ -31,7 +36,7 @@ type VerifKeywordField =
 type VerificationRow = {
   row: VjDgtRgdIdVerificate;
   partnerName: string;
-  memberName: string | null;
+  member: VjDgtRgdId | null;
 };
 
 const KEYWORD_FIELDS: KeywordFieldOption[] = [
@@ -43,7 +48,7 @@ const KEYWORD_FIELDS: KeywordFieldOption[] = [
 ];
 
 /**
- * MEM-02 회원 인증 관리 (패널 제목: '디지털 관광증 인증 목록', 기획서 6.5절, mem.html MEM-02)
+ * MEM-02 회원 인증 관리 (패널 제목: '디지털 관광증 인증 목록', 기획서 6.5절, mem.html MEM-02, T22)
  */
 export function VerificationListPage() {
   const verifications = useDb((s) => s.tables.VJ_DGT_RGD_ID_VERIFICATE);
@@ -58,9 +63,9 @@ export function VerificationListPage() {
     text: '',
   });
 
-  // 1,200건 조회 성능을 위해 회원·제휴처 표시명을 Map으로 사전 구성
-  const memberNameMap = useMemo(
-    () => new Map<string, string>(members.map((m) => [m.ID, m.NAME])),
+  // 1,260건 조회 성능을 위해 회원·제휴처 정보를 Map으로 사전 구성
+  const memberMap = useMemo(
+    () => new Map<string, VjDgtRgdId>(members.map((m) => [m.ID, m])),
     [members]
   );
 
@@ -75,18 +80,18 @@ export function VerificationListPage() {
     const list: VerificationRow[] = verifications.map((v) => ({
       row: v,
       partnerName: v.PARTNERID ? (partnerNameMap.get(v.PARTNERID) ?? '-') : '-',
-      memberName: v.VJ_DGT_RGD_ID ? (memberNameMap.get(v.VJ_DGT_RGD_ID) ?? null) : null,
+      member: v.VJ_DGT_RGD_ID ? (memberMap.get(v.VJ_DGT_RGD_ID) ?? null) : null,
     }));
     // Q-MEM-04: 등록일자 최신순 고정
     list.sort((a, b) => b.row.CREATED.localeCompare(a.row.CREATED));
     return list;
-  }, [verifications, partnerNameMap, memberNameMap]);
+  }, [verifications, partnerNameMap, memberMap]);
 
   const filteredRows = useMemo(() => {
     const kwText = keyword.text.trim();
 
     return enrichedSorted.filter((item) => {
-      const { row, partnerName, memberName } = item;
+      const { row, partnerName, member } = item;
       if (!inDateRange(row.CREATED, createdRange)) return false;
       if (!inDateRange(row.CHANGED, changedRange)) return false;
 
@@ -96,7 +101,7 @@ export function VerificationListPage() {
         } else if (keyword.field === 'partnerName') {
           if (!includesText(partnerName === '-' ? '' : partnerName, kwText)) return false;
         } else if (keyword.field === 'applicantName') {
-          if (!includesText(memberName ?? '', kwText)) return false;
+          if (!includesText(member?.NAME ?? '', kwText)) return false;
         } else if (keyword.field === 'memberId') {
           if (!equalsId(row.VJ_DGT_RGD_ID, kwText)) return false;
         } else if (keyword.field === 'partnerId') {
@@ -130,8 +135,13 @@ export function VerificationListPage() {
         key: 'applicant',
         width: 148,
         align: 'center',
-        // A-10: MEM-02 신청자는 링크 없음 (memberId 전달하지 않음)
-        render: (_val, item) => <MaskedName name={item.memberName} />,
+        // A-10: MEM-02 신청자는 링크 없음 (memberId 전달하지 않음), 탈퇴 회원은 '탈퇴회원'
+        render: (_val, item) => (
+          <MaskedName
+            name={item.member?.NAME ?? null}
+            withdrawn={isWithdrawn(item.member)}
+          />
+        ),
       },
       {
         // Q-MEM-04: 최신순 고정(▼), 머리글 정렬 전환 기능 없음
@@ -182,7 +192,7 @@ export function VerificationListPage() {
       { header: '가맹점코드', value: (item) => item.row.STORECODE },
       {
         header: '디지털 관광증 신청자',
-        value: (item) => (item.memberName ? maskName(item.memberName) : '-'),
+        value: (item) => displayMemberName(item.member),
       },
       { header: '등록일자', value: (item) => fmtDateTime(item.row.CREATED) },
       { header: '수정일자', value: (item) => fmtDateTime(item.row.CHANGED) },
@@ -203,8 +213,11 @@ export function VerificationListPage() {
       const label =
         KEYWORD_FIELDS.find((f) => f.value === keyword.field)?.label ?? keyword.field;
       if (keyword.field === 'applicantName') {
-        // Q-SYS-14: 신청자명 검색어도 마스킹하여 이력 저장
-        pairs.push([label, maskName(trimmedKw)]);
+        // Q-SYS-14: 신청자명 검색어도 마스킹하여 이력 저장('탈퇴회원'은 제외)
+        pairs.push([
+          label,
+          trimmedKw === WITHDRAWN_NAME ? WITHDRAWN_NAME : maskName(trimmedKw),
+        ]);
       } else {
         pairs.push([label, trimmedKw]);
       }

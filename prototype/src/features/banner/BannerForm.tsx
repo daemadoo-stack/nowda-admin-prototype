@@ -445,7 +445,6 @@ export function BannerForm({
                 <ImageUpload
                   value={values.bannerImage}
                   onChange={(v) => updateField('bannerImage', v)}
-                  accept={['jpg', 'png', 'webp']}
                   maxSizeMB={5}
                   recommend={{ width: 1920, height: 758 }}
                   disabled={!canEdit}
