@@ -1,6 +1,7 @@
 import type React from 'react';
 import { AprvReqPage } from '../features/aprvReq/AprvReqPage';
 import { BannerPage } from '../features/banner/BannerPage';
+import { CouponPage } from '../features/coupon/CouponPage';
 import { EventPage } from '../features/event/EventPage';
 import { MemberListPage } from '../features/member/MemberListPage';
 import { PartnerPage } from '../features/partner/PartnerPage';
@@ -92,7 +93,7 @@ export const MENU_TREE: TopMenu[] = [
         label: '제휴처 관리',
         items: [
           { id: 'partner', screenId: 'PTN-01', label: '제휴처 정보/혜택 관리', component: PartnerPage, caps: { update: true, download: false }, taskId: 'T10' },
-          { id: 'coupon', screenId: 'PTN-03', label: '제휴처 쿠폰 관리', component: makeNotReady('PTN-03', '제휴처 쿠폰 관리', 'T12'), privacy: true, caps: { update: true, download: true }, taskId: 'T12' },
+          { id: 'coupon', screenId: 'PTN-03', label: '제휴처 쿠폰 관리', component: CouponPage, privacy: true, caps: { update: true, download: true }, taskId: 'T12' },
         ],
       },
       {
