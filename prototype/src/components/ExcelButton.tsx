@@ -3,7 +3,7 @@ import { Button } from 'antd';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 import { useAuthStore } from '../app/authStore';
-import { findMenu } from '../app/menu';
+import { findMenuIn, useMenuTree } from '../app/menu';
 import { usePerm } from '../app/permission';
 import { getMessageApi } from '../app/unsaved';
 import { useDb } from '../data/db';
@@ -41,6 +41,7 @@ export function ExcelButton<T>({
   screenId,
 }: ExcelButtonProps<T>) {
   const perm = usePerm();
+  const menuTree = useMenuTree();
   const [modalOpen, setModalOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
 
@@ -48,7 +49,7 @@ export function ExcelButton<T>({
     return null;
   }
 
-  const menuEntry = findMenu(perm.menuId);
+  const menuEntry = findMenuIn(menuTree, perm.menuId);
   const isPrivacy = Boolean(menuEntry?.item.privacy);
   const resolvedScreenId = screenId ?? menuEntry?.item.screenId ?? perm.menuId;
 

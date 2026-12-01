@@ -81,6 +81,16 @@ export const TABLE_META: Record<TableName, TableMetaItem> = {
     pk: ['TMVID'],
     audit: 'full',
   },
+  NWD_BOARD_POST: {
+    label: '게시판(게시글)',
+    pk: ['POSTID'],
+    audit: 'full',
+  },
+  NWD_BOARD_ATTACH: {
+    label: '게시판(첨부파일)',
+    pk: ['ATTACHID'],
+    audit: 'full',
+  },
   NWD_ADMIN: {
     label: '관리자 계정 관리',
     pk: ['ADMIN_ID'],
@@ -104,6 +114,16 @@ export const TABLE_META: Record<TableName, TableMetaItem> = {
   NWD_CODE: {
     label: '공통코드 관리(코드)',
     pk: ['GROUP_ID', 'CODE'],
+    audit: 'full',
+  },
+  NWD_BOARD: {
+    label: '게시판 관리',
+    pk: ['BOARD_ID'],
+    audit: 'full',
+  },
+  NWD_BOARD_CATEGORY: {
+    label: '게시판 관리(분류)',
+    pk: ['CATEGORY_ID'],
     audit: 'full',
   },
   NWD_PRIVACY_LOG: {

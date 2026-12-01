@@ -3,7 +3,7 @@ import { Menu, Tag, type MenuProps } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
 import { useDb } from '../data/db';
 import { useAuthStore } from './authStore';
-import { findMenu, MENU_TREE, type MenuItem } from './menu';
+import { findMenuIn, getMenuTree, useMenuTree, type MenuItem } from './menu';
 import { getPerm } from './permission';
 import { useTabsStore } from './tabsStore';
 import { validateSession } from './unsaved';
@@ -29,10 +29,11 @@ function renderMenuLabel(item: MenuItem) {
 
 export function SideMenu({ collapsed }: SideMenuProps) {
   const session = useAuthStore((s) => s.session);
-  // 권한 변경 즉시 반영을 위해 권한 관련 테이블 구독
+  // 권한 변경 즉시 반영을 위해 권한 관련 테이블 및 동적 메뉴 트리 구독
   const admins = useDb((s) => s.tables.NWD_ADMIN);
   const roles = useDb((s) => s.tables.NWD_ROLE);
   const roleMenus = useDb((s) => s.tables.NWD_ROLE_MENU);
+  const menuTree = useMenuTree();
 
   const selectedTopMenu = useTabsStore((s) => s.selectedTopMenu);
   const activeTab = useTabsStore((s) => s.activeTab);
@@ -40,7 +41,7 @@ export function SideMenu({ collapsed }: SideMenuProps) {
 
   const [openKeys, setOpenKeys] = useState<string[]>(() => {
     if (activeTab && activeTab !== 'home') {
-      const entry = findMenu(activeTab);
+      const entry = findMenuIn(getMenuTree(), activeTab);
       if (entry && !entry.group.leaf) {
         return [entry.group.id];
       }
@@ -51,13 +52,13 @@ export function SideMenu({ collapsed }: SideMenuProps) {
   // 활성 탭이 바뀌면 해당 메뉴의 그룹을 자동으로 펼침 (기존에 직접 펼친 그룹은 유지 — Q-CMN-08)
   useEffect(() => {
     if (!activeTab || activeTab === 'home') return;
-    const entry = findMenu(activeTab);
+    const entry = findMenuIn(menuTree, activeTab);
     if (!entry || entry.group.leaf) return;
     setOpenKeys((prev) => (prev.includes(entry.group.id) ? prev : [...prev, entry.group.id]));
-  }, [activeTab]);
+  }, [activeTab, menuTree]);
 
   const { menuItems, visibleItemIds } = useMemo(() => {
-    const top = MENU_TREE.find((t) => t.id === selectedTopMenu);
+    const top = menuTree.find((t) => t.id === selectedTopMenu);
     if (!top) return { menuItems: [] as MenuProps['items'], visibleItemIds: new Set<string>() };
 
     const items: NonNullable<MenuProps['items']> = [];
@@ -92,7 +93,7 @@ export function SideMenu({ collapsed }: SideMenuProps) {
     }
 
     return { menuItems: items, visibleItemIds: ids };
-  }, [selectedTopMenu, session?.ADMIN_ID, admins, roles, roleMenus]);
+  }, [menuTree, selectedTopMenu, session?.ADMIN_ID, admins, roles, roleMenus]);
 
   if (collapsed) {
     return null;

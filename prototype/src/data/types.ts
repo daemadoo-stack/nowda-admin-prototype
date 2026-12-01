@@ -325,6 +325,54 @@ export type NwdTermsVersion = Audit & {
 
 export type TermsStatus = 'draft' | 'scheduled' | 'active' | 'ended' | 'deleted';  // 작성 중 / 시행 예정 / 시행 중 / 종료 / 삭제됨 (계산값, 저장 안 함)
 
+// ───────── 게시판(신규, D-20, T17) ─────────
+export type NwdBoard = Audit & {
+  BOARD_ID: string;                      // PK. 메뉴 ID = 'brd_' + BOARD_ID
+  BOARD_NAME: string;                    // 메뉴명
+  DESCRIPTION: string | null;
+  SORT_ORDER: number;                    // 메뉴 순서
+  USE_MULTILANG_YN: YN;                  // ① 다국어 사용
+  USE_CATEGORY_YN: YN;                   // ② 분류·상단 고정
+  USE_PERIOD_YN: YN;                     // ③ 게시 기간·예약
+  USE_ATTACH_YN: YN;                     // ④ 첨부파일·대표 이미지
+  ATTACH_MAX_CNT: number;                // 1~10
+  USEYN: YN;                             // 'n' = 삭제된 게시판(메뉴 숨김)
+};
+
+export type NwdBoardCategory = Audit & {
+  CATEGORY_ID: string;                   // 'BCT' + 6자리
+  BOARD_ID: string;                      // → NWD_BOARD
+  CATEGORY_NAME_KR: string;
+  SORT_ORDER: number;
+  USEYN: YN;
+} & Omit<PerLang<'CATEGORY_NAME', string | null>, 'CATEGORY_NAME_KR'>;
+
+export type NwdBoardPost = Audit & {
+  POSTID: string;                        // 'PST' + 6자리
+  BOARD_ID: string;                      // → NWD_BOARD
+  CATEGORY_ID: string | null;            // → NWD_BOARD_CATEGORY (같은 게시판)
+  PIN_YN: YN;                            // 상단 고정
+  POST_STDT: DateTime | null;            // 게시 시작 일시('YYYY-MM-DD HH:mm:00')
+  POST_FNDT: DateTime | null;            // 게시 종료 일시
+  THUMBNAIL: FilePath | null;            // 대표 이미지
+  TITLE_KR: string;
+  USEYN: YN;                             // 'n' = 미게시
+} & Omit<PerLang<'TITLE', string | null>, 'TITLE_KR'>
+  & PerLang<'CONTENT', string | null>    // HTML
+  & PerLang<'USEYN', YN>;                // 해당 언어 앱 노출(다국어 N 게시판은 KR만 'y')
+
+export type NwdBoardAttach = Audit & {
+  ATTACHID: string;                      // 'BAT' + 8자리
+  POSTID: string;                        // → NWD_BOARD_POST
+  FILE_PATH: FilePath;                   // 'upload://F…' 또는 '/dummy/…'
+  FILE_NAME: string;
+  FILE_SIZE: number;                     // byte
+  SORT_ORDER: number;
+  USEYN: YN;                             // 'n' = 연결 해제
+};
+
+export type PostStatus = 'published' | 'scheduled' | 'ended' | 'unpublished'; // 게시 중 / 게시 예정 / 게시 종료 / 미게시
+
 export type DbTables = {
   NWD_ADMIN: NwdAdmin[];
   NWD_ROLE: NwdRole[];
@@ -350,5 +398,9 @@ export type DbTables = {
   VJ_DGT_THEME_TRAVEL: VjDgtThemeTravel[];
   VJ_DGT_EVENT: VjDgtEvent[];
   NWD_TERMS_VERSION: NwdTermsVersion[];
+  NWD_BOARD: NwdBoard[];
+  NWD_BOARD_CATEGORY: NwdBoardCategory[];
+  NWD_BOARD_POST: NwdBoardPost[];
+  NWD_BOARD_ATTACH: NwdBoardAttach[];
 };
 export type TableName = keyof DbTables;

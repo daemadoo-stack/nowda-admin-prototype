@@ -2,6 +2,7 @@ import dayjs from 'dayjs';
 import { nowStr } from '../../lib/format';
 import type { DbTables } from '../types';
 import { buildBadgesSeed } from './badges';
+import { buildBoardsSeed } from './boards';
 import { buildContentsSeed } from './contents';
 import { buildCouponsSeed } from './coupons';
 import { buildMainAndEventSeed } from './main';
@@ -16,7 +17,7 @@ import { createSeq, mulberry32 } from './random';
 import { buildPrivacyLogSeed, buildSystemSeed } from './system';
 import { buildTermsSeed } from './terms';
 
-export const SEED_VERSION = 5;
+export const SEED_VERSION = 6;
 const SEED_NUMBER = 20261130;
 
 export type DbMeta = {
@@ -148,6 +149,10 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
   // 15) 나우다 약관 버전 (11)
   const NWD_TERMS_VERSION = buildTermsSeed(d0, seq);
 
+  // 16) 게시판 (1) · 분류 (3) · 게시글 (12) · 첨부 (4)
+  const { NWD_BOARD, NWD_BOARD_CATEGORY, NWD_BOARD_POST, NWD_BOARD_ATTACH } =
+    buildBoardsSeed(d0, seq);
+
   const tables: DbTables = {
     NWD_ADMIN: system.NWD_ADMIN,
     NWD_ROLE: system.NWD_ROLE,
@@ -173,6 +178,10 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
     VJ_DGT_THEME_TRAVEL,
     VJ_DGT_EVENT,
     NWD_TERMS_VERSION,
+    NWD_BOARD,
+    NWD_BOARD_CATEGORY,
+    NWD_BOARD_POST,
+    NWD_BOARD_ATTACH,
   };
 
   const meta: DbMeta = {

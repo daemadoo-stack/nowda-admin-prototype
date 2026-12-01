@@ -1,6 +1,7 @@
 import { Button, Tag } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useMemo, useState } from 'react';
+import { useAllMenus } from '../../../app/menu';
 import { sortRoles, summarizeRolePerms, usePerm } from '../../../app/permission';
 import { DataTable } from '../../../components/DataTable';
 import { KeywordSearch, type KeywordFieldOption } from '../../../components/KeywordSearch';
@@ -28,6 +29,7 @@ export function RoleList({ onCreate, onSelect }: RoleListProps) {
   const roles = useDb((s) => s.tables.NWD_ROLE);
   const roleMenus = useDb((s) => s.tables.NWD_ROLE_MENU);
   const admins = useDb((s) => s.tables.NWD_ADMIN);
+  const allMenus = useAllMenus();
 
   const [useYn, setUseYn] = useState<YnSelectValue>('all');
   const [keywordText, setKeywordText] = useState<string>('');
@@ -46,11 +48,11 @@ export function RoleList({ onCreate, onSelect }: RoleListProps) {
   const readableCountMap = useMemo(() => {
     const map = new Map<string, string>();
     for (const role of roles) {
-      const summary = summarizeRolePerms(role, roleMenus);
+      const summary = summarizeRolePerms(role, roleMenus, allMenus);
       map.set(role.ROLE_ID, summary.isSystem ? '전체' : fmtNumber(summary.readableCount));
     }
     return map;
-  }, [roles, roleMenus]);
+  }, [roles, roleMenus, allMenus]);
 
   // 정렬: SUPER 먼저, 그다음 CREATED 오름차순
   const filteredRows = useMemo(() => {

@@ -2,7 +2,16 @@ import { createContext, useContext } from 'react';
 import { useDb } from '../data/db';
 import type { NwdAdmin, NwdRole, NwdRoleMenu } from '../data/types';
 import { useAuthStore } from './authStore';
-import { ALL_MENUS, findMenu, MENU_TREE, type MenuItem, type TopMenuId } from './menu';
+import {
+  buildMenuTree,
+  findMenuIn,
+  getAllMenus,
+  getMenuTree,
+  useMenuTree,
+  type MenuItem,
+  type TopMenu,
+  type TopMenuId,
+} from './menu';
 
 export type ScreenPerm = {
   read: boolean;
@@ -17,7 +26,8 @@ function computePerm(
   menuId: string,
   admins: NwdAdmin[],
   roles: NwdRole[],
-  roleMenus: NwdRoleMenu[]
+  roleMenus: NwdRoleMenu[],
+  tree: readonly TopMenu[]
 ): ScreenPerm {
   if (!adminId) return { read: false, update: false, download: false };
   const admin = admins.find((a) => a.ADMIN_ID === adminId && a.USEYN === 'y');
@@ -26,7 +36,7 @@ function computePerm(
   const role = roles.find((r) => r.ROLE_ID === admin.ROLE_ID && r.USEYN === 'y');
   if (!role) return { read: false, update: false, download: false };
 
-  const entry = findMenu(menuId);
+  const entry = findMenuIn(tree, menuId);
   if (!entry) return { read: false, update: false, download: false };
 
   if (role.SYSTEM_YN === 'y') {
@@ -50,8 +60,9 @@ function computePerm(
 
 /** 비반응형 권한 조회 (이벤트 핸들러·로그인 직후 등에 사용) */
 export function getPerm(adminId: string | null | undefined, menuId: string): ScreenPerm {
-  const { NWD_ADMIN, NWD_ROLE, NWD_ROLE_MENU } = useDb.getState().tables;
-  return computePerm(adminId, menuId, NWD_ADMIN, NWD_ROLE, NWD_ROLE_MENU);
+  const { NWD_ADMIN, NWD_ROLE, NWD_ROLE_MENU, NWD_BOARD } = useDb.getState().tables;
+  const tree = buildMenuTree(NWD_BOARD);
+  return computePerm(adminId, menuId, NWD_ADMIN, NWD_ROLE, NWD_ROLE_MENU, tree);
 }
 
 /** 특정 상단 메뉴에 조회 가능한 화면이 하나라도 있는지 확인 */
@@ -60,15 +71,19 @@ export function hasTopMenuAccess(
   topMenuId: TopMenuId,
   admins?: NwdAdmin[],
   roles?: NwdRole[],
-  roleMenus?: NwdRoleMenu[]
+  roleMenus?: NwdRoleMenu[],
+  tree?: readonly TopMenu[]
 ): boolean {
-  const top = MENU_TREE.find((t) => t.id === topMenuId);
-  if (!top) return false;
   const tables = useDb.getState().tables;
+  const resolvedTree = tree ?? buildMenuTree(tables.NWD_BOARD);
+  const top = resolvedTree.find((t) => t.id === topMenuId);
+  if (!top) return false;
   const a = admins ?? tables.NWD_ADMIN;
   const r = roles ?? tables.NWD_ROLE;
   const rm = roleMenus ?? tables.NWD_ROLE_MENU;
-  return top.groups.some((g) => g.items.some((item) => computePerm(adminId, item.id, a, r, rm).read));
+  return top.groups.some((g) =>
+    g.items.some((item) => computePerm(adminId, item.id, a, r, rm, resolvedTree).read)
+  );
 }
 
 /** 특정 메뉴의 권한을 반응형으로 구독 */
@@ -77,7 +92,8 @@ export function useMenuPerm(menuId: string): { menuId: string } & ScreenPerm {
   const admins = useDb((s) => s.tables.NWD_ADMIN);
   const roles = useDb((s) => s.tables.NWD_ROLE);
   const roleMenus = useDb((s) => s.tables.NWD_ROLE_MENU);
-  const perm = computePerm(adminId, menuId, admins, roles, roleMenus);
+  const tree = useMenuTree();
+  const perm = computePerm(adminId, menuId, admins, roles, roleMenus, tree);
   return { menuId, ...perm };
 }
 
@@ -93,18 +109,18 @@ export type RolePermMap = Record<string, ScreenPerm>;
 export type PermColumn = 'read' | 'update' | 'download';
 
 /** 모든 메뉴의 권한을 끈 초기 맵 (신규 권한 기본값) */
-export function createEmptyPermMap(): RolePermMap {
+export function createEmptyPermMap(menus: readonly MenuItem[] = getAllMenus()): RolePermMap {
   const map: RolePermMap = {};
-  for (const menu of ALL_MENUS) {
+  for (const menu of menus) {
     map[menu.id] = { read: false, update: false, download: false };
   }
   return map;
 }
 
 /** 시스템 권한(최고관리자) 표시용 전체 허용 맵 */
-export function createFullPermMap(): RolePermMap {
+export function createFullPermMap(menus: readonly MenuItem[] = getAllMenus()): RolePermMap {
   const map: RolePermMap = {};
-  for (const menu of ALL_MENUS) {
+  for (const menu of menus) {
     map[menu.id] = {
       read: true,
       update: menu.caps.update,
@@ -117,10 +133,11 @@ export function createFullPermMap(): RolePermMap {
 /** NWD_ROLE + NWD_ROLE_MENU에서 화면별 권한 맵 생성 */
 export function buildPermMapFromRole(
   role: NwdRole | null | undefined,
-  roleMenus: NwdRoleMenu[]
+  roleMenus: NwdRoleMenu[],
+  menus: readonly MenuItem[] = getAllMenus()
 ): RolePermMap {
-  if (!role) return createEmptyPermMap();
-  if (role.SYSTEM_YN === 'y') return createFullPermMap();
+  if (!role) return createEmptyPermMap(menus);
+  if (role.SYSTEM_YN === 'y') return createFullPermMap(menus);
 
   const rowMap = new Map<string, NwdRoleMenu>();
   for (const row of roleMenus) {
@@ -130,7 +147,7 @@ export function buildPermMapFromRole(
   }
 
   const map: RolePermMap = {};
-  for (const menu of ALL_MENUS) {
+  for (const menu of menus) {
     const rm = rowMap.get(menu.id);
     const read = rm?.READ_YN === 'y';
     map[menu.id] = {
@@ -145,7 +162,8 @@ export function buildPermMapFromRole(
 /** 권한 요약(조회 가능 화면 수·개인정보 화면 포함 여부) 계산 */
 export function summarizeRolePerms(
   role: NwdRole | null | undefined,
-  roleMenus: NwdRoleMenu[]
+  roleMenus: NwdRoleMenu[],
+  menus: readonly MenuItem[] = getAllMenus()
 ): { isSystem: boolean; readableCount: number; hasPrivacy: boolean } {
   if (!role) {
     return { isSystem: false, readableCount: 0, hasPrivacy: false };
@@ -153,15 +171,15 @@ export function summarizeRolePerms(
   if (role.SYSTEM_YN === 'y') {
     return {
       isSystem: true,
-      readableCount: ALL_MENUS.length,
-      hasPrivacy: ALL_MENUS.some((m) => Boolean(m.privacy)),
+      readableCount: menus.length,
+      hasPrivacy: menus.some((m) => Boolean(m.privacy)),
     };
   }
 
-  const permMap = buildPermMapFromRole(role, roleMenus);
+  const permMap = buildPermMapFromRole(role, roleMenus, menus);
   let readableCount = 0;
   let hasPrivacy = false;
-  for (const menu of ALL_MENUS) {
+  for (const menu of menus) {
     if (permMap[menu.id]?.read) {
       readableCount += 1;
       if (menu.privacy) {
@@ -204,10 +222,11 @@ export function toggleCellPerm(
 export function toggleColumnPerm(
   map: RolePermMap,
   col: PermColumn,
-  checked: boolean
+  checked: boolean,
+  menus: readonly MenuItem[] = getAllMenus()
 ): RolePermMap {
   let next = map;
-  for (const menu of ALL_MENUS) {
+  for (const menu of menus) {
     if (col === 'read' || menu.caps[col]) {
       next = toggleCellPerm(next, menu, col, checked);
     }
@@ -219,9 +238,10 @@ export function toggleColumnPerm(
 export function toggleTopMenuPerm(
   map: RolePermMap,
   topMenuId: TopMenuId,
-  checked: boolean
+  checked: boolean,
+  tree: readonly TopMenu[] = getMenuTree()
 ): RolePermMap {
-  const top = MENU_TREE.find((t) => t.id === topMenuId);
+  const top = tree.find((t) => t.id === topMenuId);
   if (!top) return map;
 
   const next: RolePermMap = { ...map };
@@ -242,11 +262,12 @@ export function toggleTopMenuPerm(
 /** 열 '전체' 체크 상태 계산 (checked / indeterminate — Q-SYS-07) */
 export function getColumnCheckState(
   map: RolePermMap,
-  col: PermColumn
+  col: PermColumn,
+  menus: readonly MenuItem[] = getAllMenus()
 ): { checked: boolean; indeterminate: boolean } {
   let total = 0;
   let on = 0;
-  for (const menu of ALL_MENUS) {
+  for (const menu of menus) {
     if (col !== 'read' && !menu.caps[col]) continue;
     total += 1;
     if (map[menu.id]?.[col]) on += 1;
@@ -260,9 +281,10 @@ export function getColumnCheckState(
 /** 상단 메뉴 행 '전체' 체크 상태 계산 (checked / indeterminate — Q-SYS-07) */
 export function getTopMenuCheckState(
   map: RolePermMap,
-  topMenuId: TopMenuId
+  topMenuId: TopMenuId,
+  tree: readonly TopMenu[] = getMenuTree()
 ): { checked: boolean; indeterminate: boolean } {
-  const top = MENU_TREE.find((t) => t.id === topMenuId);
+  const top = tree.find((t) => t.id === topMenuId);
   if (!top) return { checked: false, indeterminate: false };
 
   let total = 0;
@@ -289,8 +311,12 @@ export function getTopMenuCheckState(
 }
 
 /** 두 권한 맵이 동일한지 비교 (저장하지 않은 입력 감지용) */
-export function isPermMapEqual(a: RolePermMap, b: RolePermMap): boolean {
-  for (const menu of ALL_MENUS) {
+export function isPermMapEqual(
+  a: RolePermMap,
+  b: RolePermMap,
+  menus: readonly MenuItem[] = getAllMenus()
+): boolean {
+  for (const menu of menus) {
     const ca = a[menu.id];
     const cb = b[menu.id];
     if (
