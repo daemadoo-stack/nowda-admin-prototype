@@ -81,6 +81,16 @@ export const TABLE_META: Record<TableName, TableMetaItem> = {
     pk: ['TMVID'],
     audit: 'full',
   },
+  NWD_PAGE: {
+    label: '페이지 관리',
+    pk: ['PAGEID'],
+    audit: 'full',
+  },
+  NWD_PAGE_REVISION: {
+    label: '페이지 관리(게시 이력)',
+    pk: ['REVID'],
+    audit: 'none',
+  },
   NWD_BOARD_POST: {
     label: '게시판(게시글)',
     pk: ['POSTID'],

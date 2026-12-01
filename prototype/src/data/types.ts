@@ -1,3 +1,5 @@
+import type { PageData } from './pageSchema';
+
 // ───────── 공통 ─────────
 export type YN = 'y' | 'n';              // 나우다 신규 테이블(소문자)
 export type YNU = 'Y' | 'N';             // 회원 계열 테이블(대문자)
@@ -373,6 +375,28 @@ export type NwdBoardAttach = Audit & {
 
 export type PostStatus = 'published' | 'scheduled' | 'ended' | 'unpublished'; // 게시 중 / 게시 예정 / 게시 종료 / 미게시
 
+// ───────── 페이지(신규, D-21, T18) ─────────
+export type NwdPage = Audit & {
+  PAGEID: string;                        // PK. 사용자 페이지가 이 값으로 찾음
+  PAGE_NAME: string;
+  DESCRIPTION: string | null;
+  DRAFT_DATA: PageData;                  // 작성 중 블록 데이터(7.8절). DB는 JSON(CLOB)
+  DRAFT_CHANGED: DateTime;
+  PUBLISHED_REV: number | null;          // 현재 게시본 번호(없으면 미게시)
+  USEYN: YN;                             // 'n' = 삭제된 페이지
+};
+
+export type NwdPageRevision = {          // 게시 이력. 추가만 하고 고치거나 지우지 않음
+  REVID: string;                         // 'PRV' + 8자리
+  PAGEID: string;                        // → NWD_PAGE
+  REV_NO: number;                        // 페이지 안 1부터
+  DATA: PageData;                        // 게시본 블록 데이터(7.8절)
+  PUBLISHED_AT: DateTime;
+  PUBLISHED_BY: string;                  // → NWD_ADMIN
+  MEMO: string | null;                   // 게시 메모(200자)
+  RESTORED_FROM_REV: number | null;      // 되돌리기로 만든 게시본이면 원래 번호
+};
+
 export type DbTables = {
   NWD_ADMIN: NwdAdmin[];
   NWD_ROLE: NwdRole[];
@@ -402,5 +426,7 @@ export type DbTables = {
   NWD_BOARD_CATEGORY: NwdBoardCategory[];
   NWD_BOARD_POST: NwdBoardPost[];
   NWD_BOARD_ATTACH: NwdBoardAttach[];
+  NWD_PAGE: NwdPage[];
+  NWD_PAGE_REVISION: NwdPageRevision[];
 };
 export type TableName = keyof DbTables;

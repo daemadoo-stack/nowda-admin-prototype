@@ -1,9 +1,18 @@
 import dayjs from 'dayjs';
 import { fmtDateTime, ymdToDate } from '../lib/format';
 import { isEditorEmpty } from '../lib/html';
-import { LANGS } from '../lib/langs';
+import { getLangInfo, LANGS } from '../lib/langs';
+import {
+  emptyL10n,
+  type BannerSlideSection,
+  type EventListSection,
+  type PageSection,
+  type PartnerListSection,
+  type ThemeListSection,
+} from './pageSchema';
 import type {
   DbTables,
+  LangCd,
   MockVjContent,
   NwdAdmin,
   NwdBoard,
@@ -11,17 +20,23 @@ import type {
   NwdBoardCategory,
   NwdBoardPost,
   NwdCode,
+  NwdPage,
+  NwdPageRevision,
   NwdRole,
   NwdTermsVersion,
   PostStatus,
   TermsStatus,
   VjDgtBadgePolicy,
+  VjDgtBanner,
   VjDgtEvent,
   VjDgtPartner,
   VjDgtRgdId,
   VjDgtRgdIdStore,
+  VjDgtThemeTravel,
   YMD,
 } from './types';
+
+export { emptyL10n };
 
 export type ContentsLookup =
   | Map<string, MockVjContent>
@@ -681,4 +696,222 @@ export function formatPostPeriod(
   if (s && e) return `${s} ~ ${e}`;
   if (s) return `${s} ~`;
   return `~ ${e}`;
+}
+
+// ───────── 페이지 관리 (D-21, 6.19절, T18·T20) ─────────
+
+export type PagePublishState = 'unpublished' | 'published' | 'modified';
+
+export const PAGE_PUBLISH_STATE_LABELS: Record<PagePublishState, string> = {
+  unpublished: '미게시',
+  published: '게시됨',
+  modified: '게시됨 · 변경 있음',
+};
+
+/** 페이지의 현재 게시본(NWD_PAGE.PUBLISHED_REV와 일치하는 NWD_PAGE_REVISION) 조회 */
+export function pageCurrentRevision(
+  page: Pick<NwdPage, 'PAGEID' | 'PUBLISHED_REV'>,
+  revisions: readonly NwdPageRevision[]
+): NwdPageRevision | null {
+  if (page.PUBLISHED_REV == null) return null;
+  return (
+    revisions.find(
+      (r) => r.PAGEID === page.PAGEID && r.REV_NO === page.PUBLISHED_REV
+    ) ?? null
+  );
+}
+
+/**
+ * 페이지 게시 상태 계산 (기획서 6.19절, T18):
+ * - 게시본 없음 → 'unpublished' ('미게시')
+ * - 있고 DRAFT_DATA === 현재 게시본 DATA (JSON 문자열 비교) → 'published' ('게시됨')
+ * - 다르면 → 'modified' ('게시됨 · 변경 있음')
+ */
+export function pagePublishState(
+  page: Pick<NwdPage, 'PAGEID' | 'PUBLISHED_REV' | 'DRAFT_DATA'>,
+  revisions: readonly NwdPageRevision[]
+): PagePublishState {
+  const currentRev = pageCurrentRevision(page, revisions);
+  if (!currentRev) return 'unpublished';
+  return JSON.stringify(page.DRAFT_DATA) === JSON.stringify(currentRev.DATA)
+    ? 'published'
+    : 'modified';
+}
+
+/** 게시 언어 배열을 LANGS 순서 탭 이름 쉼표 문자열로 변환 (예: 'KO, EN'), 비면 '-' */
+export function pageLangsDisplay(
+  langs: readonly LangCd[] | null | undefined
+): string {
+  if (!langs || langs.length === 0) return '-';
+  const set = new Set<LangCd>(langs);
+  const tabs = LANGS.filter((l) => set.has(l.code)).map((l) => l.tab);
+  return tabs.length > 0 ? tabs.join(', ') : '-';
+}
+
+export type PageBlockDataTables = Pick<
+  DbTables,
+  | 'VJ_DGT_BANNER'
+  | 'VJ_DGT_PARTNERS'
+  | 'VJ_DGT_EVENT'
+  | 'VJ_DGT_THEME_TRAVEL'
+  | 'VJ_DGT_RGD_ID_VERIFICATE'
+>;
+
+export type PageBlockDataItem =
+  | VjDgtBanner
+  | VjDgtPartner
+  | VjDgtEvent
+  | VjDgtThemeTravel;
+
+function isWithinOptionalPeriod(
+  stday: YMD | null | undefined,
+  fnsday: YMD | null | undefined,
+  today: YMD
+): boolean {
+  if (stday && today < stday) return false;
+  if (fnsday && today > fnsday) return false;
+  return true;
+}
+
+/**
+ * 데이터 연결 블록이 가져오는 데이터 (기획서 6.19절 '데이터 연결 블록이 가져오는 데이터' 표, T18·T20)
+ * - bannerSlide → VJ_DGT_BANNER
+ * - partnerList → VJ_DGT_PARTNERS (인기: 최근 30일 인증 건수 내림차순 → CREATED 내림차순, 최신: CREATED 내림차순)
+ * - eventList → VJ_DGT_EVENT (진행중 이벤트)
+ * - themeList → VJ_DGT_THEME_TRAVEL
+ * - 개수 제한(maxCount · count) 적용
+ */
+export function pageBlockData(
+  tables: PageBlockDataTables,
+  section: BannerSlideSection,
+  lang: LangCd,
+  now?: Date | dayjs.Dayjs | string
+): VjDgtBanner[];
+export function pageBlockData(
+  tables: PageBlockDataTables,
+  section: PartnerListSection,
+  lang: LangCd,
+  now?: Date | dayjs.Dayjs | string
+): VjDgtPartner[];
+export function pageBlockData(
+  tables: PageBlockDataTables,
+  section: EventListSection,
+  lang: LangCd,
+  now?: Date | dayjs.Dayjs | string
+): VjDgtEvent[];
+export function pageBlockData(
+  tables: PageBlockDataTables,
+  section: ThemeListSection,
+  lang: LangCd,
+  now?: Date | dayjs.Dayjs | string
+): VjDgtThemeTravel[];
+export function pageBlockData(
+  tables: PageBlockDataTables,
+  section: PageSection,
+  lang: LangCd,
+  now?: Date | dayjs.Dayjs | string
+): PageBlockDataItem[];
+export function pageBlockData(
+  tables: PageBlockDataTables,
+  section: PageSection,
+  lang: LangCd,
+  now: Date | dayjs.Dayjs | string = new Date()
+): PageBlockDataItem[] {
+  const nowDay = dayjs(now);
+  const today: YMD = nowDay.format('YYYYMMDD');
+  const suffix = getLangInfo(lang).suffix;
+
+  if (section.type === 'bannerSlide') {
+    const filtered = tables.VJ_DGT_BANNER.filter(
+      (b) =>
+        b.LANGCD === lang &&
+        b.USEYN === 'y' &&
+        isWithinOptionalPeriod(b.STDAY, b.FNSDAY, today)
+    ).sort((a, b) => {
+      if (a.SORT_ORDER !== b.SORT_ORDER) return a.SORT_ORDER - b.SORT_ORDER;
+      return a.BANNERID.localeCompare(b.BANNERID);
+    });
+    if (section.maxCount != null) {
+      return filtered.slice(0, Math.max(0, section.maxCount));
+    }
+    return filtered;
+  }
+
+  if (section.type === 'partnerList') {
+    const useYnKey = `USEYN_${suffix}` as const;
+    const catFilter = new Set(section.categories);
+    const filtered = tables.VJ_DGT_PARTNERS.filter((p) => {
+      if (p.USEYN !== 'y') return false;
+      if (p[useYnKey] !== 'y') return false;
+      if (!isWithinOptionalPeriod(p.STDAY, p.FNSDAY, today)) return false;
+      if (catFilter.size > 0) {
+        const cats = (p.CATEGORY ?? '')
+          .split(',')
+          .map((c) => c.trim())
+          .filter(Boolean);
+        if (!cats.some((c) => catFilter.has(c))) return false;
+      }
+      return true;
+    });
+
+    if (section.sort === 'popular') {
+      // 최근 30일(오늘 포함) QR 인증 수
+      const sinceStr = nowDay
+        .startOf('day')
+        .subtract(29, 'day')
+        .format('YYYY-MM-DD 00:00:00');
+      const untilStr = nowDay.format('YYYY-MM-DD 23:59:59');
+      const verifCount = new Map<string, number>();
+      for (const v of tables.VJ_DGT_RGD_ID_VERIFICATE) {
+        if (!v.PARTNERID) continue;
+        if (v.CREATED < sinceStr || v.CREATED > untilStr) continue;
+        verifCount.set(v.PARTNERID, (verifCount.get(v.PARTNERID) ?? 0) + 1);
+      }
+      filtered.sort((a, b) => {
+        const ca = verifCount.get(a.PARTNERID) ?? 0;
+        const cb = verifCount.get(b.PARTNERID) ?? 0;
+        if (ca !== cb) return cb - ca;
+        if (a.CREATED !== b.CREATED) return b.CREATED.localeCompare(a.CREATED);
+        return b.PARTNERID.localeCompare(a.PARTNERID);
+      });
+    } else {
+      filtered.sort((a, b) => {
+        if (a.CREATED !== b.CREATED) return b.CREATED.localeCompare(a.CREATED);
+        return b.PARTNERID.localeCompare(a.PARTNERID);
+      });
+    }
+
+    return filtered.slice(0, Math.max(0, section.count));
+  }
+
+  if (section.type === 'eventList') {
+    const useYnKey = `USEYN_${suffix}` as const;
+    const filtered = tables.VJ_DGT_EVENT.filter(
+      (e) =>
+        e.USEYN === 'y' &&
+        e[useYnKey] === 'y' &&
+        today >= e.STDAY &&
+        today <= e.FNSDAY
+    ).sort((a, b) => {
+      if (a.SORT_ORDER !== b.SORT_ORDER) return a.SORT_ORDER - b.SORT_ORDER;
+      if (a.CREATED !== b.CREATED) return b.CREATED.localeCompare(a.CREATED);
+      return b.EVENTID.localeCompare(a.EVENTID);
+    });
+    return filtered.slice(0, Math.max(0, section.count));
+  }
+
+  if (section.type === 'themeList') {
+    const filtered = tables.VJ_DGT_THEME_TRAVEL.filter(
+      (t) =>
+        t.LANGCD === lang &&
+        t.USEYN === 'y' &&
+        isWithinOptionalPeriod(t.STDAY, t.FNSDAY, today)
+    ).sort((a, b) => {
+      if (a.SORT_ORDER !== b.SORT_ORDER) return a.SORT_ORDER - b.SORT_ORDER;
+      return a.THEMEID.localeCompare(b.THEMEID);
+    });
+    return filtered.slice(0, Math.max(0, section.count));
+  }
+
+  return [];
 }

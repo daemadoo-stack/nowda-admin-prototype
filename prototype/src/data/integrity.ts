@@ -1,8 +1,94 @@
 import dayjs from 'dayjs';
 import { FIXED_MENU_IDS } from '../app/menuIds';
+import { BLOCK_TYPES, type PageData } from './pageSchema';
 import { computeMemberDailyStat } from './queries/computeMemberDailyStat';
 import { pkOf, TABLE_META, TABLE_ORDER } from './tableMeta';
 import { ERASED, WITHDRAWN_NAME, type Audit, type DbTables } from './types';
+
+const VALID_BLOCK_TYPE_SET = new Set<string>(BLOCK_TYPES);
+const VALID_LANG_SET = new Set<string>(['kr', 'en', 'jp', 'cn', 'zh']);
+
+function collectPageImagePaths(data: PageData | null | undefined): string[] {
+  if (!data || !Array.isArray(data.sections)) return [];
+  const paths: string[] = [];
+  for (const sec of data.sections) {
+    if (!sec || typeof sec !== 'object') continue;
+    if (sec.type === 'imageText' && sec.image) {
+      paths.push(sec.image);
+    } else if (sec.type === 'levelCards' && Array.isArray(sec.cards)) {
+      for (const card of sec.cards) {
+        if (card?.image) paths.push(card.image);
+      }
+    } else if (sec.type === 'stepCards' && Array.isArray(sec.cards)) {
+      for (const card of sec.cards) {
+        if (card?.image) paths.push(card.image);
+      }
+    } else if (sec.type === 'iconGrid' && Array.isArray(sec.items)) {
+      for (const item of sec.items) {
+        if (item?.icon) paths.push(item.icon);
+      }
+    }
+  }
+  return paths;
+}
+
+function isValidPageDataStructure(data: PageData | null | undefined): boolean {
+  if (!data || typeof data !== 'object') return false;
+  if (data.schemaVersion !== 1) return false;
+  if (!Array.isArray(data.langs) || data.langs.length === 0 || data.langs[0] !== 'kr') {
+    return false;
+  }
+  const seenLangs = new Set<string>();
+  for (const l of data.langs) {
+    if (typeof l !== 'string' || !VALID_LANG_SET.has(l) || seenLangs.has(l)) {
+      return false;
+    }
+    seenLangs.add(l);
+  }
+  if (!Array.isArray(data.sections)) return false;
+
+  const seenSecIds = new Set<string>();
+  const seenItemIds = new Set<string>();
+
+  const checkItems = (
+    arr: unknown,
+    min: number,
+    max: number
+  ): boolean => {
+    if (!Array.isArray(arr) || arr.length < min || arr.length > max) {
+      return false;
+    }
+    for (const it of arr) {
+      const id = (it as { id?: unknown } | null)?.id;
+      if (typeof id !== 'string' || !id.trim() || seenItemIds.has(id)) {
+        return false;
+      }
+      seenItemIds.add(id);
+    }
+    return true;
+  };
+
+  for (const sec of data.sections) {
+    if (!sec || typeof sec !== 'object') return false;
+    if (typeof sec.id !== 'string' || !sec.id.trim() || seenSecIds.has(sec.id)) {
+      return false;
+    }
+    seenSecIds.add(sec.id);
+    if (typeof sec.type !== 'string' || !VALID_BLOCK_TYPE_SET.has(sec.type)) {
+      return false;
+    }
+    if (sec.type === 'levelCards') {
+      if (!checkItems(sec.cards, 1, 6)) return false;
+    } else if (sec.type === 'stepCards') {
+      if (!checkItems(sec.cards, 1, 6)) return false;
+    } else if (sec.type === 'iconGrid') {
+      if (!checkItems(sec.items, 1, 24)) return false;
+    } else if (sec.type === 'quickLinks') {
+      if (!checkItems(sec.items, 2, 6)) return false;
+    }
+  }
+  return true;
+}
 
 export type IntegrityCheckResult = {
   id: string;
@@ -31,7 +117,7 @@ function makeCollector(id: string, desc: string) {
 
 /**
  * 기획서 7.2절 정합성 점검 규칙 실행:
- * F-01~F-29, L-01~L-02, U-01~U-09, U-11, IR-01~IR-05, IR-08, IR-09~IR-12
+ * F-01~F-31, L-01~L-02, U-01~U-11, IR-01~IR-12
  */
 export function runIntegrityChecks(
   tables: DbTables,
@@ -51,6 +137,7 @@ export function runIntegrityChecks(
     tables.NWD_BOARD_CATEGORY.map((r) => [r.CATEGORY_ID, r])
   );
   const boardPostIds = new Set(tables.NWD_BOARD_POST.map((r) => r.POSTID));
+  const pageIds = new Set(tables.NWD_PAGE.map((r) => r.PAGEID));
   const fileIds = new Set(tables.NWD_FILE.map((r) => r.FILEID));
   // F-19 [D-20]: 고정 메뉴 ID이거나 'brd_' + NWD_BOARD.BOARD_ID(사용여부 무관)
   const menuIds = new Set<string>([
@@ -411,6 +498,28 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
+  // F-30: NWD_PAGE_REVISION.PAGEID → NWD_PAGE.PAGEID (NOT NULL)
+  {
+    const c = makeCollector('F-30', '페이지 게시 이력의 페이지 ID → 페이지');
+    for (const row of tables.NWD_PAGE_REVISION) {
+      if (!row.PAGEID || !pageIds.has(row.PAGEID)) {
+        c.add(pkOf('NWD_PAGE_REVISION', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-31: NWD_PAGE_REVISION.PUBLISHED_BY → NWD_ADMIN.ADMIN_ID (NOT NULL)
+  {
+    const c = makeCollector('F-31', '페이지 게시 이력의 게시자 ID → 관리자');
+    for (const row of tables.NWD_PAGE_REVISION) {
+      if (!row.PUBLISHED_BY || !adminIds.has(row.PUBLISHED_BY)) {
+        c.add(pkOf('NWD_PAGE_REVISION', row));
+      }
+    }
+    results.push(c.result());
+  }
+
   // L-01: VJ_DGT_RGD_ID_STORE.PARTNERID → VJ_DGT_PARTNERS.PARTNERID (FK 없이 로직 확인, NULL 허용)
   {
     const c = makeCollector('L-01', 'QR 대장의 제휴처 ID → 제휴처(FK 없이 로직 확인)');
@@ -422,23 +531,39 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
-  // L-02: NWD_BOARD_ATTACH.FILE_PATH · NWD_BOARD_POST.THUMBNAIL이 upload://면 NWD_FILE에 FILEID 존재
+  // L-02: NWD_BOARD_ATTACH.FILE_PATH · NWD_BOARD_POST.THUMBNAIL · 페이지 블록 이미지가 upload://면 NWD_FILE에 FILEID 존재
   {
-    const c = makeCollector('L-02', '게시글 첨부·대표 이미지 upload:// 경로 → 업로드 파일 정보');
+    const c = makeCollector(
+      'L-02',
+      '게시글 첨부·대표 이미지·페이지 블록 이미지 upload:// 경로 → 업로드 파일 정보'
+    );
     const UPLOAD_PREFIX = 'upload://';
+    const isMissingUpload = (p: string | null | undefined): boolean => {
+      if (!p?.startsWith(UPLOAD_PREFIX)) return false;
+      const fid = p.slice(UPLOAD_PREFIX.length).trim();
+      return !fid || !fileIds.has(fid);
+    };
     for (const row of tables.NWD_BOARD_ATTACH) {
-      if (row.FILE_PATH?.startsWith(UPLOAD_PREFIX)) {
-        const fid = row.FILE_PATH.slice(UPLOAD_PREFIX.length).trim();
-        if (!fid || !fileIds.has(fid)) {
-          c.add(pkOf('NWD_BOARD_ATTACH', row));
-        }
+      if (isMissingUpload(row.FILE_PATH)) {
+        c.add(pkOf('NWD_BOARD_ATTACH', row));
       }
     }
     for (const row of tables.NWD_BOARD_POST) {
-      if (row.THUMBNAIL?.startsWith(UPLOAD_PREFIX)) {
-        const fid = row.THUMBNAIL.slice(UPLOAD_PREFIX.length).trim();
-        if (!fid || !fileIds.has(fid)) {
-          c.add(pkOf('NWD_BOARD_POST', row));
+      if (isMissingUpload(row.THUMBNAIL)) {
+        c.add(pkOf('NWD_BOARD_POST', row));
+      }
+    }
+    for (const row of tables.NWD_PAGE) {
+      for (const img of collectPageImagePaths(row.DRAFT_DATA)) {
+        if (isMissingUpload(img)) {
+          c.add(pkOf('NWD_PAGE', row));
+        }
+      }
+    }
+    for (const row of tables.NWD_PAGE_REVISION) {
+      for (const img of collectPageImagePaths(row.DATA)) {
+        if (isMissingUpload(img)) {
+          c.add(pkOf('NWD_PAGE_REVISION', row));
         }
       }
     }
@@ -609,6 +734,36 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
+  // U-10: NWD_PAGE(PAGEID) / NWD_PAGE_REVISION(REVID, (PAGEID, REV_NO)) 중복 없음
+  {
+    const c = makeCollector('U-10', '페이지 ID·게시 이력 ID 및 (페이지, 게시본 번호) 중복 없음');
+    const seenPage = new Set<string>();
+    for (const row of tables.NWD_PAGE) {
+      if (seenPage.has(row.PAGEID)) c.add(pkOf('NWD_PAGE', row));
+      else seenPage.add(row.PAGEID);
+    }
+    const seenRevId = new Set<string>();
+    const seenPageRev = new Set<string>();
+    for (const row of tables.NWD_PAGE_REVISION) {
+      let dup = false;
+      if (seenRevId.has(row.REVID)) {
+        dup = true;
+      } else {
+        seenRevId.add(row.REVID);
+      }
+      const prKey = `${row.PAGEID}|${row.REV_NO}`;
+      if (seenPageRev.has(prKey)) {
+        dup = true;
+      } else {
+        seenPageRev.add(prKey);
+      }
+      if (dup) {
+        c.add(pkOf('NWD_PAGE_REVISION', row));
+      }
+    }
+    results.push(c.result());
+  }
+
   // U-11: NWD_MEMBER_DAILY_STAT STAT_DATE(PK) 중복 없음
   {
     const c = makeCollector('U-11', '일별 회원 집계 대상일자 중복 없음');
@@ -706,6 +861,36 @@ export function runIntegrityChecks(
         if (!(row.POST_FNDT > row.POST_STDT)) {
           c.add(pkOf('NWD_BOARD_POST', row));
         }
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-06: NWD_PAGE.PUBLISHED_REV가 있으면 그 페이지의 NWD_PAGE_REVISION에 그 REV_NO 존재
+  {
+    const c = makeCollector('IR-06', '페이지 현재 게시본 번호가 게시 이력에 존재');
+    const revSet = new Set(
+      tables.NWD_PAGE_REVISION.map((r) => `${r.PAGEID}|${r.REV_NO}`)
+    );
+    for (const row of tables.NWD_PAGE) {
+      if (row.PUBLISHED_REV != null && !revSet.has(`${row.PAGEID}|${row.PUBLISHED_REV}`)) {
+        c.add(pkOf('NWD_PAGE', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-07: 페이지 블록 데이터(DRAFT_DATA · DATA) 구조 검증 (7.8절)
+  {
+    const c = makeCollector('IR-07', '페이지 블록 데이터 구조·유일 ID·카드 수 범위 유효');
+    for (const row of tables.NWD_PAGE) {
+      if (!isValidPageDataStructure(row.DRAFT_DATA)) {
+        c.add(pkOf('NWD_PAGE', row));
+      }
+    }
+    for (const row of tables.NWD_PAGE_REVISION) {
+      if (!isValidPageDataStructure(row.DATA)) {
+        c.add(pkOf('NWD_PAGE_REVISION', row));
       }
     }
     results.push(c.result());

@@ -14,6 +14,7 @@ type LangTabsBaseProps = {
   canRegister?: boolean;
   onRegister?: (lang: LangInfo) => void;
   onTranslate?: (lang: LangInfo) => Promise<void>;
+  translateExtra?: (lang: LangInfo) => ReactNode;
   disabled?: boolean;
   errorLangs?: LangCd[];
 };
@@ -66,6 +67,7 @@ export function LangTabs({
   canRegister = true,
   onRegister,
   onTranslate,
+  translateExtra,
   disabled = false,
   errorLangs,
   activeLang,
@@ -133,6 +135,7 @@ export function LangTabs({
               >
                 국문에서 자동 번역
               </Button>
+              {translateExtra?.(lang)}
             </div>
           )}
           {render(lang)}

@@ -10,6 +10,7 @@ import { BoardPostPage } from '../features/board/BoardPostPage';
 import { CouponPage } from '../features/coupon/CouponPage';
 import { EventPage } from '../features/event/EventPage';
 import { MemberListPage } from '../features/member/MemberListPage';
+import { PagePage } from '../features/page/PagePage';
 import { PartnerPage } from '../features/partner/PartnerPage';
 import { AdminPage } from '../features/system/admin/AdminPage';
 import { BoardAdminPage } from '../features/system/boardAdmin/BoardAdminPage';
@@ -133,6 +134,14 @@ export const FIXED_MENU_TREE: TopMenu[] = [
         leaf: true,
         items: [
           { id: 'terms', screenId: 'TRM-01', label: '나우다 약관 관리', component: TermsPage, caps: { update: true, download: false }, taskId: 'T16' },
+        ],
+      },
+      {
+        id: 'pageGroup',
+        label: '페이지 관리',
+        leaf: true,
+        items: [
+          { id: 'page', screenId: 'PGE-01', label: '페이지 관리', component: PagePage, caps: { update: true, download: false }, taskId: 'T18' },
         ],
       },
     ],

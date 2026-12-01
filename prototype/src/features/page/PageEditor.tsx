@@ -1,0 +1,796 @@
+import { Alert, Button, Checkbox, Input, type InputRef } from 'antd';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { usePerm } from '../../app/permission';
+import {
+  confirmUnsaved,
+  getMessageApi,
+  getModalApi,
+  useUnsavedGuard,
+} from '../../app/unsaved';
+import { FormFooter } from '../../components/FormFooter';
+import { PagePanel } from '../../components/PagePanel';
+import { SaveButton, useSaveState } from '../../components/SaveButton';
+import { useDb } from '../../data/db';
+import type { BlockType, PageData, PageSection } from '../../data/pageSchema';
+import {
+  adminName,
+  pageCurrentRevision,
+  pagePublishState,
+} from '../../data/selectors';
+import type { LangCd, NwdPage } from '../../data/types';
+import { fmtDateTime, nowStr } from '../../lib/format';
+import { LANGS } from '../../lib/langs';
+import { dupMsg, requiredMsg } from '../../lib/messages';
+import { AddSectionModal } from './AddSectionModal';
+import {
+  createDefaultSection,
+  makeErrorDomKey,
+  nextItemId,
+  sectionHasKrText,
+  translateAllSections,
+  validateSectionForSave,
+  validateSectionsForSave,
+  type SectionFieldError,
+} from './blocks/defs';
+import { PagePublishStateTag } from './PageList';
+import { SectionEditor } from './SectionEditor';
+import { SectionList } from './SectionList';
+
+const PAGE_ID_REGEX = /^[a-z][a-z0-9-]{1,39}$/;
+const PAGE_ID_FORMAT_MSG =
+  '페이지 ID는 영문 소문자로 시작하는 영문 소문자·숫자·하이픈 2~40자로 입력하세요.';
+const PAGE_DELETE_CONFIRM_MSG =
+  '페이지를 삭제할까요? 사용자 페이지에 더 이상 보이지 않습니다. 작성 중 내용과 게시 이력은 지우지 않아 [복구]할 수 있습니다.';
+const SECTION_DELETE_CONFIRM_MSG =
+  '섹션을 삭제할까요? 저장하면 작성 중 내용에서 빠지고, 이미 게시한 내용은 게시 이력에 남습니다.';
+
+type DraftSnapshot = {
+  pageId: string;
+  pageName: string;
+  description: string;
+  langs: LangCd[];
+  sections: PageSection[];
+};
+
+function cloneSections(sections: readonly PageSection[]): PageSection[] {
+  return JSON.parse(JSON.stringify(sections)) as PageSection[];
+}
+
+function normalizeLangs(langs: readonly LangCd[]): LangCd[] {
+  const set = new Set<LangCd>(langs);
+  set.add('kr');
+  return LANGS.filter((l) => set.has(l.code)).map((l) => l.code);
+}
+
+function buildDraftFromPage(page: NwdPage | null): DraftSnapshot {
+  if (!page) {
+    return {
+      pageId: '',
+      pageName: '',
+      description: '',
+      langs: ['kr'],
+      sections: [],
+    };
+  }
+  return {
+    pageId: page.PAGEID,
+    pageName: page.PAGE_NAME,
+    description: page.DESCRIPTION ?? '',
+    langs: normalizeLangs(page.DRAFT_DATA.langs),
+    sections: cloneSections(page.DRAFT_DATA.sections),
+  };
+}
+
+export type PageEditorProps = {
+  mode: 'create' | 'edit';
+  pageId: string | null;
+  onBackToList: () => void;
+  onCreated: (newPageId: string) => void;
+};
+
+/**
+ * PGE-02 페이지 등록 · 편집 (기획서 6.19절 · 7.8절 · pge.html PGE-02)
+ */
+export function PageEditor({
+  mode,
+  pageId: targetPageId,
+  onBackToList,
+  onCreated,
+}: PageEditorProps) {
+  const perm = usePerm();
+  const tables = useDb((s) => s.tables);
+  const insert = useDb((s) => s.insert);
+  const update = useDb((s) => s.update);
+
+  const targetPage = useMemo(() => {
+    if (mode !== 'edit' || !targetPageId) return null;
+    return tables.NWD_PAGE.find((p) => p.PAGEID === targetPageId) ?? null;
+  }, [mode, targetPageId, tables.NWD_PAGE]);
+
+  const initialDraft = useMemo(
+    () => buildDraftFromPage(mode === 'edit' ? targetPage : null),
+    // 초기 마운트 시점 1회만 계산하고, 이후 페이지 전환은 effect에서 처리
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  const [draftPageId, setDraftPageId] = useState<string>(initialDraft.pageId);
+  const [pageName, setPageName] = useState<string>(initialDraft.pageName);
+  const [description, setDescription] = useState<string>(initialDraft.description);
+  const [langs, setLangs] = useState<LangCd[]>(initialDraft.langs);
+  const [sections, setSections] = useState<PageSection[]>(initialDraft.sections);
+  const [savedSnapshotJson, setSavedSnapshotJson] = useState<string>(() =>
+    JSON.stringify(initialDraft)
+  );
+
+  const [selectedSectionId, setSelectedSectionId] = useState<string | null>(
+    initialDraft.sections[0]?.id ?? null
+  );
+  const [activeLang, setActiveLang] = useState<LangCd>('kr');
+  const [addModalOpen, setAddModalOpen] = useState(false);
+
+  const [pageIdError, setPageIdError] = useState<string | null>(null);
+  const [pageNameError, setPageNameError] = useState<string | null>(null);
+  const [sectionErrors, setSectionErrors] = useState<SectionFieldError[]>([]);
+  const [forceExpand, setForceExpand] = useState<{
+    itemId: string;
+    nonce: number;
+  } | null>(null);
+  const [errorFocusRequest, setErrorFocusRequest] = useState<{
+    domKey: string;
+    nonce: number;
+  } | null>(null);
+  const [translatedFlags, setTranslatedFlags] = useState<Record<string, boolean>>(
+    {}
+  );
+
+  const saveState = useSaveState();
+  const {
+    state: saveBtnState,
+    setInvalid: setSaveInvalid,
+    setSaved: setSaveSaved,
+    reset: resetSaveState,
+  } = saveState;
+
+  const pageIdInputId = useId();
+  const pageNameInputId = useId();
+  const descInputId = useId();
+
+  const pageIdRef = useRef<InputRef>(null);
+  const pageNameRef = useRef<InputRef>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const loadKey = mode === 'edit' ? `edit:${targetPageId ?? ''}` : 'create';
+  const loadedKeyRef = useRef<string>(loadKey);
+
+  // 다른 페이지로 전환된 경우에만 폼 상태 재초기화 (신규 저장 직후 create → edit 전환은 유지)
+  useEffect(() => {
+    if (loadedKeyRef.current === loadKey) return;
+    loadedKeyRef.current = loadKey;
+    const next = buildDraftFromPage(mode === 'edit' ? targetPage : null);
+    setDraftPageId(next.pageId);
+    setPageName(next.pageName);
+    setDescription(next.description);
+    setLangs(next.langs);
+    setSections(next.sections);
+    setSavedSnapshotJson(JSON.stringify(next));
+    setSelectedSectionId(next.sections[0]?.id ?? null);
+    setActiveLang('kr');
+    setPageIdError(null);
+    setPageNameError(null);
+    setSectionErrors([]);
+    setForceExpand(null);
+    setErrorFocusRequest(null);
+    setTranslatedFlags({});
+    resetSaveState();
+  }, [loadKey, mode, targetPage, resetSaveState]);
+
+  const isDeleted = mode === 'edit' && targetPage?.USEYN === 'n';
+  const canEdit = perm.update && !isDeleted;
+
+  const currentSnapshotJson = useMemo(
+    () =>
+      JSON.stringify({
+        pageId: draftPageId,
+        pageName,
+        description,
+        langs,
+        sections,
+      } satisfies DraftSnapshot),
+    [draftPageId, pageName, description, langs, sections]
+  );
+
+  const dirty = canEdit && currentSnapshotJson !== savedSnapshotJson;
+  useUnsavedGuard(dirty);
+
+  // 검증 실패 후 첫 섹션 오류 입력란으로 스크롤·포커스 (접힌 카드 펼침과 탭 전환 반영 뒤 실행)
+  useEffect(() => {
+    if (!errorFocusRequest) return;
+    const { domKey } = errorFocusRequest;
+    let innerFrameId = 0;
+    const outerFrameId = window.requestAnimationFrame(() => {
+      innerFrameId = window.requestAnimationFrame(() => {
+        const root = containerRef.current;
+        if (!root) return;
+        const candidates = root.querySelectorAll<HTMLElement>('[data-error-key]');
+        let visibleMatch: HTMLElement | null = null;
+        let fallbackMatch: HTMLElement | null = null;
+        for (const el of candidates) {
+          if (el.getAttribute('data-error-key') !== domKey) continue;
+          if (!fallbackMatch) fallbackMatch = el;
+          if (el.offsetParent !== null) {
+            visibleMatch = el;
+            break;
+          }
+        }
+        const targetEl = visibleMatch ?? fallbackMatch;
+        if (!targetEl) return;
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const focusable = targetEl.querySelector<HTMLElement>(
+          'input:not([disabled]), textarea:not([disabled])'
+        );
+        focusable?.focus({ preventScroll: true });
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(outerFrameId);
+      if (innerFrameId) window.cancelAnimationFrame(innerFrameId);
+    };
+  }, [errorFocusRequest]);
+
+  // 수정 권한이 사라지면 섹션 추가 팝업 닫기
+  useEffect(() => {
+    if (!canEdit && addModalOpen) {
+      setAddModalOpen(false);
+    }
+  }, [canEdit, addModalOpen]);
+
+  const resetInvalidState = useCallback(() => {
+    if (saveBtnState === 'invalid') {
+      resetSaveState();
+    }
+  }, [saveBtnState, resetSaveState]);
+
+  const selectedSectionIndex = useMemo(
+    () => sections.findIndex((s) => s.id === selectedSectionId),
+    [sections, selectedSectionId]
+  );
+
+  const selectedSection =
+    selectedSectionIndex >= 0 ? sections[selectedSectionIndex] : null;
+
+  const errorSectionIds = useMemo(
+    () => new Set(sectionErrors.map((e) => e.sectionId)),
+    [sectionErrors]
+  );
+
+  const selectedSectionErrors = useMemo(
+    () =>
+      selectedSection
+        ? sectionErrors.filter((e) => e.sectionId === selectedSection.id)
+        : [],
+    [sectionErrors, selectedSection]
+  );
+
+  const currentRevision = useMemo(
+    () =>
+      targetPage
+        ? pageCurrentRevision(targetPage, tables.NWD_PAGE_REVISION)
+        : null,
+    [targetPage, tables.NWD_PAGE_REVISION]
+  );
+
+  const publishState = useMemo(
+    () =>
+      targetPage
+        ? pagePublishState(targetPage, tables.NWD_PAGE_REVISION)
+        : 'unpublished',
+    [targetPage, tables.NWD_PAGE_REVISION]
+  );
+
+  const handleToggleLang = (code: LangCd, checked: boolean) => {
+    if (!canEdit || code === 'kr') return;
+    resetInvalidState();
+    setLangs((prev) => {
+      const next = checked
+        ? [...prev, code]
+        : prev.filter((item) => item !== code);
+      return normalizeLangs(next);
+    });
+  };
+
+  const handleAddSection = (type: BlockType) => {
+    if (!canEdit) return;
+    resetInvalidState();
+    const newSec = createDefaultSection(type, sections);
+    setSections((prev) => {
+      const idx = prev.findIndex((s) => s.id === selectedSectionId);
+      if (idx >= 0) {
+        const copy = [...prev];
+        copy.splice(idx + 1, 0, newSec);
+        return copy;
+      }
+      return [...prev, newSec];
+    });
+    setSelectedSectionId(newSec.id);
+    setAddModalOpen(false);
+  };
+
+  const handleReorderSections = (nextSections: PageSection[]) => {
+    if (!canEdit) return;
+    resetInvalidState();
+    setSections(nextSections);
+  };
+
+  const handleToggleHidden = (sectionId: string) => {
+    if (!canEdit) return;
+    resetInvalidState();
+    setSections((prev) =>
+      prev.map((sec) =>
+        sec.id === sectionId ? { ...sec, hidden: !sec.hidden } : sec
+      )
+    );
+  };
+
+  const handleDeleteSection = (sectionId: string) => {
+    if (!canEdit) return;
+    getModalApi().confirm({
+      title: null,
+      icon: null,
+      content: SECTION_DELETE_CONFIRM_MSG,
+      cancelText: '취소',
+      okText: '확인',
+      centered: true,
+      onOk: () => {
+        resetInvalidState();
+        const idx = sections.findIndex((s) => s.id === sectionId);
+        const nextSections = sections.filter((s) => s.id !== sectionId);
+        setSections(nextSections);
+        setSectionErrors((prev) => prev.filter((e) => e.sectionId !== sectionId));
+        if (selectedSectionId === sectionId) {
+          if (idx > 0 && nextSections[idx - 1]) {
+            setSelectedSectionId(nextSections[idx - 1].id);
+          } else if (nextSections.length > 0) {
+            setSelectedSectionId(nextSections[0].id);
+          } else {
+            setSelectedSectionId(null);
+          }
+        }
+      },
+    });
+  };
+
+  const handleUpdateSection = (nextSection: PageSection) => {
+    if (!canEdit) return;
+    resetInvalidState();
+    setSections((prev) =>
+      prev.map((sec) => (sec.id === nextSection.id ? nextSection : sec))
+    );
+    // 오류가 표시된 상태면 수정 즉시 해당 섹션 오류를 다시 계산해 해결된 빨간 점 제거 (R-07)
+    setSectionErrors((prev) => {
+      if (!prev.some((e) => e.sectionId === nextSection.id)) return prev;
+      const others = prev.filter((e) => e.sectionId !== nextSection.id);
+      const updated = validateSectionForSave(nextSection);
+      return [...others, ...updated];
+    });
+  };
+
+  const handleMarkTranslated = useCallback((sectionId: string, lang: LangCd) => {
+    setTranslatedFlags((prev) => ({ ...prev, [`${sectionId}:${lang}`]: true }));
+  }, []);
+
+  const handleTranslateAllSections = async (lang: LangCd): Promise<void> => {
+    if (!canEdit) return;
+    const translated = await translateAllSections(sections, lang);
+    resetInvalidState();
+    setSections(translated);
+    setTranslatedFlags((prev) => {
+      const next = { ...prev };
+      for (const sec of sections) {
+        if (sectionHasKrText(sec)) {
+          next[`${sec.id}:${lang}`] = true;
+        }
+      }
+      return next;
+    });
+    setSectionErrors((prev) =>
+      prev.length > 0 ? validateSectionsForSave(translated) : prev
+    );
+  };
+
+  const allocItemId = useCallback(() => nextItemId(sections), [sections]);
+
+  const handleSave = () => {
+    if (!canEdit) return;
+
+    const trimmedId = draftPageId.trim();
+    const trimmedName = pageName.trim();
+    const trimmedDesc = description.trim();
+
+    let nextIdErr: string | null = null;
+    if (mode === 'create') {
+      if (!trimmedId) {
+        nextIdErr = requiredMsg('페이지 ID', 'input');
+      } else if (!PAGE_ID_REGEX.test(trimmedId)) {
+        nextIdErr = PAGE_ID_FORMAT_MSG;
+      } else if (tables.NWD_PAGE.some((p) => p.PAGEID === trimmedId)) {
+        nextIdErr = dupMsg('페이지 ID');
+      }
+    }
+
+    let nextNameErr: string | null = null;
+    if (!trimmedName) {
+      nextNameErr = requiredMsg('페이지명', 'input');
+    }
+
+    const nextSecErrors = validateSectionsForSave(sections);
+
+    setPageIdError(nextIdErr);
+    setPageNameError(nextNameErr);
+    setSectionErrors(nextSecErrors);
+
+    if (nextIdErr || nextNameErr || nextSecErrors.length > 0) {
+      setSaveInvalid();
+
+      if (nextIdErr) {
+        pageIdRef.current?.input?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+        pageIdRef.current?.focus();
+      } else if (nextNameErr) {
+        pageNameRef.current?.input?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+        pageNameRef.current?.focus();
+      } else if (nextSecErrors[0]) {
+        const firstErr = nextSecErrors[0];
+        setSelectedSectionId(firstErr.sectionId);
+        if (firstErr.lang) {
+          setActiveLang(firstErr.lang);
+        }
+        if (firstErr.itemId) {
+          setForceExpand({ itemId: firstErr.itemId, nonce: Date.now() });
+        }
+        setErrorFocusRequest({
+          domKey: makeErrorDomKey(
+            firstErr.sectionId,
+            firstErr.fieldKey,
+            firstErr.lang
+          ),
+          nonce: Date.now(),
+        });
+      }
+      return;
+    }
+
+    const normalizedLangs = normalizeLangs(langs);
+    const clonedSections = cloneSections(sections);
+    const draftData: PageData = {
+      schemaVersion: 1,
+      langs: normalizedLangs,
+      sections: clonedSections,
+    };
+    const now = nowStr();
+
+    const nextSnapshot: DraftSnapshot = {
+      pageId: mode === 'create' ? trimmedId : targetPage!.PAGEID,
+      pageName: trimmedName,
+      description: trimmedDesc,
+      langs: normalizedLangs,
+      sections: clonedSections,
+    };
+
+    if (mode === 'create') {
+      insert('NWD_PAGE', {
+        PAGEID: trimmedId,
+        PAGE_NAME: trimmedName,
+        DESCRIPTION: trimmedDesc || null,
+        DRAFT_DATA: draftData,
+        DRAFT_CHANGED: now,
+        PUBLISHED_REV: null,
+        USEYN: 'y',
+      });
+      loadedKeyRef.current = `edit:${trimmedId}`;
+      setDraftPageId(trimmedId);
+      setPageName(trimmedName);
+      setDescription(trimmedDesc);
+      setLangs(normalizedLangs);
+      setSections(clonedSections);
+      setSavedSnapshotJson(JSON.stringify(nextSnapshot));
+      setSaveSaved();
+      onCreated(trimmedId);
+    } else if (targetPage) {
+      update('NWD_PAGE', targetPage.PAGEID, {
+        PAGE_NAME: trimmedName,
+        DESCRIPTION: trimmedDesc || null,
+        DRAFT_DATA: draftData,
+        DRAFT_CHANGED: now,
+      });
+      setPageName(trimmedName);
+      setDescription(trimmedDesc);
+      setLangs(normalizedLangs);
+      setSections(clonedSections);
+      setSavedSnapshotJson(JSON.stringify(nextSnapshot));
+      setSaveSaved();
+    }
+  };
+
+  const handleDeletePage = () => {
+    if (mode !== 'edit' || !targetPage || !canEdit) return;
+    getModalApi().confirm({
+      title: null,
+      icon: null,
+      content: PAGE_DELETE_CONFIRM_MSG,
+      cancelText: '취소',
+      okText: '확인',
+      okButtonProps: { danger: true },
+      centered: true,
+      onOk: () => {
+        update('NWD_PAGE', targetPage.PAGEID, { USEYN: 'n' });
+        getMessageApi().success('페이지를 삭제했습니다.');
+        onBackToList();
+      },
+    });
+  };
+
+  const handleRestorePage = () => {
+    if (mode !== 'edit' || !targetPage || !perm.update) return;
+    update('NWD_PAGE', targetPage.PAGEID, { USEYN: 'y' });
+    getMessageApi().success('페이지를 복구했습니다.');
+  };
+
+  const handleCancel = async () => {
+    if (dirty) {
+      const ok = await confirmUnsaved('move');
+      if (!ok) return;
+    }
+    onBackToList();
+  };
+
+  const panelTitle = mode === 'create' ? '페이지 등록' : '페이지 편집';
+
+  return (
+    <PagePanel title={panelTitle}>
+      <div ref={containerRef} className="pge-editor-root">
+        {/* ② 도구 줄 (패널 제목줄 아래 오른쪽) */}
+        <div className="pge-editor-toolbar">
+          <Button disabled title="T20에서 구현됩니다.">
+            미리보기
+          </Button>
+          <Button disabled title="T20에서 구현됩니다.">
+            게시 이력
+          </Button>
+        </div>
+
+        {/* 삭제된 페이지 안내 + 복구 */}
+        {isDeleted && (
+          <Alert
+            type="warning"
+            showIcon
+            className="pge-deleted-alert"
+            message="삭제된 페이지입니다."
+            action={
+              perm.update ? (
+                <Button size="small" onClick={handleRestorePage}>
+                  복구
+                </Button>
+              ) : undefined
+            }
+          />
+        )}
+
+        {/* ① 페이지 정보 */}
+        <div className="pge-info-card">
+          <div className="pge-info-card-title">페이지 정보</div>
+          <div className="sys-form-table">
+            {/* 페이지 ID */}
+            <div className="sys-form-row">
+              <div className="sys-form-th is-required">
+                <label htmlFor={pageIdInputId}>페이지 ID</label>
+              </div>
+              <div className="sys-form-td">
+                <div className="sys-form-field">
+                  <Input
+                    ref={pageIdRef}
+                    id={pageIdInputId}
+                    value={draftPageId}
+                    maxLength={40}
+                    placeholder="예: nowda-faq"
+                    readOnly={mode === 'edit'}
+                    disabled={mode === 'edit' || !canEdit}
+                    status={pageIdError ? 'error' : undefined}
+                    style={{ width: 260 }}
+                    onChange={(e) => {
+                      setDraftPageId(e.target.value);
+                      if (pageIdError) setPageIdError(null);
+                      resetInvalidState();
+                    }}
+                  />
+                  <div className="sys-form-help">
+                    사용자 페이지가 이 ID로 블록 데이터를 찾습니다. 만든 뒤 바꿀 수
+                    없습니다.
+                  </div>
+                  {pageIdError && (
+                    <div className="sys-form-error" role="alert">
+                      {pageIdError}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* 페이지명 */}
+            <div className="sys-form-row">
+              <div className="sys-form-th is-required">
+                <label htmlFor={pageNameInputId}>페이지명</label>
+              </div>
+              <div className="sys-form-td">
+                <div className="sys-form-field">
+                  <Input
+                    ref={pageNameRef}
+                    id={pageNameInputId}
+                    value={pageName}
+                    maxLength={30}
+                    showCount
+                    disabled={!canEdit}
+                    status={pageNameError ? 'error' : undefined}
+                    style={{ width: 320 }}
+                    onChange={(e) => {
+                      setPageName(e.target.value);
+                      if (pageNameError) setPageNameError(null);
+                      resetInvalidState();
+                    }}
+                  />
+                  {pageNameError && (
+                    <div className="sys-form-error" role="alert">
+                      {pageNameError}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* 설명 */}
+            <div className="sys-form-row">
+              <div className="sys-form-th">
+                <label htmlFor={descInputId}>설명</label>
+              </div>
+              <div className="sys-form-td">
+                <div className="sys-form-field">
+                  <Input
+                    id={descInputId}
+                    value={description}
+                    maxLength={100}
+                    showCount
+                    disabled={!canEdit}
+                    style={{ width: 480, maxWidth: '100%' }}
+                    onChange={(e) => {
+                      setDescription(e.target.value);
+                      resetInvalidState();
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* 게시 언어 */}
+            <div className="sys-form-row">
+              <div className="sys-form-th">
+                <span>게시 언어</span>
+              </div>
+              <div className="sys-form-td">
+                <div className="sys-form-field">
+                  <div className="pge-langs-row">
+                    {LANGS.map((lang) => (
+                      <Checkbox
+                        key={lang.code}
+                        checked={lang.code === 'kr' || langs.includes(lang.code)}
+                        disabled={lang.code === 'kr' || !canEdit}
+                        onChange={(e) =>
+                          handleToggleLang(lang.code, e.target.checked)
+                        }
+                      >
+                        {lang.tab}
+                      </Checkbox>
+                    ))}
+                  </div>
+                  <div className="sys-form-help">
+                    고른 언어는 필수 문구가 모두 있어야 게시됩니다. 고르지 않은 언어는
+                    사용자 페이지에서 국문으로 연결됩니다.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* 상태 */}
+            <div className="sys-form-row">
+              <div className="sys-form-th">
+                <span>상태</span>
+              </div>
+              <div className="sys-form-td">
+                <div className="pge-status-line">
+                  <PagePublishStateTag state={publishState} />
+                  {currentRevision ? (
+                    <span className="pge-status-meta">
+                      현재 게시본 #{currentRevision.REV_NO} ·{' '}
+                      {fmtDateTime(currentRevision.PUBLISHED_AT)} ·{' '}
+                      {adminName(tables, currentRevision.PUBLISHED_BY)}
+                    </span>
+                  ) : (
+                    <span className="pge-status-meta">게시한 적 없음</span>
+                  )}
+                  {targetPage && (
+                    <span className="pge-status-meta">
+                      · 작성 중 저장 {fmtDateTime(targetPage.DRAFT_CHANGED)}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ③ 왼쪽 섹션 목록 + 오른쪽 섹션 편집 */}
+        <div className="pge-builder-split">
+          <SectionList
+            sections={sections}
+            selectedId={selectedSectionId}
+            canEdit={canEdit}
+            errorSectionIds={errorSectionIds}
+            onSelect={setSelectedSectionId}
+            onReorder={handleReorderSections}
+            onToggleHidden={handleToggleHidden}
+            onDelete={handleDeleteSection}
+            onOpenAdd={() => setAddModalOpen(true)}
+          />
+
+          <SectionEditor
+            section={selectedSection}
+            sectionIndex={selectedSectionIndex}
+            allSections={sections}
+            activeLang={activeLang}
+            onActiveLangChange={setActiveLang}
+            disabled={!canEdit}
+            onChangeSection={handleUpdateSection}
+            onTranslateAllSections={handleTranslateAllSections}
+            allocItemId={allocItemId}
+            sectionErrors={selectedSectionErrors}
+            forceExpand={forceExpand}
+            translatedFlags={translatedFlags}
+            onMarkTranslated={handleMarkTranslated}
+          />
+        </div>
+
+        {/* ④ 폼 아래 버튼 */}
+        <FormFooter
+          left={
+            mode === 'edit' && canEdit ? (
+              <Button danger onClick={handleDeletePage}>
+                삭제
+              </Button>
+            ) : undefined
+          }
+        >
+          <Button onClick={() => void handleCancel()}>취소</Button>
+          {canEdit && (
+            <>
+              <Button disabled title="T20에서 구현됩니다.">
+                게시
+              </Button>
+              <SaveButton state={saveBtnState} onClick={handleSave} />
+            </>
+          )}
+        </FormFooter>
+      </div>
+
+      {/* PGE-02-P01 섹션 추가 팝업 */}
+      <AddSectionModal
+        open={addModalOpen}
+        onClose={() => setAddModalOpen(false)}
+        onAdd={handleAddSection}
+      />
+    </PagePanel>
+  );
+}

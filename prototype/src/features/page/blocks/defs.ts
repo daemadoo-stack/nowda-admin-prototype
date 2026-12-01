@@ -1,0 +1,850 @@
+import { byteLength, bytesHint } from '../../../components/ByteLimitInput';
+import {
+  BLOCK_TYPES,
+  emptyL10n,
+  type BannerSlideSection,
+  type BlockType,
+  type ButtonSection,
+  type EventListSection,
+  type IconGridSection,
+  type IconItem,
+  type ImageTextSection,
+  type IntroSection,
+  type L10n,
+  type LevelCard,
+  type LevelCardsSection,
+  type NoticeSection,
+  type PageSection,
+  type PartnerListSection,
+  type QuickLink,
+  type QuickLinksSection,
+  type StepCard,
+  type StepCardsSection,
+  type ThemeListSection,
+} from '../../../data/pageSchema';
+import type { LangCd } from '../../../data/types';
+import { LANGS } from '../../../lib/langs';
+import { formatMsg } from '../../../lib/messages';
+import { mockTranslate } from '../../../lib/translateMock';
+
+export const PAGE_LINK_FORMAT_MSG = '링크는 http://, https:// 또는 /로 시작해야 합니다.';
+export const PAGE_IMAGE_FORMATS = ['jpg', 'png', 'webp', 'svg'] as const;
+
+export type BlockGroup = 'general' | 'data';
+
+export type DataSourceInfo = {
+  menuId: 'banner' | 'partner' | 'event' | 'theme';
+  menuLabel: string;
+};
+
+export type ItemRangeInfo = {
+  unit: '카드' | '항목';
+  min: number;
+  max: number;
+};
+
+export type BlockDef = {
+  type: BlockType;
+  group: BlockGroup;
+  name: string;
+  /** PGE-02-P01 카드 내용 한 줄 (기획서 6.19 표 '내용' 열 / pge.html) */
+  summary: string;
+  /** PGE-02 섹션 편집 머리 설명 한 줄 */
+  description: string;
+  hasBackground: boolean;
+  dataSource?: DataSourceInfo;
+  itemRange?: ItemRangeInfo;
+};
+
+export const BLOCK_DEFS: Record<BlockType, BlockDef> = {
+  intro: {
+    type: 'intro',
+    group: 'general',
+    name: '소개 문단',
+    summary: '작은 제목·제목·본문',
+    description: '페이지나 주제를 소개하는 제목과 본문을 보여 줍니다.',
+    hasBackground: true,
+  },
+  imageText: {
+    type: 'imageText',
+    group: 'general',
+    name: '이미지+문단',
+    summary: '제목·본문·이미지 1장',
+    description: '이미지와 문단을 나란히 배치해 내용을 설명합니다.',
+    hasBackground: true,
+  },
+  levelCards: {
+    type: 'levelCards',
+    group: 'general',
+    name: '혜택 레벨 카드',
+    summary: '레벨 카드 1~6개',
+    description: '레벨별 조건과 혜택을 카드로 보여 줍니다.',
+    hasBackground: true,
+    itemRange: { unit: '카드', min: 1, max: 6 },
+  },
+  stepCards: {
+    type: 'stepCards',
+    group: 'general',
+    name: '단계 카드',
+    summary: '단계 카드 1~6개',
+    description: '순서가 있는 이용 방법을 카드로 보여 줍니다.',
+    hasBackground: true,
+    itemRange: { unit: '카드', min: 1, max: 6 },
+  },
+  iconGrid: {
+    type: 'iconGrid',
+    group: 'general',
+    name: '아이콘 항목 그리드',
+    summary: '아이콘 항목 1~24개',
+    description: '아이콘과 짧은 설명을 격자로 나열합니다.',
+    hasBackground: true,
+    itemRange: { unit: '항목', min: 1, max: 24 },
+  },
+  notice: {
+    type: 'notice',
+    group: 'general',
+    name: '안내 박스',
+    summary: '제목·본문, 안내·주의',
+    description: '안내나 주의 사항을 강조 상자로 보여 줍니다.',
+    hasBackground: true,
+  },
+  button: {
+    type: 'button',
+    group: 'general',
+    name: '버튼',
+    summary: '버튼 글자·링크',
+    description: '다른 페이지나 외부 링크로 이동하는 버튼을 넣습니다.',
+    hasBackground: true,
+  },
+  quickLinks: {
+    type: 'quickLinks',
+    group: 'general',
+    name: '바로가기 메뉴',
+    summary: '링크 항목 2~6개',
+    description: '주요 페이지로 바로 이동하는 가로 메뉴를 만듭니다.',
+    hasBackground: true,
+    itemRange: { unit: '항목', min: 2, max: 6 },
+  },
+  bannerSlide: {
+    type: 'bannerSlide',
+    group: 'data',
+    name: '배너 슬라이드',
+    summary: '메인 배너 관리 데이터',
+    description: '메인 배너 관리의 배너를 슬라이드로 보여 줍니다.',
+    hasBackground: false,
+    dataSource: { menuId: 'banner', menuLabel: '메인 배너 관리' },
+  },
+  partnerList: {
+    type: 'partnerList',
+    group: 'data',
+    name: '혜택 제휴처 목록',
+    summary: '제휴처 데이터, 분류·정렬·개수',
+    description: '제휴처 정보/혜택 관리의 제휴처를 카드로 보여 줍니다.',
+    hasBackground: true,
+    dataSource: { menuId: 'partner', menuLabel: '제휴처 정보/혜택 관리' },
+  },
+  eventList: {
+    type: 'eventList',
+    group: 'data',
+    name: '이벤트 목록',
+    summary: '진행 중 이벤트 자동',
+    description: '나우다 이벤트 관리의 진행 중 이벤트를 슬라이드로 보여 줍니다.',
+    hasBackground: true,
+    dataSource: { menuId: 'event', menuLabel: '나우다 이벤트 관리' },
+  },
+  themeList: {
+    type: 'themeList',
+    group: 'data',
+    name: '테마여행 목록',
+    summary: '테마여행 관리 데이터',
+    description: '테마여행 관리의 테마여행을 카드로 보여 줍니다.',
+    hasBackground: true,
+    dataSource: { menuId: 'theme', menuLabel: '테마여행 관리' },
+  },
+};
+
+export const GENERAL_BLOCK_DEFS: BlockDef[] = BLOCK_TYPES.filter(
+  (t) => BLOCK_DEFS[t].group === 'general'
+).map((t) => BLOCK_DEFS[t]);
+
+export const DATA_BLOCK_DEFS: BlockDef[] = BLOCK_TYPES.filter(
+  (t) => BLOCK_DEFS[t].group === 'data'
+).map((t) => BLOCK_DEFS[t]);
+
+export function isDataBlock(type: BlockType): boolean {
+  return BLOCK_DEFS[type].group === 'data';
+}
+
+/** 페이지 데이터 안의 sec_번호 최대값 + 1 생성 */
+export function nextSectionId(sections: readonly PageSection[]): string {
+  let max = 0;
+  for (const sec of sections) {
+    const m = /^sec_(\d+)$/.exec(sec.id);
+    if (m) {
+      const n = Number(m[1]);
+      if (n > max) max = n;
+    }
+  }
+  return `sec_${max + 1}`;
+}
+
+/** 페이지 데이터 전체(모든 섹션의 cards·items)에서 itm_번호 최대값 추출 */
+export function maxItemNumber(
+  sections: readonly PageSection[],
+  extraIds: readonly string[] = []
+): number {
+  let max = 0;
+  const check = (id: string) => {
+    const m = /^itm_(\d+)$/.exec(id);
+    if (m) {
+      const n = Number(m[1]);
+      if (n > max) max = n;
+    }
+  };
+  for (const sec of sections) {
+    if (sec.type === 'levelCards' || sec.type === 'stepCards') {
+      for (const card of sec.cards) check(card.id);
+    } else if (sec.type === 'iconGrid' || sec.type === 'quickLinks') {
+      for (const item of sec.items) check(item.id);
+    }
+  }
+  for (const id of extraIds) check(id);
+  return max;
+}
+
+/** 페이지 데이터 전체에서 유일한 새 카드·항목 ID('itm_' + n) 생성 */
+export function nextItemId(
+  sections: readonly PageSection[],
+  extraIds: readonly string[] = []
+): string {
+  return `itm_${maxItemNumber(sections, extraIds) + 1}`;
+}
+
+export function createLevelCard(id: string, orderNum: number): LevelCard {
+  return {
+    id,
+    level: { ...emptyL10n(), kr: `Level ${orderNum}` },
+    name: emptyL10n(),
+    condition: emptyL10n(),
+    benefits: emptyL10n(),
+    image: null,
+  };
+}
+
+export function createStepCard(id: string, orderNum: number): StepCard {
+  return {
+    id,
+    stepLabel: { ...emptyL10n(), kr: `Step ${orderNum}` },
+    title: emptyL10n(),
+    body: emptyL10n(),
+    note: emptyL10n(),
+    image: null,
+  };
+}
+
+export function createIconItem(id: string): IconItem {
+  return {
+    id,
+    icon: null,
+    label: emptyL10n(),
+    text: emptyL10n(),
+  };
+}
+
+export function createQuickLink(id: string): QuickLink {
+  return {
+    id,
+    label: emptyL10n(),
+    url: '',
+    target: 'current',
+  };
+}
+
+/** 기획서 7.8절 '새 섹션 기본값'대로 새 섹션 객체 생성 */
+export function createDefaultSection(
+  type: BlockType,
+  existingSections: readonly PageSection[]
+): PageSection {
+  const id = nextSectionId(existingSections);
+  let itemSeq = maxItemNumber(existingSections);
+  const allocItem = () => {
+    itemSeq += 1;
+    return `itm_${itemSeq}`;
+  };
+
+  switch (type) {
+    case 'intro': {
+      const sec: IntroSection = {
+        id,
+        type: 'intro',
+        hidden: false,
+        background: 'white',
+        eyebrow: emptyL10n(),
+        title: emptyL10n(),
+        body: emptyL10n(),
+        align: 'center',
+      };
+      return sec;
+    }
+    case 'imageText': {
+      const sec: ImageTextSection = {
+        id,
+        type: 'imageText',
+        hidden: false,
+        background: 'white',
+        title: emptyL10n(),
+        body: emptyL10n(),
+        image: null,
+        imageAlt: emptyL10n(),
+        imagePosition: 'right',
+      };
+      return sec;
+    }
+    case 'levelCards': {
+      const sec: LevelCardsSection = {
+        id,
+        type: 'levelCards',
+        hidden: false,
+        background: 'white',
+        title: emptyL10n(),
+        description: emptyL10n(),
+        cards: [
+          createLevelCard(allocItem(), 1),
+          createLevelCard(allocItem(), 2),
+          createLevelCard(allocItem(), 3),
+        ],
+      };
+      return sec;
+    }
+    case 'stepCards': {
+      const sec: StepCardsSection = {
+        id,
+        type: 'stepCards',
+        hidden: false,
+        background: 'white',
+        title: emptyL10n(),
+        description: emptyL10n(),
+        cards: [
+          createStepCard(allocItem(), 1),
+          createStepCard(allocItem(), 2),
+          createStepCard(allocItem(), 3),
+        ],
+      };
+      return sec;
+    }
+    case 'iconGrid': {
+      const sec: IconGridSection = {
+        id,
+        type: 'iconGrid',
+        hidden: false,
+        background: 'white',
+        title: emptyL10n(),
+        description: emptyL10n(),
+        columns: 4,
+        items: [
+          createIconItem(allocItem()),
+          createIconItem(allocItem()),
+          createIconItem(allocItem()),
+          createIconItem(allocItem()),
+        ],
+      };
+      return sec;
+    }
+    case 'notice': {
+      const sec: NoticeSection = {
+        id,
+        type: 'notice',
+        hidden: false,
+        background: 'white',
+        title: emptyL10n(),
+        body: emptyL10n(),
+        tone: 'info',
+      };
+      return sec;
+    }
+    case 'button': {
+      const sec: ButtonSection = {
+        id,
+        type: 'button',
+        hidden: false,
+        background: 'white',
+        label: emptyL10n(),
+        url: '',
+        target: 'current',
+        variant: 'primary',
+        align: 'center',
+      };
+      return sec;
+    }
+    case 'quickLinks': {
+      const sec: QuickLinksSection = {
+        id,
+        type: 'quickLinks',
+        hidden: false,
+        background: 'white',
+        items: [
+          createQuickLink(allocItem()),
+          createQuickLink(allocItem()),
+          createQuickLink(allocItem()),
+        ],
+      };
+      return sec;
+    }
+    case 'bannerSlide': {
+      const sec: BannerSlideSection = {
+        id,
+        type: 'bannerSlide',
+        hidden: false,
+        background: 'white',
+        maxCount: null,
+        autoplay: true,
+        intervalSec: 5,
+      };
+      return sec;
+    }
+    case 'partnerList': {
+      const sec: PartnerListSection = {
+        id,
+        type: 'partnerList',
+        hidden: false,
+        background: 'white',
+        title: emptyL10n(),
+        categories: [],
+        sort: 'popular',
+        showSortTabs: true,
+        count: 10,
+        more: { show: false, url: null },
+      };
+      return sec;
+    }
+    case 'eventList': {
+      const sec: EventListSection = {
+        id,
+        type: 'eventList',
+        hidden: false,
+        background: 'white',
+        title: emptyL10n(),
+        count: 5,
+        autoplay: true,
+        more: { show: false, url: null },
+      };
+      return sec;
+    }
+    case 'themeList': {
+      const sec: ThemeListSection = {
+        id,
+        type: 'themeList',
+        hidden: false,
+        background: 'white',
+        title: emptyL10n(),
+        count: 8,
+        more: { show: false, url: null },
+      };
+      return sec;
+    }
+  }
+}
+
+/**
+ * 섹션 목록에 표시할 섹션 제목 추출 (기획서 6.19절, T18):
+ * - 국문 title, 없으면 '(제목 없음)'
+ * - button: 버튼 글자(label.kr)
+ * - quickLinks: 첫 항목 글자 + ' 외 n' (항목 2개 이상)
+ * - bannerSlide: '메인 배너'
+ */
+export function getSectionDisplayTitle(section: PageSection): string {
+  switch (section.type) {
+    case 'bannerSlide':
+      return '메인 배너';
+    case 'button':
+      return section.label.kr?.trim() || '(제목 없음)';
+    case 'quickLinks': {
+      const first = section.items[0]?.label.kr?.trim();
+      if (!first) return '(제목 없음)';
+      const rest = section.items.length - 1;
+      return rest > 0 ? `${first} 외 ${rest}` : first;
+    }
+    default:
+      return section.title.kr?.trim() || '(제목 없음)';
+  }
+}
+
+/** 값이 비어 있거나 http://, https:// 또는 /로 시작하는지 검사 */
+export function isValidPageLink(url: string | null | undefined): boolean {
+  if (!url || !url.trim()) return true;
+  return /^(https?:\/\/|\/)/i.test(url.trim());
+}
+
+// ───────── 섹션 저장 검증 (바이트 초과 · 링크 형식 · 숫자 범위) ─────────
+
+export type SectionFieldError = {
+  sectionId: string;
+  fieldKey: string;
+  lang: LangCd | null;
+  itemId?: string;
+  message: string;
+};
+
+export function makeErrorDomKey(
+  sectionId: string,
+  fieldKey: string,
+  lang: LangCd | null
+): string {
+  return `${sectionId}:${fieldKey}:${lang ?? 'common'}`;
+}
+
+function byteLimitErrorMsg(maxBytes: number): string {
+  return `최대 ${maxBytes} byte(${bytesHint(maxBytes)})까지 입력할 수 있습니다.`;
+}
+
+function checkL10nBytes(
+  errors: SectionFieldError[],
+  sectionId: string,
+  fieldKey: string,
+  l10n: L10n,
+  maxBytes: number,
+  itemId?: string
+): void {
+  for (const langInfo of LANGS) {
+    const val = l10n[langInfo.code];
+    if (val && byteLength(val) > maxBytes) {
+      errors.push({
+        sectionId,
+        fieldKey,
+        lang: langInfo.code,
+        itemId,
+        message: byteLimitErrorMsg(maxBytes),
+      });
+    }
+  }
+}
+
+function checkLinkField(
+  errors: SectionFieldError[],
+  sectionId: string,
+  fieldKey: string,
+  url: string | null | undefined,
+  itemId?: string
+): void {
+  if (!url) return;
+  if (byteLength(url) > 500) {
+    errors.push({
+      sectionId,
+      fieldKey,
+      lang: null,
+      itemId,
+      message: byteLimitErrorMsg(500),
+    });
+    return;
+  }
+  if (!isValidPageLink(url)) {
+    errors.push({
+      sectionId,
+      fieldKey,
+      lang: null,
+      itemId,
+      message: PAGE_LINK_FORMAT_MSG,
+    });
+  }
+}
+
+function checkIntRange(
+  errors: SectionFieldError[],
+  sectionId: string,
+  fieldKey: string,
+  label: string,
+  value: number | null | undefined,
+  min: number,
+  max: number,
+  allowNull: boolean
+): void {
+  if (value === null || value === undefined) {
+    if (!allowNull) {
+      errors.push({
+        sectionId,
+        fieldKey,
+        lang: null,
+        message: formatMsg(label, `${min}~${max} 정수`),
+      });
+    }
+    return;
+  }
+  if (!Number.isInteger(value) || value < min || value > max) {
+    errors.push({
+      sectionId,
+      fieldKey,
+      lang: null,
+      message: formatMsg(label, `${min}~${max} 정수`),
+    });
+  }
+}
+
+/** 단일 섹션의 저장 시 검증(문구 바이트 초과·링크 형식·숫자 범위). 빈 문구는 허용. */
+export function validateSectionForSave(section: PageSection): SectionFieldError[] {
+  const errors: SectionFieldError[] = [];
+  const sid = section.id;
+
+  switch (section.type) {
+    case 'intro':
+      checkL10nBytes(errors, sid, 'eyebrow', section.eyebrow, 100);
+      checkL10nBytes(errors, sid, 'title', section.title, 200);
+      checkL10nBytes(errors, sid, 'body', section.body, 2000);
+      break;
+    case 'imageText':
+      checkL10nBytes(errors, sid, 'title', section.title, 200);
+      checkL10nBytes(errors, sid, 'body', section.body, 2000);
+      checkL10nBytes(errors, sid, 'imageAlt', section.imageAlt, 200);
+      break;
+    case 'levelCards':
+      checkL10nBytes(errors, sid, 'title', section.title, 200);
+      checkL10nBytes(errors, sid, 'description', section.description, 500);
+      for (const card of section.cards) {
+        checkL10nBytes(errors, sid, `cards.${card.id}.level`, card.level, 50, card.id);
+        checkL10nBytes(errors, sid, `cards.${card.id}.name`, card.name, 100, card.id);
+        checkL10nBytes(errors, sid, `cards.${card.id}.condition`, card.condition, 300, card.id);
+        checkL10nBytes(errors, sid, `cards.${card.id}.benefits`, card.benefits, 1000, card.id);
+      }
+      break;
+    case 'stepCards':
+      checkL10nBytes(errors, sid, 'title', section.title, 200);
+      checkL10nBytes(errors, sid, 'description', section.description, 500);
+      for (const card of section.cards) {
+        checkL10nBytes(errors, sid, `cards.${card.id}.stepLabel`, card.stepLabel, 50, card.id);
+        checkL10nBytes(errors, sid, `cards.${card.id}.title`, card.title, 200, card.id);
+        checkL10nBytes(errors, sid, `cards.${card.id}.body`, card.body, 1000, card.id);
+        checkL10nBytes(errors, sid, `cards.${card.id}.note`, card.note, 300, card.id);
+      }
+      break;
+    case 'iconGrid':
+      checkL10nBytes(errors, sid, 'title', section.title, 200);
+      checkL10nBytes(errors, sid, 'description', section.description, 500);
+      for (const item of section.items) {
+        checkL10nBytes(errors, sid, `items.${item.id}.label`, item.label, 100, item.id);
+        checkL10nBytes(errors, sid, `items.${item.id}.text`, item.text, 300, item.id);
+      }
+      break;
+    case 'notice':
+      checkL10nBytes(errors, sid, 'title', section.title, 200);
+      checkL10nBytes(errors, sid, 'body', section.body, 2000);
+      break;
+    case 'button':
+      checkL10nBytes(errors, sid, 'label', section.label, 100);
+      checkLinkField(errors, sid, 'url', section.url);
+      break;
+    case 'quickLinks':
+      for (const item of section.items) {
+        checkL10nBytes(errors, sid, `items.${item.id}.label`, item.label, 50, item.id);
+        checkLinkField(errors, sid, `items.${item.id}.url`, item.url, item.id);
+      }
+      break;
+    case 'bannerSlide':
+      checkIntRange(errors, sid, 'maxCount', '최대 개수', section.maxCount, 1, 10, true);
+      checkIntRange(errors, sid, 'intervalSec', '넘김 간격', section.intervalSec, 3, 10, false);
+      break;
+    case 'partnerList':
+      checkL10nBytes(errors, sid, 'title', section.title, 200);
+      checkIntRange(errors, sid, 'count', '표시 개수', section.count, 4, 20, false);
+      if (section.more.show) {
+        checkLinkField(errors, sid, 'more.url', section.more.url);
+      }
+      break;
+    case 'eventList':
+      checkL10nBytes(errors, sid, 'title', section.title, 200);
+      checkIntRange(errors, sid, 'count', '표시 개수', section.count, 1, 10, false);
+      if (section.more.show) {
+        checkLinkField(errors, sid, 'more.url', section.more.url);
+      }
+      break;
+    case 'themeList':
+      checkL10nBytes(errors, sid, 'title', section.title, 200);
+      checkIntRange(errors, sid, 'count', '표시 개수', section.count, 4, 20, false);
+      if (section.more.show) {
+        checkLinkField(errors, sid, 'more.url', section.more.url);
+      }
+      break;
+  }
+
+  return errors;
+}
+
+/** 모든 섹션의 저장 검증 */
+export function validateSectionsForSave(sections: readonly PageSection[]): SectionFieldError[] {
+  const all: SectionFieldError[] = [];
+  for (const sec of sections) {
+    all.push(...validateSectionForSave(sec));
+  }
+  return all;
+}
+
+// ───────── 섹션 모의 자동 번역 도우미 (4.7절 · T18) ─────────
+
+function collectSectionL10ns(section: PageSection): L10n[] {
+  switch (section.type) {
+    case 'intro':
+      return [section.eyebrow, section.title, section.body];
+    case 'imageText':
+      return [section.title, section.body, section.imageAlt];
+    case 'levelCards':
+      return [
+        section.title,
+        section.description,
+        ...section.cards.flatMap((c) => [c.level, c.name, c.condition, c.benefits]),
+      ];
+    case 'stepCards':
+      return [
+        section.title,
+        section.description,
+        ...section.cards.flatMap((c) => [c.stepLabel, c.title, c.body, c.note]),
+      ];
+    case 'iconGrid':
+      return [
+        section.title,
+        section.description,
+        ...section.items.flatMap((it) => [it.label, it.text]),
+      ];
+    case 'notice':
+      return [section.title, section.body];
+    case 'button':
+      return [section.label];
+    case 'quickLinks':
+      return section.items.map((it) => it.label);
+    case 'bannerSlide':
+      return [];
+    case 'partnerList':
+    case 'eventList':
+    case 'themeList':
+      return [section.title];
+  }
+}
+
+export function sectionHasKrText(section: PageSection): boolean {
+  return collectSectionL10ns(section).some((l) => Boolean(l.kr?.trim()));
+}
+
+export function sectionHasLangText(section: PageSection, lang: LangCd): boolean {
+  return collectSectionL10ns(section).some((l) => Boolean(l[lang]?.trim()));
+}
+
+async function translateL10n(l10n: L10n, targetLang: LangCd): Promise<L10n> {
+  if (!l10n.kr || !l10n.kr.trim()) {
+    return l10n;
+  }
+  const translated = await mockTranslate(l10n.kr, targetLang);
+  return {
+    ...l10n,
+    [targetLang]: translated,
+  };
+}
+
+/** 단일 섹션의 모든 국문 문구를 대상 언어로 모의 번역(0.6초 동시 실행). 국문이 빈 칸은 건너뜀 */
+export async function translateSection(
+  section: PageSection,
+  targetLang: LangCd
+): Promise<PageSection> {
+  switch (section.type) {
+    case 'intro': {
+      const [eyebrow, title, body] = await Promise.all([
+        translateL10n(section.eyebrow, targetLang),
+        translateL10n(section.title, targetLang),
+        translateL10n(section.body, targetLang),
+      ]);
+      return { ...section, eyebrow, title, body };
+    }
+    case 'imageText': {
+      const [title, body, imageAlt] = await Promise.all([
+        translateL10n(section.title, targetLang),
+        translateL10n(section.body, targetLang),
+        translateL10n(section.imageAlt, targetLang),
+      ]);
+      return { ...section, title, body, imageAlt };
+    }
+    case 'levelCards': {
+      const [title, description, cards] = await Promise.all([
+        translateL10n(section.title, targetLang),
+        translateL10n(section.description, targetLang),
+        Promise.all(
+          section.cards.map(async (c) => {
+            const [level, name, condition, benefits] = await Promise.all([
+              translateL10n(c.level, targetLang),
+              translateL10n(c.name, targetLang),
+              translateL10n(c.condition, targetLang),
+              translateL10n(c.benefits, targetLang),
+            ]);
+            return { ...c, level, name, condition, benefits };
+          })
+        ),
+      ]);
+      return { ...section, title, description, cards };
+    }
+    case 'stepCards': {
+      const [title, description, cards] = await Promise.all([
+        translateL10n(section.title, targetLang),
+        translateL10n(section.description, targetLang),
+        Promise.all(
+          section.cards.map(async (c) => {
+            const [stepLabel, cTitle, body, note] = await Promise.all([
+              translateL10n(c.stepLabel, targetLang),
+              translateL10n(c.title, targetLang),
+              translateL10n(c.body, targetLang),
+              translateL10n(c.note, targetLang),
+            ]);
+            return { ...c, stepLabel, title: cTitle, body, note };
+          })
+        ),
+      ]);
+      return { ...section, title, description, cards };
+    }
+    case 'iconGrid': {
+      const [title, description, items] = await Promise.all([
+        translateL10n(section.title, targetLang),
+        translateL10n(section.description, targetLang),
+        Promise.all(
+          section.items.map(async (it) => {
+            const [label, text] = await Promise.all([
+              translateL10n(it.label, targetLang),
+              translateL10n(it.text, targetLang),
+            ]);
+            return { ...it, label, text };
+          })
+        ),
+      ]);
+      return { ...section, title, description, items };
+    }
+    case 'notice': {
+      const [title, body] = await Promise.all([
+        translateL10n(section.title, targetLang),
+        translateL10n(section.body, targetLang),
+      ]);
+      return { ...section, title, body };
+    }
+    case 'button': {
+      const label = await translateL10n(section.label, targetLang);
+      return { ...section, label };
+    }
+    case 'quickLinks': {
+      const items = await Promise.all(
+        section.items.map(async (it) => {
+          const label = await translateL10n(it.label, targetLang);
+          return { ...it, label };
+        })
+      );
+      return { ...section, items };
+    }
+    case 'bannerSlide':
+      return section;
+    case 'partnerList':
+    case 'eventList':
+    case 'themeList': {
+      const title = await translateL10n(section.title, targetLang);
+      return { ...section, title };
+    }
+  }
+}
+
+/** 모든 섹션의 국문 문구를 대상 언어로 동시 모의 번역(0.6초) */
+export async function translateAllSections(
+  sections: readonly PageSection[],
+  targetLang: LangCd
+): Promise<PageSection[]> {
+  return Promise.all(sections.map((sec) => translateSection(sec, targetLang)));
+}
