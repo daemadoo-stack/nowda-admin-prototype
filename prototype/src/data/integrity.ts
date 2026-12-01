@@ -30,8 +30,8 @@ function makeCollector(id: string, desc: string) {
 }
 
 /**
- * 기획서 7.2절 정합성 점검 36개 규칙 실행:
- * F-01~F-22, L-01, U-01~U-07, U-11, IR-01, IR-09~IR-12
+ * 기획서 7.2절 정합성 점검 37개 규칙 실행:
+ * F-01~F-22, L-01, U-01~U-07, U-11, IR-01, IR-08, IR-09~IR-12
  */
 export function runIntegrityChecks(
   tables: DbTables,
@@ -472,6 +472,24 @@ export function runIntegrityChecks(
       const expected = actualCounts.get(member.ID) ?? 0;
       if (member.VERIFYCNT !== expected) {
         c.add(pkOf('VJ_DGT_RGD_ID', member));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-08: 운영 시작 전 쿠폰(VJ_DGT_COUPON.STDAY > 오늘)에 발급·사용(issued·used) 코드 없음 (wait는 허용)
+  {
+    const c = makeCollector('IR-08', '운영 시작 전 쿠폰에 발급·사용 코드 없음');
+    const todayYmd = dayjs().format('YYYYMMDD');
+    const upcomingCouponIds = new Set(
+      tables.VJ_DGT_COUPON.filter((cp) => cp.STDAY > todayYmd).map((cp) => cp.COUPONID)
+    );
+    for (const row of tables.VJ_DGT_COUPON_CODE) {
+      if (
+        upcomingCouponIds.has(row.COUPONID) &&
+        (row.CODE_STATUS === 'issued' || row.CODE_STATUS === 'used')
+      ) {
+        c.add(pkOf('VJ_DGT_COUPON_CODE', row));
       }
     }
     results.push(c.result());
