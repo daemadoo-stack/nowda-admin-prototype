@@ -14,8 +14,9 @@ import {
 import { buildPartnersAndStoresSeed } from './partners';
 import { createSeq, mulberry32 } from './random';
 import { buildPrivacyLogSeed, buildSystemSeed } from './system';
+import { buildTermsSeed } from './terms';
 
-export const SEED_VERSION = 4;
+export const SEED_VERSION = 5;
 const SEED_NUMBER = 20261130;
 
 export type DbMeta = {
@@ -144,6 +145,9 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
 
   const NWD_MEMBER_DAILY_STAT = buildMemberDailyStatSeed(VJ_DGT_RGD_ID, d0, statRng);
 
+  // 15) 나우다 약관 버전 (11)
+  const NWD_TERMS_VERSION = buildTermsSeed(d0, seq);
+
   const tables: DbTables = {
     NWD_ADMIN: system.NWD_ADMIN,
     NWD_ROLE: system.NWD_ROLE,
@@ -168,6 +172,7 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
     VJ_DGT_BANNER,
     VJ_DGT_THEME_TRAVEL,
     VJ_DGT_EVENT,
+    NWD_TERMS_VERSION,
   };
 
   const meta: DbMeta = {

@@ -27,6 +27,7 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     coupon: 'RUD',
     badge: 'RU',
     badgeAcquire: 'RUD',
+    terms: 'RU',
     admin: '',
     role: '',
     code: '',
@@ -46,6 +47,7 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     coupon: '',
     badge: 'RU',
     badgeAcquire: '',
+    terms: 'R',
     admin: '',
     role: '',
     code: '',
@@ -65,6 +67,7 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     coupon: '',
     badge: 'R',
     badgeAcquire: '',
+    terms: 'R',
     admin: '',
     role: '',
     code: '',
@@ -192,7 +195,7 @@ export function buildSystemSeed(seededAt: string): {
     },
   ];
 
-  // 기획서 7.6절 시드 권한별 화면 권한 (OPERATOR·CONTENT·VIEWER × 17개 메뉴 = 51건)
+  // 기획서 7.6절 시드 권한별 화면 권한 (OPERATOR·CONTENT·VIEWER × 18개 메뉴 = 54건)
   const NWD_ROLE_MENU: NwdRoleMenu[] = [];
   for (const roleId of ['OPERATOR', 'CONTENT', 'VIEWER'] as const) {
     const perms = ROLE_MENU_MATRIX[roleId];
@@ -212,7 +215,7 @@ export function buildSystemSeed(seededAt: string): {
     }
   }
 
-  // 기획서 7.5절 공통코드 그룹 6건
+  // 기획서 7.5절 공통코드 그룹 7건
   const NWD_CODE_GROUP: NwdCodeGroup[] = [
     {
       GROUP_ID: 'langcd',
@@ -262,9 +265,17 @@ export function buildSystemSeed(seededAt: string): {
       USEYN: 'y',
       ...audit,
     },
+    {
+      GROUP_ID: 'termsType',
+      GROUP_NAME: '약관 종류',
+      DESCRIPTION: '나우다 약관 종류(약관 관리 화면의 종류 목록)',
+      SYSTEM_YN: 'n',
+      USEYN: 'y',
+      ...audit,
+    },
   ];
 
-  // 기획서 7.5절 공통코드 20건 (말레이시아어 제외)
+  // 기획서 7.5절 공통코드 24건 (말레이시아어 제외)
   const rawCodes: Array<[string, string, string, number]> = [
     // langcd (5)
     ['langcd', 'kr', '한국어', 1],
@@ -292,6 +303,11 @@ export function buildSystemSeed(seededAt: string): {
     ['hasRouteParam', 'booth', '부스', 2],
     ['hasRouteParam', 'instagram', '인스타그램', 3],
     ['hasRouteParam', 'naver_blog', '네이버 블로그', 4],
+    // termsType (4)
+    ['termsType', 'service', '이용약관', 1],
+    ['termsType', 'privacy', '개인정보 처리방침', 2],
+    ['termsType', 'location', '위치정보 이용약관', 3],
+    ['termsType', 'marketing', '마케팅 정보 수신 동의', 4],
   ];
 
   const NWD_CODE: NwdCode[] = rawCodes.map(([GROUP_ID, CODE, CODE_NAME, SORT_ORDER]) => ({

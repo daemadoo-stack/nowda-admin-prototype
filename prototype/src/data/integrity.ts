@@ -30,8 +30,8 @@ function makeCollector(id: string, desc: string) {
 }
 
 /**
- * 기획서 7.2절 정합성 점검 37개 규칙 실행:
- * F-01~F-22, L-01, U-01~U-07, U-11, IR-01, IR-08, IR-09~IR-12
+ * 기획서 7.2절 정합성 점검 규칙 실행:
+ * F-01~F-25, L-01, U-01~U-08, U-11, IR-01~IR-03, IR-08, IR-09~IR-12
  */
 export function runIntegrityChecks(
   tables: DbTables,
@@ -47,6 +47,7 @@ export function runIntegrityChecks(
   const adminIds = new Set(tables.NWD_ADMIN.map((r) => r.ADMIN_ID));
   const roleIds = new Set(tables.NWD_ROLE.map((r) => r.ROLE_ID));
   const menuIds = new Set(menuIdList);
+  const termsIds = new Set(tables.NWD_TERMS_VERSION.map((r) => r.TMVID));
 
   const codeSet = (groupId: string): Set<string> =>
     new Set(tables.NWD_CODE.filter((c) => c.GROUP_ID === groupId).map((c) => c.CODE));
@@ -55,6 +56,7 @@ export function runIntegrityChecks(
   const langCodes = codeSet('langcd');
   const aprvReqTypeCodes = codeSet('aprvReqType');
   const aprvReqFromTypeCodes = codeSet('aprvReqFromType');
+  const termsTypeCodes = codeSet('termsType');
 
   const results: IntegrityCheckResult[] = [];
 
@@ -322,6 +324,39 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
+  // F-23: NWD_TERMS_VERSION.TERMS_TYPE → NWD_CODE(termsType) (NOT NULL)
+  {
+    const c = makeCollector('F-23', '약관 버전의 약관 종류 → 공통코드(termsType)');
+    for (const row of tables.NWD_TERMS_VERSION) {
+      if (!row.TERMS_TYPE || !termsTypeCodes.has(row.TERMS_TYPE)) {
+        c.add(pkOf('NWD_TERMS_VERSION', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-24: NWD_TERMS_VERSION.CONFIRMED_BY → NWD_ADMIN.ADMIN_ID (NULL 허용)
+  {
+    const c = makeCollector('F-24', '약관 버전의 확정자 ID → 관리자');
+    for (const row of tables.NWD_TERMS_VERSION) {
+      if (row.CONFIRMED_BY != null && !adminIds.has(row.CONFIRMED_BY)) {
+        c.add(pkOf('NWD_TERMS_VERSION', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-25: NWD_TERMS_VERSION.BASE_TMVID → NWD_TERMS_VERSION.TMVID (NULL 허용)
+  {
+    const c = makeCollector('F-25', '약관 버전의 복사 원본 ID → 약관 버전');
+    for (const row of tables.NWD_TERMS_VERSION) {
+      if (row.BASE_TMVID != null && !termsIds.has(row.BASE_TMVID)) {
+        c.add(pkOf('NWD_TERMS_VERSION', row));
+      }
+    }
+    results.push(c.result());
+  }
+
   // L-01: VJ_DGT_RGD_ID_STORE.PARTNERID → VJ_DGT_PARTNERS.PARTNERID (FK 없이 로직 확인, NULL 허용)
   {
     const c = makeCollector('L-01', 'QR 대장의 제휴처 ID → 제휴처(FK 없이 로직 확인)');
@@ -446,6 +481,31 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
+  // U-08: NWD_TERMS_VERSION TMVID(PK), (TERMS_TYPE, VERSION_NO) 중복 없음
+  {
+    const c = makeCollector('U-08', '약관 버전 ID 및 (약관 종류, 버전 번호) 중복 없음');
+    const seenId = new Set<string>();
+    const seenTypeVer = new Set<string>();
+    for (const row of tables.NWD_TERMS_VERSION) {
+      let dup = false;
+      if (seenId.has(row.TMVID)) {
+        dup = true;
+      } else {
+        seenId.add(row.TMVID);
+      }
+      const tvKey = `${row.TERMS_TYPE}|${row.VERSION_NO}`;
+      if (seenTypeVer.has(tvKey)) {
+        dup = true;
+      } else {
+        seenTypeVer.add(tvKey);
+      }
+      if (dup) {
+        c.add(pkOf('NWD_TERMS_VERSION', row));
+      }
+    }
+    results.push(c.result());
+  }
+
   // U-11: NWD_MEMBER_DAILY_STAT STAT_DATE(PK) 중복 없음
   {
     const c = makeCollector('U-11', '일별 회원 집계 대상일자 중복 없음');
@@ -472,6 +532,51 @@ export function runIntegrityChecks(
       const expected = actualCounts.get(member.ID) ?? 0;
       if (member.VERIFYCNT !== expected) {
         c.add(pkOf('VJ_DGT_RGD_ID', member));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-02: 같은 약관 종류의 사용여부 Y·확정 버전을 VERSION_NO 순으로 놓았을 때 EFFECT_DAY가 엄격히 증가
+  {
+    const c = makeCollector('IR-02', '약관 확정 버전 시행일 겹침·역전 없음');
+    const byType = new Map<string, (typeof tables.NWD_TERMS_VERSION)[number][]>();
+    for (const row of tables.NWD_TERMS_VERSION) {
+      if (row.USEYN !== 'y' || row.CONFIRMYN !== 'y') continue;
+      const list = byType.get(row.TERMS_TYPE);
+      if (list) list.push(row);
+      else byType.set(row.TERMS_TYPE, [row]);
+    }
+    for (const list of byType.values()) {
+      list.sort((a, b) => a.VERSION_NO - b.VERSION_NO);
+      for (let i = 1; i < list.length; i++) {
+        if (list[i].EFFECT_DAY <= list[i - 1].EFFECT_DAY) {
+          c.add(pkOf('NWD_TERMS_VERSION', list[i]));
+        }
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-03: 같은 약관 종류에서 사용여부 Y이고 (CONFIRMYN 'n' 또는 EFFECT_DAY > 오늘)인 버전 ≤ 1
+  {
+    const c = makeCollector('IR-03', '약관 종류별 미시행(작성 중·시행 예정) 버전 1개 이하');
+    const todayYmd = dayjs().format('YYYYMMDD');
+    const pendingByType = new Map<string, (typeof tables.NWD_TERMS_VERSION)[number][]>();
+    for (const row of tables.NWD_TERMS_VERSION) {
+      if (row.USEYN !== 'y') continue;
+      if (row.CONFIRMYN === 'n' || row.EFFECT_DAY > todayYmd) {
+        const list = pendingByType.get(row.TERMS_TYPE);
+        if (list) list.push(row);
+        else pendingByType.set(row.TERMS_TYPE, [row]);
+      }
+    }
+    for (const list of pendingByType.values()) {
+      if (list.length > 1) {
+        list.sort((a, b) => a.VERSION_NO - b.VERSION_NO);
+        for (let i = 1; i < list.length; i++) {
+          c.add(pkOf('NWD_TERMS_VERSION', list[i]));
+        }
       }
     }
     results.push(c.result());

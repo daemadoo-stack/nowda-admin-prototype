@@ -14,6 +14,7 @@ import { PrivacyDeletionPage } from '../features/system/privacyDeletion/PrivacyD
 import { PrivacyLogPage } from '../features/system/privacyLog/PrivacyLogPage';
 import { RolePage } from '../features/system/role/RolePage';
 import { ShowcasePage } from '../features/system/showcase/ShowcasePage';
+import { TermsPage } from '../features/terms/TermsPage';
 import { ThemePage } from '../features/theme/ThemePage';
 import { VerificationListPage } from '../features/verification/VerificationListPage';
 import { NotReady } from '../pages/NotReady';
@@ -104,6 +105,14 @@ export const MENU_TREE: TopMenu[] = [
         items: [
           { id: 'badge', screenId: 'BDG-01', label: '배지 정책 관리', component: BadgePage, caps: { update: true, download: false }, taskId: 'T14' },
           { id: 'badgeAcquire', screenId: 'BDG-03', label: '배지 획득 통계', component: BadgeAcquirePage, privacy: true, caps: { update: true, download: true }, taskId: 'T15' },
+        ],
+      },
+      {
+        id: 'termsGroup',
+        label: '나우다 약관 관리',
+        leaf: true,
+        items: [
+          { id: 'terms', screenId: 'TRM-01', label: '나우다 약관 관리', component: TermsPage, caps: { update: true, download: false }, taskId: 'T16' },
         ],
       },
     ],

@@ -76,6 +76,11 @@ export const TABLE_META: Record<TableName, TableMetaItem> = {
     pk: ['ACQUIREID'],
     audit: 'full',
   },
+  NWD_TERMS_VERSION: {
+    label: '나우다 약관 관리',
+    pk: ['TMVID'],
+    audit: 'full',
+  },
   NWD_ADMIN: {
     label: '관리자 계정 관리',
     pk: ['ADMIN_ID'],

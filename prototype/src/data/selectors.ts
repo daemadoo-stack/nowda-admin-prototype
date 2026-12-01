@@ -1,4 +1,6 @@
 import dayjs from 'dayjs';
+import { ymdToDate } from '../lib/format';
+import { isEditorEmpty } from '../lib/html';
 import { LANGS } from '../lib/langs';
 import type {
   DbTables,
@@ -6,11 +8,14 @@ import type {
   NwdAdmin,
   NwdCode,
   NwdRole,
+  NwdTermsVersion,
+  TermsStatus,
   VjDgtBadgePolicy,
   VjDgtEvent,
   VjDgtPartner,
   VjDgtRgdId,
   VjDgtRgdIdStore,
+  YMD,
 } from './types';
 
 export type ContentsLookup =
@@ -300,4 +305,238 @@ export function eventStatus(
   if (normalizedToday < event.STDAY) return 'scheduled';
   if (normalizedToday > event.FNSDAY) return 'ended';
   return 'ongoing';
+}
+
+// ───────── 약관 관리 (D-19, 6.17절, T16) ─────────
+
+/** 브라우저 오늘 날짜('YYYYMMDD') */
+export function todayYmd(): YMD {
+  return dayjs().format('YYYYMMDD');
+}
+
+export const TERMS_STATUS_LABELS: Record<TermsStatus, string> = {
+  draft: '작성 중',
+  scheduled: '시행 예정',
+  active: '시행 중',
+  ended: '종료',
+  deleted: '삭제됨',
+};
+
+/**
+ * 약관 버전 상태 계산 (기획서 6.17절 '상태 판정' 표, 저장하지 않고 열 때마다 계산)
+ * - USEYN 'n' → deleted
+ * - CONFIRMYN 'n' → draft
+ * - CONFIRMYN 'y' & today < EFFECT_DAY → scheduled
+ * - CONFIRMYN 'y' & EFFECT_DAY <= today 중 EFFECT_DAY가 가장 늦은 1개 → active, 나머지 → ended
+ */
+export function termsStatus(
+  v: NwdTermsVersion,
+  sameType: readonly NwdTermsVersion[],
+  today: YMD = todayYmd()
+): TermsStatus {
+  if (v.USEYN !== 'y') return 'deleted';
+  if (v.CONFIRMYN !== 'y') return 'draft';
+  if (today < v.EFFECT_DAY) return 'scheduled';
+
+  let activeCandidate: NwdTermsVersion = v;
+  for (const item of sameType) {
+    if (item.USEYN !== 'y' || item.CONFIRMYN !== 'y' || item.EFFECT_DAY > today) {
+      continue;
+    }
+    if (
+      item.EFFECT_DAY > activeCandidate.EFFECT_DAY ||
+      (item.EFFECT_DAY === activeCandidate.EFFECT_DAY &&
+        item.VERSION_NO > activeCandidate.VERSION_NO)
+    ) {
+      activeCandidate = item;
+    }
+  }
+  return activeCandidate.TMVID === v.TMVID ? 'active' : 'ended';
+}
+
+/**
+ * 종료 버전의 종료일 계산 ('다음 확정 버전 시행일 - 1일', YMD).
+ * 종료 버전이 아니면 null.
+ */
+export function termsEndDay(
+  v: NwdTermsVersion,
+  sameType: readonly NwdTermsVersion[],
+  today: YMD = todayYmd()
+): YMD | null {
+  if (termsStatus(v, sameType, today) !== 'ended') {
+    return null;
+  }
+  let nextConfirmed: NwdTermsVersion | null = null;
+  for (const item of sameType) {
+    if (item.USEYN !== 'y' || item.CONFIRMYN !== 'y') continue;
+    if (item.EFFECT_DAY <= v.EFFECT_DAY) continue;
+    if (!nextConfirmed || item.EFFECT_DAY < nextConfirmed.EFFECT_DAY) {
+      nextConfirmed = item;
+    }
+  }
+  if (!nextConfirmed) return null;
+  const iso = ymdToDate(nextConfirmed.EFFECT_DAY);
+  if (iso === '-') return null;
+  return dayjs(iso).subtract(1, 'day').format('YYYYMMDD');
+}
+
+/** 같은 종류 사용여부 Y 중 VERSION_NO 최대(직전 버전) */
+export function latestTermsVersion(
+  sameType: readonly NwdTermsVersion[]
+): NwdTermsVersion | null {
+  let latest: NwdTermsVersion | null = null;
+  for (const item of sameType) {
+    if (item.USEYN !== 'y') continue;
+    if (!latest || item.VERSION_NO > latest.VERSION_NO) {
+      latest = item;
+    }
+  }
+  return latest;
+}
+
+/** 같은 종류 사용여부 Y이고 상태가 작성 중·시행 예정인 버전(Q-TRM-03: 최대 1개) */
+export function pendingTermsVersion(
+  sameType: readonly NwdTermsVersion[],
+  today: YMD = todayYmd()
+): NwdTermsVersion | null {
+  let pending: NwdTermsVersion | null = null;
+  for (const item of sameType) {
+    if (item.USEYN !== 'y') continue;
+    const st = termsStatus(item, sameType, today);
+    if (st !== 'draft' && st !== 'scheduled') continue;
+    if (!pending || item.VERSION_NO > pending.VERSION_NO) {
+      pending = item;
+    }
+  }
+  return pending;
+}
+
+/**
+ * [이전 버전과 비교] 대상 계산:
+ * 같은 종류에서 이 버전보다 번호가 작은 사용여부 Y 버전 중 가장 큰 것.
+ * 등록 모드(currentVersionNo === null)에서는 직전 버전(latestTermsVersion).
+ */
+export function prevTermsVersion(
+  sameType: readonly NwdTermsVersion[],
+  currentVersionNo: number | null
+): NwdTermsVersion | null {
+  if (currentVersionNo === null) {
+    return latestTermsVersion(sameType);
+  }
+  let prev: NwdTermsVersion | null = null;
+  for (const item of sameType) {
+    if (item.USEYN !== 'y') continue;
+    if (item.VERSION_NO >= currentVersionNo) continue;
+    if (!prev || item.VERSION_NO > prev.VERSION_NO) {
+      prev = item;
+    }
+  }
+  return prev;
+}
+
+/** 본문이 비어 있지 않은 언어 탭 이름을 쉼표로 이어 반환 (예: 'KO, EN, JP') */
+export function termsRegisteredLangs(
+  v: Pick<NwdTermsVersion, 'CONTENT_KR' | 'CONTENT_EN' | 'CONTENT_JP' | 'CONTENT_CN' | 'CONTENT_ZH'>
+): string {
+  const registered: string[] = [];
+  for (const lang of LANGS) {
+    const html = v[`CONTENT_${lang.suffix}`];
+    if (!isEditorEmpty(html)) {
+      registered.push(lang.tab);
+    }
+  }
+  return registered.length > 0 ? registered.join(', ') : '-';
+}
+
+/** termsType 코드가 현재 사용 가능(그룹 Y && 코드 Y)인지 확인 */
+export function isTermsTypeActive(
+  tables: Pick<DbTables, 'NWD_CODE_GROUP' | 'NWD_CODE'>,
+  code: string
+): boolean {
+  const group = tables.NWD_CODE_GROUP.find((g) => g.GROUP_ID === 'termsType');
+  if (!group || group.USEYN !== 'y') return false;
+  const item = tables.NWD_CODE.find(
+    (c) => c.GROUP_ID === 'termsType' && c.CODE === code
+  );
+  return Boolean(item && item.USEYN === 'y');
+}
+
+export type TermsTypeRow = {
+  code: string;
+  name: string;
+  active: boolean;
+  activeVersion: NwdTermsVersion | null;
+  pendingVersion: NwdTermsVersion | null;
+  pendingStatus: 'draft' | 'scheduled' | null;
+  versions: NwdTermsVersion[];
+};
+
+/**
+ * TRM-01 왼쪽 '약관 종류' 표의 행과 시행 중·다음 버전 요약 (기획서 6.17절)
+ * - termsType 사용 코드(SORT_ORDER 순) + 사용 안 함이지만 버전이 있는 코드(그 뒤)
+ * - 그룹 사용여부가 N이면 버전이 있는 코드만
+ */
+export function termsTypeRows(
+  tables: Pick<DbTables, 'NWD_CODE_GROUP' | 'NWD_CODE' | 'NWD_TERMS_VERSION'>,
+  today: YMD = todayYmd()
+): TermsTypeRow[] {
+  const group = tables.NWD_CODE_GROUP.find((g) => g.GROUP_ID === 'termsType');
+  const groupActive = Boolean(group && group.USEYN === 'y');
+
+  const versionsByType = new Map<string, NwdTermsVersion[]>();
+  for (const v of tables.NWD_TERMS_VERSION) {
+    const list = versionsByType.get(v.TERMS_TYPE);
+    if (list) list.push(v);
+    else versionsByType.set(v.TERMS_TYPE, [v]);
+  }
+
+  const allCodes = tables.NWD_CODE.filter((c) => c.GROUP_ID === 'termsType').sort(
+    (a, b) => {
+      if (a.SORT_ORDER !== b.SORT_ORDER) return a.SORT_ORDER - b.SORT_ORDER;
+      return a.CODE.localeCompare(b.CODE);
+    }
+  );
+
+  const activeList: Array<{ code: string; name: string; active: boolean }> = [];
+  const inactiveList: Array<{ code: string; name: string; active: boolean }> = [];
+  const seen = new Set<string>();
+
+  for (const c of allCodes) {
+    seen.add(c.CODE);
+    const isCodeActive = groupActive && c.USEYN === 'y';
+    if (isCodeActive) {
+      activeList.push({ code: c.CODE, name: c.CODE_NAME, active: true });
+    } else if ((versionsByType.get(c.CODE)?.length ?? 0) > 0) {
+      inactiveList.push({ code: c.CODE, name: c.CODE_NAME, active: false });
+    }
+  }
+
+  // 코드 테이블에 없지만 버전이 남아 있는 예외 종류도 뒤에 포함
+  for (const typeCode of versionsByType.keys()) {
+    if (!seen.has(typeCode)) {
+      inactiveList.push({ code: typeCode, name: typeCode, active: false });
+    }
+  }
+
+  return [...activeList, ...inactiveList].map(({ code, name, active }) => {
+    const versions = versionsByType.get(code) ?? [];
+    let activeVersion: NwdTermsVersion | null = null;
+    for (const v of versions) {
+      if (termsStatus(v, versions, today) === 'active') {
+        activeVersion = v;
+        break;
+      }
+    }
+    const pending = pendingTermsVersion(versions, today);
+    const pendingSt = pending ? termsStatus(pending, versions, today) : null;
+    return {
+      code,
+      name,
+      active,
+      activeVersion,
+      pendingVersion: pending,
+      pendingStatus: pendingSt === 'draft' || pendingSt === 'scheduled' ? pendingSt : null,
+      versions,
+    };
+  });
 }
