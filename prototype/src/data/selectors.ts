@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import { LANGS } from '../lib/langs';
 import type {
   DbTables,
   MockVjContent,
@@ -221,6 +222,55 @@ export function couponCodeStats(
     totalUseCount,
     usedMembers,
   };
+}
+
+export type CouponQuantity = {
+  total: number;
+  wait: number;
+  issued: number;
+  used: number;
+  members: number;
+  useCount: number;
+};
+
+/**
+ * 쿠폰 수량현황·요약 계산 (기획서 6.8절, T12):
+ * - total: 사용여부 Y 코드 수, wait/issued/used: 상태별 건수
+ * - members: 회원 ID가 있는 코드 수, useCount: USE_COUNT 합
+ */
+export function couponQuantity(
+  tables: Pick<DbTables, 'VJ_DGT_COUPON_CODE'>,
+  couponId: string
+): CouponQuantity {
+  const stats = couponCodeStats(tables, couponId);
+  return {
+    total: stats.total,
+    wait: stats.wait,
+    issued: stats.issued,
+    used: stats.used,
+    members: stats.issuedMembers,
+    useCount: stats.totalUseCount,
+  };
+}
+
+/**
+ * 언어별 노출 요약 문자열 계산 (기획서 6.8절, Q-PTN-07):
+ * USEYN_*가 'y'(또는 'Y')이고 `${prefix}_*`에 공백 외 글자가 있는 언어의 탭 이름을
+ * LANGS 순서대로 ', '로 이어 반환한다. 해당 언어가 없으면 '-'.
+ */
+export function langExposure(row: object, prefix: string): string {
+  const rec = row as Record<string, unknown>;
+  const exposed: string[] = [];
+  for (const lang of LANGS) {
+    const useYn = rec[`USEYN_${lang.suffix}`];
+    const name = rec[`${prefix}_${lang.suffix}`];
+    const isY = typeof useYn === 'string' && useYn.toLowerCase() === 'y';
+    const hasName = typeof name === 'string' && name.trim().length > 0;
+    if (isY && hasName) {
+      exposed.push(lang.tab);
+    }
+  }
+  return exposed.length > 0 ? exposed.join(', ') : '-';
 }
 
 /** 기간(YYYYMMDD) 기준 진행상태 계산 (예정 / 진행중 / 종료) */
