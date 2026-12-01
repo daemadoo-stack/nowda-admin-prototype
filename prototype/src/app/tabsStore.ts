@@ -1,7 +1,7 @@
 import { useContext, useEffect } from 'react';
 import { create } from 'zustand';
 import { registerOnDbReset } from '../data/db';
-import { findMenu, type TopMenuId } from './menu';
+import { findMenuIn, getMenuTree, type TopMenuId } from './menu';
 import { MenuContext } from './permission';
 
 export const TABS_STORAGE_KEY = 'nowda-admin-tabs';
@@ -112,7 +112,7 @@ export const useTabsStore = create<TabsStoreState>((set, get) => ({
       return;
     }
 
-    const entry = findMenu(menuId);
+    const entry = findMenuIn(getMenuTree(), menuId);
     if (!entry) return;
 
     const current = get();
@@ -131,7 +131,7 @@ export const useTabsStore = create<TabsStoreState>((set, get) => ({
     if (!current.openTabs.includes(menuId)) return;
     let selectedTopMenu = current.selectedTopMenu;
     if (menuId !== 'home' && !options?.keepTopMenu) {
-      const entry = findMenu(menuId);
+      const entry = findMenuIn(getMenuTree(), menuId);
       if (entry) selectedTopMenu = entry.top.id;
     }
     writeStoredTabs({ openTabs: current.openTabs, activeTab: menuId, selectedTopMenu });
@@ -166,7 +166,7 @@ export const useTabsStore = create<TabsStoreState>((set, get) => ({
     if (current.activeTab === menuId) {
       nextActive = nextOpenTabs[Math.max(0, idx - 1)] ?? 'home';
       if (nextActive !== 'home') {
-        const entry = findMenu(nextActive);
+        const entry = findMenuIn(getMenuTree(), nextActive);
         if (entry) nextTop = entry.top.id;
       }
     }
@@ -198,7 +198,7 @@ export const useTabsStore = create<TabsStoreState>((set, get) => ({
 
     let nextTop = current.selectedTopMenu;
     if (keepTarget !== 'home') {
-      const entry = findMenu(keepTarget);
+      const entry = findMenuIn(getMenuTree(), keepTarget);
       if (entry) nextTop = entry.top.id;
     }
 

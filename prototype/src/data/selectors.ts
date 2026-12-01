@@ -1,14 +1,19 @@
 import dayjs from 'dayjs';
-import { ymdToDate } from '../lib/format';
+import { fmtDateTime, ymdToDate } from '../lib/format';
 import { isEditorEmpty } from '../lib/html';
 import { LANGS } from '../lib/langs';
 import type {
   DbTables,
   MockVjContent,
   NwdAdmin,
+  NwdBoard,
+  NwdBoardAttach,
+  NwdBoardCategory,
+  NwdBoardPost,
   NwdCode,
   NwdRole,
   NwdTermsVersion,
+  PostStatus,
   TermsStatus,
   VjDgtBadgePolicy,
   VjDgtEvent,
@@ -539,4 +544,141 @@ export function termsTypeRows(
       versions,
     };
   });
+}
+
+// ───────── 게시판 관리·게시판 (D-20, 6.18절, T17) ─────────
+
+/** 게시판 ID → 메뉴 ID('brd_' + BOARD_ID) */
+export function boardMenuId(boardId: string): `brd_${string}` {
+  return `brd_${boardId}`;
+}
+
+/** 게시판 ID로 게시판 조회 */
+export function boardById(
+  tables: Pick<DbTables, 'NWD_BOARD'>,
+  boardId: string | null | undefined
+): NwdBoard | undefined {
+  if (!boardId) return undefined;
+  return tables.NWD_BOARD.find((b) => b.BOARD_ID === boardId);
+}
+
+/** 게시판별 분류 목록(SORT_ORDER 오름차순 → CATEGORY_ID 오름차순) */
+export function boardCategories(
+  tables: Pick<DbTables, 'NWD_BOARD_CATEGORY'>,
+  boardId: string,
+  options?: { activeOnly?: boolean }
+): NwdBoardCategory[] {
+  return tables.NWD_BOARD_CATEGORY.filter(
+    (c) => c.BOARD_ID === boardId && (!options?.activeOnly || c.USEYN === 'y')
+  ).sort((a, b) => {
+    if (a.SORT_ORDER !== b.SORT_ORDER) return a.SORT_ORDER - b.SORT_ORDER;
+    return a.CATEGORY_ID.localeCompare(b.CATEGORY_ID);
+  });
+}
+
+/** 분류 ID로 국문 분류명 조회 (없으면 '-') */
+export function boardCategoryName(
+  tables: Pick<DbTables, 'NWD_BOARD_CATEGORY'>,
+  categoryId: string | null | undefined
+): string {
+  if (!categoryId) return '-';
+  const found = tables.NWD_BOARD_CATEGORY.find((c) => c.CATEGORY_ID === categoryId);
+  return found ? found.CATEGORY_NAME_KR : '-';
+}
+
+/** 분류의 외국어 분류명 입력된 언어 탭 이름(쉼표 구분, 없으면 '-') */
+export function boardCategoryLangs(
+  cat: Pick<
+    NwdBoardCategory,
+    'CATEGORY_NAME_EN' | 'CATEGORY_NAME_JP' | 'CATEGORY_NAME_CN' | 'CATEGORY_NAME_ZH'
+  >
+): string {
+  const tabs: string[] = [];
+  for (const lang of LANGS) {
+    if (lang.code === 'kr') continue;
+    const key = `CATEGORY_NAME_${lang.suffix}` as
+      | 'CATEGORY_NAME_EN'
+      | 'CATEGORY_NAME_JP'
+      | 'CATEGORY_NAME_CN'
+      | 'CATEGORY_NAME_ZH';
+    const val = cat[key];
+    if (typeof val === 'string' && val.trim().length > 0) {
+      tabs.push(lang.tab);
+    }
+  }
+  return tabs.length > 0 ? tabs.join(', ') : '-';
+}
+
+export const POST_STATUS_LABELS: Record<PostStatus, string> = {
+  published: '게시 중',
+  scheduled: '게시 예정',
+  ended: '게시 종료',
+  unpublished: '미게시',
+};
+
+/**
+ * 게시글 게시 상태 계산 (기획서 6.18절, 열 때마다 분 단위 지금 기준 계산):
+ * - USEYN 'n' → unpublished(미게시)
+ * - ③ 게시 기간·예약 N → published(게시 중)
+ * - ③ Y: now < POST_STDT → scheduled(게시 예정),
+ *        POST_FNDT 있고 now > POST_FNDT → ended(게시 종료),
+ *        그 밖 → published(게시 중)
+ */
+export function postStatus(
+  post: Pick<NwdBoardPost, 'USEYN' | 'POST_STDT' | 'POST_FNDT'>,
+  board: Pick<NwdBoard, 'USE_PERIOD_YN'>,
+  now: Date | dayjs.Dayjs | string = new Date()
+): PostStatus {
+  if (post.USEYN !== 'y') return 'unpublished';
+  if (board.USE_PERIOD_YN !== 'y') return 'published';
+
+  const nowMinute = dayjs(now).format('YYYY-MM-DD HH:mm:00');
+  if (post.POST_STDT) {
+    const startMinute = dayjs(post.POST_STDT).isValid()
+      ? dayjs(post.POST_STDT).format('YYYY-MM-DD HH:mm:00')
+      : post.POST_STDT;
+    if (nowMinute < startMinute) {
+      return 'scheduled';
+    }
+  }
+  if (post.POST_FNDT) {
+    const endMinute = dayjs(post.POST_FNDT).isValid()
+      ? dayjs(post.POST_FNDT).format('YYYY-MM-DD HH:mm:00')
+      : post.POST_FNDT;
+    if (nowMinute > endMinute) {
+      return 'ended';
+    }
+  }
+  return 'published';
+}
+
+/** 게시글 언어별 노출 문자열(노출 Y이고 제목이 있는 언어 탭 이름, 없으면 '-') */
+export function postLangsShown(post: NwdBoardPost): string {
+  return langExposure(post, 'TITLE');
+}
+
+/** 게시글의 사용 중(USEYN 'y') 첨부파일 목록(SORT_ORDER → ATTACHID 순) */
+export function activePostAttaches(
+  tables: Pick<DbTables, 'NWD_BOARD_ATTACH'>,
+  postId: string
+): NwdBoardAttach[] {
+  return tables.NWD_BOARD_ATTACH.filter(
+    (a) => a.POSTID === postId && a.USEYN === 'y'
+  ).sort((a, b) => {
+    if (a.SORT_ORDER !== b.SORT_ORDER) return a.SORT_ORDER - b.SORT_ORDER;
+    return a.ATTACHID.localeCompare(b.ATTACHID);
+  });
+}
+
+/** 게시 기간 표시 ('YYYY-MM-DD HH:mm ~ YYYY-MM-DD HH:mm', 종료 없으면 '… ~') */
+export function formatPostPeriod(
+  start: string | null | undefined,
+  end: string | null | undefined
+): string {
+  if (!start && !end) return '-';
+  const s = start ? fmtDateTime(start) : '';
+  const e = end ? fmtDateTime(end) : '';
+  if (s && e) return `${s} ~ ${e}`;
+  if (s) return `${s} ~`;
+  return `~ ${e}`;
 }

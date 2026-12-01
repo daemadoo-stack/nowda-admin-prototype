@@ -1,7 +1,7 @@
 import { LockOutlined } from '@ant-design/icons';
 import { Checkbox, Tag } from 'antd';
-import { Fragment } from 'react';
-import { MENU_TREE } from '../../../app/menu';
+import { Fragment, useMemo } from 'react';
+import { getAllMenus, useMenuTree } from '../../../app/menu';
 import {
   getColumnCheckState,
   getTopMenuCheckState,
@@ -18,8 +18,8 @@ export type PermissionMatrixProps = {
 };
 
 /**
- * SYS-04 화면별 권한 표 (기획서 6.12절, sys.html SYS-04 #6~#11, Q-SYS-07)
- * - 메뉴 레지스트리(MENU_TREE)에서 동적으로 행 생성
+ * SYS-04 화면별 권한 표 (기획서 6.12절, sys.html SYS-04 #6~#11, Q-SYS-07, D-20)
+ * - 동적 메뉴 트리(useMenuTree)에서 행 생성(게시판 메뉴 포함)
  * - 상단 메뉴(굵은 구분 행 + 전체) > 그룹(들여쓴 구분 행, leaf는 생략) > 화면 행
  * - 열: 화면 ID, 화면명(개인정보 자물쇠 + '개인정보' 태그), 조회, 수정, 다운로드
  */
@@ -28,9 +28,12 @@ export function PermissionMatrix({
   onChange,
   disabled = false,
 }: PermissionMatrixProps) {
-  const readCol = getColumnCheckState(value, 'read');
-  const updateCol = getColumnCheckState(value, 'update');
-  const downloadCol = getColumnCheckState(value, 'download');
+  const menuTree = useMenuTree();
+  const allMenus = useMemo(() => getAllMenus(menuTree), [menuTree]);
+
+  const readCol = getColumnCheckState(value, 'read', allMenus);
+  const updateCol = getColumnCheckState(value, 'update', allMenus);
+  const downloadCol = getColumnCheckState(value, 'download', allMenus);
 
   return (
     <div className="perm-matrix-wrap">
@@ -55,7 +58,7 @@ export function PermissionMatrix({
                   disabled={disabled}
                   aria-label="조회 전체"
                   onChange={(e) =>
-                    onChange(toggleColumnPerm(value, 'read', e.target.checked))
+                    onChange(toggleColumnPerm(value, 'read', e.target.checked, allMenus))
                   }
                 >
                   전체
@@ -71,7 +74,7 @@ export function PermissionMatrix({
                   disabled={disabled}
                   aria-label="수정 전체"
                   onChange={(e) =>
-                    onChange(toggleColumnPerm(value, 'update', e.target.checked))
+                    onChange(toggleColumnPerm(value, 'update', e.target.checked, allMenus))
                   }
                 >
                   전체
@@ -87,7 +90,7 @@ export function PermissionMatrix({
                   disabled={disabled}
                   aria-label="다운로드 전체"
                   onChange={(e) =>
-                    onChange(toggleColumnPerm(value, 'download', e.target.checked))
+                    onChange(toggleColumnPerm(value, 'download', e.target.checked, allMenus))
                   }
                 >
                   전체
@@ -97,8 +100,8 @@ export function PermissionMatrix({
           </tr>
         </thead>
         <tbody>
-          {MENU_TREE.map((top) => {
-            const topState = getTopMenuCheckState(value, top.id);
+          {menuTree.map((top) => {
+            const topState = getTopMenuCheckState(value, top.id, menuTree);
             return (
               <Fragment key={top.id}>
                 <tr className="perm-row-top" data-top-menu={top.id}>
@@ -111,7 +114,7 @@ export function PermissionMatrix({
                         disabled={disabled}
                         aria-label={`${top.label} 전체`}
                         onChange={(e) =>
-                          onChange(toggleTopMenuPerm(value, top.id, e.target.checked))
+                          onChange(toggleTopMenuPerm(value, top.id, e.target.checked, menuTree))
                         }
                       >
                         전체

@@ -1,13 +1,18 @@
 import type React from 'react';
+import { useMemo } from 'react';
+import { useDb } from '../data/db';
+import type { NwdBoard } from '../data/types';
 import { AprvReqPage } from '../features/aprvReq/AprvReqPage';
 import { BadgePage } from '../features/badge/BadgePage';
 import { BadgeAcquirePage } from '../features/badgeAcquire/BadgeAcquirePage';
 import { BannerPage } from '../features/banner/BannerPage';
+import { BoardPostPage } from '../features/board/BoardPostPage';
 import { CouponPage } from '../features/coupon/CouponPage';
 import { EventPage } from '../features/event/EventPage';
 import { MemberListPage } from '../features/member/MemberListPage';
 import { PartnerPage } from '../features/partner/PartnerPage';
 import { AdminPage } from '../features/system/admin/AdminPage';
+import { BoardAdminPage } from '../features/system/boardAdmin/BoardAdminPage';
 import { CodePage } from '../features/system/code/CodePage';
 import { DummyDataPage } from '../features/system/dummyData/DummyDataPage';
 import { PrivacyDeletionPage } from '../features/system/privacyDeletion/PrivacyDeletionPage';
@@ -58,10 +63,25 @@ export function makeNotReady(screenId: string, label: string, taskId: string): R
 }
 
 /**
- * 메뉴 레지스트리 (기획서 3.6절·5.1절 순서·값 그대로)
- * 뒤 작업에서 해당 항목의 component만 교체하면 된다.
+ * 게시판 ID별 화면 컴포넌트 참조를 고정(메모)해
+ * NWD_BOARD가 갱신되어도 열려 있는 게시판 탭 상태가 언마운트되지 않게 한다.
  */
-export const MENU_TREE: TopMenu[] = [
+const boardComponentCache = new Map<string, React.ComponentType>();
+
+function getBoardPostComponent(boardId: string): React.ComponentType {
+  const cached = boardComponentCache.get(boardId);
+  if (cached) return cached;
+  const BoundBoardPostPage: React.FC = () => <BoardPostPage boardId={boardId} />;
+  BoundBoardPostPage.displayName = `BoardPostPage_${boardId}`;
+  boardComponentCache.set(boardId, BoundBoardPostPage);
+  return BoundBoardPostPage;
+}
+
+/**
+ * 고정 메뉴 레지스트리 (기획서 3.6절·5.1절 순서·값 그대로)
+ * 나우다 관리 맨 끝 '게시판' 그룹은 NWD_BOARD에서 동적으로 생성한다.
+ */
+export const FIXED_MENU_TREE: TopMenu[] = [
   {
     id: 'nowda',
     label: '나우다 관리',
@@ -146,6 +166,14 @@ export const MENU_TREE: TopMenu[] = [
         ],
       },
       {
+        id: 'boardAdminGroup',
+        label: '게시판 관리',
+        leaf: true,
+        items: [
+          { id: 'boardAdmin', screenId: 'BRD-01', label: '게시판 관리', component: BoardAdminPage, caps: { update: true, download: false }, taskId: 'T17' },
+        ],
+      },
+      {
         id: 'privacyLogGroup',
         label: '개인정보 다운로드 이력',
         leaf: true,
@@ -173,19 +201,85 @@ export const MENU_TREE: TopMenu[] = [
   },
 ];
 
-export const ALL_MENUS: MenuItem[] = MENU_TREE.flatMap((top) =>
-  top.groups.flatMap((group) => group.items)
-);
+/**
+ * 고정 메뉴 트리에 사용여부 Y 게시판(NWD_BOARD) 메뉴를 붙여 동적 트리를 생성한다 (기획서 3.6절).
+ * - 사용여부 Y 게시판이 0개이면 '게시판' 그룹을 넣지 않는다.
+ * - 정렬: SORT_ORDER 오름차순 → BOARD_ID 오름차순
+ */
+export function buildMenuTree(boards: readonly NwdBoard[]): TopMenu[] {
+  const activeBoardItems: MenuItem[] = boards
+    .filter((b) => b.USEYN === 'y')
+    .sort((a, b) => {
+      if (a.SORT_ORDER !== b.SORT_ORDER) return a.SORT_ORDER - b.SORT_ORDER;
+      return a.BOARD_ID.localeCompare(b.BOARD_ID);
+    })
+    .map((board) => ({
+      id: `brd_${board.BOARD_ID}` as MenuId,
+      screenId: 'BRD-03',
+      label: board.BOARD_NAME,
+      component: getBoardPostComponent(board.BOARD_ID),
+      caps: { update: true, download: false },
+      taskId: 'T17',
+    }));
 
-const menuLookup = new Map<string, MenuLookupEntry>();
-for (const top of MENU_TREE) {
-  for (const group of top.groups) {
-    for (const item of group.items) {
-      menuLookup.set(item.id, { item, group, top });
+  return FIXED_MENU_TREE.map((top) => {
+    if (top.id !== 'nowda' || activeBoardItems.length === 0) {
+      return top;
     }
-  }
+    return {
+      ...top,
+      groups: [
+        ...top.groups,
+        {
+          id: 'boardGroup',
+          label: '게시판',
+          items: activeBoardItems,
+        },
+      ],
+    };
+  });
 }
 
+/** 저장소 현재 값으로 동적 메뉴 트리 계산 (비반응형, 훅 외부에서 사용) */
+export function getMenuTree(): TopMenu[] {
+  return buildMenuTree(useDb.getState().tables.NWD_BOARD);
+}
+
+/** 주어진 트리(또는 현재 트리)의 모든 메뉴 항목을 평탄화해 반환 */
+export function getAllMenus(tree: readonly TopMenu[] = getMenuTree()): MenuItem[] {
+  return tree.flatMap((top) => top.groups.flatMap((group) => group.items));
+}
+
+/** 주어진 트리에서 menuId 항목 검색 */
+export function findMenuIn(
+  tree: readonly TopMenu[],
+  menuId: string
+): MenuLookupEntry | undefined {
+  for (const top of tree) {
+    for (const group of top.groups) {
+      for (const item of group.items) {
+        if (item.id === menuId) {
+          return { item, group, top };
+        }
+      }
+    }
+  }
+  return undefined;
+}
+
+/** 현재 저장소 기준 menuId 항목 검색 (비반응형) */
 export function findMenu(menuId: string): MenuLookupEntry | undefined {
-  return menuLookup.get(menuId);
+  return findMenuIn(getMenuTree(), menuId);
+}
+
+/** NWD_BOARD 변경에 반응하는 동적 메뉴 트리 훅 */
+export function useMenuTree(): TopMenu[] {
+  const boards = useDb((s) => s.tables.NWD_BOARD);
+  return useMemo(() => buildMenuTree(boards), [boards]);
+}
+
+/** NWD_BOARD 변경에 반응하는 전체 메뉴 항목 배열 훅 */
+export function useAllMenus(): MenuItem[] {
+  const tree = useMenuTree();
+  return useMemo(() => getAllMenus(tree), [tree]);
 }

@@ -10,14 +10,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { HomePlaceholder } from '../pages/HomePlaceholder';
 import { NoPermission } from '../pages/NoPermission';
 import { useAuthStore } from './authStore';
-import { findMenu } from './menu';
+import { findMenuIn, useMenuTree } from './menu';
 import { hasTopMenuAccess, MenuContext, useMenuPerm } from './permission';
 import { useTabsStore } from './tabsStore';
 import { confirmUnsaved, validateSession } from './unsaved';
 
 function TabPaneContent({ menuId }: { menuId: string }) {
   const perm = useMenuPerm(menuId);
-  const entry = findMenu(menuId);
+  const menuTree = useMenuTree();
+  const entry = findMenuIn(menuTree, menuId);
 
   if (!entry) {
     return null;
@@ -35,6 +36,7 @@ function BreadcrumbBar() {
   const activeTab = useTabsStore((s) => s.activeTab);
   const crumbSuffix = useTabsStore((s) => s.crumbSuffixes[s.activeTab] ?? null);
   const openTab = useTabsStore((s) => s.openTab);
+  const menuTree = useMenuTree();
 
   const handleGoHome = () => {
     if (!validateSession()) return;
@@ -58,7 +60,7 @@ function BreadcrumbBar() {
     );
   }
 
-  const entry = findMenu(activeTab);
+  const entry = findMenuIn(menuTree, activeTab);
   if (!entry) {
     return (
       <nav className="app-breadcrumb" aria-label="현재 위치">
@@ -84,6 +86,7 @@ function BreadcrumbBar() {
 
 export function TabBar() {
   const session = useAuthStore((s) => s.session);
+  const menuTree = useMenuTree();
   const openTabs = useTabsStore((s) => s.openTabs);
   const activeTab = useTabsStore((s) => s.activeTab);
   const setActiveTab = useTabsStore((s) => s.setActiveTab);
@@ -171,8 +174,10 @@ export function TabBar() {
       setActiveTab('home');
       return;
     }
-    const entry = findMenu(key);
-    const keepTopMenu = entry ? !hasTopMenuAccess(session?.ADMIN_ID, entry.top.id) : true;
+    const entry = findMenuIn(menuTree, key);
+    const keepTopMenu = entry
+      ? !hasTopMenuAccess(session?.ADMIN_ID, entry.top.id, undefined, undefined, undefined, menuTree)
+      : true;
     setActiveTab(key, { keepTopMenu });
   };
 
@@ -217,7 +222,7 @@ export function TabBar() {
       };
     }
 
-    const entry = findMenu(tabId);
+    const entry = findMenuIn(menuTree, tabId);
     const title = entry?.item.label ?? tabId;
 
     return {

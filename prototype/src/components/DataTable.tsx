@@ -20,6 +20,7 @@ export type DataTableProps<T extends object> = {
   totalHint?: ReactNode;
   scrollX?: number | string | true;
   rowSelection?: TableProps<T>['rowSelection'];
+  rowClassName?: (record: T, index: number) => string;
   onSortChange?: (sort: DataTableSort | null) => void;
 };
 
@@ -117,6 +118,7 @@ export function DataTable<T extends object>({
   totalHint,
   scrollX = 'max-content',
   rowSelection,
+  rowClassName,
   onSortChange,
 }: DataTableProps<T>) {
   const sizeSelectId = useId();
@@ -266,7 +268,19 @@ export function DataTable<T extends object>({
               })
             : undefined
         }
-        rowClassName={onRowClick ? 'data-table-row-clickable' : undefined}
+        rowClassName={
+          rowClassName || onRowClick
+            ? (record, index) => {
+                const classes: string[] = [];
+                if (onRowClick) classes.push('data-table-row-clickable');
+                if (rowClassName) {
+                  const extra = rowClassName(record, index);
+                  if (extra) classes.push(extra);
+                }
+                return classes.join(' ');
+              }
+            : undefined
+        }
       />
 
       <div className="data-table-footer">

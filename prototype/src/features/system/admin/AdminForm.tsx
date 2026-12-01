@@ -2,6 +2,7 @@ import { Button, Form, Input, Select, type InputRef } from 'antd';
 import type { BaseSelectRef } from 'rc-select';
 import { useId, useMemo, useRef, useState } from 'react';
 import { useAuthStore } from '../../../app/authStore';
+import { useAllMenus } from '../../../app/menu';
 import { sortRoles, summarizeRolePerms, usePerm } from '../../../app/permission';
 import { confirmUnsaved, getMessageApi, useUnsavedGuard } from '../../../app/unsaved';
 import { FormFooter } from '../../../components/FormFooter';
@@ -133,6 +134,7 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
   const admins = useDb((s) => s.tables.NWD_ADMIN);
   const roles = useDb((s) => s.tables.NWD_ROLE);
   const roleMenus = useDb((s) => s.tables.NWD_ROLE_MENU);
+  const allMenus = useAllMenus();
 
   const targetAdmin = useMemo(
     () => (mode === 'edit' && adminId ? admins.find((a) => a.ADMIN_ID === adminId) ?? null : null),
@@ -239,10 +241,10 @@ export function AdminForm({ mode, adminId, onBackToList, onCreated }: AdminFormP
 
   const roleSummaryText = useMemo(() => {
     if (!selectedRole || selectedRole.USEYN !== 'y') return null;
-    const summary = summarizeRolePerms(selectedRole, roleMenus);
+    const summary = summarizeRolePerms(selectedRole, roleMenus, allMenus);
     if (summary.isSystem) return '모든 화면';
     return `조회 가능 화면 ${summary.readableCount}개 · 개인정보 화면 ${summary.hasPrivacy ? '포함' : '미포함'}`;
-  }, [selectedRole, roleMenus]);
+  }, [selectedRole, roleMenus, allMenus]);
 
   const updateField = <K extends AdminFormField>(field: K, nextValue: AdminFormValues[K]) => {
     setValues((prev) => ({ ...prev, [field]: nextValue }));

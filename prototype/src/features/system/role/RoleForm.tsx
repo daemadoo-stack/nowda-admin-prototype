@@ -1,10 +1,11 @@
 import { Button, Form, Input, type InputRef } from 'antd';
-import { useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useAuthStore } from '../../../app/authStore';
-import { ALL_MENUS } from '../../../app/menu';
+import { useAllMenus } from '../../../app/menu';
 import {
   buildPermMapFromRole,
   createEmptyPermMap,
+  createFullPermMap,
   isPermMapEqual,
   usePerm,
   type RolePermMap,
@@ -75,6 +76,7 @@ export function RoleForm({ mode, roleId, onBackToList, onCreated }: RoleFormProp
   const roles = useDb((s) => s.tables.NWD_ROLE);
   const roleMenus = useDb((s) => s.tables.NWD_ROLE_MENU);
   const admins = useDb((s) => s.tables.NWD_ADMIN);
+  const allMenus = useAllMenus();
 
   const targetRole = useMemo(
     () => (mode === 'edit' && roleId ? roles.find((r) => r.ROLE_ID === roleId) ?? null : null),
@@ -91,10 +93,14 @@ export function RoleForm({ mode, roleId, onBackToList, onCreated }: RoleFormProp
     buildInitialValues(targetRole)
   );
   const [permMap, setPermMap] = useState<RolePermMap>(() =>
-    mode === 'edit' ? buildPermMapFromRole(targetRole, roleMenus) : createEmptyPermMap()
+    mode === 'edit'
+      ? buildPermMapFromRole(targetRole, roleMenus, allMenus)
+      : createEmptyPermMap(allMenus)
   );
   const [savedPermMap, setSavedPermMap] = useState<RolePermMap>(() =>
-    mode === 'edit' ? buildPermMapFromRole(targetRole, roleMenus) : createEmptyPermMap()
+    mode === 'edit'
+      ? buildPermMapFromRole(targetRole, roleMenus, allMenus)
+      : createEmptyPermMap(allMenus)
   );
   const [errors, setErrors] = useState<RoleFormErrors>({});
   const saveState = useSaveState();
@@ -119,9 +125,43 @@ export function RoleForm({ mode, roleId, onBackToList, onCreated }: RoleFormProp
 
   const canEdit = perm.update && !isSystem && !isDeleted && !isOwnRole;
 
+  // 게시판이 다른 탭에서 추가·복구되어 동적 메뉴가 늘어나면 새 메뉴 키를 초기/저장 맵에 동기화
+  useEffect(() => {
+    const missing = allMenus.filter((m) => !(m.id in savedPermMap));
+    if (missing.length === 0) return;
+    const latestFromDb =
+      mode === 'edit'
+        ? buildPermMapFromRole(targetRole, roleMenus, allMenus)
+        : createEmptyPermMap(allMenus);
+    setPermMap((prev) => {
+      const next = { ...prev };
+      for (const m of missing) {
+        if (!(m.id in next)) {
+          next[m.id] = latestFromDb[m.id];
+        }
+      }
+      return next;
+    });
+    setSavedPermMap((prev) => {
+      const next = { ...prev };
+      for (const m of missing) {
+        if (!(m.id in next)) {
+          next[m.id] = latestFromDb[m.id];
+        }
+      }
+      return next;
+    });
+  }, [allMenus, mode, targetRole, roleMenus, savedPermMap]);
+
+  const effectivePermMap = useMemo(
+    () => (isSystem ? createFullPermMap(allMenus) : permMap),
+    [isSystem, allMenus, permMap]
+  );
+
   const isDirty =
     canEdit &&
-    (!isSameRoleValues(values, savedSnapshot) || !isPermMapEqual(permMap, savedPermMap));
+    (!isSameRoleValues(values, savedSnapshot) ||
+      !isPermMapEqual(permMap, savedPermMap, allMenus));
   useUnsavedGuard(isDirty);
 
   // 이 권한을 쓰는 사용여부 Y 관리자 수 (D-12③, Q-SYS-05)
@@ -230,7 +270,8 @@ export function RoleForm({ mode, roleId, onBackToList, onCreated }: RoleFormProp
       });
     }
 
-    // 2) NWD_ROLE_MENU: 메뉴 레지스트리의 모든 메뉴(16개)에 대해 행 생성/갱신 (SUPER 제외)
+    // 2) NWD_ROLE_MENU: 현재 동적 메뉴 트리의 모든 메뉴에 대해 행 생성/갱신 (SUPER 제외)
+    //    트리에 없는 메뉴(삭제된 게시판 등)의 기존 행은 건드리지 않고 유지한다 (기획서 4.4절·6.12절)
     const now = nowStr();
     const actor = useAuthStore.getState().session?.ADMIN_ID ?? 'admin';
     const currentRoleMenus = useDb.getState().tables.NWD_ROLE_MENU;
@@ -245,7 +286,15 @@ export function RoleForm({ mode, roleId, onBackToList, onCreated }: RoleFormProp
       }
     }
 
-    const updatedForRole: NwdRoleMenu[] = ALL_MENUS.map((menu) => {
+    const activeMenuIdSet = new Set<string>(allMenus.map((m) => m.id));
+    const preservedForRole: NwdRoleMenu[] = [];
+    for (const [menuId, row] of existingForRole.entries()) {
+      if (!activeMenuIdSet.has(menuId)) {
+        preservedForRole.push(row);
+      }
+    }
+
+    const updatedForRole: NwdRoleMenu[] = allMenus.map((menu) => {
       const cell = permMap[menu.id] ?? { read: false, update: false, download: false };
       const readYn: YN = cell.read ? 'y' : 'n';
       const updateYn: YN = cell.read && menu.caps.update && cell.update ? 'y' : 'n';
@@ -275,7 +324,11 @@ export function RoleForm({ mode, roleId, onBackToList, onCreated }: RoleFormProp
       };
     });
 
-    db.replaceRows('NWD_ROLE_MENU', [...otherRoleMenus, ...updatedForRole]);
+    db.replaceRows('NWD_ROLE_MENU', [
+      ...otherRoleMenus,
+      ...preservedForRole,
+      ...updatedForRole,
+    ]);
 
     const nextSavedValues: RoleFormValues = {
       roleId: targetRoleId,
@@ -283,7 +336,7 @@ export function RoleForm({ mode, roleId, onBackToList, onCreated }: RoleFormProp
       description: trimmedDesc,
     };
     const nextNormalizedPermMap: RolePermMap = {};
-    for (const menu of ALL_MENUS) {
+    for (const menu of allMenus) {
       const cell = permMap[menu.id] ?? { read: false, update: false, download: false };
       nextNormalizedPermMap[menu.id] = {
         read: cell.read,
@@ -487,7 +540,7 @@ export function RoleForm({ mode, roleId, onBackToList, onCreated }: RoleFormProp
         <div className="sys-perm-section">
           <div className="sys-perm-section-title">화면별 권한</div>
           <PermissionMatrix
-            value={permMap}
+            value={effectivePermMap}
             onChange={handlePermMapChange}
             disabled={!canEdit}
           />

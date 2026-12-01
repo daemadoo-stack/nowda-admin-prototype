@@ -11,7 +11,7 @@ import {
   verifyAuthCode,
 } from '../app/authCode';
 import { useAuthStore } from '../app/authStore';
-import { findMenu, type TopMenuId } from '../app/menu';
+import { findMenuIn, getMenuTree, type TopMenuId } from '../app/menu';
 import { getPerm, hasTopMenuAccess } from '../app/permission';
 import { parseHashMenuId, useTabsStore } from '../app/tabsStore';
 import { getMessageApi } from '../app/unsaved';
@@ -169,7 +169,7 @@ export function LoginPage() {
     tabs.resetTabs({ syncHash: false, topMenu: defaultTop });
 
     if (targetHashId && targetHashId !== 'home') {
-      const entry = findMenu(targetHashId);
+      const entry = findMenuIn(getMenuTree(), targetHashId);
       if (!entry) {
         tabs.openTab('home');
         getMessageApi().warning('없는 화면입니다.');

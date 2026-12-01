@@ -3,7 +3,7 @@ import { Button, Dropdown, Menu, Tag, type MenuProps } from 'antd';
 import { useDb } from '../data/db';
 import { fmtDateTime } from '../lib/format';
 import { useAuthStore } from './authStore';
-import { MENU_TREE, type TopMenuId } from './menu';
+import { useMenuTree, type TopMenuId } from './menu';
 import { hasTopMenuAccess, useMenuPerm } from './permission';
 import { useTabsStore } from './tabsStore';
 import {
@@ -23,6 +23,7 @@ export function HeaderBar({ sideCollapsed, onToggleSide }: HeaderBarProps) {
   const admins = useDb((s) => s.tables.NWD_ADMIN);
   const roles = useDb((s) => s.tables.NWD_ROLE);
   const roleMenus = useDb((s) => s.tables.NWD_ROLE_MENU);
+  const menuTree = useMenuTree();
 
   const selectedTopMenu = useTabsStore((s) => s.selectedTopMenu);
   const setSelectedTopMenu = useTabsStore((s) => s.setSelectedTopMenu);
@@ -33,8 +34,8 @@ export function HeaderBar({ sideCollapsed, onToggleSide }: HeaderBarProps) {
   const admin = admins.find((a) => a.ADMIN_ID === session?.ADMIN_ID);
   const role = roles.find((r) => r.ROLE_ID === admin?.ROLE_ID);
 
-  const visibleTopMenus = MENU_TREE.filter((top) =>
-    hasTopMenuAccess(session?.ADMIN_ID, top.id, admins, roles, roleMenus)
+  const visibleTopMenus = menuTree.filter((top) =>
+    hasTopMenuAccess(session?.ADMIN_ID, top.id, admins, roles, roleMenus, menuTree)
   );
 
   const topMenuItems: MenuProps['items'] = visibleTopMenus.map((top) => ({

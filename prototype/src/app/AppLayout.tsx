@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDb } from '../data/db';
 import { useAuthStore } from './authStore';
 import { HeaderBar } from './HeaderBar';
-import { findMenu, MENU_TREE } from './menu';
+import { findMenuIn, getMenuTree, useMenuTree } from './menu';
 import { hasTopMenuAccess } from './permission';
 import { SideMenu } from './SideMenu';
 import { TabBar } from './TabBar';
@@ -32,11 +32,13 @@ export function AppLayout() {
   const admins = useDb((s) => s.tables.NWD_ADMIN);
   const roles = useDb((s) => s.tables.NWD_ROLE);
   const roleMenus = useDb((s) => s.tables.NWD_ROLE_MENU);
+  const menuTree = useMenuTree();
 
   const selectedTopMenu = useTabsStore((s) => s.selectedTopMenu);
   const setSelectedTopMenu = useTabsStore((s) => s.setSelectedTopMenu);
 
   const [sideCollapsed, setSideCollapsed] = useState<boolean>(readSideCollapsed);
+  const prevBoardMenuIdsRef = useRef<Set<string> | null>(null);
 
   const handleToggleSide = () => {
     setSideCollapsed((prev) => {
@@ -45,19 +47,6 @@ export function AppLayout() {
       return next;
     });
   };
-
-  // 현재 선택된 상단 메뉴에 접근 권한이 없으면 접근 가능한 첫 상단 메뉴로 보정
-  useEffect(() => {
-    if (!session?.ADMIN_ID) return;
-    if (!hasTopMenuAccess(session.ADMIN_ID, selectedTopMenu, admins, roles, roleMenus)) {
-      const firstAccessible = MENU_TREE.find((top) =>
-        hasTopMenuAccess(session.ADMIN_ID, top.id, admins, roles, roleMenus)
-      );
-      if (firstAccessible && firstAccessible.id !== selectedTopMenu) {
-        setSelectedTopMenu(firstAccessible.id);
-      }
-    }
-  }, [session?.ADMIN_ID, selectedTopMenu, admins, roles, roleMenus, setSelectedTopMenu]);
 
   // 초기 주소 해시 동기화 및 hashchange 구독
   useEffect(() => {
@@ -83,7 +72,8 @@ export function AppLayout() {
         return;
       }
 
-      const entry = findMenu(hashId);
+      const currentTree = getMenuTree();
+      const entry = findMenuIn(currentTree, hashId);
       if (!entry) {
         tabs.openTab('home');
         getMessageApi().warning('없는 화면입니다.');
@@ -91,7 +81,14 @@ export function AppLayout() {
       }
 
       if (hashId !== tabs.activeTab || !tabs.openTabs.includes(hashId)) {
-        const keepTopMenu = !hasTopMenuAccess(currentAdminId, entry.top.id);
+        const keepTopMenu = !hasTopMenuAccess(
+          currentAdminId,
+          entry.top.id,
+          undefined,
+          undefined,
+          undefined,
+          currentTree
+        );
         tabs.openTab(hashId, { keepTopMenu });
       }
     };
@@ -105,6 +102,44 @@ export function AppLayout() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  // 게시판이 삭제되어 메뉴 트리에서 빠지면 열려 있던 해당 brd_ 탭을 닫고 안내 (기획서 4.4절, T17)
+  useEffect(() => {
+    const currentBoardIds = new Set<string>(
+      menuTree
+        .flatMap((top) => top.groups.flatMap((g) => g.items))
+        .filter((item) => item.id.startsWith('brd_'))
+        .map((item) => item.id)
+    );
+    const prevBoardIds = prevBoardMenuIdsRef.current;
+    prevBoardMenuIdsRef.current = currentBoardIds;
+
+    const tabsState = useTabsStore.getState();
+    const missingBoardTabs = tabsState.openTabs.filter(
+      (tabId) => tabId.startsWith('brd_') && !currentBoardIds.has(tabId)
+    );
+    if (missingBoardTabs.length === 0) return;
+
+    for (const tabId of missingBoardTabs) {
+      tabsState.closeTab(tabId);
+    }
+    if (prevBoardIds !== null) {
+      getMessageApi().info('삭제된 게시판의 탭을 닫았습니다.');
+    }
+  }, [menuTree]);
+
+  // 현재 선택된 상단 메뉴에 접근 권한이 없으면 접근 가능한 첫 상단 메뉴로 보정
+  useEffect(() => {
+    if (!session?.ADMIN_ID) return;
+    if (!hasTopMenuAccess(session.ADMIN_ID, selectedTopMenu, admins, roles, roleMenus, menuTree)) {
+      const firstAccessible = menuTree.find((top) =>
+        hasTopMenuAccess(session.ADMIN_ID, top.id, admins, roles, roleMenus, menuTree)
+      );
+      if (firstAccessible && firstAccessible.id !== selectedTopMenu) {
+        setSelectedTopMenu(firstAccessible.id);
+      }
+    }
+  }, [session?.ADMIN_ID, selectedTopMenu, admins, roles, roleMenus, menuTree, setSelectedTopMenu]);
 
   return (
     <div className="app-shell">

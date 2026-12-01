@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { ALL_MENU_IDS } from '../app/menuIds';
+import { FIXED_MENU_IDS } from '../app/menuIds';
 import { computeMemberDailyStat } from './queries/computeMemberDailyStat';
 import { pkOf, TABLE_META, TABLE_ORDER } from './tableMeta';
 import { ERASED, WITHDRAWN_NAME, type Audit, type DbTables } from './types';
@@ -31,11 +31,11 @@ function makeCollector(id: string, desc: string) {
 
 /**
  * 기획서 7.2절 정합성 점검 규칙 실행:
- * F-01~F-25, L-01, U-01~U-08, U-11, IR-01~IR-03, IR-08, IR-09~IR-12
+ * F-01~F-29, L-01~L-02, U-01~U-09, U-11, IR-01~IR-05, IR-08, IR-09~IR-12
  */
 export function runIntegrityChecks(
   tables: DbTables,
-  menuIdList: readonly string[] = ALL_MENU_IDS
+  menuIdList: readonly string[] = FIXED_MENU_IDS
 ): IntegrityCheckResult[] {
   const memberIds = new Set(tables.VJ_DGT_RGD_ID.map((r) => r.ID));
   const partnerIds = new Set(tables.VJ_DGT_PARTNERS.map((r) => r.PARTNERID));
@@ -46,7 +46,17 @@ export function runIntegrityChecks(
   const contentIds = new Set(tables.MOCK_VJ_CONTENTS.map((r) => r.CONTENTSID));
   const adminIds = new Set(tables.NWD_ADMIN.map((r) => r.ADMIN_ID));
   const roleIds = new Set(tables.NWD_ROLE.map((r) => r.ROLE_ID));
-  const menuIds = new Set(menuIdList);
+  const boardIds = new Set(tables.NWD_BOARD.map((r) => r.BOARD_ID));
+  const boardCategoryById = new Map(
+    tables.NWD_BOARD_CATEGORY.map((r) => [r.CATEGORY_ID, r])
+  );
+  const boardPostIds = new Set(tables.NWD_BOARD_POST.map((r) => r.POSTID));
+  const fileIds = new Set(tables.NWD_FILE.map((r) => r.FILEID));
+  // F-19 [D-20]: 고정 메뉴 ID이거나 'brd_' + NWD_BOARD.BOARD_ID(사용여부 무관)
+  const menuIds = new Set<string>([
+    ...menuIdList,
+    ...tables.NWD_BOARD.map((b) => `brd_${b.BOARD_ID}`),
+  ]);
   const termsIds = new Set(tables.NWD_TERMS_VERSION.map((r) => r.TMVID));
 
   const codeSet = (groupId: string): Set<string> =>
@@ -357,12 +367,79 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
+  // F-26: NWD_BOARD_CATEGORY.BOARD_ID → NWD_BOARD.BOARD_ID (NOT NULL)
+  {
+    const c = makeCollector('F-26', '게시판 분류의 게시판 ID → 게시판');
+    for (const row of tables.NWD_BOARD_CATEGORY) {
+      if (!row.BOARD_ID || !boardIds.has(row.BOARD_ID)) {
+        c.add(pkOf('NWD_BOARD_CATEGORY', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-27: NWD_BOARD_POST.BOARD_ID → NWD_BOARD.BOARD_ID (NOT NULL)
+  {
+    const c = makeCollector('F-27', '게시글의 게시판 ID → 게시판');
+    for (const row of tables.NWD_BOARD_POST) {
+      if (!row.BOARD_ID || !boardIds.has(row.BOARD_ID)) {
+        c.add(pkOf('NWD_BOARD_POST', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-28: NWD_BOARD_POST.CATEGORY_ID → NWD_BOARD_CATEGORY.CATEGORY_ID (NULL 허용)
+  {
+    const c = makeCollector('F-28', '게시글의 분류 ID → 게시판 분류');
+    for (const row of tables.NWD_BOARD_POST) {
+      if (row.CATEGORY_ID != null && !boardCategoryById.has(row.CATEGORY_ID)) {
+        c.add(pkOf('NWD_BOARD_POST', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-29: NWD_BOARD_ATTACH.POSTID → NWD_BOARD_POST.POSTID (NOT NULL)
+  {
+    const c = makeCollector('F-29', '게시글 첨부의 게시글 ID → 게시글');
+    for (const row of tables.NWD_BOARD_ATTACH) {
+      if (!row.POSTID || !boardPostIds.has(row.POSTID)) {
+        c.add(pkOf('NWD_BOARD_ATTACH', row));
+      }
+    }
+    results.push(c.result());
+  }
+
   // L-01: VJ_DGT_RGD_ID_STORE.PARTNERID → VJ_DGT_PARTNERS.PARTNERID (FK 없이 로직 확인, NULL 허용)
   {
     const c = makeCollector('L-01', 'QR 대장의 제휴처 ID → 제휴처(FK 없이 로직 확인)');
     for (const row of tables.VJ_DGT_RGD_ID_STORE) {
       if (row.PARTNERID != null && !partnerIds.has(row.PARTNERID)) {
         c.add(pkOf('VJ_DGT_RGD_ID_STORE', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // L-02: NWD_BOARD_ATTACH.FILE_PATH · NWD_BOARD_POST.THUMBNAIL이 upload://면 NWD_FILE에 FILEID 존재
+  {
+    const c = makeCollector('L-02', '게시글 첨부·대표 이미지 upload:// 경로 → 업로드 파일 정보');
+    const UPLOAD_PREFIX = 'upload://';
+    for (const row of tables.NWD_BOARD_ATTACH) {
+      if (row.FILE_PATH?.startsWith(UPLOAD_PREFIX)) {
+        const fid = row.FILE_PATH.slice(UPLOAD_PREFIX.length).trim();
+        if (!fid || !fileIds.has(fid)) {
+          c.add(pkOf('NWD_BOARD_ATTACH', row));
+        }
+      }
+    }
+    for (const row of tables.NWD_BOARD_POST) {
+      if (row.THUMBNAIL?.startsWith(UPLOAD_PREFIX)) {
+        const fid = row.THUMBNAIL.slice(UPLOAD_PREFIX.length).trim();
+        if (!fid || !fileIds.has(fid)) {
+          c.add(pkOf('NWD_BOARD_POST', row));
+        }
       }
     }
     results.push(c.result());
@@ -506,6 +583,32 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
+  // U-09: NWD_BOARD(BOARD_ID) / NWD_BOARD_CATEGORY(CATEGORY_ID) / NWD_BOARD_POST(POSTID) / NWD_BOARD_ATTACH(ATTACHID)
+  {
+    const c = makeCollector('U-09', '게시판·분류·게시글·첨부 기본키 중복 없음');
+    const seenBoard = new Set<string>();
+    for (const row of tables.NWD_BOARD) {
+      if (seenBoard.has(row.BOARD_ID)) c.add(pkOf('NWD_BOARD', row));
+      else seenBoard.add(row.BOARD_ID);
+    }
+    const seenCat = new Set<string>();
+    for (const row of tables.NWD_BOARD_CATEGORY) {
+      if (seenCat.has(row.CATEGORY_ID)) c.add(pkOf('NWD_BOARD_CATEGORY', row));
+      else seenCat.add(row.CATEGORY_ID);
+    }
+    const seenPost = new Set<string>();
+    for (const row of tables.NWD_BOARD_POST) {
+      if (seenPost.has(row.POSTID)) c.add(pkOf('NWD_BOARD_POST', row));
+      else seenPost.add(row.POSTID);
+    }
+    const seenAttach = new Set<string>();
+    for (const row of tables.NWD_BOARD_ATTACH) {
+      if (seenAttach.has(row.ATTACHID)) c.add(pkOf('NWD_BOARD_ATTACH', row));
+      else seenAttach.add(row.ATTACHID);
+    }
+    results.push(c.result());
+  }
+
   // U-11: NWD_MEMBER_DAILY_STAT STAT_DATE(PK) 중복 없음
   {
     const c = makeCollector('U-11', '일별 회원 집계 대상일자 중복 없음');
@@ -576,6 +679,32 @@ export function runIntegrityChecks(
         list.sort((a, b) => a.VERSION_NO - b.VERSION_NO);
         for (let i = 1; i < list.length; i++) {
           c.add(pkOf('NWD_TERMS_VERSION', list[i]));
+        }
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-04: NWD_BOARD_POST.CATEGORY_ID가 있으면 그 분류의 BOARD_ID가 게시글의 BOARD_ID와 같음
+  {
+    const c = makeCollector('IR-04', '게시글의 분류가 같은 게시판의 분류');
+    for (const row of tables.NWD_BOARD_POST) {
+      if (row.CATEGORY_ID == null) continue;
+      const cat = boardCategoryById.get(row.CATEGORY_ID);
+      if (cat && cat.BOARD_ID !== row.BOARD_ID) {
+        c.add(pkOf('NWD_BOARD_POST', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-05: NWD_BOARD_POST의 POST_STDT·POST_FNDT가 둘 다 있으면 POST_FNDT > POST_STDT
+  {
+    const c = makeCollector('IR-05', '게시글 게시 종료 일시 > 게시 시작 일시');
+    for (const row of tables.NWD_BOARD_POST) {
+      if (row.POST_STDT && row.POST_FNDT) {
+        if (!(row.POST_FNDT > row.POST_STDT)) {
+          c.add(pkOf('NWD_BOARD_POST', row));
         }
       }
     }

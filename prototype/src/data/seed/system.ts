@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { ALL_MENU_IDS } from '../../app/menuIds';
+import { FIXED_MENU_IDS } from '../../app/menuIds';
 import type {
   Audit,
   NwdAdmin,
@@ -28,9 +28,11 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     badge: 'RU',
     badgeAcquire: 'RUD',
     terms: 'RU',
+    brd_notice: 'RU',
     admin: '',
     role: '',
     code: '',
+    boardAdmin: '',
     privacyLog: '',
     privacyDeletion: '',
     dummyData: '',
@@ -48,9 +50,11 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     badge: 'RU',
     badgeAcquire: '',
     terms: 'R',
+    brd_notice: 'RU',
     admin: '',
     role: '',
     code: '',
+    boardAdmin: '',
     privacyLog: '',
     privacyDeletion: '',
     dummyData: '',
@@ -68,9 +72,11 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     badge: 'R',
     badgeAcquire: '',
     terms: 'R',
+    brd_notice: 'R',
     admin: '',
     role: '',
     code: '',
+    boardAdmin: '',
     privacyLog: '',
     privacyDeletion: '',
     dummyData: '',
@@ -78,7 +84,10 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
   },
 };
 
-export function buildSystemSeed(seededAt: string): {
+export function buildSystemSeed(
+  seededAt: string,
+  boardMenuIds: readonly string[] = ['brd_notice']
+): {
   NWD_ADMIN: NwdAdmin[];
   NWD_ROLE: NwdRole[];
   NWD_ROLE_MENU: NwdRoleMenu[];
@@ -195,11 +204,12 @@ export function buildSystemSeed(seededAt: string): {
     },
   ];
 
-  // 기획서 7.6절 시드 권한별 화면 권한 (OPERATOR·CONTENT·VIEWER × 18개 메뉴 = 54건)
+  // 기획서 7.6절 시드 권한별 화면 권한 (OPERATOR·CONTENT·VIEWER × (고정 19 + 시드 게시판 1 = 20개 메뉴) = 60건)
+  const seedMenuIds: string[] = [...FIXED_MENU_IDS, ...boardMenuIds];
   const NWD_ROLE_MENU: NwdRoleMenu[] = [];
   for (const roleId of ['OPERATOR', 'CONTENT', 'VIEWER'] as const) {
     const perms = ROLE_MENU_MATRIX[roleId];
-    for (const menuId of ALL_MENU_IDS) {
+    for (const menuId of seedMenuIds) {
       const code = perms[menuId] ?? '';
       const readYn: YN = code.includes('R') ? 'y' : 'n';
       const updateYn: YN = code.includes('U') ? 'y' : 'n';
