@@ -42,9 +42,9 @@ export function displayMemberName(member: VjDgtRgdId | null | undefined): string
 }
 
 /**
- * 발급 회원 표·엑셀(MEM-01)과 회원 개인정보 팝업(CMN-P03)의 공통 회원 표시 값 (기획서 4.7·6.4·7.9절, T22)
+ * 발급 회원 표·엑셀(MEM-01)과 회원 개인정보 팝업(CMN-P03)의 공통 회원 표시 값 (기획서 4.7·6.4·7.9절, T22·T09)
  * - 탈퇴 회원은 저장값('탈퇴회원'·'*')을 마스킹·변환 함수(maskName·maskPhone·성별 남/여·국가명 변환)에
- *   넣지 않고 그대로 보인다.
+ *   넣지 않고 그대로 보인다. 빈 값(null·'')은 '*'로 채우지 않고 목록 공통 표기 '-'로 보인다.
  * - 탈퇴 회원의 마케팅 동의·변경일은 '-'(저장값 null), 활동 기록(회원 구분·레벨·유입경로·인증회차·포인트·등록일자·회원키)은 그대로 유지한다.
  */
 export function memberCells(member: VjDgtRgdId): MemberDisplayCells {
@@ -58,11 +58,11 @@ export function memberCells(member: VjDgtRgdId): MemberDisplayCells {
       withdrawn: true,
       name: WITHDRAWN_NAME,
       memberType,
-      birthyear: member.BIRTHYEAR || ERASED,
-      gender: member.GENDER || ERASED,
-      mobile: member.MOBILE || ERASED,
-      nation: member.NATION || ERASED,
-      region: member.REGION || ERASED,
+      birthyear: member.BIRTHYEAR || '-',
+      gender: member.GENDER || '-',
+      mobile: member.MOBILE || '-',
+      nation: member.NATION || '-',
+      region: member.REGION || '-',
       marketingAgree: '-',
       marketingAgreedAt: '-',
       marketingPopup: '-',

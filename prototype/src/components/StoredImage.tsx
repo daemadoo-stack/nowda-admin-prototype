@@ -1,3 +1,4 @@
+import { Image, type ImageProps } from 'antd';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { useFileUrl } from '../lib/fileStore';
@@ -9,11 +10,13 @@ export type StoredImageProps = {
   height?: number | string;
   className?: string;
   style?: React.CSSProperties;
+  preview?: boolean | ImageProps['preview'];
 };
 
 /**
  * `/dummy/...`와 `upload://{FILEID}`를 모두 표시하는 이미지 컴포넌트 (기획서 4.6절)
  * - 값이 없거나 불러오지 못하면 회색 자리 '이미지 없음'
+ * - preview를 주면 antd Image 미리보기로 크게 보기 지원 (MEM-03-P01 등)
  */
 export function StoredImage({
   src,
@@ -22,6 +25,7 @@ export function StoredImage({
   height,
   className,
   style,
+  preview = false,
 }: StoredImageProps) {
   const resolvedUrl = useFileUrl(src);
   const [failed, setFailed] = useState(false);
@@ -51,6 +55,21 @@ export function StoredImage({
       >
         이미지 없음
       </div>
+    );
+  }
+
+  if (preview) {
+    return (
+      <Image
+        src={resolvedUrl}
+        alt={alt}
+        width={width}
+        height={height}
+        className={`stored-image${className ? ` ${className}` : ''}`}
+        style={style}
+        preview={preview}
+        onError={() => setFailed(true)}
+      />
     );
   }
 
