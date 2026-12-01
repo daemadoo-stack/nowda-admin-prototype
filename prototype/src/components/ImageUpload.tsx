@@ -6,6 +6,13 @@ import { getMessageApi } from '../app/unsaved';
 import { useDb } from '../data/db';
 import { extractUploadFileId, saveUpload } from '../lib/fileStore';
 import { fmtDateTime } from '../lib/format';
+import {
+  buildImageAcceptAttr,
+  IMAGE_FORMATS,
+  imageFormatMsg,
+  isAllowedImageFile,
+  normalizeImageFormats,
+} from '../lib/imageFormats';
 import { StoredImage } from './StoredImage';
 
 export type ImageRecommend = {
@@ -17,33 +24,12 @@ export type ImageRecommend = {
 export type ImageUploadProps = {
   value: string | null;
   onChange: (value: string | null) => void;
-  accept?: string[];
+  accept?: readonly string[];
   maxSizeMB?: number;
   recommend?: ImageRecommend;
   disabled?: boolean;
   status?: 'error';
 };
-
-const DEFAULT_ACCEPT = ['jpg', 'png', 'webp', 'gif'];
-
-const EXT_TO_MIME: Record<string, string[]> = {
-  jpg: ['image/jpeg', 'image/jpg'],
-  jpeg: ['image/jpeg', 'image/jpg'],
-  png: ['image/png'],
-  webp: ['image/webp'],
-  gif: ['image/gif'],
-  svg: ['image/svg+xml'],
-};
-
-function normalizeExt(raw: string): string {
-  return raw.replace(/^\./, '').trim().toLowerCase();
-}
-
-function getFileExtension(fileName: string): string {
-  const idx = fileName.lastIndexOf('.');
-  if (idx === -1) return '';
-  return fileName.slice(idx + 1).toLowerCase();
-}
 
 function formatFileSize(bytes: number | null | undefined): string {
   if (bytes == null || Number.isNaN(bytes)) return '-';
@@ -57,14 +43,14 @@ function formatFileSize(bytes: number | null | undefined): string {
 }
 
 /**
- * 모의 이미지 업로드 컴포넌트 (기획서 4.6절·4.7절)
+ * 모의 이미지 업로드 컴포넌트 (기획서 4.6절·4.7절, D-24)
  * - antd Upload.Dragger (끌어 놓기·클릭)
  * - 형식·용량 위반은 거부, 권장 크기 불일치는 노란 경고만 표시(저장은 허용)
  */
 export function ImageUpload({
   value,
   onChange,
-  accept = DEFAULT_ACCEPT,
+  accept = IMAGE_FORMATS,
   maxSizeMB = 5,
   recommend,
   disabled = false,
@@ -74,35 +60,8 @@ export function ImageUpload({
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
 
-  const normalizedAccept = useMemo(
-    () => accept.map(normalizeExt).filter(Boolean),
-    [accept]
-  );
-
-  const allowedExtensions = useMemo(() => {
-    const set = new Set<string>();
-    for (const ext of normalizedAccept) {
-      set.add(ext);
-      if (ext === 'jpg') set.add('jpeg');
-      if (ext === 'jpeg') set.add('jpg');
-    }
-    return set;
-  }, [normalizedAccept]);
-
-  const allowedMimes = useMemo(() => {
-    const set = new Set<string>();
-    for (const ext of allowedExtensions) {
-      for (const mime of EXT_TO_MIME[ext] ?? []) {
-        set.add(mime);
-      }
-    }
-    return set;
-  }, [allowedExtensions]);
-
-  const acceptAttr = useMemo(
-    () => Array.from(allowedExtensions).map((ext) => `.${ext}`).join(','),
-    [allowedExtensions]
-  );
+  const normalizedAccept = useMemo(() => normalizeImageFormats(accept), [accept]);
+  const acceptAttr = useMemo(() => buildImageAcceptAttr(accept), [accept]);
 
   const fileId = extractUploadFileId(value);
   const fileMeta = useMemo(
@@ -133,14 +92,8 @@ export function ImageUpload({
   const handleBeforeUpload: UploadProps['beforeUpload'] = (rawFile) => {
     if (disabled) return Upload.LIST_IGNORE;
 
-    const ext = getFileExtension(rawFile.name);
-    const extOk = ext !== '' && allowedExtensions.has(ext);
-    const mimeOk = rawFile.type ? allowedMimes.has(rawFile.type.toLowerCase()) : false;
-
-    // 확장자가 있으면 확장자 기준, 없으면 MIME 기준 검사 (단, 확장자가 명백히 허용 외면 거부)
-    const typeValid = ext ? extOk : mimeOk;
-    if (!typeValid) {
-      const msg = `${normalizedAccept.join(', ')} 파일만 올릴 수 있습니다.`;
+    if (!isAllowedImageFile(rawFile, accept)) {
+      const msg = imageFormatMsg(accept, '올릴');
       setUploadError(msg);
       getMessageApi().error(msg);
       return Upload.LIST_IGNORE;

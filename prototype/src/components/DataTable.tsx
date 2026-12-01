@@ -1,7 +1,7 @@
 import { Pagination, Select, Table } from 'antd';
 import type { ColumnsType, ColumnType, TableProps } from 'antd/es/table';
 import type { SorterResult } from 'antd/es/table/interface';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { fmtNumber } from '../lib/format';
 
 export type DataTableSort = {
@@ -17,6 +17,7 @@ export type DataTableProps<T extends object> = {
   numbered?: boolean;
   defaultSort?: DataTableSort;
   showTotal?: boolean;
+  totalHint?: ReactNode;
   scrollX?: number | string | true;
   rowSelection?: TableProps<T>['rowSelection'];
   onSortChange?: (sort: DataTableSort | null) => void;
@@ -113,6 +114,7 @@ export function DataTable<T extends object>({
   numbered = false,
   defaultSort,
   showTotal = true,
+  totalHint,
   scrollX = 'max-content',
   rowSelection,
   onSortChange,
@@ -240,6 +242,7 @@ export function DataTable<T extends object>({
       {showTotal && (
         <div className="data-table-total">
           총 <strong>{fmtNumber(totalCount)}</strong>건
+          {totalHint && <span className="data-table-total-hint">{totalHint}</span>}
         </div>
       )}
 

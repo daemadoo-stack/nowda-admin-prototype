@@ -1,8 +1,8 @@
 import { Button, Descriptions, Modal, Tag, type DescriptionsProps } from 'antd';
 import { useDb } from '../data/db';
 import { memberById } from '../data/selectors';
-import { fmtDateTime, fmtNation, fmtNumber } from '../lib/format';
-import { maskName, maskPhone } from '../lib/masking';
+import { fmtNumber } from '../lib/format';
+import { memberCells } from '../lib/memberDisplay';
 
 export type MemberInfoModalProps = {
   memberId: string | null;
@@ -11,98 +11,98 @@ export type MemberInfoModalProps = {
 };
 
 /**
- * CMN-P03 회원 개인정보 팝업(마스킹) (기획서 4.7절, cmn.html CMN-P03)
+ * CMN-P03 회원 개인정보 팝업(마스킹) (기획서 4.7절, cmn.html CMN-P03, T22)
  * - 제목 '회원 개인정보' + '내부망 전용 · 개인정보' 태그
  * - 2열 읽기 전용(antd Descriptions), 내국인도 국가 항목을 두고 '-'
+ * - 탈퇴 회원은 이름 '탈퇴회원', 개인 식별 항목 '*', 마케팅 동의 '-', 맨 아래 '탈퇴일시' 행 추가
  * - 회원이 없으면 "회원 정보를 찾을 수 없습니다."
  */
 export function MemberInfoModal({ memberId, open, onClose }: MemberInfoModalProps) {
   const members = useDb((s) => s.tables.VJ_DGT_RGD_ID);
   const member = open ? memberById({ VJ_DGT_RGD_ID: members }, memberId) : undefined;
+  const cells = member ? memberCells(member) : null;
 
-  const isForeign = member?.FRGN_YN === 'Y';
-  const genderLabel =
-    member?.GENDER === 'M' ? '남' : member?.GENDER === 'F' ? '여' : '-';
-
-  const marketingDisplay = (() => {
-    if (!member) return '-';
-    if (!member.MARKETING_AGREE) return '미응답';
-    if (member.MARKETING_AGREED_AT) {
-      return `${member.MARKETING_AGREE} (변경일 ${fmtDateTime(member.MARKETING_AGREED_AT)})`;
-    }
-    return member.MARKETING_AGREE;
-  })();
-
-  const items: DescriptionsProps['items'] = member
-    ? [
-        {
-          key: 'id',
-          label: '회원키',
-          children: <span className="mono-text member-info-id">{member.ID}</span>,
-        },
-        {
-          key: 'name',
-          label: '이름',
-          children: maskName(member.NAME) || '-',
-        },
-        {
-          key: 'frgn',
-          label: '회원 구분',
-          children: isForeign ? '외국인' : '내국인',
-        },
-        {
-          key: 'birthyear',
-          label: '생년',
-          children: member.BIRTHYEAR || '-',
-        },
-        {
-          key: 'gender',
-          label: '성별',
-          children: genderLabel,
-        },
-        {
-          key: 'mobile',
-          label: '연락처',
-          children: member.MOBILE ? maskPhone(member.MOBILE) : '-',
-        },
-        {
-          key: 'nation',
-          label: '국가',
-          children: fmtNation(member.NATION, isForeign),
-        },
-        {
-          key: 'region',
-          label: '지역',
-          children: member.REGION || '-',
-        },
-        {
-          key: 'lvl',
-          label: '레벨',
-          children: member.LVL,
-        },
-        {
-          key: 'verifycnt',
-          label: '인증회차',
-          children: fmtNumber(member.VERIFYCNT),
-        },
-        {
-          key: 'point',
-          label: '제주사랑포인트',
-          children: fmtNumber(member.JEJULOVEPOINT),
-        },
-        {
-          key: 'marketing',
-          label: '마케팅 동의',
-          children: marketingDisplay,
-        },
-        {
-          key: 'created',
-          label: '등록일자',
-          span: 2,
-          children: fmtDateTime(member.CREATED),
-        },
-      ]
-    : [];
+  const items: DescriptionsProps['items'] =
+    member && cells
+      ? [
+          {
+            key: 'id',
+            label: '회원키',
+            children: <span className="mono-text member-info-id">{member.ID}</span>,
+          },
+          {
+            key: 'name',
+            label: '이름',
+            children: cells.name,
+          },
+          {
+            key: 'frgn',
+            label: '회원 구분',
+            children: cells.memberType,
+          },
+          {
+            key: 'birthyear',
+            label: '생년',
+            children: cells.birthyear,
+          },
+          {
+            key: 'gender',
+            label: '성별',
+            children: cells.gender,
+          },
+          {
+            key: 'mobile',
+            label: '연락처',
+            children: cells.mobile,
+          },
+          {
+            key: 'nation',
+            label: '국가',
+            children: cells.nation,
+          },
+          {
+            key: 'region',
+            label: '지역',
+            children: cells.region,
+          },
+          {
+            key: 'lvl',
+            label: '레벨',
+            children: member.LVL,
+          },
+          {
+            key: 'verifycnt',
+            label: '인증회차',
+            children: fmtNumber(member.VERIFYCNT),
+          },
+          {
+            key: 'point',
+            label: '제주사랑포인트',
+            children: fmtNumber(member.JEJULOVEPOINT),
+          },
+          {
+            key: 'marketing',
+            label: '마케팅 동의',
+            children: cells.marketingPopup,
+          },
+          {
+            key: 'created',
+            label: '등록일자',
+            span: 2,
+            children: cells.createdAt,
+          },
+          ...(cells.withdrawn
+            ? [
+                {
+                  key: 'withdrawnAt',
+                  label: '탈퇴일시',
+                  span: 2,
+                  children: cells.withdrawnAt,
+                },
+              ]
+            : []),
+        ]
+      : [];
 
   return (
     <Modal

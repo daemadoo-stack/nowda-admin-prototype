@@ -747,7 +747,6 @@ export function EventForm({ mode, eventId, onBackToList, onCreated }: EventFormP
                     <ImageUpload
                       value={values.bannerImage}
                       onChange={(v) => updateField('bannerImage', v)}
-                      accept={['jpg', 'png']}
                       maxSizeMB={5}
                       recommend={{ width: 1925, height: 500, note: '가로형' }}
                       disabled={!canEdit}

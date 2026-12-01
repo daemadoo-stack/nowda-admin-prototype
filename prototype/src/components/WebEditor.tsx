@@ -9,6 +9,12 @@ import { Button, Input, type InputRef, Modal } from 'antd';
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { getMessageApi } from '../app/unsaved';
 import { fmtNumber } from '../lib/format';
+import {
+  buildImageAcceptAttr,
+  IMAGE_FORMATS,
+  imageFormatMsg,
+  isAllowedImageFile,
+} from '../lib/imageFormats';
 import { isHttpUrl, LINK_FORMAT_MSG, requiredMsg } from '../lib/messages';
 
 export type WebEditorProps = {
@@ -421,8 +427,8 @@ export function WebEditor({
     e.target.value = '';
     if (!file || !editor) return;
 
-    if (!file.type.startsWith('image/')) {
-      const msg = '이미지 파일만 삽입할 수 있습니다.';
+    if (!isAllowedImageFile(file, IMAGE_FORMATS)) {
+      const msg = imageFormatMsg(IMAGE_FORMATS, '삽입할');
       setInlineError(msg);
       getMessageApi().error(msg);
       return;
@@ -680,7 +686,7 @@ export function WebEditor({
           <input
             ref={fileInputRef}
             type="file"
-            accept="image/*"
+            accept={buildImageAcceptAttr(IMAGE_FORMATS)}
             style={{ display: 'none' }}
             onChange={handleImageFileChange}
           />
