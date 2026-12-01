@@ -25,6 +25,7 @@ export type SortableListProps<T> = {
   onChange: (items: T[]) => void;
   disabled?: boolean;
   disabledReason?: string;
+  selectedId?: string | null;
 };
 
 type SortableRowProps = {
@@ -32,6 +33,7 @@ type SortableRowProps = {
   index: number;
   total: number;
   disabled: boolean;
+  selected: boolean;
   onMoveUp: () => void;
   onMoveDown: () => void;
   children: ReactNode;
@@ -42,6 +44,7 @@ function SortableRow({
   index,
   total,
   disabled,
+  selected,
   onMoveUp,
   onMoveDown,
   children,
@@ -64,7 +67,8 @@ function SortableRow({
     <div
       ref={setNodeRef}
       style={style}
-      className={`sortable-row${isDragging ? ' is-dragging' : ''}${disabled ? ' is-disabled' : ''}`}
+      data-selected={selected ? 'true' : undefined}
+      className={`sortable-row${isDragging ? ' is-dragging' : ''}${disabled ? ' is-disabled' : ''}${selected ? ' is-selected' : ''}`}
     >
       <button
         type="button"
@@ -114,6 +118,7 @@ export function SortableList<T>({
   onChange,
   disabled = false,
   disabledReason,
+  selectedId = null,
 }: SortableListProps<T>) {
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -168,6 +173,7 @@ export function SortableList<T>({
                     index={index}
                     total={items.length}
                     disabled={disabled}
+                    selected={selectedId !== null && id === selectedId}
                     onMoveUp={() => handleMove(index, index - 1)}
                     onMoveDown={() => handleMove(index, index + 1)}
                   >

@@ -95,7 +95,7 @@ export function PrivacyLogPage() {
         title: '다운로드 일시',
         dataIndex: 'CREATED',
         key: 'CREATED',
-        width: 130,
+        width: 126,
         align: 'center',
         render: (val: string) => fmtDateTime(val),
       },
@@ -103,7 +103,7 @@ export function PrivacyLogPage() {
         title: '관리자',
         dataIndex: 'ADMIN_ID',
         key: 'ADMIN_ID',
-        width: 146,
+        width: 140,
         align: 'center',
         render: (val: string) => adminDisplayMap.get(val) ?? val,
       },
@@ -111,7 +111,7 @@ export function PrivacyLogPage() {
         title: '화면',
         dataIndex: 'SCREEN_ID',
         key: 'SCREEN_ID',
-        width: 176,
+        width: 170,
         align: 'left',
         render: (val: string) => SCREEN_LABEL_MAP[val] ?? val,
       },
@@ -119,14 +119,14 @@ export function PrivacyLogPage() {
         title: '사유',
         dataIndex: 'REASON',
         key: 'REASON',
-        width: 98,
+        width: 92,
         align: 'center',
       },
       {
         title: '상세 사유',
         dataIndex: 'REASON_DETAIL',
         key: 'REASON_DETAIL',
-        width: 148,
+        width: 120,
         align: 'left',
         render: (val: string | null) =>
           val && val.trim() ? (
@@ -139,7 +139,7 @@ export function PrivacyLogPage() {
         title: '건수',
         dataIndex: 'ROW_COUNT',
         key: 'ROW_COUNT',
-        width: 64,
+        width: 58,
         align: 'right',
         render: (val: number) => fmtNumber(val),
       },
@@ -147,7 +147,7 @@ export function PrivacyLogPage() {
         title: '검색 조건',
         dataIndex: 'CONDITIONS',
         key: 'CONDITIONS',
-        width: 180,
+        ellipsis: { showTitle: false },
         align: 'left',
         render: (val: string) => {
           const text = val?.trim() ?? '';
@@ -156,7 +156,7 @@ export function PrivacyLogPage() {
             <Typography.Text
               ellipsis={{ tooltip: text }}
               className="privacy-log-conditions"
-              style={{ maxWidth: 164 }}
+              style={{ maxWidth: '100%' }}
             >
               {text}
             </Typography.Text>
@@ -207,6 +207,7 @@ export function PrivacyLogPage() {
         rows={filteredRows}
         rowKey="LOGID"
         numbered
+        scrollX="100%"
       />
     </PagePanel>
   );

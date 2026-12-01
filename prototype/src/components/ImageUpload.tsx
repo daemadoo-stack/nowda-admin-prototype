@@ -21,6 +21,7 @@ export type ImageUploadProps = {
   maxSizeMB?: number;
   recommend?: ImageRecommend;
   disabled?: boolean;
+  status?: 'error';
 };
 
 const DEFAULT_ACCEPT = ['jpg', 'png', 'webp', 'gif'];
@@ -67,6 +68,7 @@ export function ImageUpload({
   maxSizeMB = 5,
   recommend,
   disabled = false,
+  status,
 }: ImageUploadProps) {
   const files = useDb((s) => s.tables.NWD_FILE);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -184,7 +186,7 @@ export function ImageUpload({
         showUploadList={false}
         disabled={disabled || uploading}
         beforeUpload={handleBeforeUpload}
-        className="image-upload-dragger"
+        className={`image-upload-dragger${status === 'error' ? ' is-error' : ''}`}
       >
         <p className="image-upload-dragger-icon">
           <InboxOutlined />
@@ -222,16 +224,17 @@ export function ImageUpload({
             <div className="image-upload-submeta">
               {displaySize} · {displayUploadedAt}
             </div>
-            <div className="image-upload-actions">
-              <Button
-                size="small"
-                icon={<DeleteOutlined />}
-                disabled={disabled}
-                onClick={handleRemove}
-              >
-                삭제
-              </Button>
-            </div>
+            {!disabled && (
+              <div className="image-upload-actions">
+                <Button
+                  size="small"
+                  icon={<DeleteOutlined />}
+                  onClick={handleRemove}
+                >
+                  삭제
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       )}
