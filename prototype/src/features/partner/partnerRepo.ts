@@ -1,7 +1,12 @@
 import { byteLength, bytesHint } from '../../components/ByteLimitInput';
 import { isYmdRangeReversed } from '../../components/YmdRangeInput';
 import { useDb } from '../../data/db';
-import { activeCodes } from '../../data/selectors';
+import {
+  activeCodes,
+  buildContentsMap,
+  partnerDisplayName,
+  partnerQrList,
+} from '../../data/selectors';
 import type {
   DbTables,
   LangCd,
@@ -14,6 +19,34 @@ import { LANGS } from '../../lib/langs';
 import { formatMsg, PERIOD_PAIR_MSG, requiredMsg } from '../../lib/messages';
 
 export const SPOT_CATEGORY_GROUP_ID = 'nowdaSpotCategory';
+export const TAG_ID_REGEX = /^[A-Za-z0-9_-]{1,100}$/;
+export const QR_REQUIRED_MSG = 'TagID를 입력하세요.';
+export const QR_FORMAT_MSG = 'TagID는 영문·숫자·-·_ 100자 이내입니다.';
+export const QR_ALREADY_LINKED_MSG = '이미 연결된 TagID입니다.';
+export const QR_BROKEN_LINK_WARN_MSG =
+  '연결된 제휴처를 찾을 수 없는 TagID입니다. 이 제휴처로 다시 연결합니다.';
+
+export function qrOtherPartnerMsg(displayName: string, otherPartnerId: string): string {
+  return `다른 제휴처(${displayName}, ${otherPartnerId})에 연결된 TagID입니다. 그 제휴처에서 먼저 연결을 해제하세요.`;
+}
+
+export type QrLinkStatus =
+  | 'linked'
+  | 'pending_add'
+  | 'pending_new'
+  | 'pending_unlink';
+
+export type QrLinkItem = {
+  storeCode: string;
+  storeType: string | null;
+  status: QrLinkStatus;
+};
+
+export type QrAddEvaluationResult =
+  | { kind: 'error'; message: string }
+  | { kind: 'revert'; storeCode: string }
+  | { kind: 'add'; item: QrLinkItem; warning?: string };
+
 export const EXPOSED_LANG_NAME_MSG =
   '노출하는 언어는 제휴처명이 필요합니다(연결 콘텐츠가 있으면 생략 가능).';
 export const COORDS_PAIR_MSG = '위도와 경도를 함께 입력하세요.';
@@ -612,10 +645,207 @@ function editorHtmlToNull(html: string): string | null {
   return isEditorEmpty(html) ? null : html;
 }
 
+/**
+ * 제휴처에 연결된 QR 목록을 연결 순서(CHANGED 오름차순)의 폼 상태로 변환 (Q-PTN-04)
+ */
+export function buildPartnerQrItems(
+  tables: Pick<DbTables, 'VJ_DGT_RGD_ID_STORE'>,
+  partnerId: string | null
+): QrLinkItem[] {
+  if (!partnerId) return [];
+  return partnerQrList(tables, partnerId).map((row) => ({
+    storeCode: row.STORECODE,
+    storeType: row.STORETYPE,
+    status: 'linked',
+  }));
+}
+
+/** 저장 전 반영 대기 중인 QR 변경(추가 예정·해제 예정)이 있는지 여부 */
+export function hasPendingQrChanges(items: readonly QrLinkItem[]): boolean {
+  return items.some((item) => item.status !== 'linked');
+}
+
+/**
+ * [QR 연결 추가] 7단계 검사 (기획서 6.7절, ptn.html PTN-02, D-14④, Q-PTN-04)
+ */
+export function evaluateQrAdd(
+  rawTagId: string,
+  currentItems: readonly QrLinkItem[],
+  currentPartnerId: string | null,
+  tables: Pick<
+    DbTables,
+    'VJ_DGT_RGD_ID_STORE' | 'VJ_DGT_PARTNERS' | 'MOCK_VJ_CONTENTS'
+  >
+): QrAddEvaluationResult {
+  const tagId = rawTagId.trim();
+
+  // 1. 비었음
+  if (!tagId) {
+    return { kind: 'error', message: QR_REQUIRED_MSG };
+  }
+
+  // 2. 형식 검사 (^[A-Za-z0-9_-]{1,100}$)
+  if (!TAG_ID_REGEX.test(tagId)) {
+    return { kind: 'error', message: QR_FORMAT_MSG };
+  }
+
+  // 3. 화면 목록에 이미 있음
+  const inList = currentItems.find((item) => item.storeCode === tagId);
+  if (inList) {
+    // 해제 예정이면 문구 없이 [되돌리기]와 같이 '연결됨'으로 되돌림 (Q-PTN-04)
+    if (inList.status === 'pending_unlink') {
+      return { kind: 'revert', storeCode: inList.storeCode };
+    }
+    return { kind: 'error', message: QR_ALREADY_LINKED_MSG };
+  }
+
+  // 4~7. QR 대장 조회
+  const storeRow = tables.VJ_DGT_RGD_ID_STORE.find(
+    (s) => s.STORECODE === tagId
+  );
+
+  // 7. QR 대장에 없음 → '추가 예정(신규 TagID)'
+  if (!storeRow) {
+    return {
+      kind: 'add',
+      item: {
+        storeCode: tagId,
+        storeType: null,
+        status: 'pending_new',
+      },
+    };
+  }
+
+  // 6. QR 대장에 있고 PARTNERID 없음 → '추가 예정'
+  if (storeRow.PARTNERID == null || storeRow.PARTNERID === '') {
+    return {
+      kind: 'add',
+      item: {
+        storeCode: storeRow.STORECODE,
+        storeType: storeRow.STORETYPE,
+        status: 'pending_add',
+      },
+    };
+  }
+
+  // 이미 이 제휴처에 연결된 행(방어 분기)
+  if (currentPartnerId && storeRow.PARTNERID === currentPartnerId) {
+    return { kind: 'error', message: QR_ALREADY_LINKED_MSG };
+  }
+
+  // 4. QR 대장에 있고 다른 제휴처이며 그 제휴처가 실제로 있음 → 거부
+  const otherPartner = tables.VJ_DGT_PARTNERS.find(
+    (p) => p.PARTNERID === storeRow.PARTNERID
+  );
+  if (otherPartner) {
+    const contentsMap = buildContentsMap(tables.MOCK_VJ_CONTENTS);
+    const displayName = partnerDisplayName(otherPartner, contentsMap);
+    return {
+      kind: 'error',
+      message: qrOtherPartnerMsg(displayName, otherPartner.PARTNERID),
+    };
+  }
+
+  // 5. QR 대장에 있고 PARTNERID가 있으나 그 제휴처가 테이블에 없음(끊어진 연결) → 경고 후 '추가 예정'
+  return {
+    kind: 'add',
+    warning: QR_BROKEN_LINK_WARN_MSG,
+    item: {
+      storeCode: storeRow.STORECODE,
+      storeType: storeRow.STORETYPE,
+      status: 'pending_add',
+    },
+  };
+}
+
+/**
+ * [확정 D-14①] 제휴처 사용 중지 경고 건수 계산:
+ * - activeCouponCount: 이 제휴처를 PARTNERID로 가진 USEYN 'y' 쿠폰 수
+ * - activeBadgeCount: TARGET_PARTNERIDS에 이 제휴처가 있는 USEYN 'y' 배지 수
+ */
+export function countActivePartnerDependencies(
+  tables: Pick<DbTables, 'VJ_DGT_COUPON' | 'VJ_DGT_BADGE_POLICY'>,
+  partnerId: string
+): { activeCouponCount: number; activeBadgeCount: number } {
+  const activeCouponCount = tables.VJ_DGT_COUPON.filter(
+    (c) => c.USEYN === 'y' && c.PARTNERID === partnerId
+  ).length;
+
+  const activeBadgeCount = tables.VJ_DGT_BADGE_POLICY.filter(
+    (b) => b.USEYN === 'y' && b.TARGET_PARTNERIDS.includes(partnerId)
+  ).length;
+
+  return { activeCouponCount, activeBadgeCount };
+}
+
+/**
+ * QR 대장(VJ_DGT_RGD_ID_STORE) 변경 일괄 반영 (D-05, L-01, U-03, Q-PTN-05):
+ * - PARTNERID를 넣기 전에 VJ_DGT_PARTNERS 존재 여부를 로직으로 확인(L-01)
+ * - 추가(기존 행): PARTNERID만 갱신(STORENAME은 변경하지 않음, Q-PTN-05)
+ * - 추가(신규 TagID): STORENAME = 국문 표시명, STORETYPE 'QR', PARTNERID, USEYN 'y'로 insert
+ * - 해제: PARTNERID를 null로 갱신(행은 대장에 남김)
+ */
+export function applyPartnerQrChanges(
+  partnerId: string,
+  qrItems: readonly QrLinkItem[]
+): { ok: true; savedQrItems: QrLinkItem[] } | { ok: false; message: string } {
+  const freshTables = useDb.getState().tables;
+  const savedPartner = freshTables.VJ_DGT_PARTNERS.find(
+    (p) => p.PARTNERID === partnerId
+  );
+  if (!savedPartner) {
+    return { ok: false, message: '연결할 대상을 찾을 수 없습니다.' };
+  }
+
+  const contentsMap = buildContentsMap(freshTables.MOCK_VJ_CONTENTS);
+  const krDisplayName = partnerDisplayName(savedPartner, contentsMap);
+
+  for (const item of qrItems) {
+    if (item.status === 'linked') continue;
+
+    const currentDb = useDb.getState();
+    const existingRow = currentDb.tables.VJ_DGT_RGD_ID_STORE.find(
+      (s) => s.STORECODE === item.storeCode
+    );
+
+    if (item.status === 'pending_unlink') {
+      if (existingRow && existingRow.PARTNERID === partnerId) {
+        currentDb.update('VJ_DGT_RGD_ID_STORE', item.storeCode, {
+          PARTNERID: null,
+        });
+      }
+      continue;
+    }
+
+    // pending_add 또는 pending_new
+    if (existingRow) {
+      // 기존 행은 PARTNERID만 갱신(STORENAME은 바꾸지 않음, Q-PTN-05)
+      currentDb.update('VJ_DGT_RGD_ID_STORE', item.storeCode, {
+        PARTNERID: partnerId,
+      });
+    } else {
+      // 신규 TagID 행 생성 (U-03 준수)
+      currentDb.insert('VJ_DGT_RGD_ID_STORE', {
+        STORECODE: item.storeCode,
+        STORENAME: krDisplayName,
+        STORETYPE: 'QR',
+        PARTNERID: partnerId,
+        USEYN: 'y',
+      });
+    }
+  }
+
+  return {
+    ok: true,
+    savedQrItems: buildPartnerQrItems(useDb.getState().tables, partnerId),
+  };
+}
+
 export type SavePartnerInput = {
   mode: 'create' | 'edit';
   partnerId: string | null;
   values: PartnerFormValues;
+  qrItems?: readonly QrLinkItem[];
 };
 
 export type SavePartnerResult =
@@ -624,6 +854,7 @@ export type SavePartnerResult =
       partnerId: string;
       savedRow: VjDgtPartner;
       normalizedValues: PartnerFormValues;
+      savedQrItems: QrLinkItem[];
     }
   | {
       ok: false;
@@ -631,12 +862,12 @@ export type SavePartnerResult =
     };
 
 /**
- * 제휴처 저장 (신규 insert / 수정 update, FK 정합성 F-13·F-16 확인).
- * T11에서 QR 연결 일괄 반영·사용 중지 경고 계산을 이 파일에 덧붙인다.
+ * 제휴처 저장 (신규 insert / 수정 update, FK 정합성 F-13·F-16 및 QR 대장 L-01·U-03·D-14④ 반영).
  */
 export function savePartner(input: SavePartnerInput): SavePartnerResult {
   const db = useDb.getState();
   const { mode, partnerId, values } = input;
+  const qrItems = input.qrItems ?? [];
 
   // F-16 확인: 연결 콘텐츠 존재 여부
   if (values.contentsId != null) {
@@ -660,6 +891,52 @@ export function savePartner(input: SavePartnerInput): SavePartnerResult {
     sortedCategories.some((code) => !validCodeSet.has(code))
   ) {
     return { ok: false, message: '연결할 대상을 찾을 수 없습니다.' };
+  }
+
+  // 수정 모드 대상 제휴처 존재 확인
+  if (mode === 'edit') {
+    if (
+      !partnerId ||
+      !db.tables.VJ_DGT_PARTNERS.some((p) => p.PARTNERID === partnerId)
+    ) {
+      return { ok: false, message: '연결할 대상을 찾을 수 없습니다.' };
+    }
+  }
+
+  // QR 추가 예정 항목 사전 검증 (저장 직전 다른 제휴처 연결 충돌·형식·중복 방어, D-14④·U-03)
+  const seenStoreCodes = new Set<string>();
+  const contentsMap = buildContentsMap(db.tables.MOCK_VJ_CONTENTS);
+  for (const item of qrItems) {
+    if (seenStoreCodes.has(item.storeCode)) {
+      return { ok: false, message: QR_ALREADY_LINKED_MSG };
+    }
+    seenStoreCodes.add(item.storeCode);
+
+    if (item.status === 'pending_add' || item.status === 'pending_new') {
+      if (!TAG_ID_REGEX.test(item.storeCode)) {
+        return { ok: false, message: QR_FORMAT_MSG };
+      }
+      const storeRow = db.tables.VJ_DGT_RGD_ID_STORE.find(
+        (s) => s.STORECODE === item.storeCode
+      );
+      if (
+        storeRow &&
+        storeRow.PARTNERID != null &&
+        storeRow.PARTNERID !== '' &&
+        storeRow.PARTNERID !== partnerId
+      ) {
+        const otherPartner = db.tables.VJ_DGT_PARTNERS.find(
+          (p) => p.PARTNERID === storeRow.PARTNERID
+        );
+        if (otherPartner) {
+          const displayName = partnerDisplayName(otherPartner, contentsMap);
+          return {
+            ok: false,
+            message: qrOtherPartnerMsg(displayName, otherPartner.PARTNERID),
+          };
+        }
+      }
+    }
   }
 
   const normalizedNaverId = emptyToNull(values.naverPlaceId);
@@ -761,12 +1038,22 @@ export function savePartner(input: SavePartnerInput): SavePartnerResult {
     savedRow = updated;
   }
 
-  const normalizedValues = buildPartnerInitialValues(savedRow, useDb.getState().tables);
+  // 제휴처 저장 성공 후 QR 변경 일괄 반영 (L-01 제휴처 존재 확인 포함)
+  const qrResult = applyPartnerQrChanges(savedId, qrItems);
+  if (!qrResult.ok) {
+    return qrResult;
+  }
+
+  const normalizedValues = buildPartnerInitialValues(
+    savedRow,
+    useDb.getState().tables
+  );
 
   return {
     ok: true,
     partnerId: savedId,
     savedRow,
     normalizedValues,
+    savedQrItems: qrResult.savedQrItems,
   };
 }

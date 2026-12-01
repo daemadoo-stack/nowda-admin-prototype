@@ -6,13 +6,14 @@ import { usePerm } from '../../app/permission';
 import {
   confirmUnsaved,
   getMessageApi,
+  getModalApi,
   useUnsavedGuard,
 } from '../../app/unsaved';
 import { ByteLimitInput } from '../../components/ByteLimitInput';
 import { ContentSearchModal } from '../../components/ContentSearchModal';
 import { FormFooter } from '../../components/FormFooter';
 import { ImageUpload } from '../../components/ImageUpload';
-import { LangTabs } from '../../components/LangTabs';
+import { LangTabs, MockTranslateNotice } from '../../components/LangTabs';
 import { PagePanel } from '../../components/PagePanel';
 import { SaveButton, useSaveState } from '../../components/SaveButton';
 import { StoredImage } from '../../components/StoredImage';
@@ -21,12 +22,19 @@ import { YmdRangeInput } from '../../components/YmdRangeInput';
 import { YnRadio } from '../../components/YnRadio';
 import { useDb } from '../../data/db';
 import type { LangCd, MockVjContent, YN } from '../../data/types';
-import { LANGS } from '../../lib/langs';
+import { fmtNumber } from '../../lib/format';
+import { isEditorEmpty } from '../../lib/html';
+import { LANGS, type LangInfo } from '../../lib/langs';
 import { requiredMsg } from '../../lib/messages';
+import { mockTranslate, mockTranslateHtml } from '../../lib/translateMock';
+import { QrLinkSection } from './QrLinkSection';
 import { SpotCategoryModal } from './SpotCategoryModal';
 import {
   buildPartnerInitialValues,
+  buildPartnerQrItems,
+  countActivePartnerDependencies,
   EXPOSED_LANG_NAME_MSG,
+  hasPendingQrChanges,
   isSamePartnerValues,
   resolveSpotCategories,
   savePartner,
@@ -37,9 +45,25 @@ import {
   type PartnerFormValues,
   type PartnerLangEntry,
   type PartnerLangFieldErrors,
+  type QrLinkItem,
 } from './partnerRepo';
 
 type LangTextField = 'partnerName' | 'summary' | 'benefitStep1' | 'benefitStep2';
+
+function confirmDialog(content: string): Promise<boolean> {
+  return new Promise<boolean>((resolve) => {
+    getModalApi().confirm({
+      title: null,
+      icon: null,
+      content,
+      cancelText: '취소',
+      okText: '확인',
+      centered: true,
+      onOk: () => resolve(true),
+      onCancel: () => resolve(false),
+    });
+  });
+}
 
 function focusAndScrollInput(ref: InputRef | TextAreaRef | null): void {
   if (!ref) return;
@@ -140,8 +164,7 @@ export type PartnerFormProps = {
 };
 
 /**
- * PTN-02 제휴처 등록·수정 (기획서 6.7절, ptn.html PTN-02, T10)
- * - ③ 연결된 QR(태그)과 외국어 [국문에서 자동 번역] 실제 동작은 T11에서 붙인다.
+ * PTN-02 제휴처 등록·수정 (기획서 6.7절, ptn.html PTN-02, T10·T11)
  */
 export function PartnerForm({
   mode,
@@ -171,11 +194,32 @@ export function PartnerForm({
   const [savedSnapshot, setSavedSnapshot] = useState<PartnerFormValues>(() =>
     buildPartnerInitialValues(targetPartner, { NWD_CODE: codes })
   );
+  const [qrItems, setQrItems] = useState<QrLinkItem[]>(() =>
+    buildPartnerQrItems(
+      useDb.getState().tables,
+      mode === 'edit' ? partnerId : null
+    )
+  );
+  const [translatedLangs, setTranslatedLangs] = useState<
+    Partial<Record<LangCd, boolean>>
+  >({});
   const [activeLang, setActiveLang] = useState<LangCd>('kr');
   const [errors, setErrors] = useState<PartnerFormErrors>({});
   const [contentModalOpen, setContentModalOpen] = useState<boolean>(false);
   const [tagModalOpen, setTagModalOpen] = useState<boolean>(false);
   const saveState = useSaveState();
+
+  const isMountedRef = useRef(true);
+  const canEditRef = useRef(canEdit);
+  canEditRef.current = canEdit;
+  const savingRef = useRef(false);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
 
   const idBase = useId();
   const rewardPointInputId = `${idBase}-rewardPoint`;
@@ -291,8 +335,16 @@ export function PartnerForm({
     [errors.langs]
   );
 
-  const isDirty = canEdit && !isSamePartnerValues(values, savedSnapshot);
+  const isDirty =
+    canEdit &&
+    (!isSamePartnerValues(values, savedSnapshot) ||
+      hasPendingQrChanges(qrItems));
   useUnsavedGuard(isDirty);
+
+  const handleQrItemsChange = (nextItems: QrLinkItem[]) => {
+    setQrItems(nextItems);
+    saveState.reset();
+  };
 
   const updateField = <K extends Exclude<keyof PartnerFormValues, 'langs'>>(
     field: K,
@@ -511,15 +563,136 @@ export function PartnerForm({
       return next;
     });
 
+    if (langCode !== 'kr' && field !== 'useYn') {
+      setTranslatedLangs((prev) => {
+        if (!prev[langCode]) return prev;
+        const next = { ...prev };
+        delete next[langCode];
+        return next;
+      });
+    }
+
     saveState.reset();
   };
 
-  const handleTranslatePlaceholder = async () => {
-    getMessageApi().info('자동 번역은 다음 작업(T11)에서 구현됩니다.');
+  const handleTranslate = async (lang: LangInfo) => {
+    if (!canEdit || lang.code === 'kr') return;
+
+    const kr = values.langs.kr;
+    const hasKrName = kr.partnerName.trim().length > 0;
+    const hasKrSummary = kr.summary.trim().length > 0;
+    const hasKrDetail = !isEditorEmpty(kr.detailDescription);
+    const hasKrBenefit1 = kr.benefitStep1.trim().length > 0;
+    const hasKrBenefit2 = kr.benefitStep2.trim().length > 0;
+
+    if (
+      !hasKrName &&
+      !hasKrSummary &&
+      !hasKrDetail &&
+      !hasKrBenefit1 &&
+      !hasKrBenefit2
+    ) {
+      getMessageApi().warning('국문 내용을 먼저 입력하세요.');
+      return;
+    }
+
+    const target = values.langs[lang.code];
+    const hasTargetValue =
+      target.partnerName.trim().length > 0 ||
+      target.summary.trim().length > 0 ||
+      !isEditorEmpty(target.detailDescription) ||
+      target.benefitStep1.trim().length > 0 ||
+      target.benefitStep2.trim().length > 0;
+
+    if (hasTargetValue) {
+      const ok = await confirmDialog('기존 내용을 덮어씁니다. 계속할까요?');
+      if (!ok || !isMountedRef.current || !canEditRef.current) return;
+    }
+
+    const [tName, tSummary, tDetail, tBenefit1, tBenefit2] = await Promise.all([
+      hasKrName ? mockTranslate(kr.partnerName, lang.code) : Promise.resolve(null),
+      hasKrSummary ? mockTranslate(kr.summary, lang.code) : Promise.resolve(null),
+      hasKrDetail
+        ? mockTranslateHtml(kr.detailDescription, lang.code)
+        : Promise.resolve(null),
+      hasKrBenefit1
+        ? mockTranslate(kr.benefitStep1, lang.code)
+        : Promise.resolve(null),
+      hasKrBenefit2
+        ? mockTranslate(kr.benefitStep2, lang.code)
+        : Promise.resolve(null),
+    ]);
+
+    if (!isMountedRef.current || !canEditRef.current) return;
+
+    setValues((prev) => {
+      const prevEntry = prev.langs[lang.code];
+      return {
+        ...prev,
+        langs: {
+          ...prev.langs,
+          [lang.code]: {
+            ...prevEntry,
+            partnerName: tName !== null ? tName : prevEntry.partnerName,
+            summary: tSummary !== null ? tSummary : prevEntry.summary,
+            detailDescription:
+              tDetail !== null ? tDetail : prevEntry.detailDescription,
+            benefitStep1:
+              tBenefit1 !== null ? tBenefit1 : prevEntry.benefitStep1,
+            benefitStep2:
+              tBenefit2 !== null ? tBenefit2 : prevEntry.benefitStep2,
+          },
+        },
+      };
+    });
+
+    setErrors((prev) => {
+      const langErr = prev.langs?.[lang.code];
+      if (!langErr) return prev;
+      const nextLangErr: PartnerLangFieldErrors = { ...langErr };
+      let changed = false;
+
+      if (tName !== null && nextLangErr.partnerName) {
+        delete nextLangErr.partnerName;
+        changed = true;
+      }
+      if (tSummary !== null && nextLangErr.summary) {
+        delete nextLangErr.summary;
+        changed = true;
+      }
+      if (tBenefit1 !== null && nextLangErr.benefitStep1) {
+        delete nextLangErr.benefitStep1;
+        changed = true;
+      }
+      if (tBenefit2 !== null && nextLangErr.benefitStep2) {
+        delete nextLangErr.benefitStep2;
+        changed = true;
+      }
+
+      if (!changed) return prev;
+
+      const nextLangs = { ...prev.langs };
+      if (Object.keys(nextLangErr).length === 0) {
+        delete nextLangs[lang.code];
+      } else {
+        nextLangs[lang.code] = nextLangErr;
+      }
+
+      const next: PartnerFormErrors = { ...prev };
+      if (Object.keys(nextLangs).length === 0) {
+        delete next.langs;
+      } else {
+        next.langs = nextLangs;
+      }
+      return next;
+    });
+
+    setTranslatedLangs((prev) => ({ ...prev, [lang.code]: true }));
+    saveState.reset();
   };
 
-  const handleSave = () => {
-    if (!canEdit) return;
+  const handleSave = async () => {
+    if (!canEdit || savingRef.current) return;
 
     const validation = validatePartnerForm(values);
     if (!validation.valid) {
@@ -533,7 +706,30 @@ export function PartnerForm({
       return;
     }
 
-    const result = savePartner({ mode, partnerId, values });
+    // [확정 D-14①] 저장된 사용여부가 Y인 제휴처를 N으로 저장할 때 사용 중 쿠폰·배지 경고
+    if (mode === 'edit' && partnerId && values.useYn === 'n') {
+      const currentTables = useDb.getState().tables;
+      const savedRow = currentTables.VJ_DGT_PARTNERS.find(
+        (p) => p.PARTNERID === partnerId
+      );
+      if (savedRow?.USEYN === 'y') {
+        const { activeCouponCount, activeBadgeCount } =
+          countActivePartnerDependencies(currentTables, partnerId);
+        if (activeCouponCount + activeBadgeCount >= 1) {
+          savingRef.current = true;
+          try {
+            const ok = await confirmDialog(
+              `이 제휴처를 대상으로 하는 사용 중 쿠폰 ${fmtNumber(activeCouponCount)}건, 배지 ${fmtNumber(activeBadgeCount)}건이 있습니다. 그래도 사용 중지할까요?`
+            );
+            if (!ok || !isMountedRef.current || !canEditRef.current) return;
+          } finally {
+            savingRef.current = false;
+          }
+        }
+      }
+    }
+
+    const result = savePartner({ mode, partnerId, values, qrItems });
     if (!result.ok) {
       getMessageApi().error(result.message);
       saveState.setInvalid();
@@ -543,6 +739,8 @@ export function PartnerForm({
     setErrors({});
     setValues(result.normalizedValues);
     setSavedSnapshot(result.normalizedValues);
+    setQrItems(result.savedQrItems);
+    setTranslatedLangs({});
     saveState.setSaved();
 
     if (mode === 'create') {
@@ -797,15 +995,18 @@ export function PartnerForm({
             </div>
           </Card>
 
-          {/* ③ 연결된 QR(태그) — T11 자리표시 */}
+          {/* ③ 연결된 QR(태그) */}
           <Card
             size="small"
             title="연결된 QR(태그)"
             className="event-section-card"
           >
-            <p className="partner-t11-placeholder">
-              QR 연결은 다음 작업(T11)에서 구현됩니다.
-            </p>
+            <QrLinkSection
+              partnerId={mode === 'edit' ? partnerId : null}
+              items={qrItems}
+              canEdit={canEdit}
+              onChange={handleQrItemsChange}
+            />
           </Card>
 
           {/* ④ 위치 정보 */}
@@ -1019,7 +1220,7 @@ export function PartnerForm({
               activeLang={activeLang}
               onActiveLangChange={setActiveLang}
               errorLangs={errorLangs}
-              onTranslate={handleTranslatePlaceholder}
+              onTranslate={handleTranslate}
               render={(lang) => {
                 const entry = values.langs[lang.code];
                 const langErr = errors.langs?.[lang.code];
@@ -1039,7 +1240,11 @@ export function PartnerForm({
                   };
 
                 return (
-                  <div className="sys-form-table">
+                  <>
+                    {lang.code !== 'kr' && translatedLangs[lang.code] && (
+                      <MockTranslateNotice />
+                    )}
+                    <div className="sys-form-table">
                     {/* 해당 언어 앱 노출 */}
                     <div className="sys-form-row">
                       <div className="sys-form-th is-required">
@@ -1201,6 +1406,7 @@ export function PartnerForm({
                       </div>
                     </div>
                   </div>
+                  </>
                 );
               }}
             />
@@ -1239,7 +1445,12 @@ export function PartnerForm({
 
       <FormFooter>
         <Button onClick={() => void handleCancel()}>취소</Button>
-        {canEdit && <SaveButton state={saveState.state} onClick={handleSave} />}
+        {canEdit && (
+          <SaveButton
+            state={saveState.state}
+            onClick={() => void handleSave()}
+          />
+        )}
       </FormFooter>
 
       {canEdit && (
