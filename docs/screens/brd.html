@@ -756,7 +756,7 @@
               <p class="wf-help"><span class="wf-annot">언어 탭·분류·상단 고정·게시 기간·첨부 없음</span></p>
             </div></div>
           <div><p class="wf-mini-cap">허용하지 않는 파일 형식</p>
-            <div class="wf-box"><span class="mk mk--tl">21</span><span class="wf-error">올릴 수 없는 파일 형식입니다. (pdf, hwp, hwpx, docx, xlsx, pptx, jpg, jpeg, png, zip)</span></div></div>
+            <div class="wf-box"><span class="mk mk--tl">21</span><span class="wf-error">올릴 수 없는 파일 형식입니다. (pdf, hwp, hwpx, docx, xlsx, pptx, jpg, jpeg, png, webp, zip)</span></div></div>
           <div><p class="wf-mini-cap">첨부가 최대 개수에 닿음</p>
             <div class="wf-box wf-h wf-between"><span class="mk mk--tl">22</span><span class="wf-help">5 / 최대 5개</span><span class="wf-h"><span class="wf-btn wf-btn--sm is-disabled">파일 추가</span><span class="wf-help">첨부파일은 5개까지 올릴 수 있습니다.</span></span></div></div>
           <div><p class="wf-mini-cap">고정 글이 이미 5건인데 상단 고정 Y로 [저장]</p>
@@ -788,8 +788,8 @@
       <tr><td><span class="mk">8</span></td><td>해당 언어 앱 노출</td><td>YnRadio. 신규 기본 국문 Y·외국어 N(D-14⑥). ① N이면 없음(저장 시 국문 Y)</td><td>Y인 언어는 제목·본문 필수 ㉔(D-14⑤)</td><td><code>USEYN_KR</code>~<code>USEYN_ZH</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>게시 시작 일시</td><td>③ Y일 때만. 날짜·시각(<code>YYYY-MM-DD HH:mm</code>), <b>필수</b>, 신규 기본 지금(분 단위). 안내 그림 그대로</td><td>비면 <span class="msg">게시 시작 일시를 입력하세요.</span> 앞으로 정하면 게시 예정</td><td><code>POST_STDT</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>게시 종료 일시</td><td>③ Y일 때만, 선택</td><td>시작보다 늦어야 함 ㉔</td><td><code>POST_FNDT</code></td></tr>
-      <tr><td><span class="mk">11</span></td><td>대표 이미지</td><td>④ Y일 때만. ImageUpload(jpg·png·webp, 5MB, 권장 600×400), 선택</td><td>-</td><td><code>THUMBNAIL</code></td></tr>
-      <tr><td><span class="mk">12</span></td><td>첨부파일</td><td>④ Y일 때만. 위 <code>n / 최대 {ATTACH_MAX_CNT}개</code>, 행: 파일명(링크) · 용량 · [삭제]</td><td>파일명을 누르면 내려받음(조회 권한). 허용 형식·크기는 <a href="#Q-BRD-02">Q-BRD-02</a> 추천안</td><td><code>NWD_BOARD_ATTACH</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>대표 이미지</td><td>④ Y일 때만. ImageUpload(jpg·png·webp, 5MB, 권장 600×400, <a href="cmn.html#CR-35">CR-35</a>), 선택</td><td>-</td><td><code>THUMBNAIL</code></td></tr>
+      <tr><td><span class="mk">12</span></td><td>첨부파일</td><td>④ Y일 때만. 위 <code>n / 최대 {ATTACH_MAX_CNT}개</code>, 행: 파일명(링크) · 용량 · [삭제]</td><td>파일명을 누르면 내려받음(조회 권한). 허용 형식·크기는 <a href="#Q-BRD-02">Q-BRD-02</a>(pdf·hwp·hwpx·docx·xlsx·pptx·jpg·jpeg·png·webp·zip, 10MB — webp는 D-24)</td><td><code>NWD_BOARD_ATTACH</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>[파일 추가]</td><td>여러 개 골라도 남은 개수만큼만. 수정 권한</td><td>형식 밖 ㉑, 10MB 초과 <span class="msg">파일 하나는 10MB까지 올릴 수 있습니다.</span>, 최대면 ㉒. 추가는 [저장] 때 모의 업로드 + 첨부 행</td><td><code>NWD_FILE</code>, <code>FILE_PATH</code></td></tr>
       <tr><td><span class="mk">14</span></td><td>첨부 [삭제]</td><td>행마다, 수정 권한</td><td>[저장] 때 그 첨부 행 사용여부 N(연결 해제). 추가 예정 행은 바로 뺌</td><td><code>NWD_BOARD_ATTACH.USEYN</code></td></tr>
       <tr><td><span class="mk">15</span></td><td>사용여부</td><td>YnRadio, 신규 기본 Y(<a href="cmn.html#CR-26">CR-26</a>). 안내 <span class="msg">N이면 앱에 보이지 않습니다(미게시).</span></td><td>삭제 버튼 대신 N(<a href="cmn.html#CR-12">CR-12</a>)</td><td><code>USEYN</code></td></tr>
@@ -798,7 +798,7 @@
       <tr><td><span class="mk">18</span></td><td>[저장]</td><td>주요 버튼(<a href="cmn.html#CR-10">CR-10</a>)</td><td>저장 뒤 폼에 머물고 신규면 수정 모드. 꺼진 설정의 컬럼은 저장된 값 그대로</td><td><code>NWD_BOARD_POST</code></td></tr>
       <tr><td><span class="mk">19</span></td><td>[국문에서 자동 번역]</td><td>외국어 탭 위(① Y, 수정 권한). 대상 제목·본문, 4.7절 규칙</td><td>0.6초 뒤 <code>[EN] …</code> + 노란 <span class="msg">모의 번역 결과입니다. 실제 번역 API는 연결되어 있지 않습니다. 검수 후 저장하세요.</span></td><td>-</td></tr>
       <tr><td><span class="mk">20</span></td><td>설정 모두 N</td><td>제목·본문(국문)·사용여부만</td><td>-</td><td>-</td></tr>
-      <tr><td><span class="mk">21</span></td><td>형식 오류</td><td><span class="msg">올릴 수 없는 파일 형식입니다. (pdf, hwp, hwpx, docx, xlsx, pptx, jpg, jpeg, png, zip)</span></td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">21</span></td><td>형식 오류</td><td><span class="msg">올릴 수 없는 파일 형식입니다. (pdf, hwp, hwpx, docx, xlsx, pptx, jpg, jpeg, png, webp, zip)</span></td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">22</span></td><td>최대 개수</td><td>[파일 추가] 비활성 + <span class="msg">첨부파일은 {n}개까지 올릴 수 있습니다.</span></td><td>허용 개수를 줄여 이미 더 많은 글은 그대로 두되 추가 불가</td><td><code>ATTACH_MAX_CNT</code></td></tr>
       <tr><td><span class="mk">23</span></td><td>고정 개수 초과</td><td><span class="msg">상단 고정은 5건까지입니다.</span></td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">24</span></td><td>노출·기간 오류</td><td><span class="msg">노출하는 언어는 제목과 본문을 입력해야 합니다.</span> / <span class="msg">게시 종료 일시는 게시 시작 일시보다 뒤여야 합니다.</span></td><td>오류가 있는 첫 탭으로 바꾸고 빨간 점</td><td>-</td></tr>
@@ -831,7 +831,7 @@
     <thead><tr><th>번호</th><th>화면</th><th>확인할 내용</th><th>기획서</th><th>현재 그림·임시 처리</th></tr></thead>
     <tbody>
       <tr id="Q-BRD-01"><td class="mono">Q-BRD-01</td><td class="mono">BRD-04</td><td>상단 고정 글 개수 제한.</td><td>1.5, 6.18</td><td><strong>추천안</strong>: 게시판마다 5건까지, 넘으면 '상단 고정은 5건까지입니다.' BRD-04 ㉓</td></tr>
-      <tr id="Q-BRD-02"><td class="mono">Q-BRD-02</td><td class="mono">BRD-04</td><td>첨부파일 허용 형식·크기.</td><td>1.5, 6.18</td><td><strong>추천안</strong>: pdf·hwp·hwpx·docx·xlsx·pptx·jpg·jpeg·png·zip, 파일당 10MB. BRD-04 ⑫㉑</td></tr>
+      <tr id="Q-BRD-02"><td class="mono">Q-BRD-02</td><td class="mono">BRD-04</td><td>첨부파일 허용 형식·크기.</td><td>1.5, 6.18</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: pdf·hwp·hwpx·docx·xlsx·pptx·jpg·jpeg·png·webp·zip, 파일당 10MB. webp는 D-24(이미지 webp 허용)에 맞춰 같은 날 더함. BRD-04 ⑫㉑</td></tr>
       <tr id="Q-BRD-03"><td class="mono">Q-BRD-03</td><td class="mono">BRD-02</td><td>새 게시판을 만들 때 다른 권한(운영자 등)에 화면 권한을 자동으로 줄지.</td><td>1.5, 4.4</td><td><strong>추천안</strong>: 주지 않음(최고관리자만 보임) + 저장 뒤 파란 안내. BRD-02 ⑱</td></tr>
     </tbody>
   </table>
