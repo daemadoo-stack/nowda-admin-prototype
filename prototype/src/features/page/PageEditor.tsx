@@ -25,9 +25,11 @@ import { AddSectionModal } from './AddSectionModal';
 import {
   createDefaultSection,
   makeErrorDomKey,
+  mergeTranslatedSection,
   nextItemId,
   sectionHasKrText,
   translateAllSections,
+  translateSection,
   validateSectionForSave,
   validateSectionsForSave,
   type SectionFieldError,
@@ -180,10 +182,24 @@ export function PageEditor({
 
   const loadKey = mode === 'edit' ? `edit:${targetPageId ?? ''}` : 'create';
   const loadedKeyRef = useRef<string>(loadKey);
+  const draftEpochRef = useRef<number>(0);
+  const sectionsRef = useRef<PageSection[]>(sections);
+  sectionsRef.current = sections;
+  const langsRef = useRef<LangCd[]>(langs);
+  langsRef.current = langs;
+
+  useEffect(() => {
+    return () => {
+      draftEpochRef.current += 1;
+    };
+  }, []);
 
   const applyDraftFromPage = useCallback(
     (page: NwdPage | null) => {
       const next = buildDraftFromPage(page);
+      draftEpochRef.current += 1;
+      sectionsRef.current = next.sections;
+      langsRef.current = next.langs;
       setDraftPageId(next.pageId);
       setPageName(next.pageName);
       setDescription(next.description);
@@ -287,6 +303,14 @@ export function PageEditor({
       resetSaveState();
     }
   }, [saveBtnState, resetSaveState]);
+
+  const canEditRef = useRef<boolean>(canEdit);
+  canEditRef.current = canEdit;
+  const publishErrorActiveRef = useRef<boolean>(false);
+  publishErrorActiveRef.current =
+    publishErrors.length > 0 || Boolean(publishGlobalError);
+  const resetInvalidStateRef = useRef<() => void>(resetInvalidState);
+  resetInvalidStateRef.current = resetInvalidState;
 
   /** 게시 검증 오류가 떠 있는 상태에서 입력·언어·숨김을 바꾸면 오류 상태를 즉시 재계산 (R-07) */
   const refreshPublishErrorsIfActive = useCallback(
@@ -429,21 +453,33 @@ export function PageEditor({
       okText: '확인',
       centered: true,
       onOk: () => {
-        resetInvalidState();
-        const idx = sections.findIndex((s) => s.id === sectionId);
-        const nextSections = sections.filter((s) => s.id !== sectionId);
+        if (!canEditRef.current) return;
+        resetInvalidStateRef.current();
+        const latestSections = sectionsRef.current;
+        const idx = latestSections.findIndex((s) => s.id === sectionId);
+        const nextSections = latestSections.filter((s) => s.id !== sectionId);
+        sectionsRef.current = nextSections;
         setSections(nextSections);
         setSectionErrors((prev) => prev.filter((e) => e.sectionId !== sectionId));
-        refreshPublishErrorsIfActive(langs, nextSections);
-        if (selectedSectionId === sectionId) {
-          if (idx > 0 && nextSections[idx - 1]) {
-            setSelectedSectionId(nextSections[idx - 1].id);
-          } else if (nextSections.length > 0) {
-            setSelectedSectionId(nextSections[0].id);
-          } else {
-            setSelectedSectionId(null);
-          }
+        if (publishErrorActiveRef.current) {
+          const recheck = validatePublish({
+            schemaVersion: 1,
+            langs: normalizeLangs(langsRef.current),
+            sections: nextSections,
+          });
+          setPublishGlobalError(recheck.globalError);
+          setPublishErrors(recheck.errors);
         }
+        setSelectedSectionId((prevSelected) => {
+          if (prevSelected !== sectionId) return prevSelected;
+          if (idx > 0 && nextSections[idx - 1]) {
+            return nextSections[idx - 1].id;
+          }
+          if (nextSections.length > 0) {
+            return nextSections[0].id;
+          }
+          return null;
+        });
       },
     });
   };
@@ -465,29 +501,94 @@ export function PageEditor({
     refreshPublishErrorsIfActive(langs, nextSections);
   };
 
-  const handleMarkTranslated = useCallback((sectionId: string, lang: LangCd) => {
-    setTranslatedFlags((prev) => ({ ...prev, [`${sectionId}:${lang}`]: true }));
-  }, []);
-
-  const handleTranslateAllSections = async (lang: LangCd): Promise<void> => {
-    if (!canEdit) return;
-    const translated = await translateAllSections(sections, lang);
-    resetInvalidState();
-    setSections(translated);
-    setTranslatedFlags((prev) => {
-      const next = { ...prev };
-      for (const sec of sections) {
-        if (sectionHasKrText(sec)) {
-          next[`${sec.id}:${lang}`] = true;
+  const applyTranslatedSections = useCallback(
+    (
+      translatedList: readonly PageSection[],
+      lang: LangCd,
+      isAllSections: boolean
+    ) => {
+      const translatedById = new Map<string, PageSection>(
+        translatedList.map((sec) => [sec.id, sec])
+      );
+      const nextSections = sectionsRef.current.map((sec) => {
+        const tr = translatedById.get(sec.id);
+        return tr ? mergeTranslatedSection(sec, tr, lang) : sec;
+      });
+      sectionsRef.current = nextSections;
+      setSections((prev) =>
+        prev.map((sec) => {
+          const tr = translatedById.get(sec.id);
+          return tr ? mergeTranslatedSection(sec, tr, lang) : sec;
+        })
+      );
+      resetInvalidStateRef.current();
+      setTranslatedFlags((prev) => {
+        const next = { ...prev };
+        for (const sec of nextSections) {
+          const tr = translatedById.get(sec.id);
+          if (tr && tr.type === sec.type && sectionHasKrText(tr)) {
+            next[`${sec.id}:${lang}`] = true;
+          }
         }
+        return next;
+      });
+      setSectionErrors((prev) => {
+        if (prev.length === 0) return prev;
+        if (isAllSections) {
+          return validateSectionsForSave(nextSections);
+        }
+        if (!prev.some((e) => translatedById.has(e.sectionId))) return prev;
+        const others = prev.filter((e) => !translatedById.has(e.sectionId));
+        const revalidated = nextSections
+          .filter((sec) => translatedById.has(sec.id))
+          .flatMap((sec) => validateSectionForSave(sec));
+        return [...others, ...revalidated];
+      });
+      if (publishErrorActiveRef.current) {
+        const recheck = validatePublish({
+          schemaVersion: 1,
+          langs: normalizeLangs(langsRef.current),
+          sections: nextSections,
+        });
+        setPublishGlobalError(recheck.globalError);
+        setPublishErrors(recheck.errors);
       }
-      return next;
-    });
-    setSectionErrors((prev) =>
-      prev.length > 0 ? validateSectionsForSave(translated) : prev
-    );
-    refreshPublishErrorsIfActive(langs, translated);
-  };
+    },
+    []
+  );
+
+  const applyTranslatedSection = useCallback(
+    (sectionId: string, translated: PageSection, lang: LangCd) => {
+      if (translated.id !== sectionId) return;
+      applyTranslatedSections([translated], lang, false);
+    },
+    [applyTranslatedSections]
+  );
+
+  const handleTranslateSection = useCallback(
+    async (sectionId: string, lang: LangCd): Promise<void> => {
+      if (!canEditRef.current) return;
+      const startEpoch = draftEpochRef.current;
+      const target = sectionsRef.current.find((sec) => sec.id === sectionId);
+      if (!target) return;
+      const translated = await translateSection(target, lang);
+      if (!canEditRef.current || draftEpochRef.current !== startEpoch) return;
+      applyTranslatedSection(sectionId, translated, lang);
+    },
+    [applyTranslatedSection]
+  );
+
+  const handleTranslateAllSections = useCallback(
+    async (lang: LangCd): Promise<void> => {
+      if (!canEditRef.current) return;
+      const startEpoch = draftEpochRef.current;
+      const snapshot = sectionsRef.current;
+      const translated = await translateAllSections(snapshot, lang);
+      if (!canEditRef.current || draftEpochRef.current !== startEpoch) return;
+      applyTranslatedSections(translated, lang, true);
+    },
+    [applyTranslatedSections]
+  );
 
   const allocItemId = useCallback(() => nextItemId(sections), [sections]);
 
@@ -994,12 +1095,12 @@ export function PageEditor({
             onActiveLangChange={setActiveLang}
             disabled={!canEdit}
             onChangeSection={handleUpdateSection}
+            onTranslateSection={handleTranslateSection}
             onTranslateAllSections={handleTranslateAllSections}
             allocItemId={allocItemId}
             sectionErrors={selectedSectionErrors}
             forceExpand={forceExpand}
             translatedFlags={translatedFlags}
-            onMarkTranslated={handleMarkTranslated}
           />
         </div>
 

@@ -848,3 +848,183 @@ export async function translateAllSections(
 ): Promise<PageSection[]> {
   return Promise.all(sections.map((sec) => translateSection(sec, targetLang)));
 }
+
+function mergeTranslatedL10n(
+  current: L10n,
+  translated: L10n,
+  targetLang: LangCd
+): L10n {
+  // 번역 시작 시 국문이 비어 건너뛴 항목은 최신 값을 그대로 보존
+  if (!translated.kr || !translated.kr.trim()) {
+    return current;
+  }
+  return {
+    ...current,
+    [targetLang]: translated[targetLang],
+  };
+}
+
+/**
+ * 모의 자동 번역 결과(translated)에서 targetLang 문구만 최신 섹션(current)에 반영한다.
+ * - 번역 도중(0.6초) 바뀐 배경·숨김·이미지·링크·옵션·다른 언어 문구·카드 순서/추가/삭제를 모두 보존한다.
+ * - 카드·항목은 id로 매칭하며, 그사이 삭제된 카드는 건너뛰고 새로 추가된 카드는 그대로 둔다.
+ */
+export function mergeTranslatedSection(
+  current: PageSection,
+  translated: PageSection,
+  targetLang: LangCd
+): PageSection {
+  if (current.type !== translated.type) {
+    return current;
+  }
+
+  switch (current.type) {
+    case 'intro': {
+      const tr = translated as IntroSection;
+      return {
+        ...current,
+        eyebrow: mergeTranslatedL10n(current.eyebrow, tr.eyebrow, targetLang),
+        title: mergeTranslatedL10n(current.title, tr.title, targetLang),
+        body: mergeTranslatedL10n(current.body, tr.body, targetLang),
+      };
+    }
+    case 'imageText': {
+      const tr = translated as ImageTextSection;
+      return {
+        ...current,
+        title: mergeTranslatedL10n(current.title, tr.title, targetLang),
+        body: mergeTranslatedL10n(current.body, tr.body, targetLang),
+        imageAlt: mergeTranslatedL10n(current.imageAlt, tr.imageAlt, targetLang),
+      };
+    }
+    case 'levelCards': {
+      const tr = translated as LevelCardsSection;
+      const trCards = new Map<string, LevelCard>(
+        tr.cards.map((c) => [c.id, c])
+      );
+      return {
+        ...current,
+        title: mergeTranslatedL10n(current.title, tr.title, targetLang),
+        description: mergeTranslatedL10n(
+          current.description,
+          tr.description,
+          targetLang
+        ),
+        cards: current.cards.map((c) => {
+          const tc = trCards.get(c.id);
+          if (!tc) return c;
+          return {
+            ...c,
+            level: mergeTranslatedL10n(c.level, tc.level, targetLang),
+            name: mergeTranslatedL10n(c.name, tc.name, targetLang),
+            condition: mergeTranslatedL10n(c.condition, tc.condition, targetLang),
+            benefits: mergeTranslatedL10n(c.benefits, tc.benefits, targetLang),
+          };
+        }),
+      };
+    }
+    case 'stepCards': {
+      const tr = translated as StepCardsSection;
+      const trCards = new Map<string, StepCard>(tr.cards.map((c) => [c.id, c]));
+      return {
+        ...current,
+        title: mergeTranslatedL10n(current.title, tr.title, targetLang),
+        description: mergeTranslatedL10n(
+          current.description,
+          tr.description,
+          targetLang
+        ),
+        cards: current.cards.map((c) => {
+          const tc = trCards.get(c.id);
+          if (!tc) return c;
+          return {
+            ...c,
+            stepLabel: mergeTranslatedL10n(c.stepLabel, tc.stepLabel, targetLang),
+            title: mergeTranslatedL10n(c.title, tc.title, targetLang),
+            body: mergeTranslatedL10n(c.body, tc.body, targetLang),
+            note: mergeTranslatedL10n(c.note, tc.note, targetLang),
+          };
+        }),
+      };
+    }
+    case 'iconGrid': {
+      const tr = translated as IconGridSection;
+      const trItems = new Map<string, IconItem>(
+        tr.items.map((it) => [it.id, it])
+      );
+      return {
+        ...current,
+        title: mergeTranslatedL10n(current.title, tr.title, targetLang),
+        description: mergeTranslatedL10n(
+          current.description,
+          tr.description,
+          targetLang
+        ),
+        items: current.items.map((it) => {
+          const ti = trItems.get(it.id);
+          if (!ti) return it;
+          return {
+            ...it,
+            label: mergeTranslatedL10n(it.label, ti.label, targetLang),
+            text: mergeTranslatedL10n(it.text, ti.text, targetLang),
+          };
+        }),
+      };
+    }
+    case 'notice': {
+      const tr = translated as NoticeSection;
+      return {
+        ...current,
+        title: mergeTranslatedL10n(current.title, tr.title, targetLang),
+        body: mergeTranslatedL10n(current.body, tr.body, targetLang),
+      };
+    }
+    case 'button': {
+      const tr = translated as ButtonSection;
+      return {
+        ...current,
+        label: mergeTranslatedL10n(current.label, tr.label, targetLang),
+      };
+    }
+    case 'quickLinks': {
+      const tr = translated as QuickLinksSection;
+      const trItems = new Map<string, QuickLink>(
+        tr.items.map((it) => [it.id, it])
+      );
+      return {
+        ...current,
+        items: current.items.map((it) => {
+          const ti = trItems.get(it.id);
+          if (!ti) return it;
+          return {
+            ...it,
+            label: mergeTranslatedL10n(it.label, ti.label, targetLang),
+          };
+        }),
+      };
+    }
+    case 'bannerSlide':
+      return current;
+    case 'partnerList': {
+      const tr = translated as PartnerListSection;
+      return {
+        ...current,
+        title: mergeTranslatedL10n(current.title, tr.title, targetLang),
+      };
+    }
+    case 'eventList': {
+      const tr = translated as EventListSection;
+      return {
+        ...current,
+        title: mergeTranslatedL10n(current.title, tr.title, targetLang),
+      };
+    }
+    case 'themeList': {
+      const tr = translated as ThemeListSection;
+      return {
+        ...current,
+        title: mergeTranslatedL10n(current.title, tr.title, targetLang),
+      };
+    }
+  }
+}
