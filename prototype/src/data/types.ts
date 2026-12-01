@@ -307,6 +307,24 @@ export type NwdMemberDailyStat = {
   RUN_AT: DateTime;                      // 집계(재집계) 실행 일시 'YYYY-MM-DD HH:mm:ss'
 };
 
+// ───────── 약관(신규, D-19, T16) ─────────
+export type NwdTermsVersion = Audit & {
+  TMVID: string;                         // 'TMV' + 6자리
+  TERMS_TYPE: string;                    // 코드 termsType
+  VERSION_NO: number;                    // 종류 안 1부터. 같은 종류 최대값(삭제 포함) + 1
+  EFFECT_DAY: YMD;                       // 시행일
+  CONFIRMYN: YN;                         // 'n' 작성 중, 'y' 시행 확정
+  CONFIRMED_AT: DateTime | null;
+  CONFIRMED_BY: string | null;           // → NWD_ADMIN
+  BASE_TMVID: string | null;             // 복사한 버전(첫 버전은 null)
+  CHANGE_SUMMARY: string | null;         // 개정 요약(관리용, 국문)
+  TITLE_KR: string;
+  USEYN: YN;                             // 'n' = 삭제된 버전(복구 없음)
+} & Omit<PerLang<'TITLE', string | null>, 'TITLE_KR'>
+  & PerLang<'CONTENT', string | null>;   // HTML. CONTENT_KR은 저장 시 필수
+
+export type TermsStatus = 'draft' | 'scheduled' | 'active' | 'ended' | 'deleted';  // 작성 중 / 시행 예정 / 시행 중 / 종료 / 삭제됨 (계산값, 저장 안 함)
+
 export type DbTables = {
   NWD_ADMIN: NwdAdmin[];
   NWD_ROLE: NwdRole[];
@@ -331,5 +349,6 @@ export type DbTables = {
   VJ_DGT_BANNER: VjDgtBanner[];
   VJ_DGT_THEME_TRAVEL: VjDgtThemeTravel[];
   VJ_DGT_EVENT: VjDgtEvent[];
+  NWD_TERMS_VERSION: NwdTermsVersion[];
 };
 export type TableName = keyof DbTables;

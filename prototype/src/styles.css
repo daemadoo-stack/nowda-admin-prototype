@@ -2781,3 +2781,373 @@ body,
 .badge-target-error {
   margin-top: 6px;
 }
+
+/* ───────── TRM-01·TRM-01-P01·TRM-02 나우다 약관 관리 ───────── */
+.terms-page-split {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.terms-pane {
+  background: #ffffff;
+  border: 1px solid #e5e9f0;
+  border-radius: 4px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.terms-pane-left {
+  flex: 0 0 420px;
+}
+
+.terms-pane-right {
+  flex: 1 1 auto;
+}
+
+.terms-pane-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.terms-pane .ant-table-thead > tr > th {
+  background-color: #f5f7fa !important;
+  color: #1f2937;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.terms-type-name-cell {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.terms-type-inactive {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.terms-type-meta-cell {
+  font-size: 12.5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.terms-type-row-selected > td {
+  background-color: #e8f4fc !important;
+  font-weight: 500;
+}
+
+.terms-type-row-selected:hover > td {
+  background-color: #dcf0fb !important;
+}
+
+.terms-type-empty-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.terms-tag-scheduled {
+  color: #1677ff !important;
+  background: #ffffff !important;
+  border-color: #1677ff !important;
+}
+
+.terms-right-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.terms-right-head .terms-pane-title {
+  margin-bottom: 0;
+}
+
+.terms-filter-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terms-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.terms-list-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.terms-action-hint {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.terms-create-disabled-hint {
+  text-align: right;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.terms-effect-late {
+  color: #cf1322;
+  font-weight: 500;
+}
+
+.terms-summary-ellipsis {
+  display: inline-block;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/* TRM-02 폼 */
+.terms-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid #e5e9f0;
+  border-radius: 4px;
+}
+
+.terms-status-bar-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.terms-status-bar-text {
+  font-size: 13px;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.terms-status-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.terms-form-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.terms-lang-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.terms-confirm-lines p {
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+
+.terms-confirm-lines p:last-child {
+  margin-bottom: 0;
+}
+
+/* TRM-01-P01 약관 버전 비교 팝업 */
+.terms-cmp-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.terms-cmp-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e5e9f0;
+  border-radius: 4px;
+}
+
+.terms-cmp-control-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.terms-cmp-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.terms-cmp-draft-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+  padding: 2px 8px;
+  background: #eef4fa;
+  border: 1px solid #cce3f5;
+  border-radius: 4px;
+}
+
+.terms-cmp-summary {
+  font-size: 13px;
+  color: #374151;
+  font-variant-numeric: tabular-nums;
+}
+
+.terms-cmp-summary strong {
+  color: #111827;
+  font-weight: 700;
+}
+
+.terms-cmp-scroll {
+  max-height: 55vh;
+  overflow-y: auto;
+  border: 1px solid #d9e1ea;
+  border-radius: 4px;
+}
+
+.terms-cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+  line-height: 1.55;
+  background: #ffffff;
+}
+
+.terms-cmp-table th,
+.terms-cmp-table td {
+  border: 1px solid #e5e9f0;
+  padding: 8px 10px;
+  vertical-align: top;
+  text-align: left;
+  word-break: break-word;
+}
+
+.terms-cmp-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f5f7fa;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.terms-cmp-title-row td {
+  font-weight: 600;
+  background: #fafbfd;
+}
+
+.terms-cmp-title-text {
+  color: #111827;
+}
+
+.terms-cmp-chg {
+  background: #fffbe6 !important;
+}
+
+.terms-cmp-add {
+  background: #f6ffed !important;
+  box-shadow: inset 3px 0 0 #52c41a;
+}
+
+.terms-cmp-del {
+  background: #fff2f0 !important;
+}
+
+.terms-cmp-del-text {
+  text-decoration: line-through;
+  color: #a8071a;
+}
+
+.terms-cmp-void {
+  background: repeating-linear-gradient(
+    45deg,
+    #f3f4f6,
+    #f3f4f6 4px,
+    #ffffff 4px,
+    #ffffff 8px
+  );
+}
+
+.terms-cmp-empty-col {
+  text-align: center !important;
+  vertical-align: middle !important;
+  padding: 20px 10px !important;
+}
+
+.terms-cmp-empty {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.terms-cmp-tag {
+  font-size: 11px !important;
+  line-height: 16px !important;
+  padding: 0 5px !important;
+  margin-inline-end: 6px !important;
+  vertical-align: baseline;
+}
+
+.terms-cmp-tag-chg {
+  background: #fff1b8 !important;
+  border-color: #ffd666 !important;
+  color: #874d00 !important;
+}
+
+.terms-cmp-tag-add {
+  background: #d9f7be !important;
+  border-color: #95de64 !important;
+  color: #237804 !important;
+}
+
+.terms-cmp-tag-del {
+  background: #ffccc7 !important;
+  border-color: #ffa39e !important;
+  color: #a8071a !important;
+}
+
+@media (max-width: 1100px) {
+  .terms-page-split {
+    flex-direction: column;
+  }
+
+  .terms-pane-left {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .terms-pane-right {
+    width: 100%;
+  }
+}

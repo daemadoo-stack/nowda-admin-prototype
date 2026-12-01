@@ -6,7 +6,7 @@ import { MenuContext } from './permission';
 
 export const TABS_STORAGE_KEY = 'nowda-admin-tabs';
 
-export type CrumbSuffix = '등록' | '수정' | '로그' | null;
+export type CrumbSuffix = '등록' | '수정' | '로그' | '보기' | null;
 
 type PersistedTabs = {
   openTabs: string[];

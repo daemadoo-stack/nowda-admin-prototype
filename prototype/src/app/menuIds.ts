@@ -14,6 +14,7 @@ export const ALL_MENU_IDS = [
   'coupon',
   'badge',
   'badgeAcquire',
+  'terms',
   'admin',
   'role',
   'code',
