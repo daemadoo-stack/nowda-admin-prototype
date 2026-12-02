@@ -775,7 +775,7 @@ export function EventForm({ mode, eventId, onBackToList, onCreated }: EventFormP
                       endError={errors.fnsday}
                     />
                     <div className="sys-form-help">
-                      목록의 진행상태(예정·진행중·종료) 계산 기준입니다.
+                      목록의 진행상태(예정·진행중·종료) 계산 기준입니다. 시작일 전(예정)에는 사용자 화면에 보이지 않습니다.
                     </div>
                   </div>
                 </div>

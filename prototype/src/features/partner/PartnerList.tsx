@@ -192,7 +192,7 @@ export function PartnerList({ onCreate, onSelect }: PartnerListProps) {
         key: 'REWARDPOINT',
         width: 124,
         align: 'right',
-        render: (val: number) => `${fmtNumber(val)}점`,
+        render: (val: number) => `${fmtNumber(val)}P`,
       },
       {
         title: '사용여부',

@@ -882,7 +882,7 @@ export function PartnerForm({
                         disabled={!canEdit}
                         style={{ width: 140 }}
                       />
-                      <span className="partner-unit-text">점</span>
+                      <span className="partner-unit-text">P</span>
                     </div>
                     {errors.rewardPoint && (
                       <div className="sys-form-error" role="alert">

@@ -45,7 +45,7 @@ const BADGE_ICON_FORMATS = ['png', 'webp'] as const;
 const EXPOSED_LANG_NAME_MSG = '노출하는 언어는 배지 명칭을 입력해야 합니다.';
 const GOODS_URL_REQUIRED_MSG = '온라인 신청 URL을 입력하세요.';
 const TARGET_PARTNERS_REQUIRED_MSG = '인증 대상 제휴처를 1곳 이상 추가하세요.';
-const GOAL_COUNT_FORMAT_MSG = formatMsg('인증 목표 횟수', '1 이상 정수');
+const GOAL_COUNT_FORMAT_MSG = formatMsg('인증 목표(제휴처 수)', '1 이상 정수');
 const REWARD_POINT_FORMAT_MSG = formatMsg('획득 보상 포인트', '0 이상 정수');
 const MISSING_TARGET_MSG = '연결할 대상을 찾을 수 없습니다.';
 
@@ -687,11 +687,11 @@ export function BadgeForm({
       }
     }
 
-    // 5. 인증 목표 횟수 (필수, 1 이상 정수, CR-33·Q-BDG-01)
+    // 5. 인증 목표(제휴처 수) (필수, 1 이상 정수, CR-33·Q-BDG-01·D-27②)
     const goalTrimmed = values.goalCountRaw.trim();
     let parsedGoalCount: number | null = null;
     if (!goalTrimmed) {
-      nextErrors.goalCount = requiredMsg('인증 목표 횟수', 'input');
+      nextErrors.goalCount = requiredMsg('인증 목표(제휴처 수)', 'input');
     } else {
       const parsed = parseStrictInt(goalTrimmed);
       if (parsed == null || parsed < 1) {
@@ -1143,10 +1143,10 @@ export function BadgeForm({
                 </div>
               )}
 
-              {/* 인증 목표 횟수 */}
+              {/* 인증 목표(제휴처 수) */}
               <div className="sys-form-row">
                 <div className="sys-form-th is-required">
-                  <label htmlFor={goalCountInputId}>인증 목표 횟수</label>
+                  <label htmlFor={goalCountInputId}>인증 목표(제휴처 수)</label>
                 </div>
                 <div className="sys-form-td">
                   <div className="sys-form-field">
@@ -1155,7 +1155,7 @@ export function BadgeForm({
                         key={`goal-${numInputEpoch}`}
                         ref={goalCountRef}
                         id={goalCountInputId}
-                        aria-label="인증 목표 횟수"
+                        aria-label="인증 목표(제휴처 수)"
                         min={1}
                         step={1}
                         precision={0}
@@ -1170,13 +1170,16 @@ export function BadgeForm({
                         disabled={!canEdit}
                         style={{ width: 140 }}
                       />
-                      <span className="partner-unit-text">회</span>
+                      <span className="partner-unit-text">곳</span>
                     </div>
                     {errors.goalCount && (
                       <div className="sys-form-error" role="alert">
                         {errors.goalCount}
                       </div>
                     )}
+                    <div className="sys-form-help">
+                      같은 제휴처를 여러 번 인증해도 1곳으로 셉니다.
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1208,7 +1211,7 @@ export function BadgeForm({
                         disabled={!canEdit}
                         style={{ width: 140 }}
                       />
-                      <span className="partner-unit-text">점</span>
+                      <span className="partner-unit-text">P</span>
                     </div>
                     {errors.rewardPoint && (
                       <div className="sys-form-error" role="alert">
