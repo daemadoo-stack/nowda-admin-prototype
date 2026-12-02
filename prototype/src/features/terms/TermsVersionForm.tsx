@@ -914,7 +914,7 @@ export function TermsVersionForm({
     const lines: string[] = [];
     if (currentActive) {
       lines.push(
-        `v${targetVersionNo} 버전을 ${effectDateStr}부터 시행하도록 확정할까요? 시행일이 되면 자동으로 시행 중이 되고, 지금 시행 중인 v${currentActive.VERSION_NO}은 ${prevDayStr}에 종료됩니다.`
+        `v${targetVersionNo} 버전을 ${effectDateStr}부터 시행하도록 확정할까요? 시행일이 되면 자동으로 시행 중이 되고, 지금 시행 중인 버전(v${currentActive.VERSION_NO})은 ${prevDayStr}에 종료됩니다.`
       );
     } else {
       lines.push(

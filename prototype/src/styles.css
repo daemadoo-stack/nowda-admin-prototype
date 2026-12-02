@@ -2685,6 +2685,17 @@ body,
   line-height: 1.5;
 }
 
+.sys-form-th.coupon-period-th {
+  padding-right: 4px;
+  font-size: 12px;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.sys-form-th.coupon-period-th.is-required > label::after {
+  content: '\00a0*';
+}
+
 /* ───────── PTN-05 업체 제공 코드 관리 [로그] ───────── */
 .coupon-log-info {
   display: flex;
@@ -2800,11 +2811,22 @@ body,
 }
 
 .terms-pane-left {
-  flex: 0 0 420px;
+  flex: 0 0 390px;
+  width: 390px;
+}
+
+.terms-pane-left .ant-table-wrapper .ant-table.ant-table-small .ant-table-thead > tr > th,
+.terms-pane-left .ant-table-wrapper .ant-table.ant-table-small .ant-table-tbody > tr > td {
+  padding: 8px 6px;
 }
 
 .terms-pane-right {
   flex: 1 1 auto;
+}
+
+.terms-pane-right .ant-table-wrapper .ant-table.ant-table-small .ant-table-thead > tr > th,
+.terms-pane-right .ant-table-wrapper .ant-table.ant-table-small .ant-table-tbody > tr > td {
+  padding: 8px 5px;
 }
 
 .terms-pane-title {
@@ -2916,12 +2938,26 @@ body,
 }
 
 .terms-summary-ellipsis {
-  display: inline-block;
-  max-width: 220px;
+  display: block;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  vertical-align: bottom;
+}
+
+.terms-pane-right .data-table-wrap .ant-table-tbody > tr > td.terms-date-col {
+  white-space: normal;
+  word-break: keep-all;
+  line-height: 1.35;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.terms-pane-right .data-table-wrap .ant-table-tbody > tr > td.terms-langs-col {
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-height: 1.4;
 }
 
 /* TRM-02 폼 */

@@ -285,7 +285,7 @@ export function AprvReqPage() {
           <Select<AprvSts[]>
             mode="multiple"
             aria-label="요청상태"
-            placeholder="선택"
+            placeholder="전체"
             optionFilterProp="label"
             allowClear
             value={statuses}

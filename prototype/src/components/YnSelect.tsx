@@ -6,6 +6,7 @@ export type YnSelectProps = {
   value: YnSelectValue;
   onChange: (value: YnSelectValue) => void;
   allLabel?: string;
+  ariaLabel?: string;
 };
 
 /**
@@ -15,9 +16,11 @@ export function YnSelect({
   value,
   onChange,
   allLabel = '전체',
+  ariaLabel = '사용여부',
 }: YnSelectProps) {
   return (
     <Select<YnSelectValue>
+      aria-label={ariaLabel}
       value={value}
       onChange={onChange}
       style={{ width: 92 }}
