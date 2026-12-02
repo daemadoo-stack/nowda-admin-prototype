@@ -515,7 +515,7 @@
       <tr><td><span class="mk">3</span></td><td>고른 카드</td><td>파란 테두리. 하나만 고름</td><td>고르면 [추가] 활성</td><td>-</td></tr>
       <tr><td><span class="mk">4</span></td><td>데이터 연결 블록</td><td>4개 카드: 배너 슬라이드, 혜택 제휴처 목록, 이벤트 목록, 테마여행 목록</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">5</span></td><td>[취소]</td><td></td><td>닫음(아무것도 넣지 않음)</td><td>-</td></tr>
-      <tr><td><span class="mk">6</span></td><td>[추가]</td><td>주요 버튼. 고른 것이 없으면 비활성</td><td>고른 섹션 바로 뒤(없으면 맨 뒤)에 새 섹션(7.8 '새 섹션 기본값', 배경 흰색, 숨김 아님)을 넣고 선택 → 닫음</td><td><code>sections[]</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>[추가]</td><td>주요 버튼. 고른 것이 없으면 비활성</td><td>고른 섹션 바로 뒤(없으면 맨 뒤)에 새 섹션(7.8 '새 섹션 기본값', 배경 흰색, 숨김 아님)을 넣고 선택 → 닫음. 새 섹션 id = 작성 중 데이터와 그 페이지 모든 게시본의 <code>sec_</code> 번호 최대 + 1(한 번 쓴 id를 다시 쓰지 않음, 2026-12-02 정리 — T20 검증)</td><td><code>sections[]</code></td></tr>
     </tbody>
   </table>
   </div>
@@ -789,7 +789,7 @@
       <tr><td><span class="mk">1</span></td><td>제목</td><td>'페이지 게시'</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">2</span></td><td>안내</td><td><span class="msg">게시본 #{m}으로 게시합니다. 게시하면 사용자 페이지에 바로 반영됩니다.</span> m = 그 페이지 최대 번호 + 1</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">3</span></td><td>게시 언어</td><td><code>게시 언어: KO, EN</code></td><td>-</td><td><code>langs</code></td></tr>
-      <tr><td><span class="mk">4</span></td><td>바뀐 점</td><td>현재 게시본과 섹션 id 기준 비교: 섹션 추가·삭제·숨김 바뀜·내용 바뀜 수, 순서 바뀜 예/아니오. 첫 게시면 '첫 게시'</td><td>-</td><td><code>DRAFT_DATA</code> vs 게시본 <code>DATA</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>바뀐 점</td><td>현재 게시본과 섹션 id 기준 비교: 섹션 추가·삭제·숨김 바뀜·내용 바뀜 수, 순서 바뀜 예/아니오. 첫 게시면 '첫 게시'. 같은 id라도 블록 종류가 다르면 삭제 1 + 추가 1로 셈(T20 2회차)</td><td>-</td><td><code>DRAFT_DATA</code> vs 게시본 <code>DATA</code></td></tr>
       <tr><td><span class="mk">5</span></td><td>게시 메모</td><td>TextArea, 선택, 200자(더 입력되지 않음, <code>0/200</code>)</td><td>-</td><td><code>MEMO</code></td></tr>
       <tr><td><span class="mk">6</span></td><td>[취소]</td><td></td><td>게시하지 않고 닫음</td><td>-</td></tr>
       <tr><td><span class="mk">7</span></td><td>[게시]</td><td>주요 버튼</td><td>작성 중 저장 + 게시본 추가(<code>PRV</code> + 8자리, 번호 m, 게시 일시·게시자·메모) + 현재 게시본 = m → 닫고 <span class="msg">게시했습니다.</span></td><td><code>NWD_PAGE_REVISION</code>, <code>PUBLISHED_REV</code></td></tr>
