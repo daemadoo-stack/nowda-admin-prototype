@@ -902,7 +902,7 @@
                   <div class="wf-panel-body">
                     <div class="wf-box wf-h wf-between"><span class="mk mk--tl">2</span><span>전체 30 · 대기 15 · 발급 9 · 사용 6</span><span class="wf-btn"><span class="mk mk--tl">3</span>로그</span></div>
                     <div class="wf-form">
-                      <div class="wf-row"><div class="wf-th"><span class="mk mk--in">4</span>쿠폰ID</div><div class="wf-td"><span class="wf-input w-160 is-readonly">CPN000011</span></div></div>
+                      <div class="wf-row"><div class="wf-th"><span class="mk mk--in">4</span>ID</div><div class="wf-td"><span class="wf-input w-160 is-readonly">CPN000011</span></div></div>
                     </div>
                     <div class="wf-box wf-v">
                       <p class="wf-label">다국어</p>
@@ -957,13 +957,13 @@
             <p class="wf-mini-cap">PTN-03 [등록] 뒤 아무것도 넣지 않고 [저장](발행방식 기본 '공통')</p>
             <div class="wf-box wf-v">
               <div class="wf-form">
-                <div class="wf-row"><div class="wf-th"><span class="mk mk--in">23</span>쿠폰ID</div><div class="wf-td"><span class="wf-input w-160 is-readonly"><span class="wf-ph">저장 시 자동 생성</span></span></div></div>
+                <div class="wf-row"><div class="wf-th"><span class="mk mk--in">23</span>ID</div><div class="wf-td"><span class="wf-input w-160 is-readonly"><span class="wf-ph">저장 시 자동 생성</span></span></div></div>
               </div>
               <div class="wf-langtabs"><span class="is-active">KO <span class="wf-error">●</span></span><span>EN</span><span>JP</span><span>ZH_CN</span><span>ZH_TW</span></div>
               <div class="wf-form">
                 <div class="wf-row"><div class="wf-th wf-req">쿠폰명</div><div class="wf-td"><div class="wf-field"><span class="wf-input w-200 is-error"></span><span class="wf-error"><span class="mk mk--l">24</span>쿠폰명을 입력하세요.</span></div></div></div>
                 <div class="wf-row"><div class="wf-th wf-req">대상 제휴처</div><div class="wf-td"><div class="wf-field"><span class="wf-btn">제휴처 검색</span><span class="wf-error"><span class="mk mk--l">25</span>대상 제휴처를 선택하세요.</span></div></div></div>
-                <div class="wf-row"><div class="wf-th wf-req">운영 유효기간 시작 / 종료</div><div class="wf-td"><div class="wf-field"><span class="wf-h"><span class="wf-input w-120 is-error"></span>~<span class="wf-input w-120 is-error"></span></span><span class="wf-error"><span class="mk mk--l">26</span>운영 유효기간을 입력하세요.</span></div></div></div>
+                <div class="wf-row"><div class="wf-th wf-req">운영 유효기간 시작 / 종료</div><div class="wf-td"><div class="wf-field"><span class="wf-h"><span class="wf-input w-120 is-error"></span>~<span class="wf-input w-120 is-error"></span></span><span class="wf-error"><span class="mk mk--l">26</span>운영 유효기간 시작일을 입력하세요.</span><span class="wf-error">운영 유효기간 종료일을 입력하세요.</span></div></div></div>
                 <div class="wf-row"><div class="wf-th wf-req">발행방식</div><div class="wf-td"><span class="wf-radio is-on">공통</span><span class="wf-radio">개별</span></div></div>
                 <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">27</span>공통 발행 쿠폰 코드</div><div class="wf-td"><div class="wf-field"><span class="wf-input w-200 is-error"></span><span class="wf-error">공통 발행 쿠폰 코드를 입력하세요.</span><span class="wf-help">회원이 받을 때 이 값 뒤에 중복 방지 해시가 붙습니다(예: ABC2026-1A2B3C4D5E).</span></div></div></div>
                 <div class="wf-row"><div class="wf-th wf-req">전체 사용여부</div><div class="wf-td"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></div></div>
@@ -1024,7 +1024,7 @@
       <tr><td><span class="mk">1</span></td><td>제목</td><td>패널 제목줄에 신규 '제휴처 쿠폰 등록', 수정 '제휴처 쿠폰 수정'(<a href="cmn.html#CR-24">CR-24(R-04)</a>) + '내부망 전용 · 개인정보' 태그(<a href="cmn.html#CR-16">CR-16</a>). 브레드크럼 끝 '등록'/'수정'</td><td>신규 저장에 성공하면 '제휴처 쿠폰 수정'으로 바뀜</td><td>-</td></tr>
       <tr><td><span class="mk">2</span></td><td>수량 요약</td><td>수정 화면에만, 폼 위. 개별 <code>전체 n · 대기 n · 발급 n · 사용 n</code>(PTN-03 수량현황과 같은 기준), 공통은 ㉝</td><td>저장해 코드가 늘면 바로 갱신</td><td><code>VJ_DGT_COUPON_CODE</code>(couponQuantity)</td></tr>
       <tr><td><span class="mk">3</span></td><td>[로그]</td><td>요약 오른쪽. 조회 권한만 있어도 보임</td><td>같은 탭에서 <a href="#PTN-05">PTN-05</a>를 엶. 저장하지 않은 입력이 있으면 확인 창 <span class="msg">저장하지 않은 내용이 있습니다. 이동할까요?</span>(<a href="cmn.html#CR-30">CR-30(R-10)</a>). PTN-05의 [닫기]는 이 화면(쿠폰 등록·수정)으로 돌아옴(<a href="#Q-PTN-09">Q-PTN-09</a>)</td><td><code>COUPONID</code></td></tr>
-      <tr><td><span class="mk">4</span></td><td>쿠폰ID</td><td>읽기 전용, 폼 맨 위(<a href="cmn.html#CR-23">CR-23(R-03)</a>). 신규는 ㉓</td><td>신규 저장 뒤 생성된 ID(<code>CPN</code> + 6자리)가 보임</td><td><code>VJ_DGT_COUPON.COUPONID</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>ID</td><td>읽기 전용, 폼 맨 위(<a href="cmn.html#CR-23">CR-23(R-03)</a>). 신규는 ㉓</td><td>신규 저장 뒤 생성된 ID(<code>CPN</code> + 6자리)가 보임</td><td><code>VJ_DGT_COUPON.COUPONID</code></td></tr>
       <tr><td><span class="mk">5</span></td><td>다국어 탭</td><td>LangTabs plain(<a href="cmn.html#CR-17">CR-17</a>). KO · EN · JP · ZH_CN · ZH_TW, KO가 처음. 탭마다 같은 세 입력(⑥⑦⑧). 자동 번역·[등록] 없음</td><td>오류가 있는 탭 이름 옆 빨간 점, 저장할 때 오류가 있는 첫 탭으로 바뀜(<a href="cmn.html#CR-27">CR-27(R-07)</a>)</td><td>접미사 <code>_KR</code>·<code>_EN</code>·<code>_JP</code>·<code>_CN</code>·<code>_ZH</code></td></tr>
       <tr><td><span class="mk">6</span></td><td>쿠폰명</td><td>ByteLimitInput 200(한글 66자 / 영문 200자). 국문 <b>필수</b>. 외국어는 노출 Y일 때만 필수(㊱)</td><td>국문이 비면 ㉔. 넘으면 저장 불가(<a href="cmn.html#CR-02">CR-02</a>)</td><td><code>COUPON_NAME_KR</code> … <code>COUPON_NAME_ZH</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>쿠폰 설명</td><td>여러 줄 입력, 선택. 글자 수 제한은 기획서에 없음</td><td>빈 값은 null로 저장</td><td><code>DETAIL_DESCRIPTION_*</code></td></tr>
@@ -1043,10 +1043,10 @@
       <tr><td><span class="mk">20</span></td><td>현재 대상 제휴처 설정</td><td>제휴처를 고르면 <span class="msg">현재 대상 제휴처: 위치 인증 Y · 반경 1,000m</span>(반경은 쉼표), N이면 ㉟ (D-15⑤)</td><td>제휴처를 바꾸면 바로 바뀜. 제휴처를 고르기 전에는 이 줄이 없음</td><td><code>VJ_DGT_PARTNERS.LOCATION_AUTHYN</code>, <code>AUTH_RADIUS</code></td></tr>
       <tr><td><span class="mk">21</span></td><td>[취소]</td><td>폼 아래 오른쪽, [저장] 왼쪽(<a href="cmn.html#CR-24">CR-24(R-04)</a>)</td><td>PTN-03으로 돌아감(검색 조건·페이지 유지). 저장하지 않은 입력(올린 파일 결과 포함)이 있으면 <a href="cmn.html#CR-30">CR-30(R-10)</a> 확인 창. 수정 권한이 없어도 보임</td><td>-</td></tr>
       <tr><td><span class="mk">22</span></td><td>[저장]</td><td>SaveButton(<a href="cmn.html#CR-10">CR-10</a>), 맨 오른쪽. 삭제 버튼은 없음</td><td>검증 → 신규: <code>COUPONID</code> 자동 생성 후 추가 / 수정: 갱신. 공통이면 <code>COMMON_CODE</code> 저장, 개별이면 <code>COMMON_CODE</code> null + 남은 번호 추가(⑭). 감사 컬럼 자동. '설정 저장 완료' 2초, 폼에 머묾. 수정 권한이 없으면 숨김</td><td><code>VJ_DGT_COUPON</code>, <code>VJ_DGT_COUPON_CODE</code></td></tr>
-      <tr><td><span class="mk">23</span></td><td>쿠폰ID(신규)</td><td>흐린 글자 <span class="msg">저장 시 자동 생성</span>(<a href="cmn.html#CR-23">CR-23(R-03)</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">23</span></td><td>ID(신규)</td><td>흐린 글자 <span class="msg">저장 시 자동 생성</span>(<a href="cmn.html#CR-23">CR-23(R-03)</a>)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">24</span></td><td>국문 쿠폰명 누락</td><td><span class="msg">쿠폰명을 입력하세요.</span>(<a href="cmn.html#CR-21">CR-21(R-01)</a>). KO 탭 이름 옆 빨간 점</td><td>입력하면 사라짐</td><td>-</td></tr>
       <tr><td><span class="mk">25</span></td><td>대상 제휴처 누락</td><td><span class="msg">대상 제휴처를 선택하세요.</span>(<a href="cmn.html#CR-21">CR-21(R-01)</a>)</td><td>제휴처를 고르면 사라짐</td><td>-</td></tr>
-      <tr><td><span class="mk">26</span></td><td>운영 유효기간 누락</td><td><span class="msg">운영 유효기간을 입력하세요.</span>(<a href="cmn.html#CR-21">CR-21(R-01)</a>)</td><td>둘 다 넣으면 사라짐</td><td>-</td></tr>
+      <tr><td><span class="mk">26</span></td><td>운영 유효기간 누락</td><td>비어 있는 칸마다 <span class="msg">운영 유효기간 시작일을 입력하세요.</span> / <span class="msg">운영 유효기간 종료일을 입력하세요.</span>(<a href="cmn.html#CR-21">CR-21(R-01)</a>, YmdRangeInput 공통 동작. 2026-12-02 정정 — T12 검증)</td><td>그 칸을 넣으면 사라짐</td><td>-</td></tr>
       <tr><td><span class="mk">27</span></td><td>공통 발행 쿠폰 코드</td><td>공통일 때만 보임, <b>필수</b>. 영문 대문자·숫자·하이픈 2~50자. 안내 <span class="msg">회원이 받을 때 이 값 뒤에 중복 방지 해시가 붙습니다(예: ABC2026-1A2B3C4D5E).</span> 발행방식과 같은 잠금 규칙(㉞)</td><td>비면 <span class="msg">공통 발행 쿠폰 코드를 입력하세요.</span>(<a href="cmn.html#CR-21">CR-21(R-01)</a>), 형식이 틀리면 ㉚. 회원별 코드 = 이 값 + '-' + 중복 방지 해시(앱이 만듦, PTN-05에서 봄)</td><td><code>COMMON_CODE</code></td></tr>
       <tr><td><span class="mk">28</span></td><td>'Validation..'</td><td>검증에 실패한 저장 버튼</td><td>오류가 있는 첫 탭·첫 입력란으로 이동(D-15⑥). 입력을 고치면 '저장'으로</td><td>-</td></tr>
       <tr><td><span class="mk">29</span></td><td>링크 형식 오류</td><td><span class="msg">링크는 http:// 또는 https://로 시작해야 합니다.</span>(<a href="cmn.html#CR-22">CR-22(R-02)</a>)</td><td>고치거나 비우면 사라짐</td><td>-</td></tr>
@@ -1067,11 +1067,11 @@
     <colgroup><col class="c-case"><col></colgroup>
     <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
     <tbody>
-      <tr><td>신규 열기</td><td>제목 '제휴처 쿠폰 등록', 수량 요약 없음, 쿠폰ID <span class="msg">저장 시 자동 생성</span>, 국문 노출 Y·외국어 노출 N, 발행방식 공통(공통 발행 쿠폰 코드 보임), 전체 사용여부 Y, 위치 정보 체크는 안내 한 줄만.</td></tr>
+      <tr><td>신규 열기</td><td>제목 '제휴처 쿠폰 등록', 수량 요약 없음, ID <span class="msg">저장 시 자동 생성</span>, 국문 노출 Y·외국어 노출 N, 발행방식 공통(공통 발행 쿠폰 코드 보임), 전체 사용여부 Y, 위치 정보 체크는 안내 한 줄만.</td></tr>
       <tr><td>수정 열기</td><td>제목 '제휴처 쿠폰 수정', 위쪽 수량 요약과 [로그]. 발급·사용 코드가 있으면 발행방식·공통 발행 쿠폰 코드 잠금. 예: 시드의 개별 쿠폰은 '전체 30 · 대기 15 · 발급 9 · 사용 6'이고 발행방식이 비활성.</td></tr>
       <tr><td>발행방식 전환(신규)</td><td>공통 → 개별이면 공통 발행 쿠폰 코드 행이 숨고 쿠폰번호 파일 행이 보입니다. 개별로 저장하면 <code>COMMON_CODE</code>는 null입니다.</td></tr>
       <tr><td>검증 실패</td><td>국문 쿠폰명·대상 제휴처·운영 유효기간 누락, 공통일 때 코드 누락·형식 오류, 신규 개별일 때 번호 0건, 링크 형식, 기간 역전, 노출 언어 쿠폰명 없음, 글자 수 초과이면 저장하지 않습니다(<a href="cmn.html#CR-10">CR-10</a>, <a href="cmn.html#CR-21">CR-21(R-01)</a>·<a href="cmn.html#CR-27">CR-27(R-07)</a>).</td></tr>
-      <tr><td>저장 성공</td><td>'설정 저장 완료' 2초 뒤 '저장'. 폼에 머물고 신규는 수정 모드(생성된 쿠폰ID, 수량 요약 표시). 업로드 결과는 비우고 요약을 갱신합니다. 예: 공통 코드 <code>TEST2026</code>으로 저장 → PTN-03에 '무제한'으로 생김.</td></tr>
+      <tr><td>저장 성공</td><td>'설정 저장 완료' 2초 뒤 '저장'. 폼에 머물고 신규는 수정 모드(생성된 ID, 수량 요약 표시). 업로드 결과는 비우고 요약을 갱신합니다. 예: 공통 코드 <code>TEST2026</code>으로 저장 → PTN-03에 '무제한'으로 생김.</td></tr>
       <tr><td>조회만 있음(읽기 전용)</td><td>[저장]·[제휴처 검색]·[양식 다운]·[쿠폰번호 파일 업로드]를 숨기고 폼은 읽기 전용입니다. 요약의 [로그]와 [취소]는 남습니다(시드에서 coupon 조회만 있는 권한은 없음).</td></tr>
       <tr><td>넣지 않는 항목</td><td>쿠폰 위치 체크 여부·반경(<code>LOCATION_CHECKYN</code>·<code>LOCATION_RADIUS</code>), 옛 콘텐츠ID(<code>CONTENTSID</code>) 입력은 없습니다(7.1). 쿠폰·코드는 지우지 않습니다.</td></tr>
       <tr><td>파일 읽기 <span class="badge badge--proto">프로토타입 전용</span></td><td>파일은 브라우저 안에서 읽고(exceljs, csv·txt는 글자로) 서버로 보내지 않습니다.</td></tr>

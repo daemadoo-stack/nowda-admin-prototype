@@ -380,7 +380,7 @@
       <tr><td><span class="mk">3</span></td><td>오른쪽 버전</td><td>②와 같음. TRM-02에서 입력이 바뀐 채 열면 선택 상자 대신 글자 '입력 중인 내용(저장 전)'(⑭)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">4</span></td><td>언어</td><td>라디오 단추 KO · EN · JP · ZH_CN · ZH_TW, <b>기본 KO</b></td><td>고른 언어의 제목·본문을 비교</td><td><code>TITLE_*</code>, <code>CONTENT_*</code></td></tr>
       <tr><td><span class="mk">5</span></td><td>바뀐 부분만 보기</td><td>체크 상자, 기본 해제</td><td>켜면 '같음' 줄을 숨김</td><td>-</td></tr>
-      <tr><td><span class="mk">6</span></td><td>요약</td><td><code>변경 a · 추가 b · 삭제 c</code>(문단 기준). 차이가 없으면 <span class="msg">바뀐 내용이 없습니다.</span></td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">6</span></td><td>요약</td><td><code>변경 a · 추가 b · 삭제 c</code>(문단 기준). 본문과 제목이 모두 같으면 <span class="msg">바뀐 내용이 없습니다.</span> 본문이 같고 제목만 다르면 <code>변경 0 · 추가 0 · 삭제 0</code>과 노란 제목 줄(2026-12-02 보완 — T16 구현)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">7</span></td><td>칸 머리</td><td><code>v{n} · {상태} · 시행일 YYYY-MM-DD</code></td><td>-</td><td><code>VERSION_NO</code>, <code>EFFECT_DAY</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>제목 줄</td><td>두 쪽 제목. 다르면 양쪽 노란 바탕</td><td>-</td><td><code>TITLE_*</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>같음 문단</td><td>그대로 표시</td><td>-</td><td><code>CONTENT_*</code></td></tr>
@@ -568,7 +568,7 @@
           <div>
             <p class="wf-mini-cap">[시행 확정] 확인 창(시행일 2026-12-04, ZH_TW 비어 있음)</p>
             <div class="wf-modal wf-modal--sm"><span class="mk mk--tl">23</span>
-              <div class="wf-modal-body">v2 버전을 2026-12-04부터 시행하도록 확정할까요? 시행일이 되면 자동으로 시행 중이 되고, 지금 시행 중인 v1은 2026-12-03에 종료됩니다.<br>시행일까지 7일이 남지 않았습니다. 이용자 공지 기간을 확인하세요.<br>번역하지 않은 언어: ZH_TW — 그 언어 앱에는 국문 약관이 보입니다.</div>
+              <div class="wf-modal-body">v2 버전을 2026-12-04부터 시행하도록 확정할까요? 시행일이 되면 자동으로 시행 중이 되고, 지금 시행 중인 버전(v1)은 2026-12-03에 종료됩니다.<br>시행일까지 7일이 남지 않았습니다. 이용자 공지 기간을 확인하세요.<br>번역하지 않은 언어: ZH_TW — 그 언어 앱에는 국문 약관이 보입니다.</div>
               <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div>
             </div>
           </div>
@@ -633,7 +633,7 @@
       <tr><td><span class="mk">20</span></td><td>보기(종료)</td><td><span class="msg">종료된 버전입니다({시행일} ~ {종료일}). 고칠 수 없습니다.</span></td><td>-</td><td>계산</td></tr>
       <tr><td><span class="mk">21</span></td><td>[국문에서 자동 번역]</td><td>외국어 탭 위, 수정 권한일 때. 대상 제목·본문. 4.7절 규칙(빈 국문은 건너뜀, 덮어쓰기 확인)</td><td>0.6초 뒤 <code>[EN] …</code> / 본문 맨 앞 '[EN 모의 번역]' + 노란 <span class="msg">모의 번역 결과입니다. 실제 번역 API는 연결되어 있지 않습니다. 검수 후 저장하세요.</span></td><td>-</td></tr>
       <tr><td><span class="mk">22</span></td><td>빈 외국어 안내</td><td>외국어 입력란이 비면 회색 <span class="msg">비워 두면 이 언어 앱에는 국문 약관이 보입니다.</span></td><td><a href="#Q-TRM-01">Q-TRM-01</a> 추천안</td><td>-</td></tr>
-      <tr><td><span class="mk">23</span></td><td>시행 확정 확인 창</td><td>첫 줄 <span class="msg">v{n} 버전을 {YYYY-MM-DD}부터 시행하도록 확정할까요? 시행일이 되면 자동으로 시행 중이 되고, 지금 시행 중인 v{m}은 {시행일-1일}에 종료됩니다.</span>(시행 중 버전이 없으면 둘째 문장 대신 <span class="msg">이 종류의 첫 시행 버전입니다.</span>) + 해당 줄만: 시행일 = 오늘이면 <span class="msg">시행일이 오늘이라 확정하면 바로 시행 중이 되고, 그 뒤에는 고칠 수 없습니다.</span>, 7일 안이면 <span class="msg">시행일까지 7일이 남지 않았습니다. 이용자 공지 기간을 확인하세요.</span>(<a href="#Q-TRM-02">Q-TRM-02</a>), 빈 외국어가 있으면 <span class="msg">번역하지 않은 언어: EN, JP — 그 언어 앱에는 국문 약관이 보입니다.</span>(<a href="#Q-TRM-01">Q-TRM-01</a>)</td><td>[취소] [확인](<a href="cmn.html#CR-11">CR-11</a>)</td><td>-</td></tr>
+      <tr><td><span class="mk">23</span></td><td>시행 확정 확인 창</td><td>첫 줄 <span class="msg">v{n} 버전을 {YYYY-MM-DD}부터 시행하도록 확정할까요? 시행일이 되면 자동으로 시행 중이 되고, 지금 시행 중인 버전(v{m})은 {시행일-1일}에 종료됩니다.</span>(2026-12-02 정정 — 조사가 번호에 따라 바뀌지 않게, T16 검증 L-2. 구현 T23)(시행 중 버전이 없으면 둘째 문장 대신 <span class="msg">이 종류의 첫 시행 버전입니다.</span>) + 해당 줄만: 시행일 = 오늘이면 <span class="msg">시행일이 오늘이라 확정하면 바로 시행 중이 되고, 그 뒤에는 고칠 수 없습니다.</span>, 7일 안이면 <span class="msg">시행일까지 7일이 남지 않았습니다. 이용자 공지 기간을 확인하세요.</span>(<a href="#Q-TRM-02">Q-TRM-02</a>), 빈 외국어가 있으면 <span class="msg">번역하지 않은 언어: EN, JP — 그 언어 앱에는 국문 약관이 보입니다.</span>(<a href="#Q-TRM-01">Q-TRM-01</a>)</td><td>[취소] [확인](<a href="cmn.html#CR-11">CR-11</a>)</td><td>-</td></tr>
       <tr><td><span class="mk">24</span></td><td>확정 취소 확인 창</td><td><span class="msg">v{n} 버전의 시행 확정을 취소할까요? 작성 중으로 돌아가며 시행일이 되어도 시행되지 않습니다.</span></td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">25</span></td><td>삭제 확인 창</td><td><span class="msg">v{n} 버전을 삭제할까요? 삭제한 버전은 목록의 상태 '삭제됨'에서 볼 수 있고 되살릴 수 없습니다.</span> 시행 예정이면 뒤에 <span class="msg">시행 예정이 취소되어 지금 버전이 계속 시행됩니다.</span></td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">26</span></td><td>규칙 A(과거 금지)</td><td>시행일 ≥ 오늘. 소급 시행 없음</td><td><span class="msg">시행일은 오늘 이후 날짜로 입력하세요.</span>(<a href="cmn.html#CR-32">CR-32</a> 형식)</td><td><code>EFFECT_DAY</code></td></tr>

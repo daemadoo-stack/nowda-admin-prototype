@@ -2,7 +2,7 @@
 
 나우다 관리자 화면설계서(`docs/screens/`)를 이어서 쓰는 사람을 위한 안내입니다. 공통(CMN) 페이지 `cmn.html`이 기준 견본입니다. 다른 그룹 페이지는 이 가이드와 `cmn.html`의 형식을 그대로 따릅니다.
 
-- 기준 문서: `docs/02_기획서.md`(4장 공통 레이아웃, 5장 화면 목록, 6장 화면별 명세, 7장 데이터 구조), `docs/01_현행기능정리.md`, `docs/tasks/T01~T22`, `CLAUDE.md`
+- 기준 문서: `docs/02_기획서.md`(4장 공통 레이아웃, 5장 화면 목록, 6장 화면별 명세, 7장 데이터 구조), `docs/01_현행기능정리.md`, `docs/tasks/T01~T32`(T23~T32는 2026-12-02 검증 후속 초안. T24~T32는 결정 대기 D-27~D-33 확정 뒤 실행 — 확정 전에는 화면설계서에 반영하지 않는다), `CLAUDE.md`
 - 독자: 2027 고도화 개발사, 구현 담당, 검증 담당
 - 이 문서는 공유 링크로도 게시합니다. 아래 '웹 페이지 규칙'을 반드시 지킵니다.
 
@@ -29,13 +29,13 @@ docs/screens/
 
 | 파일 | 화면 ID(이 순서대로 절을 둔다) | 구현 작업 | 확인 필요 번호 접두사 |
 | --- | --- | --- | --- |
-| `cmn.html` | CMN-01, CMN-02, CMN-03, CMN-P01, CMN-P02, CMN-P03, CMN-P04 | T01, T03, T04 | `Q-CMN-` |
-| `main-evt.html` | MAIN-01, MAIN-02, EVT-01, EVT-01-P01, EVT-02 | T07, T08 | `Q-MAIN-` |
-| `mem.html` | MEM-01, MEM-02, MEM-03, MEM-03-P01 | T03, T09, T22 | `Q-MEM-` |
-| `ptn.html` | PTN-01, PTN-02, PTN-02-P01, PTN-03, PTN-04, PTN-05 | T10~T13 | `Q-PTN-` |
-| `bdg.html` | BDG-01, BDG-02, BDG-03 | T14, T15 | `Q-BDG-` |
-| `trm.html` | TRM-01, TRM-01-P01, TRM-02 | T16 | `Q-TRM-` |
-| `pge.html` | PGE-01, PGE-02, PGE-02-P01, PGE-02-P02, PGE-02-P03, PGE-02-P04 | T18, T20 | `Q-PGE-` |
+| `cmn.html` | CMN-01, CMN-02, CMN-03, CMN-P01, CMN-P02, CMN-P03, CMN-P04 | T01, T03, T04, T23·T26(보완) | `Q-CMN-` |
+| `main-evt.html` | MAIN-01, MAIN-02, EVT-01, EVT-01-P01, EVT-02 | T07, T08, T24(보완) | `Q-MAIN-` |
+| `mem.html` | MEM-01, MEM-02, MEM-03, MEM-03-P01 | T03, T09, T22, T23·T24(보완) | `Q-MEM-` |
+| `ptn.html` | PTN-01, PTN-02, PTN-02-P01, PTN-03, PTN-04, PTN-05 | T10~T13, T23~T27(보완) | `Q-PTN-` |
+| `bdg.html` | BDG-01, BDG-02, BDG-03 | T14, T15, T24·T26·T28(보완) | `Q-BDG-` |
+| `trm.html` | TRM-01, TRM-01-P01, TRM-02 | T16, T23(보완) | `Q-TRM-` |
+| `pge.html` | PGE-01, PGE-02, PGE-02-P01, PGE-02-P02, PGE-02-P03, PGE-02-P04 | T18, T20, T29~T32(보완) | `Q-PGE-` |
 | `brd.html` | BRD-01, BRD-02(+BRD-02-P01), BRD-03, BRD-04 | T17 | `Q-BRD-` |
 | `sys.html` | SYS-01, SYS-02, SYS-03, SYS-04, SYS-05(+SYS-05-P01, SYS-05-P02), SYS-06, SYS-07, SYS-08, SYS-09 | T02, T04~T06, T21 | `Q-SYS-` |
 

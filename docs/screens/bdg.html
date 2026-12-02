@@ -144,10 +144,10 @@
                         <thead><tr><th>번호</th><th class="l">명칭</th><th><span class="mk mk--in">6</span>구분</th><th><span class="mk mk--in">7</span>대상범위</th><th><span class="mk mk--in">8</span>기준기간</th><th>보상포인트</th><th>사용여부</th></tr></thead>
                         <tbody>
                           <tr><td>18</td><td class="l">감귤 챌린지</td><td>미션</td><td>지정</td><td>2026-12-01 ~ 2027-02-28</td><td class="r">1,000</td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
-                          <tr><td>17</td><td class="l">가을 오름 미션</td><td>미션</td><td>지정</td><td>2026-09-01 ~ 2026-11-30</td><td class="r">500</td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
+                          <tr><td>17</td><td class="l">오름 완주 미션</td><td>미션</td><td>지정</td><td>2026-09-01 ~ 2026-11-30</td><td class="r">500</td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
                           <tr><td>16</td><td class="l">관광지 탐험가</td><td>일반</td><td>지정</td><td>2026-01-04 ~ 2028-01-04</td><td class="r">0</td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
-                          <tr><td>15</td><td class="l">인증 100회 달성</td><td>일반</td><td>전체</td><td>2026-01-04 ~ 2028-01-04</td><td class="r">1,000</td><td><span class="wf-tag wf-tag--n">N</span></td></tr>
-                          <tr><td>14</td><td class="l">첫 인증</td><td>일반</td><td>전체</td><td>2026-01-04 ~ 2028-01-04</td><td class="r">0</td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
+                          <tr><td>15</td><td class="l">쇼핑 마스터</td><td>일반</td><td>지정</td><td>2026-01-04 ~ 2028-01-04</td><td class="r">0</td><td><span class="wf-tag wf-tag--n">N</span></td></tr>
+                          <tr><td>14</td><td class="l">첫 발걸음</td><td>일반</td><td>전체</td><td>2026-01-04 ~ 2028-01-04</td><td class="r">0</td><td><span class="wf-tag wf-tag--y">Y</span></td></tr>
                           <tr><td colspan="7"><span class="wf-annot">10행 중 5행만 그림(시드: 일반 12 · 미션 6, 사용여부 N 2)</span></td></tr>
                         </tbody>
                       </table>
@@ -486,7 +486,7 @@
               <p class="wf-label">미션 / 유효기간</p>
               <div class="wf-form">
                 <div class="wf-row"><div class="wf-th wf-req">미션 배지 여부</div><div class="wf-td"><span class="wf-radio">Y</span><span class="wf-radio is-on">N</span></div></div>
-                <div class="wf-row"><div class="wf-th wf-req">획득 유효 기간 시작 / 종료</div><div class="wf-td"><div class="wf-field"><span class="wf-h"><span class="wf-input w-120 is-error"></span>~<span class="wf-input w-120 is-error"></span></span><span class="wf-error"><span class="mk mk--l">33</span>획득 유효 기간을 입력하세요.</span></div><span class="wf-help">이 기간 안에서만 발급됩니다.</span></div></div>
+                <div class="wf-row"><div class="wf-th wf-req">획득 유효 기간 시작 / 종료</div><div class="wf-td"><div class="wf-field"><span class="wf-h"><span class="wf-input w-120 is-error"></span>~<span class="wf-input w-120 is-error"></span></span><span class="wf-error"><span class="mk mk--l">33</span>획득 유효 기간 시작일을 입력하세요.</span><span class="wf-error">획득 유효 기간 종료일을 입력하세요.</span></div><span class="wf-help">이 기간 안에서만 발급됩니다.</span></div></div>
               </div>
             </div>
             <div class="wf-box wf-v">
@@ -537,7 +537,7 @@
       <tr><td><span class="mk">9</span></td><td>상품 제공</td><td>라디오 미제공 / 오프라인 수령 / 온라인 신청, <b>필수</b>. <b>신규 기본 미제공</b></td><td>'온라인 신청'이면 온라인 신청 URL(㉗)이 나타나고, 다른 값이면 숨음. 온라인이 아닌 값으로 저장하면 URL은 비움(null)</td><td><code>GOODS_TYPE</code>(none / offline / online)</td></tr>
       <tr><td><span class="mk">10</span></td><td>인증 목표 횟수</td><td>정수 입력, 1 이상, <b>필수</b>. 신규는 비어 있음</td><td>비면 ㉞. 0·음수·소수는 입력 상자에서 막고, 그래도 들어오면 저장 때 <span class="msg">인증 목표 횟수는 1 이상 정수로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>·<a href="cmn.html#CR-32">CR-32</a>, <a href="#Q-BDG-01">Q-BDG-01</a>)</td><td><code>GOAL_COUNT</code></td></tr>
       <tr><td><span class="mk">11</span></td><td>획득 보상 포인트</td><td>정수 입력, 0 이상, <b>필수</b>. <b>신규 기본 0</b></td><td>비면 <span class="msg">획득 보상 포인트를 입력하세요.</span>(cmn.html <a href="cmn.html#CR-21">CR-21(R-01)</a>). 음수·소수는 입력 상자에서 막고, 그래도 들어오면 저장 때 <span class="msg">획득 보상 포인트는 0 이상 정수로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>·<a href="cmn.html#CR-32">CR-32</a>, <a href="#Q-BDG-01">Q-BDG-01</a>)</td><td><code>REWARDPOINT</code></td></tr>
-      <tr><td><span class="mk">12</span></td><td>배지 아이콘 이미지</td><td>ImageUpload, png·webp(D-24, 투명 배경 형식만 — jpg는 받지 않음), 5MB 이하, 권장 512×512. 다른 형식은 <span class="msg">png, webp 파일만 올릴 수 있습니다.</span>(<a href="cmn.html#CR-35">CR-35</a>). 안내 <span class="msg">512×512 PNG 또는 WebP, 투명 배경을 권장합니다.</span> 선택 <span class="badge badge--assume">가정 A-11</span>. 값이 있으면 미리보기 + 파일명·용량·업로드 시각 + [삭제](시드 <code>/dummy/badge-1~6.svg</code>는 용량·시각 '-')</td><td>png가 아니면 <span class="msg">png 파일만 올릴 수 있습니다.</span>, 5MB를 넘으면 <span class="msg">5MB 이하 파일만 올릴 수 있습니다.</span>(거부, T04 형식). 크기가 512×512가 아니면 노란 경고 <span class="msg">권장 크기와 다릅니다(실제 1000×400px).</span>(저장은 됨). [삭제]는 값을 비움</td><td><code>BADGE_IMAGE</code>, <code>NWD_FILE</code></td></tr>
+      <tr><td><span class="mk">12</span></td><td>배지 아이콘 이미지</td><td>ImageUpload, png·webp(D-24, 투명 배경 형식만 — jpg는 받지 않음), 5MB 이하, 권장 512×512. 다른 형식은 <span class="msg">png, webp 파일만 올릴 수 있습니다.</span>(<a href="cmn.html#CR-35">CR-35</a>). 안내 <span class="msg">512×512 PNG 또는 WebP, 투명 배경을 권장합니다.</span> 선택 <span class="badge badge--assume">가정 A-11</span>. 값이 있으면 미리보기 + 파일명·용량·업로드 시각 + [삭제](시드 <code>/dummy/badge-1~6.svg</code>는 용량·시각 '-'. 견본 svg라 png·webp 규칙의 예외 — 규칙은 새로 올리는 파일에만, 기획서 7.6)</td><td>png·webp가 아니면 <span class="msg">png, webp 파일만 올릴 수 있습니다.</span>(2026-12-02 정정 — T14 검증 L-1), 5MB를 넘으면 <span class="msg">5MB 이하 파일만 올릴 수 있습니다.</span>(거부, T04 형식). 크기가 512×512가 아니면 노란 경고 <span class="msg">권장 크기와 다릅니다(실제 1000×400px).</span>(저장은 됨). [삭제]는 값을 비움</td><td><code>BADGE_IMAGE</code>, <code>NWD_FILE</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>인증 대상 제휴처</td><td>라디오 전체 / 지정, <b>필수</b>. <b>신규 기본 전체</b></td><td>'지정'이면 ⑭~⑱이 나타나고 '전체'면 숨음(㉘). '전체'로 저장하면 <code>TARGET_PARTNERIDS</code> = 빈 배열. 화면 안에서 '지정' → '전체' → '지정'으로 되돌리면 고른 목록이 그대로 남음(저장 전까지). '전체'로 저장하면 비움(<a href="#Q-BDG-03">Q-BDG-03</a>)</td><td><code>TARGET_SCOPE</code>(all / select)</td></tr>
       <tr><td><span class="mk">14</span></td><td>지정 제휴처 n곳</td><td>표 위 왼쪽, 지금 표에 있는 제휴처 수</td><td>추가·삭제하면 바로 바뀜</td><td>-</td></tr>
       <tr><td><span class="mk">15</span></td><td>[제휴처 검색]</td><td>표 위 오른쪽. '지정'일 때만</td><td><a href="cmn.html#CMN-P02">CMN-P02</a>를 여러 건 모드로 엶. 이미 표에 있는 제휴처는 팝업 목록에서 뺌(excludeIds). [선택 추가(n)]으로 넘긴 제휴처를 고른 순서대로 표 끝에 붙임. 사용 중지 제휴처는 팝업에서 고를 수 없음(<a href="cmn.html#Q-CMN-20">Q-CMN-20</a> 확정). 수정 권한이 없으면 숨김(<a href="cmn.html#Q-CMN-18">Q-CMN-18</a> 확정)</td><td>-</td></tr>
@@ -558,7 +558,7 @@
       <tr><td><span class="mk">30</span></td><td>저장 안 한 내용 확인 창</td><td><span class="msg">저장하지 않은 내용이 있습니다. 이동할까요?</span> [취소] [확인](cmn.html <a href="cmn.html#CR-30">CR-30(R-10)</a>, <a href="cmn.html#Q-CMN-14">Q-CMN-14</a> 확정). 탭을 닫을 때는 <a href="cmn.html#Q-CMN-10">Q-CMN-10</a> 확인 창</td><td>[확인] → 변경을 버리고 BDG-01. [취소] → 폼에 머묾</td><td>-</td></tr>
       <tr><td><span class="mk">31</span></td><td>신규 ID</td><td><span class="msg">저장 시 자동 생성</span>(회색 글자, R-03)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">32</span></td><td>필수 누락 표시</td><td>입력란 빨간 테두리 + 아래 빨간 글자. 문구는 cmn.html <a href="cmn.html#CR-21">CR-21(R-01)</a> 틀(입력형 '{항목명}을(를) 입력하세요.')에 받침에 맞는 조사를 씀: <span class="msg">배지 명칭을 입력하세요.</span></td><td>입력하면 사라짐</td><td>-</td></tr>
-      <tr><td><span class="mk">33</span></td><td>기간 누락</td><td>필수 기간이라 R-01(R-08): <span class="msg">획득 유효 기간을 입력하세요.</span></td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">33</span></td><td>기간 누락</td><td>필수 기간이라 R-01(R-08): 비어 있는 칸마다 <span class="msg">획득 유효 기간 시작일을 입력하세요.</span> / <span class="msg">획득 유효 기간 종료일을 입력하세요.</span>(YmdRangeInput 공통 동작, 2026-12-02 정정 — T14 검증 L-1)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">34</span></td><td>목표 횟수 누락</td><td><span class="msg">인증 목표 횟수를 입력하세요.</span>(R-01)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">35</span></td><td>지정 제휴처 0곳</td><td>'지정'인데 표가 비어 있으면 표 아래 빨간 글자 <span class="msg">인증 대상 제휴처를 1곳 이상 추가하세요.</span>(T14)</td><td>제휴처를 추가하면 사라짐</td><td>-</td></tr>
       <tr><td><span class="mk">36</span></td><td>'Validation..'</td><td>검증에 실패한 저장 버튼(<a href="cmn.html#CR-10">CR-10</a>)</td><td>첫 오류 입력란으로 스크롤(D-15⑥). 오류가 다른 언어 탭에만 있으면 그 탭으로 바뀜(R-07). 입력을 고치면 '저장'으로</td><td>-</td></tr>
@@ -664,10 +664,10 @@
                       <table class="wf-table">
                         <thead><tr><th>번호</th><th class="l">배지명</th><th><span class="mk mk--in">10</span>사용자명</th><th><span class="mk mk--in">11</span>연락처</th><th>획득일시</th><th><span class="mk mk--in">12</span>상품수령여부</th></tr></thead>
                         <tbody>
-                          <tr><td>250</td><td class="l">첫 인증</td><td>홍*동</td><td>010-****-5821</td><td>2026-11-30 10:12</td><td><span class="wf-select w-80">N</span></td></tr>
+                          <tr><td>250</td><td class="l">첫 발걸음</td><td>홍*동</td><td>010-****-5821</td><td>2026-11-30 10:12</td><td><span class="wf-select w-80">N</span></td></tr>
                           <tr><td>249</td><td class="l">관광지 탐험가</td><td>김*수</td><td>010-****-0937</td><td>2026-11-29 18:40</td><td><span class="wf-select w-80">Y</span></td></tr>
                           <tr><td>248</td><td class="l">감귤 챌린지</td><td>E**** C*****</td><td>-</td><td>2026-11-29 11:05</td><td><span class="wf-select w-80">N</span></td></tr>
-                          <tr><td>247</td><td class="l">인증 10회 달성</td><td>이*영</td><td>010-****-4410</td><td>2026-11-28 16:22</td><td>-</td></tr>
+                          <tr><td>247</td><td class="l">제주 단골 (5회)</td><td>이*영</td><td>010-****-4410</td><td>2026-11-28 16:22</td><td>-</td></tr>
                           <tr><td colspan="6"><span class="wf-annot">10행 중 4행만 그림. 247행은 상품 미제공 배지라 상품수령여부 -</span></td></tr>
                         </tbody>
                       </table>
@@ -710,7 +710,7 @@
             <div><span class="mk mk--tl">17</span>
               <table class="wf-table">
                 <thead><tr><th class="l">배지명</th><th>사용자명</th><th>상품수령여부</th></tr></thead>
-                <tbody><tr><td class="l">첫 인증</td><td>홍*동</td><td><span class="wf-select w-80 is-disabled">N</span></td></tr></tbody>
+                <tbody><tr><td class="l">첫 발걸음</td><td>홍*동</td><td><span class="wf-select w-80 is-disabled">N</span></td></tr></tbody>
               </table>
             </div>
           </div>
@@ -740,7 +740,7 @@
       <tr><td><span class="mk">4</span></td><td>획득일시</td><td>DateRangeFilter + 빠른 선택(<a href="cmn.html#CR-07">CR-07</a>). <b>기본 전체</b></td><td>바꾸면 <b>바로</b> 반영([검색]을 누르지 않아도 됨). 이때 ①~③은 입력만 하고 반영하지 않은 글자를 쓰지 않고, 마지막으로 [검색]한 글자 기준(<a href="#Q-BDG-07">Q-BDG-07</a>)</td><td><code>ACQUIRE_DATE</code></td></tr>
       <tr><td><span class="mk">5</span></td><td>사용여부</td><td>YnSelect 전체 / Y / N. <b>기본 Y</b>(획득 이력의 사용여부 N 행은 기본으로 숨김, <a href="#Q-BDG-06">Q-BDG-06</a>)</td><td>바꾸면 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). N·전체로 바꾸면 사용여부 N 행도 보임</td><td><code>VJ_DGT_BADGE_ACQUIRE.USEYN</code></td></tr>
       <tr><td><span class="mk">6</span></td><td>[검색]</td><td>검색 줄 끝 버튼(aria-label '검색')</td><td>①~③ 글자를 반영하고 1페이지로. 모두 비우고 누르면 전체</td><td>-</td></tr>
-      <tr><td><span class="mk">7</span></td><td>[엑셀 다운로드]</td><td>ExcelButton(초록), 검색 줄 아래 오른쪽. fileBaseName <code>배지획득</code></td><td><a href="cmn.html#CMN-P04">CMN-P04</a> 사유 입력 → 이력 저장(화면 ID <code>BDG-03</code>, SYS-06에 'BDG-03 배지 획득 통계'로 보임) → <code>배지획득_YYYYMMDD_HHmmss.xlsx</code> → <span class="msg">다운로드했습니다.</span>(<a href="cmn.html#Q-CMN-25">Q-CMN-25</a> 확정). 파일 열: 번호, 배지명, 사용자명(마스킹), 연락처(마스킹), 획득일시, 상품수령여부(Y/N 글자). 현재 반영된 조건의 전체 행(<a href="cmn.html#CR-15">CR-15</a>). 조건 요약 예: <code>획득 배지명=첫 인증; 획득일시=2026-11-24~2026-11-30</code>(<a href="cmn.html#Q-CMN-24">Q-CMN-24</a> 확정). 0건이면 <span class="msg">내려받을 데이터가 없습니다.</span> 다운로드 권한이 없으면 버튼이 없음</td><td><code>NWD_PRIVACY_LOG</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>[엑셀 다운로드]</td><td>ExcelButton(초록), 검색 줄 아래 오른쪽. fileBaseName <code>배지획득</code></td><td><a href="cmn.html#CMN-P04">CMN-P04</a> 사유 입력 → 이력 저장(화면 ID <code>BDG-03</code>, SYS-06에 'BDG-03 배지 획득 통계'로 보임) → <code>배지획득_YYYYMMDD_HHmmss.xlsx</code> → <span class="msg">다운로드했습니다.</span>(<a href="cmn.html#Q-CMN-25">Q-CMN-25</a> 확정). 파일 열: 번호, 배지명, 사용자명(마스킹), 연락처(마스킹), 획득일시, 상품수령여부(Y/N 글자). 현재 반영된 조건의 전체 행(<a href="cmn.html#CR-15">CR-15</a>). 조건 요약 예: <code>획득 배지명=첫 발걸음; 획득일시=2026-11-24~2026-11-30</code>(<a href="cmn.html#Q-CMN-24">Q-CMN-24</a> 확정). 0건이면 <span class="msg">내려받을 데이터가 없습니다.</span> 다운로드 권한이 없으면 버튼이 없음</td><td><code>NWD_PRIVACY_LOG</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>총 n건</td><td>표 위 왼쪽(D-15①). 시드 250건</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">9</span></td><td>목록 표</td><td>열(이 순서): 번호, 배지명, 사용자명, 연락처, 획득일시, 상품수령여부. 번호는 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 배지명 = 국문 명칭. 획득일시 <code>YYYY-MM-DD HH:mm</code>. 정렬은 획득일시 내림차순 고정. 사용여부 N 행은 ⑤가 기본 Y라 기본으로 보이지 않음(<a href="#Q-BDG-06">Q-BDG-06</a>)</td><td>행 클릭 동작 없음. 결과가 없으면 ⑱</td><td><code>ACQUIRE_DATE</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>사용자명</td><td>마스킹 이름(<a href="cmn.html#CR-14">CR-14</a>), 값이 없으면 <code>-</code>. <b>링크 아님</b> <span class="badge badge--assume">가정 A-10</span>. 획득 시점 스냅샷이라 회원 이름과 다를 수 있음</td><td>눌러도 팝업이 열리지 않음</td><td><code>USER_NAME</code></td></tr>

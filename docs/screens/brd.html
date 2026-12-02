@@ -593,7 +593,7 @@
       <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열(이 순서): 번호, 분류(② Y), 제목, 언어별 노출(① Y), 게시 기간(③ Y), 게시 상태, 등록자, 등록일시. 정렬: ② Y면 사용여부 Y 고정 글 먼저(고정끼리 등록일시 내림차순) → 나머지 등록일시 내림차순</td><td>행을 누르면 <a href="#BRD-04">BRD-04</a> 수정(수정 권한 없으면 읽기 전용)</td><td><code>NWD_BOARD_POST</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>고정 행</td><td>번호 대신 파란 '고정' 태그, 옅은 파란 바탕. 나머지 번호는 고정 글을 뺀 결과 건수부터(<span class="badge badge--assume">가정 A-07</span>)</td><td>-</td><td><code>PIN_YN</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>분류</td><td>② Y일 때만, 분류명(국문)</td><td>-</td><td><code>NWD_BOARD_CATEGORY.CATEGORY_NAME_KR</code></td></tr>
-      <tr><td><span class="mk">10</span></td><td>첨부 표시</td><td>사용 중 첨부가 있으면 제목 뒤 회색 <code>첨부 n</code></td><td>-</td><td><code>NWD_BOARD_ATTACH</code></td></tr>
+      <tr><td><span class="mk">10</span></td><td>첨부 표시</td><td>사용 중 첨부가 있으면 제목 뒤 회색 <code>첨부 n</code>. 게시판 설정 ④ 첨부가 N이면 보이지 않음(설정을 꺼도 저장값은 남기고 화면에서만 쓰지 않는 원칙. 2026-12-02 보완 — T17 검증 L-1)</td><td>-</td><td><code>NWD_BOARD_ATTACH</code></td></tr>
       <tr><td><span class="mk">11</span></td><td>언어별 노출</td><td>① Y일 때만. 노출 Y이고 제목이 있는 언어 탭 이름(PTN-03과 같은 규칙), 없으면 <code>-</code></td><td>-</td><td><code>USEYN_*</code>, <code>TITLE_*</code></td></tr>
       <tr><td><span class="mk">12</span></td><td>게시 기간</td><td>③ Y일 때만. <code>YYYY-MM-DD HH:mm ~ YYYY-MM-DD HH:mm</code>, 종료가 없으면 <code>… ~</code></td><td>-</td><td><code>POST_STDT</code>, <code>POST_FNDT</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>게시 상태</td><td>게시 중 파란 채움, 게시 예정 파란 테두리, 게시 종료·미게시 회색. 열 때마다 지금(분 단위) 기준 계산</td><td>-</td><td>계산</td></tr>

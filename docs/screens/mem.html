@@ -564,7 +564,7 @@
                   <div class="wf-panel-body">
                     <div class="wf-search">
                       <div class="wf-search-item"><span class="mk mk--tl">1</span><span class="wf-label">승인적립요청타입</span><span class="wf-select w-120"><span class="wf-tag wf-tag--xs">승인적립 ×</span></span></div>
-                      <div class="wf-search-item"><span class="mk mk--tl">2</span><span class="wf-label">요청상태</span><span class="wf-select w-120"><span class="wf-ph">선택</span></span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">2</span><span class="wf-label">요청상태</span><span class="wf-select w-120"><span class="wf-ph">전체</span></span></div>
                       <div class="wf-search-item"><span class="mk mk--tl">3</span><span class="wf-label">등록일</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
                       <div class="wf-search-item"><span class="mk mk--tl">4</span><span class="wf-label">조치일시</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
                       <div class="wf-search-item"><span class="mk mk--tl">5</span><span class="wf-select w-80">신청자</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
@@ -642,7 +642,7 @@
     <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
     <tbody>
       <tr><td><span class="mk">1</span></td><td>승인적립요청타입</td><td>다중 선택 상자(고른 값은 작은 태그 + ×). 선택지 = 공통코드 aprvReqType의 사용 중 코드(⑭, 시드는 승인적립 1개) <span class="badge badge--assume">가정 A-03</span>. <b>기본 '승인적립'(SAVE)</b></td><td>바꾸면 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). 고른 타입 중 하나에 해당하는 신청만. 모두 지우면 전체로 봄(<a href="#Q-MEM-05">Q-MEM-05</a>)</td><td><code>VJ_DGT_RGD_ID_APRV_REQ.APRV_REQ_TYPE</code>, <code>NWD_CODE</code>(aprvReqType)</td></tr>
-      <tr><td><span class="mk">2</span></td><td>요청상태</td><td>다중 선택 상자 대기 / 승인 / 거절 / 취소(⑮). <b>기본 비움 = 전체</b>, 자리 글자 '선택'</td><td>바꾸면 바로 반영. 고른 상태 중 하나에 해당하는 신청만(시드: 대기만 12건, 대기+거절 18건)</td><td><code>APRV_STS</code>(PEND / APRV / RJCT / CNCL)</td></tr>
+      <tr><td><span class="mk">2</span></td><td>요청상태</td><td>다중 선택 상자 대기 / 승인 / 거절 / 취소(⑮). <b>기본 비움 = 전체</b>, 자리 글자 '전체'(2026-12-02 정리 — 승인적립요청타입과 같게, T09 검증. 구현 T23)</td><td>바꾸면 바로 반영. 고른 상태 중 하나에 해당하는 신청만(시드: 대기만 12건, 대기+거절 18건)</td><td><code>APRV_STS</code>(PEND / APRV / RJCT / CNCL)</td></tr>
       <tr><td><span class="mk">3</span></td><td>등록일</td><td>DateRangeFilter + 빠른 선택(<a href="cmn.html#CR-07">CR-07</a>). <b>기본 전체</b></td><td>바꾸면 바로 반영</td><td><code>CREATED</code></td></tr>
       <tr><td><span class="mk">4</span></td><td>조치일시</td><td>DateRangeFilter + 빠른 선택. <b>기본 전체</b></td><td>바꾸면 바로 반영. 기간을 넣으면 조치일시가 없는 대기 건은 빠짐</td><td><code>APRV_ACT_DTM</code></td></tr>
       <tr><td><span class="mk">5</span></td><td>키워드</td><td>KeywordSearch: 신청자 / 처리자(<b>기본 신청자</b>) + [×] + [검색]</td><td>Enter·[검색]으로 반영. <b>신청자</b>: 회원 원래 이름 포함 검색. <b>처리자</b>: 관리자 이름 또는 아이디 포함 검색(예: '운영담당자' → 처리자가 운영담당자인 행). 포함 검색 규칙은 cmn.html <a href="cmn.html#CR-25">CR-25(R-05)</a></td><td><code>VJ_DGT_RGD_ID</code> → <code>NAME</code>, <code>APRV_ACTOR_ID</code> → <code>NWD_ADMIN.ADMIN_NAME</code>·<code>ADMIN_ID</code></td></tr>
