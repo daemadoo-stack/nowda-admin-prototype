@@ -4,6 +4,7 @@ import { pageBlockData } from '../../../../data/selectors';
 import type { LangCd } from '../../../../data/types';
 import { BannerSlideBlock } from './BannerSlideBlock';
 import { ButtonBlock } from './ButtonBlock';
+import { CardGroupBlock } from './CardGroupBlock';
 import type { PreviewDevice } from './common';
 import { EventListBlock } from './EventListBlock';
 import { IconGridBlock } from './IconGridBlock';
@@ -126,6 +127,16 @@ export function PageRenderer({ data, lang, device }: PageRendererProps) {
       case 'table':
         return (
           <TableBlock
+            key={section.id}
+            section={section}
+            lang={lang}
+            device={device}
+            isPublishLang={isPublishLang}
+          />
+        );
+      case 'cardGroup':
+        return (
+          <CardGroupBlock
             key={section.id}
             section={section}
             lang={lang}

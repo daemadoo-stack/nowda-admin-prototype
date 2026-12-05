@@ -27,6 +27,10 @@ function collectPageImagePaths(data: PageData | null | undefined): string[] {
       for (const item of sec.items) {
         if (item?.icon) paths.push(item.icon);
       }
+    } else if (sec.type === 'cardGroup' && Array.isArray(sec.cards)) {
+      for (const card of sec.cards) {
+        if (card?.image) paths.push(card.image);
+      }
     }
   }
   return paths;
@@ -85,6 +89,8 @@ function isValidPageDataStructure(data: PageData | null | undefined): boolean {
       if (!checkItems(sec.items, 1, 24)) return false;
     } else if (sec.type === 'quickLinks') {
       if (!checkItems(sec.items, 2, 6)) return false;
+    } else if (sec.type === 'cardGroup') {
+      if (!checkItems(sec.cards, 1, 6)) return false;
     } else if (sec.type === 'table') {
       if (
         !Array.isArray(sec.headers) ||

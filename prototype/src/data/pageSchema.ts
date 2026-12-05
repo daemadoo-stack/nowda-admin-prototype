@@ -19,6 +19,7 @@ export const GENERAL_BLOCK_TYPES = [
   'button',
   'quickLinks',
   'table',
+  'cardGroup',
 ] as const;
 
 export const DATA_BLOCK_TYPES = [
@@ -60,6 +61,9 @@ export type QuickLinksSection = SectionBase & { type: 'quickLinks'; items: Quick
 export type TableRow          = { id: string; cells: L10n[] };   // cells 길이 = headers 길이
 export type TableSection      = SectionBase & { type: 'table'; title: L10n; description: L10n; headers: L10n[]; rows: TableRow[]; note: L10n };
 
+export type GroupCard         = { id: string; image: FilePath | null; imageAlt: L10n; title: L10n; body: L10n; buttonLabel: L10n; buttonUrl: string | null; buttonTarget: LinkTarget };
+export type CardGroupSection  = SectionBase & { type: 'cardGroup'; title: L10n; description: L10n; columns: 2 | 3; cards: GroupCard[] };
+
 export type BannerSlideSection = SectionBase & { type: 'bannerSlide'; maxCount: number | null; autoplay: boolean; intervalSec: number };
 export type PartnerListSection = SectionBase & { type: 'partnerList'; title: L10n; categories: string[]; sort: 'popular' | 'latest'; showSortTabs: boolean; count: number; more: MoreLink };
 export type EventListSection   = SectionBase & { type: 'eventList'; title: L10n; count: number; autoplay: boolean; more: MoreLink };
@@ -67,7 +71,7 @@ export type ThemeListSection   = SectionBase & { type: 'themeList'; title: L10n;
 
 export type PageSection =
   | IntroSection | ImageTextSection | LevelCardsSection | StepCardsSection | IconGridSection
-  | NoticeSection | ButtonSection | QuickLinksSection | TableSection
+  | NoticeSection | ButtonSection | QuickLinksSection | TableSection | CardGroupSection
   | BannerSlideSection | PartnerListSection | EventListSection | ThemeListSection;
 
 export function emptyL10n(): L10n {
