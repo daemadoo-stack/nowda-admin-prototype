@@ -114,7 +114,8 @@ export function SectionShell({
 }) {
   const bgImagePath = section.type === 'intro' ? section.backgroundImage : null;
   const bgImageUrl = useFileUrl(bgImagePath);
-  const hasBgImage = !!bgImagePath;
+  // 경로가 있고 그림 주소도 얻었을 때만 배경 그림 모드(못 찾으면 배경 색 기준 글자색)
+  const hasBgImage = Boolean(bgImagePath && bgImageUrl);
   const classes = [
     'pge-pv-section',
     `is-${device}`,
@@ -125,7 +126,7 @@ export function SectionShell({
     .filter(Boolean)
     .join(' ');
   const style: CSSProperties | undefined =
-    hasBgImage && bgImageUrl
+    hasBgImage
       ? {
           backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("${bgImageUrl}")`,
           backgroundSize: 'cover',

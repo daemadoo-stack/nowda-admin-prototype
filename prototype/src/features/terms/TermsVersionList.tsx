@@ -198,7 +198,7 @@ export function TermsVersionList({
             return (
               <span className="terms-effect-late">
                 <span className="terms-nowrap">{formatted}</span>
-                <span className="terms-nowrap"> (지남)</span>
+                <span className="terms-nowrap">(지남)</span>
               </span>
             );
           }
