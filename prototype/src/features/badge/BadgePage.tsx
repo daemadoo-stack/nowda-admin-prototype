@@ -7,7 +7,7 @@ import { BadgeList } from './BadgeList';
 
 type BadgeView =
   | { mode: 'list' }
-  | { mode: 'create' }
+  | { mode: 'create'; copyFromId?: string }
   | { mode: 'edit'; badgeId: string };
 
 /**
@@ -17,6 +17,8 @@ export function BadgePage() {
   const perm = usePerm();
   const policies = useDb((s) => s.tables.VJ_DGT_BADGE_POLICY);
   const [view, setView] = useState<BadgeView>({ mode: 'list' });
+  // [복사해서 등록]으로 폼을 바꿀 때만 올려 폼 상태를 새로 만든다(저장 뒤 등록→수정 전환에서는 유지)
+  const [formKey, setFormKey] = useState(0);
 
   useCrumbSuffix(
     view.mode === 'create' ? '등록' : view.mode === 'edit' ? '수정' : null
@@ -39,6 +41,17 @@ export function BadgePage() {
     }
   }, [policies, view]);
 
+  // 복사 원본 배지가 사라지면(초기화 등) 목록으로 복귀
+  useEffect(() => {
+    if (
+      view.mode === 'create' &&
+      view.copyFromId &&
+      !policies.some((p) => p.BADGEID === view.copyFromId)
+    ) {
+      setView({ mode: 'list' });
+    }
+  }, [policies, view]);
+
   return (
     <>
       <div style={{ display: view.mode === 'list' ? undefined : 'none' }}>
@@ -50,8 +63,14 @@ export function BadgePage() {
 
       {view.mode !== 'list' && (
         <BadgeForm
+          key={formKey}
           mode={view.mode}
           badgeId={view.mode === 'edit' ? view.badgeId : null}
+          copyFromId={view.mode === 'create' ? view.copyFromId ?? null : null}
+          onCopy={(sourceId) => {
+            setFormKey((k) => k + 1);
+            setView({ mode: 'create', copyFromId: sourceId });
+          }}
           onBackToList={() => setView({ mode: 'list' })}
           onCreated={(newBadgeId) =>
             setView({ mode: 'edit', badgeId: newBadgeId })

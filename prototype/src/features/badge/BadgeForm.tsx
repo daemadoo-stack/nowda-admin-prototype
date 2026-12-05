@@ -1,4 +1,4 @@
-import { Button, Card, Form, Input, InputNumber, Radio, type InputRef } from 'antd';
+import { Alert, Button, Card, Form, Input, InputNumber, Radio, type InputRef } from 'antd';
 import type { TextAreaRef } from 'antd/es/input/TextArea';
 import type { InputNumberRef } from 'rc-input-number';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -287,11 +287,38 @@ function focusAndScrollInputNumber(ref: InputNumberRef | null): void {
   el?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
 }
 
+const COPY_NAME_SUFFIX = ' (복사)';
+
+/**
+ * [복사해서 등록] 초기값 (D-31①, T28)
+ * - 저장된 원본 값을 그대로 복사하되 국문 명칭 뒤에 ' (복사)'를 붙인다(200바이트를 넘으면 붙이지 않음)
+ * - 사용여부는 Y로 둔다. ID·등록·수정 일시는 새 등록과 같이 저장 때 정해진다.
+ */
+function buildCopyValues(source: VjDgtBadgePolicy): BadgeFormValues {
+  const base = buildInitialValues(source);
+  const copiedName = `${base.langs.kr.name}${COPY_NAME_SUFFIX}`;
+  return {
+    ...base,
+    langs: {
+      ...base.langs,
+      kr: {
+        ...base.langs.kr,
+        name: byteLength(copiedName) > 200 ? base.langs.kr.name : copiedName,
+      },
+    },
+    useYn: 'y',
+  };
+}
+
 export type BadgeFormProps = {
   mode: 'create' | 'edit';
   badgeId: string | null;
+  /** 등록 모드에서 [복사해서 등록]으로 열었을 때의 원본 BADGEID */
+  copyFromId?: string | null;
   onBackToList: () => void;
   onCreated: (newBadgeId: string) => void;
+  /** [복사해서 등록] 진행(원본 BADGEID) */
+  onCopy?: (sourceBadgeId: string) => void;
 };
 
 /**
@@ -300,8 +327,10 @@ export type BadgeFormProps = {
 export function BadgeForm({
   mode,
   badgeId,
+  copyFromId = null,
   onBackToList,
   onCreated,
+  onCopy,
 }: BadgeFormProps) {
   const perm = usePerm();
   const canEdit = perm.update;
@@ -315,8 +344,20 @@ export function BadgeForm({
     [mode, badgeId, policies]
   );
 
+  // 복사해서 등록: 저장된 원본 값으로 초기값을 만들고, 처음부터 '저장하지 않은 입력'으로 본다
+  const copySource = useMemo(
+    () =>
+      mode === 'create' && copyFromId
+        ? policies.find((p) => p.BADGEID === copyFromId) ?? null
+        : null,
+    [mode, copyFromId, policies]
+  );
+  const [copiedFromName] = useState<string | null>(
+    () => copySource?.BADGE_NAME_KR ?? null
+  );
+
   const [values, setValues] = useState<BadgeFormValues>(() =>
-    buildInitialValues(targetPolicy)
+    copySource ? buildCopyValues(copySource) : buildInitialValues(targetPolicy)
   );
   const [savedSnapshot, setSavedSnapshot] = useState<BadgeFormValues>(() =>
     buildInitialValues(targetPolicy)
@@ -928,10 +969,29 @@ export function BadgeForm({
     onBackToList();
   };
 
+  // [복사해서 등록] — 저장하지 않은 변경이 있으면 R-10 확인 뒤 저장된 원본으로 복사 (D-31①)
+  const handleCopy = async () => {
+    if (!canEdit || mode !== 'edit' || !badgeId || !onCopy) return;
+    if (isDirty) {
+      const ok = await confirmUnsaved('move');
+      if (!ok) return;
+    }
+    onCopy(badgeId);
+  };
+
   const panelTitle = mode === 'create' ? '배지 정책 등록' : '배지 정책 수정';
+  const showCopyNotice = mode === 'create' && copiedFromName !== null;
 
   return (
     <PagePanel title={panelTitle}>
+      {showCopyNotice && (
+        <Alert
+          type="info"
+          showIcon
+          style={{ marginBottom: 12 }}
+          message={`'${copiedFromName}' 배지를 복사했습니다. [저장]해야 새 배지로 등록됩니다.`}
+        />
+      )}
       <RecordIdRow label="ID" value={mode === 'edit' ? badgeId : null} />
 
       <Form component="div" disabled={!canEdit} className="sys-antd-form">
@@ -1309,7 +1369,13 @@ export function BadgeForm({
         </div>
       </Form>
 
-      <FormFooter>
+      <FormFooter
+        left={
+          canEdit && mode === 'edit' && onCopy ? (
+            <Button onClick={() => void handleCopy()}>복사해서 등록</Button>
+          ) : undefined
+        }
+      >
         <Button onClick={() => void handleCancel()}>취소</Button>
         {canEdit && <SaveButton state={saveState.state} onClick={handleSave} />}
       </FormFooter>
