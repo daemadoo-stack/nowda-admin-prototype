@@ -3,7 +3,8 @@ import type { ColumnsType } from 'antd/es/table';
 import { useMemo } from 'react';
 import { YnTag } from '../../components/YnTag';
 import { useDb } from '../../data/db';
-import { buildContentsMap, partnerDisplayName } from '../../data/selectors';
+import { PartnerNameText } from '../../components/PartnerNameText';
+import { buildContentsMap } from '../../data/selectors';
 import type { VjDgtPartner } from '../../data/types';
 import { fmtNumber } from '../../lib/format';
 import { resolveSpotCategories } from '../partner/partnerRepo';
@@ -70,9 +71,11 @@ export function TargetPartnerTable({
         key: 'displayName',
         align: 'left',
         render: (_val, row) =>
-          row.partner
-            ? partnerDisplayName(row.partner, contentsMap)
-            : '(제휴처를 찾을 수 없음)',
+          row.partner ? (
+            <PartnerNameText partner={row.partner} contentsMap={contentsMap} />
+          ) : (
+            '(제휴처를 찾을 수 없음)'
+          ),
       },
       {
         title: '스팟 분류',

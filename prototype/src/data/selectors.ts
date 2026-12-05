@@ -91,6 +91,21 @@ export function partnerUsesContentName(
 }
 
 /**
+ * 표시명이 연결 콘텐츠명일 때(PARTNERNAME_KR 비어 있고, 연결 콘텐츠의 TITLE_KR이 있을 때)
+ * 회색 '(콘텐츠명)' 표시를 붙일지 여부. 표시 전용이며 검색·엑셀 문자열에는 쓰지 않는다.
+ */
+export function partnerShowsContentNameBadge(
+  partner: VjDgtPartner | null | undefined,
+  contentsById: ContentsLookup
+): boolean {
+  if (!partner || !partnerUsesContentName(partner) || !partner.CONTENTSID) {
+    return false;
+  }
+  const content = lookupContent(contentsById, partner.CONTENTSID);
+  return Boolean(content?.TITLE_KR?.trim());
+}
+
+/**
  * 공통코드명 조회 (사용여부 N 코드도 이미 저장된 값 표시를 위해 그대로 조회).
  * 코드가 없으면 코드값 그대로 반환.
  */

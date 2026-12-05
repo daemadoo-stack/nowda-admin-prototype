@@ -10,6 +10,7 @@ import {
   type KeywordFieldOption,
 } from '../../components/KeywordSearch';
 import { PagePanel } from '../../components/PagePanel';
+import { PartnerNameText } from '../../components/PartnerNameText';
 import { SearchBar, SearchItem } from '../../components/SearchBar';
 import { YnSelect, type YnSelectValue } from '../../components/YnSelect';
 import { YnTag } from '../../components/YnTag';
@@ -175,15 +176,12 @@ export function CouponList({ onCreate, onEdit, onOpenLog }: CouponListProps) {
         align: 'left',
         render: (partnerId: string) => {
           const partner = partnerMap.get(partnerId);
-          const displayName = partnerDisplayName(partner, contentsMap);
-          const isInactive = partner?.USEYN === 'n';
           return (
-            <span>
-              {displayName}
-              {isInactive && (
-                <span className="coupon-partner-inactive"> (사용 안 함)</span>
-              )}
-            </span>
+            <PartnerNameText
+              partner={partner}
+              contentsMap={contentsMap}
+              inactive={partner?.USEYN === 'n'}
+            />
           );
         },
       },
