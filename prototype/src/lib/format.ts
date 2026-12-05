@@ -51,6 +51,12 @@ export function fmtNumber(value: number | null | undefined): string {
   return value.toLocaleString('ko-KR');
 }
 
+/** 포인트를 천 단위 쉼표 + 'P'로 표시 (값이 없으면 '-') */
+export function fmtPoint(value: number | null | undefined): string {
+  if (value == null || Number.isNaN(value)) return '-';
+  return `${fmtNumber(value)}P`;
+}
+
 /** 외국인 국가 코드 → 한글명 표 (CMN-P03, MEM-01) */
 export const NATION_NAMES: Record<string, string> = {
   US: '미국',

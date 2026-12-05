@@ -1,7 +1,7 @@
 import { Button, Descriptions, Modal, Tag, type DescriptionsProps } from 'antd';
 import { useDb } from '../data/db';
 import { memberById } from '../data/selectors';
-import { fmtNumber } from '../lib/format';
+import { fmtNumber, fmtPoint } from '../lib/format';
 import { memberCells } from '../lib/memberDisplay';
 
 export type MemberInfoModalProps = {
@@ -78,7 +78,7 @@ export function MemberInfoModal({ memberId, open, onClose }: MemberInfoModalProp
           {
             key: 'point',
             label: '제주사랑포인트',
-            children: fmtNumber(member.JEJULOVEPOINT),
+            children: fmtPoint(member.JEJULOVEPOINT),
           },
           {
             key: 'marketing',
