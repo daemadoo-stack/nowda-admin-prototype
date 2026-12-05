@@ -96,7 +96,7 @@ export function AprvReqModal({ reqId, open, onClose }: AprvReqModalProps) {
     getModalApi().confirm({
       title: null,
       icon: null,
-      content: `${applicantDisplay} 님에게 제주사랑포인트 ${pointFormatted}점을 적립합니다. 승인할까요?`,
+      content: `${applicantDisplay} 님에게 제주사랑포인트 ${pointFormatted}P를 적립합니다. 승인할까요?`,
       cancelText: '취소',
       okText: '확인',
       centered: true,
@@ -138,7 +138,7 @@ export function AprvReqModal({ reqId, open, onClose }: AprvReqModalProps) {
         setRejectError(null);
         setPreviewOpen(false);
         getMessageApi().success(
-          `승인했습니다. 제주사랑포인트 ${fmtNumber(latestReq.APRV_REQ_PNT)}점이 적립되었습니다.`
+          `승인했습니다. 제주사랑포인트 ${fmtNumber(latestReq.APRV_REQ_PNT)}P가 적립되었습니다.`
         );
       },
     });
@@ -295,7 +295,7 @@ export function AprvReqModal({ reqId, open, onClose }: AprvReqModalProps) {
         {
           key: 'reqPoint',
           label: '신청 포인트',
-          children: `${fmtNumber(req.APRV_REQ_PNT)}점`,
+          children: `${fmtNumber(req.APRV_REQ_PNT)}P`,
         },
         {
           key: 'memo',
