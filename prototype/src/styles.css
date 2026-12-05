@@ -2937,6 +2937,11 @@ body,
   font-weight: 500;
 }
 
+/* 늦은 작성 중 버전: 날짜 한 줄, '(지남)'은 칸 안 둘째 줄 */
+.terms-effect-late > .terms-nowrap {
+  display: block;
+}
+
 .terms-summary-ellipsis {
   display: block;
   max-width: 100%;
@@ -4374,6 +4379,11 @@ body,
 .pge-pv-section {
   width: 100%;
   border-bottom: 1px solid #eef2f6;
+}
+
+.pge-pv-section.is-dark,
+.pge-pv-section.has-bg-image {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .pge-pv-section:last-child {

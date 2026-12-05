@@ -85,7 +85,7 @@ export function partnerDisplayName(
 /** PARTNERNAME_KR이 비어 연결 콘텐츠명을 표시명으로 쓰는지 여부 */
 export function partnerUsesContentName(
   partner: VjDgtPartner | null | undefined
-): boolean {
+): partner is VjDgtPartner & { CONTENTSID: string } {
   if (!partner) return false;
   return !partner.PARTNERNAME_KR?.trim() && Boolean(partner.CONTENTSID);
 }
@@ -98,9 +98,7 @@ export function partnerShowsContentNameBadge(
   partner: VjDgtPartner | null | undefined,
   contentsById: ContentsLookup
 ): boolean {
-  if (!partner || !partnerUsesContentName(partner) || !partner.CONTENTSID) {
-    return false;
-  }
+  if (!partnerUsesContentName(partner)) return false;
   const content = lookupContent(contentsById, partner.CONTENTSID);
   return Boolean(content?.TITLE_KR?.trim());
 }
