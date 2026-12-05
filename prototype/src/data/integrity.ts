@@ -85,6 +85,20 @@ function isValidPageDataStructure(data: PageData | null | undefined): boolean {
       if (!checkItems(sec.items, 1, 24)) return false;
     } else if (sec.type === 'quickLinks') {
       if (!checkItems(sec.items, 2, 6)) return false;
+    } else if (sec.type === 'table') {
+      if (
+        !Array.isArray(sec.headers) ||
+        sec.headers.length < 2 ||
+        sec.headers.length > 4
+      ) {
+        return false;
+      }
+      if (!checkItems(sec.rows, 1, 20)) return false;
+      for (const row of sec.rows) {
+        if (!Array.isArray(row.cells) || row.cells.length !== sec.headers.length) {
+          return false;
+        }
+      }
     }
   }
   return true;

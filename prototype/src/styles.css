@@ -5359,3 +5359,135 @@ body,
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ───────── 표 블록 (table, T29) ───────── */
+
+/* 편집 폼: 열 머리 가로 입력 */
+.pge-table-cols-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pge-table-cols {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pge-table-col {
+  flex: 1 1 150px;
+  min-width: 120px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
+  border-radius: 4px;
+}
+
+.pge-table-col > .ant-btn {
+  align-self: flex-start;
+}
+
+.pge-table-col-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.pge-table-col-label.is-required::after {
+  content: ' *';
+  color: #dc2626;
+}
+
+/* 섹션 추가 팝업 작은 모양 그림 */
+.pge-th-table {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pge-th-table-row {
+  display: block;
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 1px;
+}
+
+.pge-th-table-row.is-head {
+  background: #64748b;
+}
+
+/* 미리보기 템플릿 */
+.pge-pv-head.is-center {
+  text-align: center;
+}
+
+.pge-pv-table-scroll {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.pge-pv-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 14.5px;
+  color: #1f2937;
+}
+
+.pge-pv-table-scroll.is-mobile .pge-pv-table {
+  min-width: 480px;
+  font-size: 13px;
+}
+
+.pge-pv-table th,
+.pge-pv-table td {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.pge-pv-table-scroll.is-mobile .pge-pv-table th,
+.pge-pv-table-scroll.is-mobile .pge-pv-table td {
+  padding: 10px 12px;
+}
+
+.pge-pv-table thead th {
+  background: #2d3748;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.pge-pv-table tbody td {
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.pge-pv-table-note {
+  max-width: 960px;
+  margin: 10px auto 0;
+  font-size: 12.5px;
+  color: #6b7280;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.pge-pv-table-note.is-mobile {
+  font-size: 12px;
+}

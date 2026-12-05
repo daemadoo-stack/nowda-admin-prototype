@@ -357,7 +357,7 @@ export function MoreLinkField({
 
 export type ItemListEditorProps<T extends { id: string }> = {
   items: T[];
-  unit: '카드' | '항목';
+  unit: '카드' | '항목' | '행';
   min: number;
   max: number;
   disabled?: boolean;
@@ -374,7 +374,7 @@ type SortableItemBoxProps = {
   id: string;
   index: number;
   total: number;
-  unit: '카드' | '항목';
+  unit: '카드' | '항목' | '행';
   titleText: string;
   expanded: boolean;
   hasError: boolean;
@@ -551,7 +551,7 @@ export function ItemListEditor<T extends { id: string }>({
   const handleDelete = (idx: number) => {
     if (disabled) return;
     if (items.length <= min) {
-      const subject = unit === '카드' ? '카드는' : '항목은';
+      const subject = unit === '카드' ? '카드는' : unit === '행' ? '행은' : '항목은';
       const msg = `${subject} ${min}개 이상 있어야 합니다.`;
       setMinWarnMsg(msg);
       getMessageApi().warning(msg);
