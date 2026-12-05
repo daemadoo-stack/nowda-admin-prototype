@@ -10,6 +10,7 @@ import { NoticeEditor } from './NoticeEditor';
 import { PartnerListEditor } from './PartnerListEditor';
 import { QuickLinksEditor } from './QuickLinksEditor';
 import { StepCardsEditor } from './StepCardsEditor';
+import { TableEditor } from './TableEditor';
 import { ThemeListEditor } from './ThemeListEditor';
 import type { BlockEditorProps } from './types';
 
@@ -35,6 +36,8 @@ export function BlockEditorDispatcher(props: BlockEditorProps<PageSection>) {
       return <ButtonEditor section={section} onChange={onChange} {...rest} />;
     case 'quickLinks':
       return <QuickLinksEditor section={section} onChange={onChange} {...rest} />;
+    case 'table':
+      return <TableEditor section={section} onChange={onChange} {...rest} />;
     case 'bannerSlide':
       return <BannerSlideEditor section={section} onChange={onChange} {...rest} />;
     case 'partnerList':

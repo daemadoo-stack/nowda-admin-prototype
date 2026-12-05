@@ -20,6 +20,8 @@ import {
   type QuickLinksSection,
   type StepCard,
   type StepCardsSection,
+  type TableRow,
+  type TableSection,
   type ThemeListSection,
 } from '../../../data/pageSchema';
 import type { LangCd } from '../../../data/types';
@@ -38,7 +40,7 @@ export type DataSourceInfo = {
 };
 
 export type ItemRangeInfo = {
-  unit: '카드' | '항목';
+  unit: '카드' | '항목' | '행';
   min: number;
   max: number;
 };
@@ -124,6 +126,15 @@ export const BLOCK_DEFS: Record<BlockType, BlockDef> = {
     description: '주요 페이지로 바로 이동하는 가로 메뉴를 만듭니다.',
     hasBackground: true,
     itemRange: { unit: '항목', min: 2, max: 6 },
+  },
+  table: {
+    type: 'table',
+    group: 'general',
+    name: '표',
+    summary: '제목·열 머리·행(2~4열, 1~20행)·주석',
+    description: '열 머리와 행으로 이루어진 표입니다. 모바일에서는 표를 옆으로 밀어 봅니다.',
+    hasBackground: true,
+    itemRange: { unit: '행', min: 1, max: 20 },
   },
   bannerSlide: {
     type: 'bannerSlide',
@@ -217,6 +228,8 @@ export function maxItemNumber(
       for (const card of sec.cards) check(card.id);
     } else if (sec.type === 'iconGrid' || sec.type === 'quickLinks') {
       for (const item of sec.items) check(item.id);
+    } else if (sec.type === 'table') {
+      for (const row of sec.rows) check(row.id);
     }
   }
   for (const id of extraIds) check(id);
@@ -268,6 +281,30 @@ export function createQuickLink(id: string): QuickLink {
     label: emptyL10n(),
     url: '',
     target: 'current',
+  };
+}
+
+export const TABLE_COLUMN_RANGE = { min: 2, max: 4 } as const;
+
+export function createTableRow(id: string, columnCount: number): TableRow {
+  return {
+    id,
+    cells: Array.from({ length: columnCount }, () => emptyL10n()),
+  };
+}
+
+/** 저장 전 정리: 각 행의 칸 수를 열 머리 수에 맞춘다(모자라면 빈 칸 추가, 남으면 자름) */
+export function normalizeSectionForSave(section: PageSection): PageSection {
+  if (section.type !== 'table') return section;
+  const n = section.headers.length;
+  return {
+    ...section,
+    rows: section.rows.map((row) => {
+      if (row.cells.length === n) return row;
+      const cells = row.cells.slice(0, n);
+      while (cells.length < n) cells.push(emptyL10n());
+      return { ...row, cells };
+    }),
   };
 }
 
@@ -399,6 +436,27 @@ export function createDefaultSection(
           createQuickLink(allocItem()),
           createQuickLink(allocItem()),
         ],
+      };
+      return sec;
+    }
+    case 'table': {
+      const sec: TableSection = {
+        id,
+        type: 'table',
+        hidden: false,
+        background: 'white',
+        title: emptyL10n(),
+        description: emptyL10n(),
+        headers: [
+          { ...emptyL10n(), kr: '항목' },
+          { ...emptyL10n(), kr: '내용' },
+        ],
+        rows: [
+          createTableRow(allocItem(), 2),
+          createTableRow(allocItem(), 2),
+          createTableRow(allocItem(), 2),
+        ],
+        note: emptyL10n(),
       };
       return sec;
     }
@@ -649,6 +707,22 @@ export function validateSectionForSave(section: PageSection): SectionFieldError[
         checkLinkField(errors, sid, `items.${item.id}.url`, item.url, item.id);
       }
       break;
+    case 'table':
+      checkL10nBytes(errors, sid, 'title', section.title, 200);
+      checkL10nBytes(errors, sid, 'description', section.description, 500);
+      checkL10nBytes(errors, sid, 'note', section.note, 300);
+      section.headers.forEach((h, idx) => {
+        checkL10nBytes(errors, sid, `headers.${idx}`, h, 50);
+      });
+      for (const row of section.rows) {
+        section.headers.forEach((_, idx) => {
+          const cell = row.cells[idx];
+          if (cell) {
+            checkL10nBytes(errors, sid, `rows.${row.id}.cells.${idx}`, cell, 200, row.id);
+          }
+        });
+      }
+      break;
     case 'bannerSlide':
       checkIntRange(errors, sid, 'maxCount', '최대 개수', section.maxCount, 1, 10, true);
       checkIntRange(errors, sid, 'intervalSec', '넘김 간격', section.intervalSec, 3, 10, false);
@@ -720,6 +794,14 @@ function collectSectionL10ns(section: PageSection): L10n[] {
       return [section.label];
     case 'quickLinks':
       return section.items.map((it) => it.label);
+    case 'table':
+      return [
+        section.title,
+        section.description,
+        ...section.headers,
+        ...section.rows.flatMap((r) => r.cells),
+        section.note,
+      ];
     case 'bannerSlide':
       return [];
     case 'partnerList':
@@ -841,6 +923,23 @@ export async function translateSection(
         })
       );
       return { ...section, items };
+    }
+    case 'table': {
+      const [title, description, note, headers, rows] = await Promise.all([
+        translateL10n(section.title, targetLang),
+        translateL10n(section.description, targetLang),
+        translateL10n(section.note, targetLang),
+        Promise.all(section.headers.map((h) => translateL10n(h, targetLang))),
+        Promise.all(
+          section.rows.map(async (r) => {
+            const cells = await Promise.all(
+              r.cells.map((c) => translateL10n(c, targetLang))
+            );
+            return { ...r, cells };
+          })
+        ),
+      ]);
+      return { ...section, title, description, note, headers, rows };
     }
     case 'bannerSlide':
       return section;
@@ -1011,6 +1110,40 @@ export function mergeTranslatedSection(
           return {
             ...it,
             label: mergeTranslatedL10n(it.label, ti.label, targetLang),
+          };
+        }),
+      };
+    }
+    case 'table': {
+      const tr = translated as TableSection;
+      const base = {
+        ...current,
+        title: mergeTranslatedL10n(current.title, tr.title, targetLang),
+        description: mergeTranslatedL10n(
+          current.description,
+          tr.description,
+          targetLang
+        ),
+        note: mergeTranslatedL10n(current.note, tr.note, targetLang),
+      };
+      // 번역을 시작했을 때와 지금의 열 수가 다르면 열 머리·칸 번역은 반영하지 않는다
+      if (tr.headers.length !== current.headers.length) {
+        return base;
+      }
+      const trRows = new Map<string, TableRow>(tr.rows.map((r) => [r.id, r]));
+      return {
+        ...base,
+        headers: current.headers.map((h, i) =>
+          mergeTranslatedL10n(h, tr.headers[i], targetLang)
+        ),
+        rows: current.rows.map((r) => {
+          const trRow = trRows.get(r.id);
+          if (!trRow || trRow.cells.length !== r.cells.length) return r;
+          return {
+            ...r,
+            cells: r.cells.map((c, i) =>
+              mergeTranslatedL10n(c, trRow.cells[i], targetLang)
+            ),
           };
         }),
       };

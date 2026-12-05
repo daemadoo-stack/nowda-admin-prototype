@@ -14,6 +14,7 @@ import { NoticeBlock } from './NoticeBlock';
 import { PartnerListBlock } from './PartnerListBlock';
 import { QuickLinksBlock } from './QuickLinksBlock';
 import { StepCardsBlock } from './StepCardsBlock';
+import { TableBlock } from './TableBlock';
 import { ThemeListBlock } from './ThemeListBlock';
 
 export type PageRendererProps = {
@@ -115,6 +116,16 @@ export function PageRenderer({ data, lang, device }: PageRendererProps) {
       case 'quickLinks':
         return (
           <QuickLinksBlock
+            key={section.id}
+            section={section}
+            lang={lang}
+            device={device}
+            isPublishLang={isPublishLang}
+          />
+        );
+      case 'table':
+        return (
+          <TableBlock
             key={section.id}
             section={section}
             lang={lang}

@@ -250,6 +250,29 @@ export function validatePublish(data: PageData): PublishValidationResult {
             );
           });
           break;
+        case 'table':
+          pushL10nIfEmpty('title', sec.title, lang, '제목', '제목');
+          sec.headers.forEach((header, idx) => {
+            pushL10nIfEmpty(
+              `headers.${idx}`,
+              header,
+              lang,
+              `열 머리 ${idx + 1}`,
+              '열 머리'
+            );
+          });
+          sec.rows.forEach((row, idx) => {
+            if (row.cells.length === 0) return;
+            pushL10nIfEmpty(
+              `rows.${row.id}.cells.0`,
+              row.cells[0],
+              lang,
+              `행 ${idx + 1} 첫 칸`,
+              '첫 칸',
+              row.id
+            );
+          });
+          break;
         case 'bannerSlide':
           break;
         case 'partnerList':

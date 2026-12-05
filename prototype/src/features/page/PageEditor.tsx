@@ -27,6 +27,7 @@ import {
   makeErrorDomKey,
   mergeTranslatedSection,
   nextItemId,
+  normalizeSectionForSave,
   sectionHasKrText,
   translateAllSections,
   translateSection,
@@ -67,7 +68,9 @@ type DraftSnapshot = {
 };
 
 function cloneSections(sections: readonly PageSection[]): PageSection[] {
-  return JSON.parse(JSON.stringify(sections)) as PageSection[];
+  const cloned = JSON.parse(JSON.stringify(sections)) as PageSection[];
+  // 표: 각 행의 칸 수를 열 머리 수에 맞춰 둔다(T29)
+  return cloned.map(normalizeSectionForSave);
 }
 
 function normalizeLangs(langs: readonly LangCd[]): LangCd[] {

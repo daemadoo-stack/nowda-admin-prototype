@@ -91,6 +91,17 @@ function BlockThumb({ type }: { type: BlockType }) {
           <span className="pge-th-chip" />
         </div>
       );
+    case 'table':
+      return (
+        <div className="pge-thumb pge-thumb-col" aria-hidden="true">
+          <div className="pge-th-table">
+            <span className="pge-th-table-row is-head" />
+            <span className="pge-th-table-row" />
+            <span className="pge-th-table-row" />
+            <span className="pge-th-table-row" />
+          </div>
+        </div>
+      );
     case 'bannerSlide':
       return (
         <div className="pge-thumb pge-thumb-center" aria-hidden="true">
