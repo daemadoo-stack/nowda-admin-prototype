@@ -305,7 +305,11 @@ export function CouponList({ onCreate, onEdit, onOpenLog }: CouponListProps) {
         </SearchItem>
 
         <SearchItem label="전체 사용여부">
-          <YnSelect value={useYn} onChange={setUseYn} />
+          <YnSelect
+            value={useYn}
+            onChange={setUseYn}
+            ariaLabel="전체 사용여부"
+          />
         </SearchItem>
 
         <SearchItem label="운영기간">

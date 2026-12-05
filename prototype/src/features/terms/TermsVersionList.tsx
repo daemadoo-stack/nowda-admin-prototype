@@ -31,6 +31,19 @@ type VersionListRow = NwdTermsVersion & {
   endDay: string | null;
 };
 
+/** 일시를 날짜 줄과 시각 줄로만 나눠 보여 준다(날짜 중간에서 끊기지 않게). */
+function renderDateTime(val: string | null | undefined) {
+  const text = fmtDateTime(val);
+  if (text === '-') return text;
+  const [day, time] = text.split(' ');
+  return (
+    <>
+      <span className="terms-nowrap">{day}</span>{' '}
+      <span className="terms-nowrap">{time}</span>
+    </>
+  );
+}
+
 export type TermsVersionListProps = {
   selectedRow: TermsTypeRow | null;
   statusFilter: TermsStatusFilter;
@@ -135,7 +148,7 @@ export function TermsVersionList({
       {
         title: '선택',
         key: 'select',
-        width: 52,
+        width: 40,
         align: 'center',
         onCell: () => ({
           onClick: (e) => {
@@ -160,7 +173,7 @@ export function TermsVersionList({
         title: '버전',
         dataIndex: 'VERSION_NO',
         key: 'VERSION_NO',
-        width: 64,
+        width: 42,
         align: 'center',
         render: (val: number) => `v${val}`,
       },
@@ -168,7 +181,7 @@ export function TermsVersionList({
         title: '상태',
         dataIndex: 'status',
         key: 'status',
-        width: 88,
+        width: 76,
         align: 'center',
         render: (st: TermsStatus) => <TermsStatusTag status={st} />,
       },
@@ -176,12 +189,18 @@ export function TermsVersionList({
         title: '시행일',
         dataIndex: 'EFFECT_DAY',
         key: 'EFFECT_DAY',
-        width: 128,
+        width: 88,
         align: 'center',
+        className: 'terms-date-col',
         render: (val: string, record) => {
           const formatted = ymdToDate(val);
           if (record.status === 'draft' && val < today) {
-            return <span className="terms-effect-late">{formatted} (지남)</span>;
+            return (
+              <span className="terms-effect-late">
+                <span className="terms-nowrap">{formatted}</span>
+                <span className="terms-nowrap"> (지남)</span>
+              </span>
+            );
           }
           return formatted;
         },
@@ -190,21 +209,25 @@ export function TermsVersionList({
         title: '종료일',
         dataIndex: 'endDay',
         key: 'endDay',
-        width: 104,
+        width: 88,
         align: 'center',
+        className: 'terms-date-col',
         render: (val: string | null) => (val ? ymdToDate(val) : '-'),
       },
       {
         title: '제목',
         dataIndex: 'TITLE_KR',
         key: 'TITLE_KR',
+        width: 140,
         align: 'left',
+        ellipsis: true,
       },
       {
         title: '개정 요약',
         dataIndex: 'CHANGE_SUMMARY',
         key: 'CHANGE_SUMMARY',
         align: 'left',
+        ellipsis: { showTitle: false },
         render: (val: string | null) => {
           const trimmed = val?.trim();
           if (!trimmed) return '-';
@@ -218,24 +241,28 @@ export function TermsVersionList({
       {
         title: '등록 언어',
         key: 'registeredLangs',
+        width: 130,
         align: 'left',
+        className: 'terms-langs-col',
         render: (_val, record) => termsRegisteredLangs(record),
       },
       {
         title: '확정일시',
         dataIndex: 'CONFIRMED_AT',
         key: 'CONFIRMED_AT',
-        width: 136,
+        width: 88,
         align: 'center',
-        render: (val: string | null) => fmtDateTime(val),
+        className: 'terms-date-col terms-datetime-col',
+        render: (val: string | null) => renderDateTime(val),
       },
       {
         title: '수정일시',
         dataIndex: 'CHANGED',
         key: 'CHANGED',
-        width: 136,
+        width: 88,
         align: 'center',
-        render: (val: string) => fmtDateTime(val),
+        className: 'terms-date-col terms-datetime-col',
+        render: (val: string) => renderDateTime(val),
       },
     ],
     [checkedIds, today]
@@ -301,6 +328,7 @@ export function TermsVersionList({
         rows={filteredRows}
         numbered={false}
         showTotal={false}
+        scrollX={850}
         onRowClick={(record) => onSelectVersion(record.TMVID)}
       />
 

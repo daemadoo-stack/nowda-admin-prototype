@@ -688,7 +688,7 @@ export function CouponForm({
 
               {/* 운영 유효기간 시작 / 종료 */}
               <div className="sys-form-row">
-                <div className="sys-form-th is-required">
+                <div className="sys-form-th is-required coupon-period-th">
                   <label htmlFor={stdayInputId}>운영 유효기간 시작 / 종료</label>
                 </div>
                 <div className="sys-form-td" ref={periodWrapRef}>
