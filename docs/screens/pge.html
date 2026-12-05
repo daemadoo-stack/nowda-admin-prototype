@@ -28,6 +28,7 @@
 .wf .pg-sec--yellow { background: var(--wf-warn-weak); }                            /* 배경 '노랑'(T31) */
 .wf .pg-sec--green { background: var(--wf-surface-2); box-shadow: inset 4px 0 0 var(--wf-ok); }  /* 배경 '초록'(T31, 그림에서는 왼쪽 초록 줄로 표시) */
 .wf .pg-sec--bgimg { background: var(--wf-fill-strong); color: var(--wf-surface); text-align: center; }  /* 소개 문단 배경 이미지 + 어두운 막 + 흰 글자(T31) */
+.wf .pg-sec--bgimg-light { background: repeating-linear-gradient(135deg, var(--wf-surface-2) 0 10px, var(--wf-warn-weak) 10px 20px); color: var(--wf-text); text-align: center; }  /* 소개 문단 밝은 배경 이미지 + 어두운 글자, 막 없음(D-39③, T36 예정) */
 .wf .pg-dot::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 4px; border-radius: 50%; background: var(--wf-danger); vertical-align: middle; }  /* 오류 빨간 점 */
 </style>
 </head>
@@ -39,7 +40,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">페이지 관리 (PGE)</span>
-  <span class="doc-head-meta">v0.6 · 2026-12-06</span>
+  <span class="doc-head-meta">v0.7 · 2026-12-06</span>
 </header>
 
 <div class="doc-layout">
@@ -76,20 +77,20 @@
   <table class="tbl">
     <thead><tr><th>화면 ID</th><th>화면명</th><th>종류</th><th>개인정보</th><th>구현 작업</th></tr></thead>
     <tbody>
-      <tr><td class="mono"><a href="#PGE-01">PGE-01</a></td><td>페이지 목록</td><td>화면</td><td>-</td><td>T18, T32(시드)</td></tr>
-      <tr><td class="mono"><a href="#PGE-02">PGE-02</a></td><td>페이지 편집(섹션 목록 + 블록 편집)</td><td>화면</td><td>-</td><td>T18, T20, T29~T32</td></tr>
+      <tr><td class="mono"><a href="#PGE-01">PGE-01</a></td><td>페이지 목록</td><td>화면</td><td>-</td><td>T18, T32(시드), T36(예정, 시드)</td></tr>
+      <tr><td class="mono"><a href="#PGE-02">PGE-02</a></td><td>페이지 편집(섹션 목록 + 블록 편집)</td><td>화면</td><td>-</td><td>T18, T20, T29~T32, T35·T36(예정)</td></tr>
       <tr><td class="mono"><a href="#PGE-02-P01">PGE-02-P01</a></td><td>섹션 추가(블록 종류 선택) 팝업</td><td>팝업</td><td>-</td><td>T18, T29, T30</td></tr>
-      <tr><td class="mono"><a href="#PGE-02-P02">PGE-02-P02</a></td><td>미리보기 팝업(PC·모바일)</td><td>팝업</td><td>-</td><td>T20, T29~T32, T33(예정)</td></tr>
+      <tr><td class="mono"><a href="#PGE-02-P02">PGE-02-P02</a></td><td>미리보기 팝업(PC·모바일)</td><td>팝업</td><td>-</td><td>T20, T29~T32, T33·T35·T36(예정)</td></tr>
       <tr><td class="mono"><a href="#PGE-02-P03">PGE-02-P03</a></td><td>게시 이력 팝업(되돌리기)</td><td>팝업</td><td>-</td><td>T20, T32(시드)</td></tr>
-      <tr><td class="mono"><a href="#PGE-02-P04">PGE-02-P04</a></td><td>게시 확인 팝업(게시 메모)</td><td>팝업</td><td>-</td><td>T20, T29, T30(검증 줄)</td></tr>
+      <tr><td class="mono"><a href="#PGE-02-P04">PGE-02-P04</a></td><td>게시 확인 팝업(게시 메모)</td><td>팝업</td><td>-</td><td>T20, T29, T30(검증 줄), T35(예정, 표 제목 검사 뺌)</td></tr>
     </tbody>
   </table>
   </div>
   <ul>
     <li><b>메뉴 위치</b>: 나우다 관리 › 페이지 관리(하위 없는 그룹, 메뉴 ID <code>page</code>). 약관 관리 다음, 게시판 그룹 앞. '메인페이지 관리'(배너·테마여행 데이터)는 그대로 두고, 이 화면은 페이지의 섹션 구성(배치)을 다룹니다(기획서 5.1 근거).</li>
     <li><b>시드 페이지 2개</b>: <code>nowda-guide</code> 나우다 이용안내(맨 위 배너 슬라이드·바로가기 + 일반 블록 14섹션, 숨김 1), <code>nowda-main</code> 나우다 메인(데이터 연결 블록 + 일반 블록, 바로가기 4칸 '나우다'부터). 문구·이미지는 운영 페이지를 옮기지 않은 더미입니다(시드 구성은 기획서 7.8.1 '시드', T32).</li>
-    <li><b>블록 14종</b>: 일반 10(소개 문단·이미지+문단·혜택 레벨 카드·단계 카드·아이콘 항목 그리드·안내 박스·버튼·바로가기 메뉴·<b>표</b>·<b>카드 묶음</b>), 데이터 연결 4(배너 슬라이드·혜택 제휴처 목록·이벤트 목록·테마여행 목록). 표·카드 묶음은 D-33①(2026-12-02 확정, T29·T30)으로 더했습니다. 카드 안에 표·안내 상자를 넣는 중첩은 하지 않고 다음 섹션으로 잇습니다. 데이터 연결 블록은 내용을 직접 쓰지 않고 표시 옵션만 가지며, 배너·제휴처·이벤트·테마여행은 각자 관리 화면에서 그대로 관리합니다. 운영 메인 페이지 구성은 2026-12-01 조회로 확인했습니다(기획서 6.19).</li>
-    <li><b>섹션 배경 5가지</b>(D-33②, T31): 흰색·연한 색·어두운 색·노랑·초록(배너 슬라이드는 배경 없음). 어두운 색이면 카드 밖 글자가 흰색입니다. 소개 문단에는 선택 항목 '배경 이미지'가 있어 섹션 전체에 그림을 깔고 반투명 어두운 막 위에 흰 글자로 보입니다. 색 값은 모의 값이고 실제 색은 2027 템플릿이 브랜드 색으로 정합니다.</li>
+    <li><b>블록 14종</b>: 일반 10(소개 문단·이미지+문단·혜택 레벨 카드·단계 카드·아이콘 항목 그리드·안내 박스·버튼·바로가기 메뉴·<b>표</b>·<b>카드 묶음</b>), 데이터 연결 4(배너 슬라이드·혜택 제휴처 목록·이벤트 목록·테마여행 목록). 표·카드 묶음은 D-33①(2026-12-02 확정, T29·T30)으로 더했습니다. 카드 안에 표·안내 상자를 넣는 중첩은 하지 않고 다음 섹션으로 잇습니다. <span class="badge badge--fixed">확정 D-37 · T35(예정)</span> 표는 칸을 여러 줄로 입력하고(칸 안 줄바꿈), 제목은 선택 입력이 됩니다(비우면 제목 없이 표만 — 운영처럼 앞 카드 묶음 아래에 바로 붙일 수 있음). 데이터 연결 블록은 내용을 직접 쓰지 않고 표시 옵션만 가지며, 배너·제휴처·이벤트·테마여행은 각자 관리 화면에서 그대로 관리합니다. 운영 메인 페이지 구성은 2026-12-01 조회로 확인했습니다(기획서 6.19).</li>
+    <li><b>섹션 배경 5가지</b>(D-33②, T31): 흰색·연한 색·어두운 색·노랑·초록(배너 슬라이드는 배경 없음). 어두운 색이면 카드 밖 글자가 흰색입니다. 소개 문단에는 선택 항목 '배경 이미지'가 있어 섹션 전체에 그림을 깔고 반투명 어두운 막 위에 흰 글자로 보입니다. <span class="badge badge--fixed">확정 D-39·D-40 · T36(예정)</span> 소개 문단에 '이미지 위 글자'(흰 글자 / 어두운 글자)를 더해 밝은 그림이면 막 없이 어두운 글자로 보이게 하고, 시드의 '나우다'란?·'이렇게 즐겨요' 구역을 노랑으로, 멤버십 소개 배경 그림을 글자 없는 밝은 더미 그림으로 바꿉니다. 색 값은 모의 값이고 실제 색은 2027 템플릿이 브랜드 색으로 정합니다.</li>
     <li><b>섹션 구성은 언어 공통</b>, 문구만 5개 언어(L10n). <b>게시 언어</b>(KO 필수 + 외국어 선택)로 고른 언어는 필수 문구가 모두 있어야 게시됩니다.</li>
     <li><b>삭제</b>: 페이지는 사용여부 N(복구 가능). 섹션·카드 삭제는 작성 중 데이터 편집이고 게시 이력은 지우지 않습니다(<a href="cmn.html#CR-12">CR-12</a>).</li>
     <li><b>2027 개발</b>: 사용자 페이지가 게시본 JSON(7.8)을 읽어 블록 순서대로 그리고, 데이터 연결 블록은 블록마다 해당 데이터를 불러옵니다(기획서 9장 '페이지 관리 개발 메모'). Puck·Editor.js는 개발사 검토용 메모일 뿐 프로토타입은 직접 구현합니다.</li>
@@ -113,7 +114,7 @@
       <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 페이지 관리 (page)</td></tr>
       <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '페이지 관리' · 주소 <code>#/page</code> · <a href="#PGE-02">PGE-02</a>의 [취소]·[삭제] 뒤</td><th scope="row">개인정보</th><td>아니오</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span></td><th scope="row">관련 테이블</th><td><code>NWD_PAGE</code>, <code>NWD_PAGE_REVISION</code>, <code>NWD_ADMIN</code></td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.19, D-21</td><th scope="row">구현 작업</th><td>T18, T32(시드)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.19, D-21</td><th scope="row">구현 작업</th><td>T18, T32(시드), T36(예정, 시드 — 게시 상태 표시는 그대로)</td></tr>
     </tbody>
   </table>
 
@@ -251,7 +252,7 @@
       <tr><th scope="row">종류</th><td>화면(PGE-01과 같은 탭 안에서 바뀜)</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 페이지 관리 (page)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="#PGE-01">PGE-01</a> [등록](등록) · 행 클릭(편집)</td><th scope="row">개인정보</th><td>아니오</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span></td><th scope="row">관련 테이블</th><td><code>NWD_PAGE</code>, <code>NWD_PAGE_REVISION</code>, <code>NWD_FILE</code>, 데이터 연결 블록이 읽는 <code>VJ_DGT_BANNER</code>·<code>VJ_DGT_PARTNERS</code>·<code>VJ_DGT_EVENT</code>·<code>VJ_DGT_THEME_TRAVEL</code>·<code>VJ_DGT_RGD_ID_VERIFICATE</code></td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.19, 7.8, 7.8.1, D-21, D-33, 1.5 Q-PGE-01~03</td><th scope="row">구현 작업</th><td>T18, T20, T29~T32</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.19, 7.8, 7.8.1, D-21, D-33, D-37·D-39, 1.5 Q-PGE-01~03</td><th scope="row">구현 작업</th><td>T18, T20, T29~T32, T35(예정, 표 칸 여러 줄·제목 선택), T36(예정, 이미지 위 글자·시드)</td></tr>
     </tbody>
   </table>
 
@@ -402,7 +403,7 @@
               <span class="wf-input w-full">[EN] 이렇게 이용해요</span>
             </div></div>
           <div><p class="wf-mini-cap">[게시] 검증 실패(새로 넣은 표·카드 묶음의 문구가 빔)</p>
-            <div class="pg-bad wf-v"><span class="mk mk--tl">30</span><b>게시할 수 없습니다. 비어 있는 필수 항목 8건</b><span class="wf-link">10. 표 · EN · 제목</span><span class="wf-link">10. 표 · EN · 열 머리 1</span><span class="wf-link">10. 표 · EN · 행 1 첫 칸</span><span class="wf-link">11. 카드 묶음 · 공통 · 카드 1 버튼 링크</span><span>… 외 4건</span></div></div>
+            <div class="pg-bad wf-v"><span class="mk mk--tl">30</span><b>게시할 수 없습니다. 비어 있는 필수 항목 7건</b><span class="wf-link">10. 표 · EN · 열 머리 1</span><span class="wf-link">10. 표 · EN · 행 1 첫 칸</span><span class="wf-link">11. 카드 묶음 · 공통 · 카드 1 버튼 링크</span><span>… 외 4건</span><span class="wf-annot">표 제목은 T35(예정)부터 게시 필수가 아니라 줄이 없음(T35 전에는 <code>10. 표 · EN · 제목</code> 줄이 더 있어 8건)</span></div></div>
           <div><p class="wf-mini-cap">섹션 [삭제](×) 확인 창</p>
             <div class="wf-modal wf-modal--sm"><span class="mk mk--tl">31</span><div class="wf-modal-body">섹션을 삭제할까요? 저장하면 작성 중 내용에서 빠지고, 이미 게시한 내용은 게시 이력에 남습니다.</div><div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div></div></div>
           <div><p class="wf-mini-cap">삭제된 페이지를 열었을 때</p>
@@ -417,14 +418,14 @@
   </figure>
 
   <figure class="wf-frame">
-    <figcaption><b>PGE-02 · 새 블록 편집(T29~T31)</b> — 표·카드 묶음 섹션과 소개 문단 '배경 이미지'의 오른쪽 편집 영역(KO 탭, 번호는 이어짐)</figcaption>
+    <figcaption><b>PGE-02 · 새 블록 편집(T29~T31, 확정 D-37·D-39 반영 — T35·T36 예정)</b> — 표·카드 묶음 섹션과 소개 문단 '배경 이미지'·'이미지 위 글자'의 오른쪽 편집 영역(KO 탭, 번호는 이어짐). 표 제목 *, 칸 입력, 이미지 위 글자는 T35·T36이 통과하면 그림과 같아집니다</figcaption>
     <div class="wf-scroll" tabindex="0" role="region" aria-label="PGE-02 표·카드 묶음·배경 이미지 편집 와이어프레임">
       <div class="wf">
         <div class="wf-mini-grid">
           <div><p class="wf-mini-cap">표 — 이용안내 9번 '포인트 적립 기준'</p>
             <div class="wf-box wf-v">
               <div class="wf-form">
-                <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">35</span>제목</div><div class="wf-td"><span class="wf-input w-full">포인트 적립 기준</span></div></div>
+                <div class="wf-row"><div class="wf-th"><span class="mk mk--in">35</span>제목</div><div class="wf-td"><div class="wf-v" style="gap:4px"><span class="wf-input w-full">포인트 적립 기준</span><span class="wf-help">비우면 제목 없이 표만 보입니다.</span></div></div></div>
                 <div class="wf-row"><div class="wf-th">설명</div><div class="wf-td"><span class="wf-textarea w-full"></span></div></div>
               </div>
               <p class="wf-label"><span class="mk mk--in">36</span>열 머리</p>
@@ -433,7 +434,13 @@
               <div class="wf-v"><span class="mk mk--tl">38</span>
                 <div class="wf-box"><span class="wf-handle">☰</span> 행 1 · 제휴처 QR 인증</div>
                 <div class="wf-box"><span class="wf-handle">☰</span> 행 2 · 고향사랑기부제 참여</div>
-                <div class="wf-box"><span class="wf-handle">☰</span> 행 3 · 탐나는전 사용(건별 1만 원 이상)</div>
+                <div class="wf-box wf-v"><span><span class="wf-handle">☰</span> 행 3 · 탐나는전 사용 <span class="wf-annot">펼침 · 머리는 첫 줄만</span></span>
+                  <div class="wf-form">
+                    <div class="wf-row"><div class="wf-th wf-req">적립 활동</div><div class="wf-td"><span class="wf-textarea w-full">탐나는전 사용<br>건별 1만 원 이상 결제</span></div></div>
+                    <div class="wf-row"><div class="wf-th">적립 포인트</div><div class="wf-td"><span class="wf-textarea w-full">100P(연 20회까지)</span></div></div>
+                  </div>
+                  <span class="wf-annot">칸은 여러 줄 입력(처음 2줄 높이, Enter = 줄바꿈, 200바이트, T35 예정). 두 줄 값은 시드 견본(T36 예정)</span>
+                </div>
                 <span class="wf-btn wf-btn--sm">행 추가</span>
               </div>
               <div class="wf-form"><div class="wf-row"><div class="wf-th"><span class="mk mk--in">39</span>표 아래 주석</div><div class="wf-td"><span class="wf-textarea w-full">포인트 사용처와 유효기간은 나우다 앱 공지를 확인하세요.</span></div></div></div>
@@ -465,9 +472,10 @@
               <div class="wf-form">
                 <div class="wf-row"><div class="wf-th">작은 제목</div><div class="wf-td"><span class="wf-input w-120">나우다 멤버십</span></div></div>
                 <div class="wf-row"><div class="wf-th">정렬</div><div class="wf-td"><span class="wf-radio is-on">가운데</span><span class="wf-radio">왼쪽</span></div></div>
-                <div class="wf-row"><div class="wf-th"><span class="mk mk--in">43</span>배경 이미지</div><div class="wf-td"><span class="wf-img wf-img--card">GUIDE INTRO</span><span class="wf-help">넣으면 섹션 전체에 깔리고 글자는 흰색으로 보입니다. 배경 색은 이미지가 없을 때만 보입니다.</span></div></div>
+                <div class="wf-row"><div class="wf-th"><span class="mk mk--in">43</span>배경 이미지</div><div class="wf-td"><span class="wf-img wf-img--card">밝은 무늬</span><span class="wf-help">넣으면 섹션 전체에 깔리고 글자색은 아래 '이미지 위 글자'를 따릅니다. 배경 색은 이미지가 없을 때만 보입니다.</span></div></div>
+                <div class="wf-row"><div class="wf-th"><span class="mk mk--in">45</span>이미지 위 글자</div><div class="wf-td"><span class="wf-radio">흰 글자(어두운 막)</span><span class="wf-radio is-on">어두운 글자(막 없음)</span><span class="wf-help">배경 이미지가 있을 때만 쓰입니다. 밝은 그림이면 '어두운 글자'를 고르세요.</span></div></div>
               </div>
-              <span class="wf-annot">제목·본문 칸은 생략</span>
+              <span class="wf-annot">제목·본문 칸은 생략. 그림은 T36 시드(배경 그림 <code>/dummy/guide-bg-1.svg</code> — 글자 없는 밝은 무늬, 이미지 위 글자 '어두운 글자')</span>
             </div>
             <p class="wf-mini-cap">표 열 [삭제] 확인 창</p>
             <div class="wf-modal wf-modal--xs"><span class="mk mk--tl">44</span><div class="wf-modal-body">이 열과 모든 행의 같은 칸을 지울까요?</div><div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div></div></div>
@@ -516,16 +524,17 @@
       <tr><td><span class="mk">32</span></td><td>삭제된 페이지</td><td><span class="msg">삭제된 페이지입니다.</span> + [복구](수정 권한). 모두 읽기 전용, [저장]·[게시]·[삭제]·[되돌리기] 없음</td><td>[복구] → <span class="msg">페이지를 복구했습니다.</span></td><td><code>USEYN</code></td></tr>
       <tr><td><span class="mk">33</span></td><td>빈 상태</td><td>섹션 목록 <span class="msg">섹션이 없습니다. [섹션 추가]로 블록을 고르세요.</span>, 오른쪽 <span class="msg">왼쪽에서 섹션을 고르세요.</span></td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">34</span></td><td>링크 형식</td><td>버튼·바로가기·전체보기 링크에 값이 있으면 <code>http://</code>·<code>https://</code>·<code>/</code>로 시작</td><td><span class="msg">링크는 http://, https:// 또는 /로 시작해야 합니다.</span>(사이트 안 경로를 위해 <a href="cmn.html#CR-22">CR-22</a>에 <code>/</code>를 더함)</td><td><code>url</code></td></tr>
-      <tr><td><span class="mk">35</span></td><td>표 — 제목·설명</td><td>제목 ByteLimitInput 200(<b>게시 필수</b>), 설명 여러 줄 500(선택). 블록 '표'(table, T29)</td><td>게시 때 게시 언어마다 제목 검사 → <code>{순서}. 표 · {언어} · 제목</code></td><td><code>title</code>, <code>description</code></td></tr>
+      <tr><td><span class="mk">35</span></td><td>표 — 제목·설명</td><td>제목 ByteLimitInput 200, 설명 여러 줄 500(선택). 블록 '표'(table, T29). <span class="badge badge--fixed">확정 D-37 · T35(예정)</span> 제목은 <b>선택</b>(* 없음) + 회색 안내 <span class="msg">비우면 제목 없이 표만 보입니다.</span> T35 전까지는 게시 필수</td><td>T35부터 제목은 게시 검증 대상이 아님(<code>{순서}. 표 · {언어} · 제목</code> 오류 줄 없음). 비면 미리보기에 제목 줄을 그리지 않음(PGE-02-P02 ⑰). 섹션 목록은 <code>표 (제목 없음)</code></td><td><code>title</code>, <code>description</code></td></tr>
       <tr><td><span class="mk">36</span></td><td>표 — 열 머리</td><td>열 머리 입력란(ByteLimitInput 50, 언어별)을 가로로, 칸마다 아래 [삭제](aria-label '열 {n} 삭제'). 열 2~4개, 신규 2개(국문 '항목'·'내용'). 열 수·순서는 언어 공통. 열 머리는 모두 <b>게시 필수</b>. 열이 2개면 [삭제] 비활성 + 회색 <span class="msg">열은 2개 이상 있어야 합니다.</span></td><td>[삭제] → 확인 창 ㊹ → 그 열 머리와 모든 행의 같은 칸을 지움. 게시 오류 줄 <code>… · 열 머리 {n}</code></td><td><code>headers[]</code></td></tr>
       <tr><td><span class="mk">37</span></td><td>[열 추가]</td><td>수정 권한. 열 머리 끝과 모든 행 끝에 빈 칸을 더함</td><td>4개면 비활성 + <span class="msg">최대 4개까지 넣을 수 있습니다.</span></td><td>-</td></tr>
-      <tr><td><span class="mk">38</span></td><td>표 — 행 목록</td><td>접는 상자(⑲ 규칙, 머리 <code>행 n</code> + 첫 칸 문구), 1~20행, 신규 빈 행 3개. 상자 안 칸 입력란(ByteLimitInput 200)을 열 수만큼, 라벨은 그 열 머리 국문 값(비면 <code>열 n</code>). 각 행 <b>첫 칸만 게시 필수</b>(나머지 칸 선택). 칸은 한 줄 입력(서식 없음)</td><td>[행 추가] 최대 20 <span class="msg">최대 20개까지 넣을 수 있습니다.</span>, 마지막 1행 [삭제] <span class="msg">행은 1개 이상 있어야 합니다.</span> 게시 오류 줄 <code>… · 행 {n} 첫 칸</code>. 칸 안 줄바꿈은 결정 대기(기획서 1.9 D-37)</td><td><code>rows[].cells[]</code></td></tr>
+      <tr><td><span class="mk">38</span></td><td>표 — 행 목록</td><td>접는 상자(⑲ 규칙, 머리 <code>행 n</code> + 첫 칸 문구), 1~20행, 신규 빈 행 3개. 상자 안 칸 입력란(ByteLimitInput 200)을 열 수만큼, 라벨은 그 열 머리 국문 값(비면 <code>열 n</code>). 각 행 <b>첫 칸만 게시 필수</b>(나머지 칸 선택). 서식 없음. <span class="badge badge--fixed">확정 D-37 · T35(예정)</span> 칸은 <b>여러 줄 입력</b>(처음 2줄 높이, Enter = 줄바꿈, 200바이트 — 줄바꿈도 바이트에 셈), 행 상자 머리는 첫 칸의 <b>첫 줄만</b>. T35 전까지는 한 줄 입력</td><td>[행 추가] 최대 20 <span class="msg">최대 20개까지 넣을 수 있습니다.</span>, 마지막 1행 [삭제] <span class="msg">행은 1개 이상 있어야 합니다.</span> 게시 오류 줄 <code>… · 행 {n} 첫 칸</code>(누르면 그 칸 입력란에 포커스). 자동 번역 결과에도 칸 안 줄바꿈이 남음</td><td><code>rows[].cells[]</code></td></tr>
       <tr><td><span class="mk">39</span></td><td>표 아래 주석</td><td>여러 줄 300, 선택. 미리보기에서 표 아래 작은 회색 글</td><td>-</td><td><code>note</code></td></tr>
-      <tr><td><span class="mk">40</span></td><td>카드 묶음 — PC 열 수</td><td>라디오 2열 / 3열, 신규 3열. 제목 200(<b>게시 필수</b>)·설명 500(선택)은 표와 같음. 블록 '카드 묶음'(cardGroup, T30). 카드 1~6, 신규 빈 카드 3개</td><td>모바일은 늘 1열</td><td><code>columns</code>, <code>title</code>, <code>description</code></td></tr>
+      <tr><td><span class="mk">40</span></td><td>카드 묶음 — PC 열 수</td><td>라디오 2열 / 3열, 신규 3열. 제목 200(<b>게시 필수</b>)·설명 500(선택)(표 제목은 T35부터 선택이지만 카드 묶음 제목은 계속 게시 필수). 블록 '카드 묶음'(cardGroup, T30). 카드 1~6, 신규 빈 카드 3개</td><td>모바일은 늘 1열</td><td><code>columns</code>, <code>title</code>, <code>description</code></td></tr>
       <tr><td><span class="mk">41</span></td><td>카드 상자</td><td>머리 <code>카드 n</code> + 카드 제목. 안: 이미지(선택, jpg·png·webp·svg 5MB, 권장 480×360), 대체 글(200, <b>이미지가 있으면 게시 필수</b>), 카드 제목(100, <b>게시 필수</b>), 설명(여러 줄 1000, <b>게시 필수</b>), 버튼 글자(50), 버튼 링크(500, ㉞ 형식), 열기 방식(현재 탭·새 탭, 신규 현재 탭 <a href="cmn.html#CR-26">CR-26</a>). 카드 안에 표·안내 상자는 넣지 않음</td><td>게시 오류 줄 <code>{순서}. 카드 묶음 · {언어} · 카드 {n} 제목</code>(설명·대체 글·버튼 글자도 같은 형식)</td><td><code>cards[]</code>(<code>image</code>, <code>imageAlt</code>, <code>title</code>, <code>body</code>, <code>buttonLabel</code>, <code>buttonUrl</code>, <code>buttonTarget</code>)</td></tr>
       <tr><td><span class="mk">42</span></td><td>버튼 글자·링크 짝</td><td>회색 안내 <span class="msg">버튼을 쓰지 않으려면 버튼 글자와 링크를 모두 비우세요.</span> 저장 때는 링크 형식만 봄</td><td>게시 때 버튼 링크가 있으면 게시 언어마다 버튼 글자 필수(<code>… · KO · 카드 1 버튼 글자</code>), 국문 버튼 글자가 있으면 버튼 링크 필수(<code>… · 공통 · 카드 1 버튼 링크</code>)</td><td>-</td></tr>
-      <tr><td><span class="mk">43</span></td><td>소개 문단 — 배경 이미지</td><td>폼 맨 아래 ImageUpload(선택, jpg·png·webp·svg 5MB, 권장 1920×800), 언어 공통. 회색 안내 그림 글자 그대로(뒤에 형식·용량 안내가 붙음). D-33②, T31</td><td>넣으면 미리보기에서 섹션 전체에 깔리고 어두운 막 + 흰 글자(PGE-02-P02 ⑯). 이미지가 없을 때만 ⑯ 배경 색이 보임. 대체 글 없음(장식 그림)</td><td><code>backgroundImage</code></td></tr>
+      <tr><td><span class="mk">43</span></td><td>소개 문단 — 배경 이미지</td><td>정렬 아래 ImageUpload(선택, jpg·png·webp·svg 5MB, 권장 1920×800), 언어 공통. 회색 안내 그림 글자 그대로(뒤에 형식·용량 안내가 붙음). D-33②, T31. <span class="badge badge--fixed">확정 D-39·D-40 · T36(예정)</span> 안내 문구가 그림처럼 "…글자색은 아래 '이미지 위 글자'를 따릅니다…"로 바뀜(T36 전까지는 "…글자는 흰색으로 보입니다…")</td><td>넣으면 미리보기에서 섹션 전체에 깔리고 ㊺에 따라 어두운 막 + 흰 글자 또는 막 없이 어두운 글자(PGE-02-P02 ⑯). 이미지가 없을 때만 ⑯ 배경 색이 보임. 대체 글 없음(장식 그림)</td><td><code>backgroundImage</code></td></tr>
       <tr><td><span class="mk">44</span></td><td>열 삭제 확인 창</td><td><span class="msg">이 열과 모든 행의 같은 칸을 지울까요?</span></td><td>[취소] 그대로 / [확인] 지움</td><td>-</td></tr>
+      <tr><td><span class="mk">45</span></td><td>소개 문단 — 이미지 위 글자</td><td><span class="badge badge--fixed">확정 D-39·D-40 · T36(예정)</span> 배경 이미지(㊸) 바로 아래 라디오 '흰 글자(어두운 막)' / '어두운 글자(막 없음)'(aria-label '이미지 위 글자'), 신규 기본 흰 글자. 회색 안내 그림 글자 그대로. 배경 이미지가 없으면 비활성(값은 그대로 둠), 수정 권한이 없으면 비활성. 언어 공통, 번역·게시 검증 대상 아님</td><td>흰 글자: 미리보기에서 어두운 막 + 흰 글자(지금 동작). 어두운 글자: 막 없이 그림만 깔고 작은 제목·제목·본문을 어두운 글자로 — 배경 값이 '어두운 색'이어도 그림이 보이면 어두운 글자(PGE-02-P02 ⑯). 바꾸면 게시 확인에서 그 섹션이 '내용 바뀜'</td><td><code>backgroundTextTone</code>(<code>light</code> / <code>dark</code>)</td></tr>
     </tbody>
   </table>
   </div>
@@ -636,13 +645,13 @@
       <tr><th scope="row">종류</th><td>팝업</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: PGE-02, PGE-02-P03</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="#PGE-02">PGE-02</a> [미리보기] · <a href="#PGE-02-P03">PGE-02-P03</a> 행의 [미리보기]</td><th scope="row">개인정보</th><td>아니오</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b>–</b></span><span>다운로드 <b>–</b></span></span> page 메뉴 조회 권한</td><th scope="row">관련 테이블</th><td><code>NWD_PAGE</code>, <code>NWD_PAGE_REVISION</code>, 데이터 연결 블록의 원본 테이블</td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.19, 7.8, 7.8.1</td><th scope="row">구현 작업</th><td>T20, T29~T32, T33 예정(어두운 섹션 경계선, 배경 그림을 못 얻을 때 글자색)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.19, 7.8, 7.8.1</td><th scope="row">구현 작업</th><td>T20, T29~T32, T33 예정(어두운 섹션 경계선, 배경 그림을 못 얻을 때 글자색), T35 예정(표 제목 없으면 표만), T36 예정(어두운 글자 배경 이미지, 시드 노랑)</td></tr>
     </tbody>
   </table>
 
   <h3>와이어프레임</h3>
   <figure class="wf-frame">
-    <figcaption><b>PGE-02-P02 · PC</b> — 이용안내(시드, T32 구성) 편집 중 [미리보기](한국어). 숨긴 '앱 점검 안내'는 그리지 않음. 섹션은 줄여 그림</figcaption>
+    <figcaption><b>PGE-02-P02 · PC</b> — 이용안내(시드, T32 구성 + T36 예정 시드 보완: 멤버십 소개 밝은 그림 + 어두운 글자, '나우다'란?·'이렇게 즐겨요' 구역 노랑, 표 칸 두 줄) 편집 중 [미리보기](한국어). 숨긴 '앱 점검 안내'는 그리지 않음. 섹션은 줄여 그림. T36 전까지는 멤버십 소개·'나우다'란?이 어두운 막 + 흰 글자이고 노랑 구역이 없음</figcaption>
     <div class="wf-scroll" tabindex="0" role="region" aria-label="PGE-02-P02 PC 와이어프레임">
       <div class="wf wf--dim">
         <p class="wf-dim-note">띄운 화면(PGE-02) 위에 표시</p>
@@ -653,17 +662,17 @@
             <div class="pg-frame-pc"><span class="mk mk--tl">5</span>
               <div class="pg-sec"><span class="wf-img wf-img--wide">배너 1 / 2 ‹ ›</span></div>
               <div class="pg-sec wf-h"><span class="wf-box">나우다</span><span class="wf-box">나우다 이용안내</span><span class="wf-box">나우다 혜택</span><span class="wf-box">이벤트</span></div>
-              <div class="pg-sec pg-sec--bgimg wf-v"><span class="mk mk--tl">16</span><span>나우다 멤버십</span><b>제주 여행의 새로운 방법, 나우다 멤버십</b><span>디지털 관광증 하나로 제주 곳곳의 제휴처 혜택을 받아 보세요.</span><span class="wf-annot">배경 이미지 + 어두운 막</span></div>
-              <div class="pg-sec pg-sec--bgimg wf-v"><b>'나우다'란?</b><span>'나우다'는 제주 여행자를 위한 디지털 관광증입니다.</span></div>
+              <div class="pg-sec pg-sec--bgimg-light wf-v"><span class="mk mk--tl">16</span><span>나우다 멤버십</span><b>제주 여행의 새로운 방법, 나우다 멤버십</b><span>디지털 관광증 하나로 제주 곳곳의 제휴처 혜택을 받아 보세요.</span><span class="wf-annot">글자 없는 밝은 배경 그림 + 어두운 글자, 막 없음(이미지 위 글자 '어두운 글자', T36 예정)</span></div>
+              <div class="pg-sec pg-sec--yellow wf-v"><b>'나우다'란?</b><span>'나우다'는 제주 여행자를 위한 디지털 관광증입니다.</span><span class="wf-annot">배경 이미지 없음 · 배경 노랑(T36 예정)</span></div>
               <div class="pg-sec pg-sec--green"><span class="mk mk--tl">6</span><b>레벨이 오를수록 커지는 혜택</b> <span class="wf-annot"><span class="mk mk--in">15</span>배경 초록</span><div class="wf-h"><span class="wf-box">Level 1 새싹 여행자</span><span class="wf-box">Level 2 오름 여행자</span><span class="wf-box">Level 3 한라 여행자</span></div></div>
               <div class="pg-sec pg-sec--dark"><span class="mk mk--tl">7</span><b>이렇게 이용해요</b><div class="wf-h"><span class="wf-box">Step 1 앱에서 관광증 발급</span>→<span class="wf-box">Step 2 제휴처에서 QR 인증</span>→<span class="wf-box">Step 3 혜택과 포인트 받기</span></div></div>
-              <div class="pg-sec"><b>이렇게 즐겨요</b> <span class="wf-help">나우다로 포인트를 쌓고, 미션에 참여하고, 배지를 모아 보세요.</span></div>
-              <div class="pg-sec"><span class="mk mk--tl">18</span><b>나우다를 즐기는 세 가지 방법</b><div class="wf-h"><span class="wf-box wf-v w-160">STEP 1<b>포인트 쌓기</b></span><span class="wf-box wf-v w-160">STEP 2<b>미션챌린지 참여하기</b><span class="wf-btn wf-btn--sm">미션챌린지 보기</span></span><span class="wf-box wf-v w-160">STEP 3<b>배지 모으기</b><span class="wf-btn wf-btn--sm">내 배지 보기</span></span></div></div>
-              <div class="pg-sec"><span class="mk mk--tl">17</span><b>포인트 적립 기준</b>
-                <table class="wf-table"><thead><tr><th class="l">적립 활동</th><th class="l">적립 포인트</th></tr></thead><tbody><tr><td class="l">제휴처 QR 인증</td><td class="l">제휴처마다 정한 포인트(기본 200P)</td></tr><tr><td class="l">고향사랑기부제 참여</td><td class="l">2,000P</td></tr><tr><td class="l">탐나는전 사용(건별 1만 원 이상)</td><td class="l">100P(연 20회까지)</td></tr></tbody></table>
+              <div class="pg-sec pg-sec--yellow"><b>이렇게 즐겨요</b> <span class="wf-help">나우다로 포인트를 쌓고, 미션에 참여하고, 배지를 모아 보세요.</span> <span class="wf-annot">여기부터 배지 그리드까지 배경 노랑(T36 예정)</span></div>
+              <div class="pg-sec pg-sec--yellow"><span class="mk mk--tl">18</span><b>나우다를 즐기는 세 가지 방법</b><div class="wf-h"><span class="wf-box wf-v w-160">STEP 1<b>포인트 쌓기</b></span><span class="wf-box wf-v w-160">STEP 2<b>미션챌린지 참여하기</b><span class="wf-btn wf-btn--sm">미션챌린지 보기</span></span><span class="wf-box wf-v w-160">STEP 3<b>배지 모으기</b><span class="wf-btn wf-btn--sm">내 배지 보기</span></span></div></div>
+              <div class="pg-sec pg-sec--yellow"><span class="mk mk--tl">17</span><b>포인트 적립 기준</b>
+                <table class="wf-table"><thead><tr><th class="l">적립 활동</th><th class="l">적립 포인트</th></tr></thead><tbody><tr><td class="l">제휴처 QR 인증</td><td class="l">제휴처마다 정한 포인트(기본 200P)</td></tr><tr><td class="l">고향사랑기부제 참여</td><td class="l">2,000P</td></tr><tr><td class="l">탐나는전 사용<br>건별 1만 원 이상 결제</td><td class="l">100P(연 20회까지)</td></tr></tbody></table>
                 <span class="wf-help">포인트 사용처와 유효기간은 나우다 앱 공지를 확인하세요.</span></div>
-              <div class="pg-sec"><span class="wf-box">고향사랑기부제란?</span> <span class="wf-box">탐나는전이란?</span> <span class="wf-annot">안내 박스 2개(안내)</span></div>
-              <div class="pg-sec pg-sec--tint"><b>나우다 배지</b> <span class="wf-annot">아이콘 3개, 3열</span> · <b>테마 배지</b> <span class="wf-annot">아이콘 6개, 6열</span></div>
+              <div class="pg-sec pg-sec--yellow"><span class="wf-box">고향사랑기부제란?</span> <span class="wf-box">탐나는전이란?</span> <span class="wf-annot">안내 박스 2개(안내)</span></div>
+              <div class="pg-sec pg-sec--yellow"><b>나우다 배지</b> <span class="wf-annot">아이콘 3개, 3열</span> · <b>테마 배지</b> <span class="wf-annot">아이콘 6개, 6열</span></div>
             </div>
             <p class="wf-help"><span class="mk mk--in">8</span>프로토타입 미리보기입니다. 실제 사용자 페이지 디자인은 2027 개발 때 현행 화면에 맞춰 블록 템플릿으로 만듭니다.</p>
           </div>
@@ -680,7 +689,7 @@
         <div class="wf-mini-grid">
           <div><p class="wf-mini-cap">모바일(375px)</p>
             <div class="pg-frame-mo"><span class="mk mk--tl">10</span>
-              <div class="pg-sec pg-sec--bgimg wf-v"><b>제주 여행의 새로운 방법…</b></div>
+              <div class="pg-sec pg-sec--bgimg-light wf-v"><b>제주 여행의 새로운 방법…</b></div>
               <div class="pg-sec pg-sec--dark wf-v"><b>이렇게 이용해요</b><span class="wf-box">Step 1</span>↓<span class="wf-box">Step 2</span>↓<span class="wf-box">Step 3</span></div>
               <div class="pg-sec wf-v"><span class="wf-box">카드 1</span><span class="wf-box wf-v">카드 2<span class="wf-btn wf-btn--sm wf-btn--block">미션챌린지 보기</span></span></div>
               <div class="pg-sec"><span class="wf-annot">표는 상자 안에서 옆으로 밀어 봄 ↔</span></div>
@@ -724,10 +733,10 @@
       <tr><td><span class="mk">12</span></td><td>데이터 없음</td><td>회색 점선 <span class="msg">표시할 데이터가 없습니다. 사용자 페이지에서는 이 섹션이 보이지 않습니다.</span></td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">13</span></td><td>문구 없음</td><td>게시 언어인데 빈 문구 자리에 빨간 점선 <code>(EN 문구 없음)</code></td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">14</span></td><td>데이터 연결 블록</td><td>저장소의 더미 데이터를 6.19 표 규칙으로 읽어 그림: 배너 슬라이드(1 / n, ‹ ›, 자동 넘김), 바로가기 메뉴, 혜택 제휴처 카드(인기·최신 탭을 누르면 다시 정렬, 전체보기), 이벤트·테마여행 카드</td><td>버튼·링크를 눌러도 이동하지 않음(<a href="cmn.html#CR-19">CR-19</a>)</td><td><code>VJ_DGT_BANNER</code> 등</td></tr>
-      <tr><td><span class="mk">15</span></td><td>섹션 배경(모의 색)</td><td>흰색, 연한 색 #f5f7fa, 어두운 색 #1f2933(제목·설명·카드 밖 글자 흰색, 카드 안 글자는 흰 카드 위 기존 색), 노랑 #fff6d6, 초록 #e8f5ec. 실제 색은 2027 템플릿이 브랜드 색으로 정함(D-33②, T31). 시드: 레벨 카드 초록, 단계 카드 어두운 색, 메인 '나우다 이벤트' 어두운 색</td><td>-</td><td><code>background</code></td></tr>
-      <tr><td><span class="mk">16</span></td><td>소개 문단 배경 이미지</td><td>이미지가 있으면 섹션 전체에 깔고(cover·가운데) 그 위에 반투명 어두운 막 + 흰 글자. 이미지가 있으면 배경 색은 보이지 않음. 시드: 이용안내 3·4번(<code>/dummy/guide-intro.svg</code>·<code>guide-about.svg</code>)</td><td>이미지를 지우면 고른 배경 색으로 돌아옴</td><td><code>backgroundImage</code></td></tr>
-      <tr><td><span class="mk">17</span></td><td>표</td><td>PC: 폭 최대 960px 가운데, 제목 가운데, 머리 행 진한 바탕·흰 굵은 글자, 행 사이 1px 줄, 칸은 줄바꿈 유지·HTML 글자 그대로, 주석은 표 아래 작은 회색 글. 모바일: 표 상자 안 가로 스크롤(T29)</td><td>게시 언어인데 빈 제목·열 머리·첫 칸은 ⑬. 선택 칸·설명·주석은 비면 그리지 않음</td><td>table</td></tr>
-      <tr><td><span class="mk">18</span></td><td>카드 묶음</td><td>PC: 열 수(2·3)대로, 카드 = 이미지(4:3) → 카드 제목 → 설명(줄바꿈 유지) → 버튼(카드 맨 아래 정렬, 버튼 블록 기본 모양·글자 폭). 한 줄 안 카드 높이는 같게. 모바일: 1열, 버튼 카드 폭 전체(T30)</td><td>버튼은 눌러도 이동하지 않음(<a href="cmn.html#CR-19">CR-19</a>)</td><td>cardGroup</td></tr>
+      <tr><td><span class="mk">15</span></td><td>섹션 배경(모의 색)</td><td>흰색, 연한 색 #f5f7fa, 어두운 색 #1f2933(제목·설명·카드 밖 글자 흰색, 카드 안 글자는 흰 카드 위 기존 색), 노랑 #fff6d6, 초록 #e8f5ec. 실제 색은 2027 템플릿이 브랜드 색으로 정함(D-33②, T31). 바탕 색마다 글자색(흰/어두운)은 2027 브랜드 색과 함께 정함(확정 D-39②, 기획서 9장 12항 ⑨ — 프로토타입 그대로). 시드: 레벨 카드 초록, 단계 카드 어두운 색, 메인 '나우다 이벤트' 어두운 색. <span class="badge badge--fixed">확정 D-39·D-40 · T36(예정)</span> 이용안내 '나우다'란?(4번)과 '이렇게 즐겨요' 구역(7~13번) 노랑</td><td>-</td><td><code>background</code></td></tr>
+      <tr><td><span class="mk">16</span></td><td>소개 문단 배경 이미지</td><td>이미지가 있으면 섹션 전체에 깔고(cover·가운데) 그 위에 반투명 어두운 막 + 흰 글자. 이미지가 있으면 배경 색은 보이지 않음. 시드(T32): 이용안내 3·4번(<code>/dummy/guide-intro.svg</code>·<code>guide-about.svg</code>). <span class="badge badge--fixed">확정 D-39·D-40 · T36(예정)</span> '이미지 위 글자'(PGE-02 ㊺)가 어두운 글자면 막 없이 그림만 깔고 작은 제목·제목·본문을 어두운 글자로(배경 값이 어두운 색이어도), 섹션 아래 경계선은 일반 색. 시드는 3번만 배경 이미지(새 더미 그림 <code>/dummy/guide-bg-1.svg</code> — 글자 없는 밝은 무늬, 어두운 글자), 4번은 배경 이미지를 빼고 노랑</td><td>이미지를 지우면 고른 배경 색으로 돌아옴. 그림 파일을 못 얻으면 배경 색 기준 글자색(T33)</td><td><code>backgroundImage</code></td></tr>
+      <tr><td><span class="mk">17</span></td><td>표</td><td>PC: 폭 최대 960px 가운데, 제목 가운데, 머리 행 진한 바탕·흰 굵은 글자, 행 사이 1px 줄, 칸은 줄바꿈 유지·HTML 글자 그대로, 주석은 표 아래 작은 회색 글. 모바일: 표 상자 안 가로 스크롤(T29). <span class="badge badge--fixed">확정 D-37 · T35(예정)</span> 제목이 비면 제목 줄 없이 표만(설명도 없으면 머리 상자 없음). 운영과 다른 머리 행 색·둘째 열 정렬·칸 첫 줄 굵게는 기획서 9장 12항 ⑦ 메모(프로토타입 그대로)</td><td>게시 언어인데 빈 열 머리·첫 칸은 ⑬(T35 전까지는 빈 제목도). 선택 칸·설명·주석은 비면 그리지 않음</td><td>table</td></tr>
+      <tr><td><span class="mk">18</span></td><td>카드 묶음</td><td>PC: 열 수(2·3)대로, 카드 = 이미지(4:3) → 카드 제목 → 설명(줄바꿈 유지) → 버튼(카드 맨 아래 정렬, 버튼 블록 기본 모양·글자 폭). 한 줄 안 카드 높이는 같게. 모바일: 1열, 버튼 카드 폭 전체(T30). 운영의 PC 버튼 카드 폭 전체·카드 높이 엇갈림은 기획서 9장 12항 ⑧ 메모(확정 D-38, 프로토타입 그대로)</td><td>버튼은 눌러도 이동하지 않음(<a href="cmn.html#CR-19">CR-19</a>)</td><td>cardGroup</td></tr>
     </tbody>
   </table>
   </div>
@@ -915,7 +924,7 @@
 <section id="questions" class="sec">
   <h2>확인 필요</h2>
   <p>기획서 1.5절 세부 결정 중 이 페이지에 해당하는 것입니다. 모두 <b>추천안대로 확정</b>되었고(사용자, 2026-12-01) T18·T20도 추천안으로 구현합니다. 운영 메인 페이지(https://www.visitjeju.net/kr/nowda)의 섹션 구성은 2026-12-01 조회로 확인했으므로 블록 종류는 확인 필요로 두지 않았습니다.</p>
-  <p>2026-12-02 확정된 D-33(표·카드 묶음 블록, 배경 5가지·소개 문단 배경 이미지, 시드 보완)은 T29~T32로 구현·검증을 마쳐 이 페이지에 반영했습니다(v0.6). T29~T32 검증에서 나온 표 칸 줄바꿈·표 제목 선택, 카드 묶음 버튼 폭, 시드 노랑 배경·배경 이미지 위 글자색, 배경용 더미 그림은 기획서 1.9절 <b>D-37~D-40(결정 대기)</b>입니다. 결정이 나기 전까지 이 페이지는 지금 구현대로 그립니다.</p>
+  <p>2026-12-02 확정된 D-33(표·카드 묶음 블록, 배경 5가지·소개 문단 배경 이미지, 시드 보완)은 T29~T32로 구현·검증을 마쳐 이 페이지에 반영했습니다(v0.6). T29~T32 검증에서 나온 표 칸 줄바꿈·표 제목 선택, 카드 묶음 버튼 폭, 시드 노랑 배경·배경 이미지 위 글자색, 배경용 더미 그림은 기획서 1.9절 <b>D-37~D-40</b>이고 사용자가 <b>추천안대로 확정</b>했습니다(2026-12-06). 확정 내용은 이 페이지에 'T35(예정)'·'T36(예정)' 표시와 함께 반영했습니다(v0.7) — 표 칸 여러 줄·표 제목 선택(PGE-02 ㉟㊳, PGE-02-P02 ⑰, T35), 소개 문단 '이미지 위 글자'(PGE-02 ㊸㊺, PGE-02-P02 ⑯)·시드 노랑 구역·글자 없는 배경 더미 그림(PGE-02-P02 ⑮⑯, T36). 운영과 다른 표 머리 행·카드 묶음 버튼 폭·바탕별 글자색은 기획서 9장 12항 ⑦~⑨ 메모로 옮겨 프로토타입은 그대로입니다.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="확인 필요 목록">
   <table class="tbl q">
     <colgroup><col class="c-id"><col class="c-screen"><col><col class="c-ref"><col class="c-now"></colgroup>
@@ -933,7 +942,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.6 · 페이지 관리(PGE) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.7 · 페이지 관리(PGE) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>

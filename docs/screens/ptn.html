@@ -19,7 +19,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">제휴처 관리 (PTN)</span>
-  <span class="doc-head-meta">v0.6 · 2026-12-06</span>
+  <span class="doc-head-meta">v0.7 · 2026-12-06</span>
 </header>
 
 <div class="doc-layout">
@@ -60,7 +60,7 @@
       <tr><td class="mono"><a href="#PTN-02">PTN-02</a></td><td>제휴처 등록·수정</td><td>화면</td><td>-</td><td>T10, T11, T24, T25</td></tr>
       <tr><td class="mono"><a href="#PTN-02-P01">PTN-02-P01</a></td><td>태그표(스팟 분류 선택) 팝업</td><td>팝업</td><td>-</td><td>T10, T25</td></tr>
       <tr><td class="mono"><a href="#PTN-03">PTN-03</a></td><td>제휴처 쿠폰 목록</td><td>화면</td><td>예</td><td>T12, T23, T26</td></tr>
-      <tr><td class="mono"><a href="#PTN-04">PTN-04</a></td><td>제휴처 쿠폰 등록·수정</td><td>화면</td><td>예</td><td>T12, T23, T26, T27</td></tr>
+      <tr><td class="mono"><a href="#PTN-04">PTN-04</a></td><td>제휴처 쿠폰 등록·수정</td><td>화면</td><td>예</td><td>T12, T23, T26, T27, T34(예정)</td></tr>
       <tr><td class="mono"><a href="#PTN-05">PTN-05</a></td><td>업체 제공 코드 관리 [로그]</td><td>화면</td><td>예</td><td>T13, T26</td></tr>
     </tbody>
   </table>
@@ -854,7 +854,7 @@
       <tr><th scope="row">종류</th><td>화면(PTN-03과 같은 탭 안에서 바뀜, <a href="cmn.html#CR-09">CR-09</a>)</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 제휴처 관리 › 제휴처 쿠폰 관리 (coupon)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="#PTN-03">PTN-03</a> [등록](등록) · PTN-03 쿠폰명 링크(수정)</td><th scope="row">개인정보</th><td>예(쿠폰 메뉴 단위)</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_COUPON</code>, <code>VJ_DGT_COUPON_CODE</code>, <code>VJ_DGT_PARTNERS</code>(대상 제휴처·위치 인증 설정)</td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.8, 4.7(CMN-P02), 7.1(<code>LOCATION_CHECKYN</code>·<code>LOCATION_RADIUS</code>·<code>CONTENTSID</code> 제거), 1.1 D-14②⑤⑥·D-15⑤, 1.3 A-13, 7.2 F-07·U-06, D-29⑤, D-30</td><th scope="row">구현 작업</th><td>T12, T23(유효기간 머리칸 한 줄), T26('(콘텐츠명)'), T27(개별 코드 필수)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.8, 4.7(CMN-P02), 7.1(<code>LOCATION_CHECKYN</code>·<code>LOCATION_RADIUS</code>·<code>CONTENTSID</code> 제거), 1.1 D-14②⑤⑥·D-15⑤, 1.3 A-13, 7.2 F-07·U-06, D-29⑤, D-30</td><th scope="row">구현 작업</th><td>T12, T23(유효기간 머리칸 한 줄), T26('(콘텐츠명)'), T27(개별 코드 필수), T34(예정, 쿠폰번호 파일 조건부 *)</td></tr>
     </tbody>
   </table>
 
@@ -920,7 +920,7 @@
                         <div class="wf-row"><div class="wf-th"><span class="mk mk--in">11</span>혜택 상세 연결 URL</div><div class="wf-td"><div class="wf-v" style="gap:4px"><span class="wf-h"><span class="wf-input w-320">https://example.com/coupon/oreum</span><span class="wf-counter">32 / 500 byte (한글 166자 / 영문 500자)</span></span><span class="wf-help">앱에서 새 창으로 열립니다.</span></div></div></div>
                         <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">12</span>운영 유효기간 시작 / 종료</div><div class="wf-td"><span class="wf-input w-120">2026-10-01</span>~<span class="wf-input w-120">2027-03-31</span></div></div>
                         <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">13</span>발행방식</div><div class="wf-td"><span class="wf-radio is-disabled">공통</span><span class="wf-radio is-on is-disabled">개별</span><span class="wf-help">발급된 코드가 있어 바꿀 수 없습니다.</span></div></div>
-                        <div class="wf-row"><div class="wf-th"><span class="mk mk--in">14</span>쿠폰번호 파일</div>
+                        <div class="wf-row"><div class="wf-th" title="저장된 사용 가능 코드가 있는 수정 화면이라 * 없음(D-36)"><span class="mk mk--in">14</span>쿠폰번호 파일</div>
                           <div class="wf-td">
                             <div class="wf-v" style="gap:4px">
                               <span class="wf-h"><span class="wf-btn"><span class="mk mk--tl">15</span>양식 다운</span><span class="wf-btn"><span class="mk mk--tl">16</span>쿠폰번호 파일 업로드</span></span>
@@ -980,11 +980,11 @@
                 <div class="wf-row"><div class="wf-th wf-req">공통 발행 쿠폰 코드</div><div class="wf-td"><div class="wf-field"><span class="wf-input w-200 is-error">abc</span><span class="wf-error"><span class="mk mk--l">30</span>영문 대문자·숫자·하이픈 2~50자로 입력하세요.</span></div></div></div>
               </div>
             </div>
-            <p class="wf-mini-cap">개별 신규 — 파일 없이 [저장], 다른 형식 파일</p>
+            <p class="wf-mini-cap">개별 신규 — 파일 없이 [저장], 다른 형식 파일. 쿠폰번호 파일 머리칸 *는 D-36(T34 예정)</p>
             <div class="wf-box wf-v">
               <div class="wf-form">
                 <div class="wf-row"><div class="wf-th wf-req">발행방식</div><div class="wf-td"><span class="wf-radio">공통</span><span class="wf-radio is-on">개별</span><span class="wf-annot">공통 발행 쿠폰 코드 행이 숨음</span></div></div>
-                <div class="wf-row"><div class="wf-th">쿠폰번호 파일</div><div class="wf-td"><div class="wf-field"><span class="wf-h"><span class="wf-btn">양식 다운</span><span class="wf-btn">쿠폰번호 파일 업로드</span></span><span class="wf-error"><span class="mk mk--l">31</span>쿠폰번호 파일을 등록하세요.</span><span class="wf-error"><span class="mk mk--l">32</span>xlsx, csv, txt 파일만 올릴 수 있습니다.</span></div></div></div>
+                <div class="wf-row"><div class="wf-th wf-req">쿠폰번호 파일</div><div class="wf-td"><div class="wf-field"><span class="wf-h"><span class="wf-btn">양식 다운</span><span class="wf-btn">쿠폰번호 파일 업로드</span></span><span class="wf-error"><span class="mk mk--l">31</span>쿠폰번호 파일을 등록하세요.</span><span class="wf-error"><span class="mk mk--l">32</span>xlsx, csv, txt 파일만 올릴 수 있습니다.</span></div></div></div>
               </div>
             </div>
           </div>
@@ -1034,7 +1034,7 @@
       <tr><td><span class="mk">11</span></td><td>혜택 상세 연결 URL</td><td>ByteLimitInput 500(한글 166자 / 영문 500자), 선택. <code>http://</code>·<code>https://</code>로 시작. 안내 <span class="msg">앱에서 새 창으로 열립니다.</span></td><td>형식이 틀리면 ㉙(<a href="cmn.html#CR-22">CR-22(R-02)</a>). 값은 저장만 하고 열지 않음(<a href="cmn.html#CR-19">CR-19</a>)</td><td><code>LINK_URL</code></td></tr>
       <tr><td><span class="mk">12</span></td><td>운영 유효기간 시작 / 종료</td><td>YmdRangeInput, <b>필수</b></td><td>비거나 한쪽만 있으면 ㉖(<a href="cmn.html#CR-21">CR-21(R-01)</a>·<a href="cmn.html#CR-28">CR-28(R-08)</a>). 시작 &gt; 종료 → <span class="msg">종료일은 시작일보다 빠를 수 없습니다.</span></td><td><code>STDAY</code> / <code>FNSDAY</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>발행방식</td><td>라디오 공통 / 개별, <b>필수</b>. 신규 기본 공통. 수정 화면에서 이 쿠폰 코드 중 발급(issued)·사용(used)이 1건이라도 있으면 비활성 + <span class="msg">발급된 코드가 있어 바꿀 수 없습니다.</span>(D-14②)</td><td>공통이면 공통 발행 쿠폰 코드(㉗)가, 개별이면 쿠폰번호 파일(⑭)이 보임. 발행 대기 코드만 있는 개별 쿠폰을 공통으로 바꿔 [저장]하면 확인 창 <span class="msg">발행 대기 코드 n건은 사용하지 않게 됩니다.</span> → [확인]이면 대기 코드를 사용여부 N으로 바꾸고 저장(<a href="#Q-PTN-08">Q-PTN-08</a>)</td><td><code>ISSUE_TYPE</code>(common / individual)</td></tr>
-      <tr><td><span class="mk">14</span></td><td>쿠폰번호 파일</td><td>개별일 때만 보임. 개별 쿠폰은 저장 뒤 그 쿠폰의 사용 가능 코드(사용여부 Y, 기존 + 이번 업로드)가 1건 이상이어야 함 — 신규 개별과 수정 화면의 공통 → 개별 전환 모두(D-30②, T27). 기존 사용 가능 코드가 있으면 파일 없이 저장됨. 수정 화면에서 올리면 번호를 더함. 머리칸 * 없이 그림(조건부 표시는 결정 대기, 기획서 1.9 D-36)</td><td>기존 사용 가능 코드 + 이번에 남은 번호가 0건이면 ㉛. 공통 전환으로 사용여부 N이 된 번호는 세지 않고, 같은 번호를 다시 올려도 '이미 등록된 번호'로 빠짐(D-30①). [저장] 때 남은 번호를 발행 대기로 넣음(<code>CODEID</code> <code>CD</code> + 8자리, <code>CODE_STATUS</code> wait, 회원·발급·사용 null, <code>USE_COUNT</code> 0, <code>USEYN</code> 'y'). 저장 뒤 업로드 결과(⑰)는 비움</td><td><code>VJ_DGT_COUPON_CODE</code> 추가</td></tr>
+      <tr><td><span class="mk">14</span></td><td>쿠폰번호 파일</td><td>개별일 때만 보임. 개별 쿠폰은 저장 뒤 그 쿠폰의 사용 가능 코드(사용여부 Y, 기존 + 이번 업로드)가 1건 이상이어야 함 — 신규 개별과 수정 화면의 공통 → 개별 전환 모두(D-30②, T27). 기존 사용 가능 코드가 있으면 파일 없이 저장됨. 수정 화면에서 올리면 번호를 더함. <span class="badge badge--fixed">확정 D-36 · T34(예정)</span> 머리칸 필수 표시(*)는 <b>조건부</b>: 등록 화면이거나, 수정 화면에서 그 쿠폰의 <b>저장된</b> 사용여부 Y 코드가 0건일 때만 *(예: 공통 → 개별로 바꾼 순간). 저장된 코드가 1건 이상이면 *가 없음(위 그림 — 수량 30건인 쿠폰). 이번에 올린 파일 결과로는 *가 바뀌지 않음. 저장 검증은 그대로. T34 전까지는 늘 * 없이 그림</td><td>기존 사용 가능 코드 + 이번에 남은 번호가 0건이면 ㉛. 공통 전환으로 사용여부 N이 된 번호는 세지 않고, 같은 번호를 다시 올려도 '이미 등록된 번호'로 빠짐(D-30①). [저장] 때 남은 번호를 발행 대기로 넣음(<code>CODEID</code> <code>CD</code> + 8자리, <code>CODE_STATUS</code> wait, 회원·발급·사용 null, <code>USE_COUNT</code> 0, <code>USEYN</code> 'y'). 저장 뒤 업로드 결과(⑰)는 비움</td><td><code>VJ_DGT_COUPON_CODE</code> 추가</td></tr>
       <tr><td><span class="mk">15</span></td><td>[양식 다운]</td><td>-</td><td><code>쿠폰번호_업로드_양식.xlsx</code>를 내려받음(시트 1개, A1 '쿠폰번호', A2~A4 <code>SAMPLE-0001</code>~<code>SAMPLE-0003</code>). 개인정보가 없어 사유 입력 없음. 수정 권한이 없으면 숨김</td><td>-</td></tr>
       <tr><td><span class="mk">16</span></td><td>[쿠폰번호 파일 업로드]</td><td>파일 1개. xlsx·csv·txt만</td><td>다른 확장자는 ㉜. 읽기: xlsx는 첫 시트 A열, csv는 각 줄 첫 칸(쉼표 앞, 따옴표 제거), txt는 각 줄. 앞뒤 공백 제거, 빈 값 제외, 첫 값이 '쿠폰번호'면 머리글로 보고 제외. 10,000건을 넘으면 <span class="msg">한 번에 10,000건까지 올릴 수 있습니다.</span> 수정 권한이 없으면 숨김</td><td>-</td></tr>
       <tr><td><span class="mk">17</span></td><td>업로드 결과</td><td>파일명 + <span class="msg">총 {a}건 / 중복 제거 후 {b}건</span>. 수정 화면에서 이 쿠폰에 이미 있는 번호와 겹치면 뒤에 <span class="msg"> (이미 등록된 번호 {c}건 제외)</span>. a = 읽은 값 수, b = 파일 안 중복을 뺀 수, c = 그중 이미 있는 번호 수</td><td>다시 올리면 결과를 바꿈. 예: <code>A001</code>·<code>A002</code>·<code>A002</code>·빈 줄·<code>A003</code> → 총 4건 / 중복 제거 후 3건, 저장 뒤 수량 3 / 3 / 0 / 0(T12). 같은 쿠폰 안 번호 중복 없음(U-06)</td><td>-</td></tr>
@@ -1300,7 +1300,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.6 · 제휴처 관리(PTN) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.7 · 제휴처 관리(PTN) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
