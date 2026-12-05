@@ -1,6 +1,7 @@
 import { Radio } from 'antd';
+import { ImageUpload } from '../../../../components/ImageUpload';
 import type { IntroSection } from '../../../../data/pageSchema';
-import { makeErrorDomKey } from '../defs';
+import { makeErrorDomKey, PAGE_IMAGE_FORMATS } from '../defs';
 import { FieldRow, L10nInput, L10nTextArea } from '../fields';
 import type { BlockEditorProps } from './types';
 
@@ -59,6 +60,22 @@ export function IntroEditor({
             { label: '가운데', value: 'center' },
             { label: '왼쪽', value: 'left' },
           ]}
+        />
+      </FieldRow>
+      <FieldRow
+        label="배경 이미지"
+        help="넣으면 섹션 전체에 깔리고 글자는 흰색으로 보입니다. 배경 색은 이미지가 없을 때만 보입니다. 모든 언어에 공통입니다. jpg, png, webp, svg (최대 5MB)"
+        error={getError('backgroundImage', null)}
+        errorKey={makeErrorDomKey(section.id, 'backgroundImage', null)}
+      >
+        <ImageUpload
+          value={section.backgroundImage}
+          onChange={(backgroundImage) => onChange({ ...section, backgroundImage })}
+          accept={PAGE_IMAGE_FORMATS}
+          maxSizeMB={5}
+          recommend={{ width: 1920, height: 800 }}
+          disabled={disabled}
+          status={getError('backgroundImage', null) ? 'error' : undefined}
         />
       </FieldRow>
     </div>

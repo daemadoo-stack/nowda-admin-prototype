@@ -4400,6 +4400,51 @@ body,
   background: #f5f7fa;
 }
 
+.pge-pv-section.is-dark {
+  background: #1f2933;
+}
+
+.pge-pv-section.is-yellow {
+  background: #fff6d6;
+}
+
+.pge-pv-section.is-green {
+  background: #e8f5ec;
+}
+
+/* 어두운 색·배경 이미지: 카드 밖 글자는 흰색(카드 안 글자는 카드 바탕에 맞춰 그대로) */
+.pge-pv-section.is-dark .pge-pv-section-title,
+.pge-pv-section.has-bg-image .pge-pv-section-title,
+.pge-pv-section.is-dark .pge-pv-intro-title,
+.pge-pv-section.has-bg-image .pge-pv-intro-title {
+  color: #ffffff;
+}
+
+.pge-pv-section.is-dark .pge-pv-section-desc,
+.pge-pv-section.has-bg-image .pge-pv-section-desc,
+.pge-pv-section.is-dark .pge-pv-intro-body,
+.pge-pv-section.has-bg-image .pge-pv-intro-body,
+.pge-pv-section.is-dark .pge-pv-imgtext-body,
+.pge-pv-section.has-bg-image .pge-pv-imgtext-body {
+  color: #f1f5f9;
+}
+
+.pge-pv-section.is-dark .pge-pv-intro-eyebrow,
+.pge-pv-section.has-bg-image .pge-pv-intro-eyebrow,
+.pge-pv-section.is-dark .pge-pv-more-btn,
+.pge-pv-section.has-bg-image .pge-pv-more-btn {
+  color: #8ccbff;
+}
+
+.pge-pv-section.is-dark .pge-pv-table-note,
+.pge-pv-section.is-dark .pge-pv-pager-num {
+  color: #cbd5e1;
+}
+
+.pge-pv-section.is-dark .pge-pv-step-arrow {
+  color: #8ccbff;
+}
+
 .pge-pv-inner {
   width: 100%;
   max-width: 1184px;

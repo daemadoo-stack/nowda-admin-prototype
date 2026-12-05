@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { L10n, PageSection } from '../../../../data/pageSchema';
 import type { DbTables, LangCd } from '../../../../data/types';
+import { useFileUrl } from '../../../../lib/fileStore';
 import { getLangInfo } from '../../../../lib/langs';
 
 export type PreviewDevice = 'pc' | 'mobile';
@@ -97,7 +98,8 @@ export function RenderText({
 /**
  * 공통 섹션 상자:
  * - 폭 100%, 안쪽 여백 PC 48px · 모바일 24px (fullBleed면 여백 없음)
- * - 배경 white = 흰색, tint = 옅은 회색
+ * - 배경 white = 흰색, tint = 옅은 회색, dark = 어두운 색(글자 흰색), yellow = 옅은 노랑, green = 옅은 초록
+ * - 소개 문단에 배경 이미지가 있으면 섹션 전체에 깔고 어두운 막 + 흰 글자(배경 색은 안 보임)
  */
 export function SectionShell({
   section,
@@ -110,14 +112,27 @@ export function SectionShell({
   fullBleed?: boolean;
   children: ReactNode;
 }) {
+  const bgImagePath = section.type === 'intro' ? section.backgroundImage : null;
+  const bgImageUrl = useFileUrl(bgImagePath);
+  const hasBgImage = !!bgImagePath;
   const classes = [
     'pge-pv-section',
     `is-${device}`,
-    section.background === 'tint' ? 'is-tint' : 'is-white',
+    `is-${section.background}`,
+    hasBgImage ? 'has-bg-image' : '',
     fullBleed ? 'is-fullbleed' : '',
   ]
     .filter(Boolean)
     .join(' ');
+  const style: CSSProperties | undefined =
+    hasBgImage && bgImageUrl
+      ? {
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("${bgImageUrl}")`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+        }
+      : undefined;
 
   return (
     <section
@@ -125,6 +140,7 @@ export function SectionShell({
       data-section-id={section.id}
       data-block-type={section.type}
       data-device={device}
+      style={style}
     >
       {fullBleed ? children : <div className="pge-pv-inner">{children}</div>}
     </section>

@@ -1,11 +1,12 @@
 import dayjs from 'dayjs';
 import { FIXED_MENU_IDS } from '../app/menuIds';
-import { BLOCK_TYPES, type PageData } from './pageSchema';
+import { BLOCK_TYPES, SECTION_BACKGROUNDS, type PageData } from './pageSchema';
 import { computeMemberDailyStat } from './queries/computeMemberDailyStat';
 import { pkOf, TABLE_META, TABLE_ORDER } from './tableMeta';
 import { ERASED, WITHDRAWN_NAME, type Audit, type DbTables } from './types';
 
 const VALID_BLOCK_TYPE_SET = new Set<string>(BLOCK_TYPES);
+const VALID_BACKGROUND_SET = new Set<string>(SECTION_BACKGROUNDS);
 const VALID_LANG_SET = new Set<string>(['kr', 'en', 'jp', 'cn', 'zh']);
 
 function collectPageImagePaths(data: PageData | null | undefined): string[] {
@@ -13,7 +14,9 @@ function collectPageImagePaths(data: PageData | null | undefined): string[] {
   const paths: string[] = [];
   for (const sec of data.sections) {
     if (!sec || typeof sec !== 'object') continue;
-    if (sec.type === 'imageText' && sec.image) {
+    if (sec.type === 'intro' && sec.backgroundImage) {
+      paths.push(sec.backgroundImage);
+    } else if (sec.type === 'imageText' && sec.image) {
       paths.push(sec.image);
     } else if (sec.type === 'levelCards' && Array.isArray(sec.cards)) {
       for (const card of sec.cards) {
@@ -79,6 +82,13 @@ function isValidPageDataStructure(data: PageData | null | undefined): boolean {
     }
     seenSecIds.add(sec.id);
     if (typeof sec.type !== 'string' || !VALID_BLOCK_TYPE_SET.has(sec.type)) {
+      return false;
+    }
+    if (
+      typeof sec.background !== 'string' ||
+      !VALID_BACKGROUND_SET.has(sec.background) ||
+      (sec.type === 'bannerSlide' && sec.background !== 'white')
+    ) {
       return false;
     }
     if (sec.type === 'levelCards') {
