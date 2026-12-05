@@ -2686,9 +2686,9 @@ body,
 }
 
 .sys-form-th.coupon-period-th {
+  padding-left: 8px;
   padding-right: 4px;
-  font-size: 12px;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   white-space: nowrap;
 }
 
@@ -2946,11 +2946,19 @@ body,
 }
 
 .terms-pane-right .data-table-wrap .ant-table-tbody > tr > td.terms-date-col {
-  white-space: normal;
+  white-space: nowrap;
   word-break: keep-all;
   line-height: 1.35;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+}
+
+.terms-pane-right .data-table-wrap .ant-table-tbody > tr > td.terms-datetime-col {
+  white-space: normal;
+}
+
+.terms-nowrap {
+  white-space: nowrap;
 }
 
 .terms-pane-right .data-table-wrap .ant-table-tbody > tr > td.terms-langs-col {
