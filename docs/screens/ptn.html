@@ -19,7 +19,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">제휴처 관리 (PTN)</span>
-  <span class="doc-head-meta">v0.5 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.6 · 2026-12-06</span>
 </header>
 
 <div class="doc-layout">
@@ -56,12 +56,12 @@
   <table class="tbl">
     <thead><tr><th>화면 ID</th><th>화면명</th><th>종류</th><th>개인정보</th><th>구현 작업</th></tr></thead>
     <tbody>
-      <tr><td class="mono"><a href="#PTN-01">PTN-01</a></td><td>제휴처 목록</td><td>화면</td><td>-</td><td>T10</td></tr>
-      <tr><td class="mono"><a href="#PTN-02">PTN-02</a></td><td>제휴처 등록·수정</td><td>화면</td><td>-</td><td>T10, T11</td></tr>
-      <tr><td class="mono"><a href="#PTN-02-P01">PTN-02-P01</a></td><td>태그표(스팟 분류 선택) 팝업</td><td>팝업</td><td>-</td><td>T10</td></tr>
-      <tr><td class="mono"><a href="#PTN-03">PTN-03</a></td><td>제휴처 쿠폰 목록</td><td>화면</td><td>예</td><td>T12</td></tr>
-      <tr><td class="mono"><a href="#PTN-04">PTN-04</a></td><td>제휴처 쿠폰 등록·수정</td><td>화면</td><td>예</td><td>T12</td></tr>
-      <tr><td class="mono"><a href="#PTN-05">PTN-05</a></td><td>업체 제공 코드 관리 [로그]</td><td>화면</td><td>예</td><td>T13</td></tr>
+      <tr><td class="mono"><a href="#PTN-01">PTN-01</a></td><td>제휴처 목록</td><td>화면</td><td>-</td><td>T10, T24</td></tr>
+      <tr><td class="mono"><a href="#PTN-02">PTN-02</a></td><td>제휴처 등록·수정</td><td>화면</td><td>-</td><td>T10, T11, T24, T25</td></tr>
+      <tr><td class="mono"><a href="#PTN-02-P01">PTN-02-P01</a></td><td>태그표(스팟 분류 선택) 팝업</td><td>팝업</td><td>-</td><td>T10, T25</td></tr>
+      <tr><td class="mono"><a href="#PTN-03">PTN-03</a></td><td>제휴처 쿠폰 목록</td><td>화면</td><td>예</td><td>T12, T23, T26</td></tr>
+      <tr><td class="mono"><a href="#PTN-04">PTN-04</a></td><td>제휴처 쿠폰 등록·수정</td><td>화면</td><td>예</td><td>T12, T23, T26, T27</td></tr>
+      <tr><td class="mono"><a href="#PTN-05">PTN-05</a></td><td>업체 제공 코드 관리 [로그]</td><td>화면</td><td>예</td><td>T13, T26</td></tr>
     </tbody>
   </table>
   </div>
@@ -95,7 +95,7 @@
       <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 제휴처 관리 › 제휴처 정보/혜택 관리 (partner)</td></tr>
       <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '제휴처 정보/혜택 관리' · 주소 <code>#/partner</code> · <a href="#PTN-02">PTN-02</a>의 [취소](같은 탭, 검색 조건·페이지 유지, <a href="cmn.html#CR-09">CR-09</a>)</td><th scope="row">개인정보</th><td>아니오</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_PARTNERS</code>, <code>NWD_CODE</code>(nowdaSpotCategory), <code>MOCK_VJ_CONTENTS</code>(표시명) <span class="badge badge--proto">프로토타입 전용</span></td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.7, 4.7(제휴처 표시명), D-07②</td><th scope="row">구현 작업</th><td>T10</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.7, 4.7(제휴처 표시명), D-07②, D-27①</td><th scope="row">구현 작업</th><td>T10, T24(단위 P)</td></tr>
     </tbody>
   </table>
 
@@ -155,11 +155,11 @@
                       <table class="wf-table">
                         <thead><tr><th>번호</th><th class="l"><span class="mk mk--in">8</span>명칭</th><th class="l"><span class="mk mk--in">9</span>스팟 분류</th><th><span class="mk mk--in">10</span>제휴 기간</th><th><span class="mk mk--in">11</span>인증 시 포인트</th><th><span class="mk mk--in">12</span>사용여부</th><th><span class="mk mk--in">13</span>등록일자 ▼</th></tr></thead>
                         <tbody>
-                          <tr><td>120</td><td class="l">협재 귤빛카페</td><td class="l"><span class="wf-tag">식음료</span></td><td>2026-01-15 ~ 2027-12-31</td><td class="r">200점</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-28</td></tr>
-                          <tr><td>119</td><td class="l">애월 바닷가식당 <span class="wf-help">(콘텐츠명)</span></td><td class="l"><span class="wf-tag">식음료</span></td><td>2026-03-01 ~ 2027-02-28</td><td class="r">200점</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-20</td></tr>
-                          <tr><td>118</td><td class="l">성산 오름체험장</td><td class="l"><span class="wf-h"><span class="wf-tag">관광지</span><span class="wf-tag">체험·레포츠</span></span></td><td>2025-12-01 ~ 2026-12-31</td><td class="r">300점</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-14</td></tr>
-                          <tr><td>117</td><td class="l">나우다 포인트 2000점</td><td class="l"><span class="wf-tag">기타</span></td><td>-</td><td class="r">2,000점</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-03</td></tr>
-                          <tr><td>116</td><td class="l">구좌 해녀식당</td><td class="l"><span class="wf-tag">식음료</span></td><td>2025-06-01 ~ 2026-05-31</td><td class="r">200점</td><td><span class="wf-tag wf-tag--n">N</span></td><td>2026-10-27</td></tr>
+                          <tr><td>120</td><td class="l">협재 귤빛카페</td><td class="l"><span class="wf-tag">식음료</span></td><td>2026-01-15 ~ 2027-12-31</td><td class="r">200P</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-28</td></tr>
+                          <tr><td>119</td><td class="l">애월 바닷가식당 <span class="wf-help">(콘텐츠명)</span></td><td class="l"><span class="wf-tag">식음료</span></td><td>2026-03-01 ~ 2027-02-28</td><td class="r">200P</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-20</td></tr>
+                          <tr><td>118</td><td class="l">성산 오름체험장</td><td class="l"><span class="wf-h"><span class="wf-tag">관광지</span><span class="wf-tag">체험·레포츠</span></span></td><td>2025-12-01 ~ 2026-12-31</td><td class="r">300P</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-14</td></tr>
+                          <tr><td>117</td><td class="l">나우다 포인트 2000점</td><td class="l"><span class="wf-tag">기타</span></td><td>-</td><td class="r">2,000P</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-03</td></tr>
+                          <tr><td>116</td><td class="l">구좌 해녀식당</td><td class="l"><span class="wf-tag">식음료</span></td><td>2025-06-01 ~ 2026-05-31</td><td class="r">200P</td><td><span class="wf-tag wf-tag--n">N</span></td><td>2026-10-27</td></tr>
                           <tr><td colspan="7"><span class="wf-annot">10행 중 5행만 그림</span></td></tr>
                         </tbody>
                       </table>
@@ -195,7 +195,7 @@
       <tr><td><span class="mk">8</span></td><td>명칭</td><td>표시명: 국문 제휴처명 → 없으면 연결 콘텐츠명 → 둘 다 없으면 <span class="msg">(이름 없음)</span>. 연결 콘텐츠명을 쓸 때는 뒤에 회색 작은 글씨 <span class="msg">(콘텐츠명)</span></td><td>-</td><td><code>PARTNERNAME_KR</code>, <code>CONTENTSID</code>→<code>MOCK_VJ_CONTENTS.TITLE_KR</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>스팟 분류</td><td>코드명 태그 여러 개(코드 정렬순서대로) (D-07②). 사용 안 함이 된 분류도 그대로 보이고 뒤에 '(사용 안 함)'(<a href="#Q-PTN-01">Q-PTN-01</a>)</td><td>-</td><td><code>CATEGORY</code>→<code>NWD_CODE.CODE_NAME</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>제휴 기간</td><td>유효기간 시작 ~ 종료(<code>YYYY-MM-DD ~ YYYY-MM-DD</code>, <a href="cmn.html#CR-03">CR-03</a>). 비어 있으면 <code>-</code>. 한쪽만 저장되는 일은 없음(<a href="cmn.html#CR-28">CR-28(R-08)</a>)</td><td>-</td><td><code>STDAY</code>, <code>FNSDAY</code></td></tr>
-      <tr><td><span class="mk">11</span></td><td>인증 시 포인트</td><td>천 단위 쉼표 + '점'(예: <code>2,000점</code>, <a href="cmn.html#CR-04">CR-04</a>)</td><td>-</td><td><code>REWARDPOINT</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>인증 시 포인트</td><td>천 단위 쉼표 + 'P'(예: <code>2,000P</code>, <a href="cmn.html#CR-04">CR-04</a>). 단위는 사용자 화면과 같은 'P'(D-27①, T24)</td><td>-</td><td><code>REWARDPOINT</code></td></tr>
       <tr><td><span class="mk">12</span></td><td>사용여부</td><td>Y 파란 태그 / N 회색 태그(<a href="cmn.html#CR-05">CR-05</a>)</td><td>-</td><td><code>USEYN</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>등록일자</td><td>날짜 <code>YYYY-MM-DD</code>. ▼ = 기본 정렬 열</td><td>-</td><td><code>CREATED</code></td></tr>
       <tr><td><span class="mk">14</span></td><td>목록개수·페이지</td><td>목록 공통(<a href="cmn.html#CR-08">CR-08</a>). 기본 10</td><td>-</td><td>-</td></tr>
@@ -210,7 +210,7 @@
     <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
     <tbody>
       <tr><td>결과 없음</td><td>'총 0건'과 <span class="msg">표시할 데이터가 없습니다.</span>(<a href="cmn.html#CR-29">CR-29(R-09)</a>)</td></tr>
-      <tr><td>표시명</td><td>국문 제휴처명이 있으면 그 값, 없으면 연결 콘텐츠명 + 회색 <span class="msg">(콘텐츠명)</span>, 둘 다 없으면 <span class="msg">(이름 없음)</span>. 같은 규칙을 <a href="cmn.html#CMN-P02">CMN-P02</a>·PTN-03·PTN-05가 씁니다.</td></tr>
+      <tr><td>표시명</td><td>국문 제휴처명이 있으면 그 값, 없으면 연결 콘텐츠명 + 회색 <span class="msg">(콘텐츠명)</span>, 둘 다 없으면 <span class="msg">(이름 없음)</span>. 같은 규칙을 <a href="cmn.html#CMN-P02">CMN-P02</a> 결과 목록·PTN-03 제휴처명·PTN-04 대상 제휴처·PTN-05 상단 줄·<a href="bdg.html#BDG-02">BDG-02</a> 지정 제휴처 표가 씁니다(D-29⑤, T26). 회원 인증 관리(<a href="mem.html#MEM-02">MEM-02</a>) 제휴처 열·엑셀·검색 조건 문자열에는 붙이지 않습니다.</td></tr>
       <tr><td>조회만 있음(읽기 전용)</td><td>[등록](⑥)이 없습니다. 행을 누르면 PTN-02가 읽기 전용으로 열립니다(시드의 조회 전용 권한 viewer).</td></tr>
       <tr><td>다운로드</td><td>이 화면에는 엑셀이 없습니다(권한 표의 다운로드 칸 '-').</td></tr>
       <tr><td>폼에서 돌아옴</td><td>PTN-02의 [취소]로 돌아오면 검색 조건·페이지가 그대로입니다(<a href="cmn.html#CR-09">CR-09</a>). 새로 저장한 제휴처는 등록일시가 가장 늦어 맨 위에 보입니다.</td></tr>
@@ -239,7 +239,7 @@
       <tr><th scope="row">종류</th><td>화면(PTN-01과 같은 탭 안에서 바뀜, <a href="cmn.html#CR-09">CR-09</a>)</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 제휴처 관리 › 제휴처 정보/혜택 관리 (partner)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="#PTN-01">PTN-01</a> [등록](등록) · PTN-01 행 클릭(수정)</td><th scope="row">개인정보</th><td>아니오</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_PARTNERS</code>, <code>VJ_DGT_RGD_ID_STORE</code>(QR 대장), <code>NWD_CODE</code>(nowdaSpotCategory), <code>NWD_FILE</code>, <code>VJ_DGT_COUPON</code>·<code>VJ_DGT_BADGE_POLICY</code>(사용 중지 경고 건수만 읽음), <code>MOCK_VJ_CONTENTS</code> <span class="badge badge--proto">프로토타입 전용</span></td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.7('③ 연결된 QR 규칙'·'사용 중지 경고' 포함), 4.7(모의 자동 번역·CMN-P01), 1.1 D-05·D-07①·D-14①④⑤⑥, 1.3 A-11, 7.2 L-01</td><th scope="row">구현 작업</th><td>T10(폼), T11(연결된 QR·자동 번역·사용 중지 경고)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.7('③ 연결된 QR 규칙'·'사용 중지 경고' 포함), 4.7(모의 자동 번역·CMN-P01), 1.1 D-05·D-07①·D-14①④⑤⑥, 1.3 A-11, 7.2 L-01</td><th scope="row">구현 작업</th><td>T10(폼), T11(연결된 QR·자동 번역·사용 중지 경고), T24(단위 P), T25(붙여 넣기 검증·안내 글)</td></tr>
     </tbody>
   </table>
 
@@ -292,7 +292,7 @@
                         <div class="wf-row"><div class="wf-th"><span class="mk mk--in">3</span>연결 콘텐츠</div>
                           <div class="wf-td">
                             <div class="wf-v w-full" style="gap:6px">
-                              <div class="wf-h"><span class="wf-btn"><span class="mk mk--tl">4</span>장소 검색</span><span class="wf-help">없어도 등록할 수 있습니다.</span></div>
+                              <div class="wf-h"><span class="wf-btn"><span class="mk mk--tl">4</span>장소 검색</span><span class="wf-help">없어도 등록할 수 있습니다. 연결하면 사용자 제휴처 상세에 '비짓제주에서 자세히 보기' 링크가 생깁니다.</span></div>
                               <div class="wf-h wf-h--nowrap" style="align-items:flex-start">
                                 <span class="wf-img wf-img--card">콘텐츠 썸네일</span>
                                 <div class="wf-v" style="gap:4px">
@@ -305,7 +305,7 @@
                             </div>
                           </div>
                         </div>
-                        <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">6</span>인증 시 부여 포인트</div><div class="wf-td"><span class="wf-input w-120">200</span><span>점</span></div></div>
+                        <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">6</span>인증 시 부여 포인트</div><div class="wf-td"><span class="wf-input w-120">200</span><span>P</span></div></div>
                         <div class="wf-row"><div class="wf-th"><span class="mk mk--in">7</span>대표 썸네일</div>
                           <div class="wf-td">
                             <div class="wf-v w-full" style="gap:4px">
@@ -348,7 +348,7 @@
                             </div>
                           </div>
                         </div>
-                        <div class="wf-row"><div class="wf-th"><span class="mk mk--in">16</span>네이버 플레이스 ID</div><div class="wf-td"><span class="wf-input w-160">1234567890</span><span class="wf-help">앱 스팟 상세 '네이버 지도에서 자세히보기' 링크에 쓰입니다.</span></div></div>
+                        <div class="wf-row"><div class="wf-th"><span class="mk mk--in">16</span>네이버 플레이스 ID</div><div class="wf-td"><span class="wf-input w-160">1234567890</span><span class="wf-help">사용자 제휴처 상세의 '네이버지도에서 자세히 보기(길찾기)' 링크에 쓰입니다.</span></div></div>
                       </div>
                     </div>
                     <div class="wf-box wf-v">
@@ -378,7 +378,7 @@
                             </div>
                           </div>
                         </div>
-                        <div class="wf-row"><div class="wf-th"><span class="mk mk--in">25</span>1단계 혜택</div><div class="wf-td"><span class="wf-input w-320">음료 10% 할인</span><span class="wf-counter">16 / 500 byte (한글 166자 / 영문 500자)</span></div></div>
+                        <div class="wf-row"><div class="wf-th"><span class="mk mk--in">25</span>1단계 혜택</div><div class="wf-td"><span class="wf-input w-320">음료 10% 할인</span><span class="wf-counter">16 / 500 byte (한글 166자 / 영문 500자)</span><span class="wf-help">앱·웹 제휴처 목록 카드에도 한 줄로 보입니다.</span></div></div>
                         <div class="wf-row"><div class="wf-th"><span class="mk mk--in">26</span>2단계 혜택</div><div class="wf-td"><span class="wf-input w-320">귤 쿠키 1개 증정</span><span class="wf-counter">20 / 500 byte (한글 166자 / 영문 500자)</span></div></div>
                       </div>
                     </div>
@@ -417,7 +417,7 @@
             <div class="wf-box wf-v">
               <div class="wf-form">
                 <div class="wf-row"><div class="wf-th"><span class="mk mk--in">30</span>제휴처ID</div><div class="wf-td"><span class="wf-input w-160 is-readonly"><span class="wf-ph">저장 시 자동 생성</span></span></div></div>
-                <div class="wf-row"><div class="wf-th">연결 콘텐츠</div><div class="wf-td"><span class="wf-btn">장소 검색</span><span class="wf-help">없어도 등록할 수 있습니다.</span></div></div>
+                <div class="wf-row"><div class="wf-th">연결 콘텐츠</div><div class="wf-td"><span class="wf-btn">장소 검색</span><span class="wf-help">없어도 등록할 수 있습니다. 연결하면 사용자 제휴처 상세에 '비짓제주에서 자세히 보기' 링크가 생깁니다.</span></div></div>
                 <div class="wf-row"><div class="wf-th">대표 썸네일</div><div class="wf-td"><div class="wf-field w-full"><div class="wf-dragger is-error"><span class="wf-annot">빨간 테두리</span></div><span class="wf-error"><span class="mk mk--l">31</span>대표 썸네일을 등록하세요.</span></div></div></div>
                 <div class="wf-row"><div class="wf-th wf-req">태그</div><div class="wf-td"><div class="wf-field"><span class="wf-btn">태그표</span><span class="wf-error"><span class="mk mk--l">32</span>태그를 선택하세요.</span></div></div></div>
               </div>
@@ -489,7 +489,7 @@
                 <div class="wf-row"><div class="wf-th">제휴처명</div><div class="wf-td"><span class="wf-input w-200">[EN] 협재 시험카페</span></div></div>
                 <div class="wf-row"><div class="wf-th">간편 설명(목록 노출)</div><div class="wf-td"><span class="wf-input w-200"></span><span class="wf-help">국문이 비어 채우지 않음</span></div></div>
                 <div class="wf-row"><div class="wf-th">장소 상세 설명</div><div class="wf-td"><div class="wf-editor w-full"><div class="wf-editor-tools"><span>굵게</span><span class="wf-annot">… 도구는 국문과 같음</span></div><div class="wf-editor-area">[EN 모의 번역]<br>이용 안내: 매일 10:00~19:00 …</div><div class="wf-editor-foot">글자 수 41</div></div></div></div>
-                <div class="wf-row"><div class="wf-th">1단계 혜택</div><div class="wf-td"><span class="wf-input w-200">[EN] 음료 10% 할인</span></div></div>
+                <div class="wf-row"><div class="wf-th">1단계 혜택</div><div class="wf-td"><span class="wf-input w-200">[EN] 음료 10% 할인</span><span class="wf-help">앱·웹 제휴처 목록 카드에도 한 줄로 보입니다.</span></div></div>
               </div>
               <p class="wf-help"><span class="wf-annot">2단계 혜택 행은 생략</span></p>
             </div>
@@ -517,29 +517,29 @@
     <tbody>
       <tr><td><span class="mk">1</span></td><td>제목</td><td>패널 제목줄에 신규 '제휴처 등록', 수정 '제휴처 수정'(<a href="cmn.html#CR-24">CR-24(R-04)</a>). 브레드크럼 끝에 '등록'/'수정'(<a href="cmn.html#Q-CMN-11">Q-CMN-11</a>), 탭 이름은 메뉴명 그대로</td><td>신규 저장에 성공하면 '제휴처 수정'으로 바뀜</td><td>-</td></tr>
       <tr><td><span class="mk">2</span></td><td>제휴처ID</td><td>읽기 전용, 폼 맨 위(<a href="cmn.html#CR-23">CR-23(R-03)</a>). 신규는 ㉚</td><td>신규 저장 뒤 생성된 ID(<code>PTN</code> + 6자리, 예 <code>PTN000121</code>)가 보임</td><td><code>VJ_DGT_PARTNERS.PARTNERID</code></td></tr>
-      <tr><td><span class="mk">3</span></td><td>연결 콘텐츠</td><td>선택. 안내 <span class="msg">없어도 등록할 수 있습니다.</span> 고르면 썸네일·콘텐츠명·콘텐츠ID·주소와 [연결 해제]</td><td>연결되면 대표 썸네일·국문 제휴처명 필수가 풀리고, 위치 정보에 연결 콘텐츠 좌표가 보임(⑮). 같은 콘텐츠를 다른 제휴처에 연결하는 것은 막지 않음(<a href="cmn.html#Q-CMN-19">Q-CMN-19</a>)</td><td><code>CONTENTSID</code>→<code>MOCK_VJ_CONTENTS</code></td></tr>
+      <tr><td><span class="mk">3</span></td><td>연결 콘텐츠</td><td>선택. 안내 <span class="msg">없어도 등록할 수 있습니다. 연결하면 사용자 제휴처 상세에 '비짓제주에서 자세히 보기' 링크가 생깁니다.</span>(D-29②, T25) 고르면 썸네일·콘텐츠명·콘텐츠ID·주소와 [연결 해제]</td><td>연결되면 대표 썸네일·국문 제휴처명 필수가 풀리고, 위치 정보에 연결 콘텐츠 좌표가 보임(⑮). 같은 콘텐츠를 다른 제휴처에 연결하는 것은 막지 않음(<a href="cmn.html#Q-CMN-19">Q-CMN-19</a>)</td><td><code>CONTENTSID</code>→<code>MOCK_VJ_CONTENTS</code></td></tr>
       <tr><td><span class="mk">4</span></td><td>[장소 검색]</td><td>-</td><td><a href="cmn.html#CMN-P01">CMN-P01</a>을 엶. [선택]한 콘텐츠로 ③을 채움(이미 연결돼 있으면 바꿈). 수정 권한이 없으면 숨김(<a href="cmn.html#Q-CMN-18">Q-CMN-18</a>)</td><td><code>CONTENTSID</code></td></tr>
       <tr><td><span class="mk">5</span></td><td>[연결 해제]</td><td>연결 콘텐츠가 있을 때만</td><td>연결을 비움(저장할 때 <code>CONTENTSID</code> null, <a href="cmn.html#CR-12">CR-12</a>). 대표 썸네일·국문 제휴처명이 다시 필수가 됨. 수정 권한이 없으면 숨김</td><td><code>CONTENTSID</code></td></tr>
-      <tr><td><span class="mk">6</span></td><td>인증 시 부여 포인트</td><td>숫자(정수 0 이상), <b>필수</b>. 신규 기본 200</td><td>비우면 <span class="msg">인증 시 부여 포인트를 입력하세요.</span>(<a href="cmn.html#CR-21">CR-21(R-01)</a>). 음수·소수는 입력 상자에서 막고, 그래도 들어오면 저장 때 <span class="msg">인증 시 부여 포인트는 0 이상 정수로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>·<a href="cmn.html#CR-32">CR-32</a>, <a href="#Q-PTN-03">Q-PTN-03</a>)</td><td><code>REWARDPOINT</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>인증 시 부여 포인트</td><td>숫자(정수 0 이상), <b>필수</b>. 신규 기본 200</td><td>비우면 <span class="msg">인증 시 부여 포인트를 입력하세요.</span>(<a href="cmn.html#CR-21">CR-21(R-01)</a>). 음수·소수는 입력 상자에서 막고, 붙여 넣기 등으로 들어온 값은 칸에 그대로 두었다가(경계값으로 바꾸지 않음, D-29①·T25) 저장 때 <span class="msg">인증 시 부여 포인트는 0 이상 정수로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>·<a href="cmn.html#CR-32">CR-32</a>, <a href="#Q-PTN-03">Q-PTN-03</a>)</td><td><code>REWARDPOINT</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>대표 썸네일</td><td>ImageUpload(jpg·png·webp, 5MB, <a href="cmn.html#CR-35">CR-35</a>). 연결 콘텐츠가 없으면 <b>필수</b>. 안내 <span class="msg">연결 콘텐츠가 있어도 썸네일이 먼저 노출됩니다.</span> 값이 있으면 미리보기·파일명·용량·업로드 시각·[삭제]</td><td>형식·용량 위반은 거부. 연결 콘텐츠 없이 비면 ㉛</td><td><code>THUMBNAIL</code>, <code>NWD_FILE</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>유효기간 시작 / 종료</td><td>YmdRangeInput, 선택. 목록의 '제휴 기간'</td><td>한쪽만 넣으면 ㊲(<a href="cmn.html#CR-28">CR-28(R-08)</a>). 시작 &gt; 종료 → <span class="msg">종료일은 시작일보다 빠를 수 없습니다.</span></td><td><code>STDAY</code> / <code>FNSDAY</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>태그(스팟 분류)</td><td>화면 표기는 '태그'지만 스팟 분류. <b>필수 1개 이상</b>(D-07①). 고른 분류를 × 로 지울 수 있는 태그로 보임. 사용 안 함이 된 분류는 태그 뒤에 '(사용 안 함)'(<a href="#Q-PTN-01">Q-PTN-01</a>). 안내 <span class="msg">화면 이름은 '태그'지만 스팟 분류를 고릅니다.</span></td><td>태그의 ×를 누르면 그 분류를 뺌(수정 권한이 없으면 × 없음). 하나도 없으면 ㉜. 저장 값은 코드 정렬순서대로 쉼표로 이음(예 <code>tour,food</code>)</td><td><code>CATEGORY</code>, <code>NWD_CODE</code>(nowdaSpotCategory)</td></tr>
       <tr><td><span class="mk">10</span></td><td>[태그표]</td><td>-</td><td><a href="#PTN-02-P01">PTN-02-P01</a>을 엶(지금 고른 분류가 체크된 채). 수정 권한이 없으면 숨김(<a href="cmn.html#Q-CMN-18">Q-CMN-18</a>)</td><td>-</td></tr>
       <tr><td><span class="mk">11</span></td><td>TagID 입력</td><td>QR 대장의 TagID(STORECODE). 앞뒤 공백을 지우고 검사. 오류 문구는 입력란 아래(㊵)</td><td>검사 순서·문구는 아래 '연결된 QR 규칙' 표(T11). 수정 권한이 없으면 숨김</td><td><code>VJ_DGT_RGD_ID_STORE.STORECODE</code></td></tr>
       <tr><td><span class="mk">12</span></td><td>[QR 연결 추가]</td><td>-</td><td>검사를 통과하면 표에 '추가 예정'(㊸) 또는 '추가 예정(신규 TagID)'(㊹) 행을 넣고 입력란을 비움. 실제 반영은 [저장] 때. 수정 권한이 없으면 숨김</td><td>-</td></tr>
-      <tr><td><span class="mk">13</span></td><td>연결된 QR 표</td><td>열: TagID, 태그 유형(없으면 <code>-</code>), 상태(연결됨 / 추가 예정 / 추가 예정(신규 TagID) / 해제 예정), 동작. 목록 = QR 대장에서 <code>PARTNERID</code>가 이 제휴처인 행(D-05). 신규는 빈 목록. 연결한 순서대로(연결됨 행은 연결된 순서, 그 뒤에 추가 예정 행을 넣은 순서, <a href="#Q-PTN-04">Q-PTN-04</a>)</td><td>비면 ㊺</td><td><code>VJ_DGT_RGD_ID_STORE</code>(<code>STORECODE</code>, <code>STORETYPE</code>, <code>PARTNERID</code>)</td></tr>
+      <tr><td><span class="mk">13</span></td><td>연결된 QR 표</td><td>열: TagID, 태그 유형(없으면 <code>-</code>), 상태(연결됨 / 추가 예정 / 추가 예정(신규 TagID) / 해제 예정), 동작. 목록 = QR 대장에서 <code>PARTNERID</code>가 이 제휴처인 행(D-05). 신규는 빈 목록. 연결한 순서대로(연결됨 행은 연결된 순서, 그 뒤에 추가 예정 행을 넣은 순서, <a href="#Q-PTN-04">Q-PTN-04</a>). 한 번 저장으로 여러 TagID를 연결했으면 다시 열 때 그 TagID끼리는 TagID 오름차순(D-29④)</td><td>비면 ㊺</td><td><code>VJ_DGT_RGD_ID_STORE</code>(<code>STORECODE</code>, <code>STORETYPE</code>, <code>PARTNERID</code>)</td></tr>
       <tr><td><span class="mk">14</span></td><td>[연결 해제]</td><td>'연결됨' 행</td><td>그 행을 '해제 예정'으로 흐리게 바꾸고 동작이 [되돌리기](㊷)로 바뀜. '추가 예정' 행의 [연결 해제]는 그 행을 표에서 바로 뺌(<a href="#Q-PTN-04">Q-PTN-04</a>). 수정 권한이 없으면 숨김</td><td>-</td></tr>
-      <tr><td><span class="mk">15</span></td><td>위도 / 경도</td><td>숫자, 소수 8자리까지. 위도 -90~90, 경도 -180~180. 선택이지만 하나를 넣으면 둘 다 필수. 안내 <span class="msg">입력하면 연결 콘텐츠 좌표보다 우선합니다.</span> 연결 콘텐츠가 있으면 <span class="msg">연결 콘텐츠 좌표: 33.xxxx, 126.xxxx</span> 형식으로 그 콘텐츠 좌표를 보임</td><td>하나만 넣으면 ㊳. 범위·자릿수를 넘는 값은 입력 상자에서 막고, 그래도 들어오면 저장 때 <span class="msg">위도는 -90~90 사이 숫자(소수 8자리 이내)로 입력하세요.</span> / <span class="msg">경도는 -180~180 사이 숫자(소수 8자리 이내)로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>·<a href="cmn.html#CR-32">CR-32</a>, <a href="#Q-PTN-03">Q-PTN-03</a>)</td><td><code>LATITUDE</code> / <code>LONGITUDE</code>, <code>MOCK_VJ_CONTENTS</code> 좌표</td></tr>
-      <tr><td><span class="mk">16</span></td><td>네이버 플레이스 ID</td><td>숫자만, 최대 50자, 선택. 안내 <span class="msg">앱 스팟 상세 '네이버 지도에서 자세히보기' 링크에 쓰입니다.</span></td><td>숫자가 아닌 글자는 입력되지 않음. 그래도 들어오면 저장 때 <span class="msg">네이버 플레이스 ID는 숫자 50자 이내로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>·<a href="cmn.html#CR-32">CR-32</a>, <a href="#Q-PTN-03">Q-PTN-03</a>)</td><td><code>NAVER_PLACE_ID</code></td></tr>
+      <tr><td><span class="mk">15</span></td><td>위도 / 경도</td><td>숫자, 소수 8자리까지. 위도 -90~90, 경도 -180~180. 선택이지만 하나를 넣으면 둘 다 필수. 안내 <span class="msg">입력하면 연결 콘텐츠 좌표보다 우선합니다.</span> 연결 콘텐츠가 있으면 <span class="msg">연결 콘텐츠 좌표: 33.xxxx, 126.xxxx</span> 형식으로 그 콘텐츠 좌표를 보임</td><td>하나만 넣으면 ㊳. 범위·자릿수를 넘는 값은 입력 상자에서 막고, 붙여 넣기 등으로 들어온 값은 칸에 그대로 두었다가(경계값으로 바꾸지 않음, D-29①·T25) 저장 때 <span class="msg">위도는 -90~90 사이 숫자(소수 8자리 이내)로 입력하세요.</span> / <span class="msg">경도는 -180~180 사이 숫자(소수 8자리 이내)로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>·<a href="cmn.html#CR-32">CR-32</a>, <a href="#Q-PTN-03">Q-PTN-03</a>)</td><td><code>LATITUDE</code> / <code>LONGITUDE</code>, <code>MOCK_VJ_CONTENTS</code> 좌표</td></tr>
+      <tr><td><span class="mk">16</span></td><td>네이버 플레이스 ID</td><td>숫자만, 최대 50자, 선택. 안내 <span class="msg">사용자 제휴처 상세의 '네이버지도에서 자세히 보기(길찾기)' 링크에 쓰입니다.</span>(D-29②, T25)</td><td>숫자가 아닌 글자는 입력되지 않음. 붙여 넣기 등으로 들어온 값은 칸에 그대로 두었다가(경계값으로 바꾸지 않음, D-29①·T25) 저장 때 <span class="msg">네이버 플레이스 ID는 숫자 50자 이내로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>·<a href="cmn.html#CR-32">CR-32</a>, <a href="#Q-PTN-03">Q-PTN-03</a>)</td><td><code>NAVER_PLACE_ID</code></td></tr>
       <tr><td><span class="mk">17</span></td><td>사용여부</td><td>YnRadio, <b>필수</b>. 신규 기본 Y(<a href="cmn.html#CR-26">CR-26(R-06)</a>)</td><td>저장된 값이 Y인데 N으로 저장하면 사용 중지 경고(㊽) 검사. 삭제 버튼은 없음(<a href="cmn.html#CR-12">CR-12</a>)</td><td><code>USEYN</code></td></tr>
       <tr><td><span class="mk">18</span></td><td>위치 인증 적용 여부</td><td>YnRadio, <b>필수</b>. 신규 기본 Y</td><td>N이면 반경 행(⑲)이 숨고(㊴), Y로 돌리면 이전 값이 그대로 보임</td><td><code>LOCATION_AUTHYN</code></td></tr>
-      <tr><td><span class="mk">19</span></td><td>위치 인증 반경(m)</td><td>숫자(정수 1 이상). 적용 Y일 때만 보이고 그때 <b>필수</b>. 신규 기본 1000</td><td>Y인데 비우면 <span class="msg">위치 인증 반경(m)을 입력하세요.</span>(<a href="cmn.html#CR-21">CR-21(R-01)</a>). N으로 저장해도 값은 지우지 않음. 0 이하·소수는 입력 상자에서 막고, 그래도 들어오면 저장 때 <span class="msg">위치 인증 반경(m)은 1 이상 정수로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>·<a href="cmn.html#CR-32">CR-32</a>, <a href="#Q-PTN-03">Q-PTN-03</a>)</td><td><code>AUTH_RADIUS</code></td></tr>
+      <tr><td><span class="mk">19</span></td><td>위치 인증 반경(m)</td><td>숫자(정수 1 이상). 적용 Y일 때만 보이고 그때 <b>필수</b>. 신규 기본 1000</td><td>Y인데 비우면 <span class="msg">위치 인증 반경(m)을 입력하세요.</span>(<a href="cmn.html#CR-21">CR-21(R-01)</a>). N으로 저장해도 값은 지우지 않음. 0 이하·소수는 입력 상자에서 막고, 붙여 넣기 등으로 들어온 값은 칸에 그대로 두었다가(경계값으로 바꾸지 않음, D-29①·T25) 저장 때 <span class="msg">위치 인증 반경(m)은 1 이상 정수로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>·<a href="cmn.html#CR-32">CR-32</a>, <a href="#Q-PTN-03">Q-PTN-03</a>)</td><td><code>AUTH_RADIUS</code></td></tr>
       <tr><td><span class="mk">20</span></td><td>다국어 탭</td><td>LangTabs translate(<a href="cmn.html#CR-17">CR-17</a>). KO · EN · JP · ZH_CN · ZH_TW, KO가 처음. 모든 탭이 같은 입력(㉑~㉖)이고 외국어 탭 위에만 [국문에서 자동 번역](㊻)</td><td>검증 오류가 있는 탭 이름 옆에 빨간 점, 저장할 때 오류가 있는 첫 탭으로 바뀜(㉟, <a href="cmn.html#CR-27">CR-27(R-07)</a>)</td><td>접미사 <code>_KR</code>·<code>_EN</code>·<code>_JP</code>·<code>_CN</code>·<code>_ZH</code></td></tr>
       <tr><td><span class="mk">21</span></td><td>해당 언어 앱 노출</td><td>YnRadio, <b>필수</b>. 신규 기본 국문 Y, 외국어 N(D-14⑥)</td><td>노출 Y인 외국어는 그 언어 제휴처명이 있거나 연결 콘텐츠가 있어야 함(D-14⑤, ㊱)</td><td><code>USEYN_KR</code> … <code>USEYN_ZH</code></td></tr>
       <tr><td><span class="mk">22</span></td><td>제휴처명</td><td>ByteLimitInput 200(한글 66자 / 영문 200자). 연결 콘텐츠가 없으면 국문 <b>필수</b>(조건부라 * 없이 그림). 안내 <span class="msg">비우면 연결 콘텐츠명이 표시됩니다.</span></td><td>국문이 비고 연결 콘텐츠도 없으면 ㉝. 넘으면 카운터가 빨갛고 저장 불가(<a href="cmn.html#CR-02">CR-02</a>). 빈 문자열은 null로 저장</td><td><code>PARTNERNAME_KR</code> … <code>PARTNERNAME_ZH</code></td></tr>
       <tr><td><span class="mk">23</span></td><td>간편 설명(목록 노출)</td><td>ByteLimitInput 300(한글 100자 / 영문 300자), 선택. 안내 <span class="msg">앱 제휴처 목록 카드의 한 줄 소개</span></td><td>넘으면 저장 불가</td><td><code>SUMMARY_*</code></td></tr>
       <tr><td><span class="mk">24</span></td><td>장소 상세 설명</td><td>WebEditor(도구는 <a href="cmn.html#parts">공통 부품 표기</a>), 선택. 안내 <span class="msg">이용 안내·주소·운영시간·유의사항을 자유롭게 입력합니다.</span></td><td>빈 에디터는 null로 저장(isEditorEmpty)</td><td><code>DETAIL_DESCRIPTION_*</code>(HTML)</td></tr>
-      <tr><td><span class="mk">25</span></td><td>1단계 혜택</td><td>ByteLimitInput 500(한글 166자 / 영문 500자), 선택</td><td>한글 167자를 넣으면 카운터가 빨갛고 저장 불가(T10)</td><td><code>BENEFIT_STEP1_*</code></td></tr>
+      <tr><td><span class="mk">25</span></td><td>1단계 혜택</td><td>ByteLimitInput 500(한글 166자 / 영문 500자), 선택. 칸 아래 회색 안내 <span class="msg">앱·웹 제휴처 목록 카드에도 한 줄로 보입니다.</span>(모든 언어 탭, 1단계 칸에만. D-29②, T25)</td><td>한글 167자를 넣으면 카운터가 빨갛고 저장 불가(T10)</td><td><code>BENEFIT_STEP1_*</code></td></tr>
       <tr><td><span class="mk">26</span></td><td>2단계 혜택</td><td>ByteLimitInput 500(한글 166자 / 영문 500자), 선택</td><td>넘으면 저장 불가</td><td><code>BENEFIT_STEP2_*</code></td></tr>
       <tr><td><span class="mk">27</span></td><td>인증 완료 화면 이미지</td><td>ImageUpload(jpg·png·webp, 5MB, <a href="cmn.html#CR-35">CR-35</a>), 권장 1200×675, 선택 <span class="badge badge--assume">가정 A-11</span>. 안내 <span class="msg">없으면 기본 축하 애니메이션이 나옵니다.</span></td><td>권장 크기와 다르면 경고만(저장은 됨)</td><td><code>SUCCESS_IMAGE</code>, <code>NWD_FILE</code></td></tr>
       <tr><td><span class="mk">28</span></td><td>[취소]</td><td>폼 아래 오른쪽, [저장] 왼쪽(<a href="cmn.html#CR-24">CR-24(R-04)</a>)</td><td>PTN-01로 돌아감(검색 조건·페이지 유지, <a href="cmn.html#CR-09">CR-09</a>). 저장하지 않은 입력(QR 추가·해제 예정 포함)이 있으면 확인 창 <span class="msg">저장하지 않은 내용이 있습니다. 이동할까요?</span>(<a href="cmn.html#CR-30">CR-30(R-10)</a>). 수정 권한이 없어도 보임</td><td>-</td></tr>
@@ -623,7 +623,7 @@
       <tr><th scope="row">종류</th><td>팝업</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: PTN-02</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="#PTN-02">PTN-02</a> 스팟 분류 영역의 [태그표]</td><th scope="row">개인정보</th><td>아니오</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b>–</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span> partner 메뉴의 수정 권한이 있어야 [태그표]가 보임</td><th scope="row">관련 테이블</th><td><code>NWD_CODE</code>(nowdaSpotCategory)</td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.7, 1.1 D-07①, 1.3 A-01</td><th scope="row">구현 작업</th><td>T10</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.7, 1.1 D-07①·D-29③, 1.3 A-01</td><th scope="row">구현 작업</th><td>T10, T25(안내문)</td></tr>
     </tbody>
   </table>
 
@@ -636,7 +636,7 @@
         <div class="wf-modal wf-modal--sm">
           <div class="wf-modal-head"><span class="mk mk--tl">1</span>태그표(스팟 분류)<span class="wf-modal-x">×</span></div>
           <div class="wf-modal-body">
-            <p class="wf-help"><span class="mk mk--in">2</span>포인트 지급·홍보용 QR은 '기타'를 고르세요.</p>
+            <p class="wf-help"><span class="mk mk--in">2</span>포인트 지급·홍보용 QR은 '기타'를 고르세요. 사용자 목록에 보이지 않게 하려면 '해당 언어 앱 노출'을 모두 N으로 두세요.</p>
             <div class="wf-v" style="gap:6px"><span class="mk mk--tl">3</span>
               <span class="wf-check">관광지</span>
               <span class="wf-check">체험·레포츠</span>
@@ -658,7 +658,7 @@
     <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
     <tbody>
       <tr><td><span class="mk">1</span></td><td>팝업 제목</td><td>'태그표(스팟 분류)'. 오른쪽 위 ×</td><td>× = [닫기]</td><td>-</td></tr>
-      <tr><td><span class="mk">2</span></td><td>안내문</td><td><span class="msg">포인트 지급·홍보용 QR은 '기타'를 고르세요.</span></td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>안내문</td><td><span class="msg">포인트 지급·홍보용 QR은 '기타'를 고르세요. 사용자 목록에 보이지 않게 하려면 '해당 언어 앱 노출'을 모두 N으로 두세요.</span>(D-29③, T25)</td><td>사용자 목록 노출 기준은 '해당 언어 앱 노출'(<code>USEYN_{언어}</code>), QR 인증 가능 여부는 사용여부(<code>USEYN</code>). 저장 제한·노출 자동 변경은 없음</td><td>-</td></tr>
       <tr><td><span class="mk">3</span></td><td>스팟 분류 체크 상자</td><td>사용여부 Y인 nowdaSpotCategory 코드를 정렬순서대로(관광지 · 체험·레포츠 · 식음료 · 쇼핑·소품샵 · 기타). 여러 개 고를 수 있음. 폼에서 지금 고른 값이 체크된 채 열림(다시 열 때마다 폼 값 기준, <a href="cmn.html#Q-CMN-17">Q-CMN-17</a>)</td><td>체크만 바뀌고 폼에는 [확인] 때 반영. 사용 안 함이 된 코드는 이 제휴처가 이미 고른 경우에만 '(사용 안 함)'과 함께 체크된 채 보이고, 해제는 되지만 새로 고를 수는 없음(<a href="#Q-PTN-01">Q-PTN-01</a>)</td><td><code>NWD_CODE</code>(<code>GROUP_ID</code> nowdaSpotCategory, <code>USEYN</code>, <code>SORT_ORDER</code>)</td></tr>
       <tr><td><span class="mk">4</span></td><td>[닫기]</td><td>확인 창·팝업 버튼 배치(<a href="cmn.html#Q-CMN-14">Q-CMN-14</a>): 오른쪽 정렬, 주요 동작 [확인]이 맨 오른쪽</td><td>폼 값을 바꾸지 않고 닫힘</td><td>-</td></tr>
       <tr><td><span class="mk">5</span></td><td>[확인]</td><td>-</td><td>체크한 분류로 PTN-02의 태그(⑨)를 바꾸고 닫힘(코드 정렬순서). 예: '관광지'·'식음료' → 태그 2개, 저장 값 <code>tour,food</code></td><td><code>VJ_DGT_PARTNERS.CATEGORY</code>(저장은 PTN-02 [저장] 때)</td></tr>
@@ -700,7 +700,7 @@
       <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 제휴처 관리 › 제휴처 쿠폰 관리 (coupon)</td></tr>
       <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '제휴처 쿠폰 관리' · 주소 <code>#/coupon</code> · <a href="#PTN-04">PTN-04</a>의 [취소] · <a href="#PTN-05">PTN-05</a>의 [닫기](같은 탭, 검색 조건·페이지 유지, <a href="cmn.html#CR-09">CR-09</a>)</td><th scope="row">개인정보</th><td>예(현행처럼 목록부터 내부망 전용)</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b class="on">●</b></span></span> 메뉴(coupon) 단위. 다운로드는 PTN-05의 엑셀에 쓰임</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_COUPON</code>, <code>VJ_DGT_COUPON_CODE</code>(수량현황), <code>VJ_DGT_PARTNERS</code>(표시명·사용여부)</td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.8, 1.1 D-15③(제휴처 검색은 2026-11-30 사용자 결정으로 텍스트 입력), 1.3 A-05</td><th scope="row">구현 작업</th><td>T12</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.8, 1.1 D-15③(제휴처 검색은 2026-11-30 사용자 결정으로 텍스트 입력), 1.3 A-05, D-29⑤</td><th scope="row">구현 작업</th><td>T12, T23(사용여부 상자 이름), T26('(콘텐츠명)')</td></tr>
     </tbody>
   </table>
 
@@ -764,7 +764,7 @@
                         <tbody>
                           <tr><td>12</td><td class="l"><span class="wf-link">겨울 음료 10% 할인</span></td><td class="l">협재 귤빛카페</td><td>공통</td><td>2026-11-01 ~ 2027-02-28</td><td>무제한</td><td>KO, EN</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-25 10:12</td><td><span class="wf-btn wf-btn--sm"><span class="mk mk--tl">20</span>로그</span></td></tr>
                           <tr><td>11</td><td class="l"><span class="wf-link">오름 체험 5,000원 할인</span></td><td class="l">성산 오름체험장</td><td>개별</td><td>2026-10-01 ~ 2027-03-31</td><td class="mono">30 / 15 / 9 / 6</td><td>KO, EN</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-18 14:30</td><td><span class="wf-btn wf-btn--sm">로그</span></td></tr>
-                          <tr><td>10</td><td class="l"><span class="wf-link">연말 소품 엽서 증정</span></td><td class="l">표선 소품가게</td><td>공통</td><td>2026-12-15 ~ 2027-01-31</td><td>무제한</td><td>KO</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-12 09:05</td><td><span class="wf-btn wf-btn--sm">로그</span></td></tr>
+                          <tr><td>10</td><td class="l"><span class="wf-link">연말 소품 엽서 증정</span></td><td class="l">표선 소품가게 <span class="wf-help">(콘텐츠명)</span></td><td>공통</td><td>2026-12-15 ~ 2027-01-31</td><td>무제한</td><td>KO</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-12 09:05</td><td><span class="wf-btn wf-btn--sm">로그</span></td></tr>
                           <tr><td>9</td><td class="l"><span class="wf-link">해녀밥상 음료 서비스</span></td><td class="l">구좌 해녀밥상</td><td>개별</td><td>2026-05-01 ~ 2026-12-31</td><td class="mono">30 / 15 / 9 / 6</td><td>KO</td><td><span class="wf-tag wf-tag--n">N</span></td><td>2026-11-03 16:20</td><td><span class="wf-btn wf-btn--sm">로그</span></td></tr>
                           <tr><td>8</td><td class="l"><span class="wf-link">가을 귤따기 체험 할인</span></td><td class="l">한림 감귤체험농장</td><td>공통</td><td>2026-09-01 ~ 2026-11-15</td><td>무제한</td><td>KO, EN</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-10-21 11:40</td><td><span class="wf-btn wf-btn--sm">로그</span></td></tr>
                           <tr><td colspan="10"><span class="wf-annot">10행 중 5행만 그림</span></td></tr>
@@ -804,7 +804,7 @@
       <tr><td><span class="mk">9</span></td><td>[등록]</td><td>표 위 오른쪽</td><td>같은 탭에서 <a href="#PTN-04">PTN-04</a> 신규('제휴처 쿠폰 등록'). 수정 권한이 없으면 숨김</td><td>-</td></tr>
       <tr><td><span class="mk">10</span></td><td>목록 표</td><td>번호 열 포함(<a href="cmn.html#CR-08">CR-08</a>), 10건씩. 기본 정렬 등록일시 내림차순. 행 클릭 동작은 없고 쿠폰명 링크(⑪)로 들어감</td><td>결과가 없으면 <span class="msg">표시할 데이터가 없습니다.</span>(<a href="cmn.html#CR-29">CR-29(R-09)</a>)</td><td>-</td></tr>
       <tr><td><span class="mk">11</span></td><td>쿠폰명</td><td>국문 쿠폰명, 파란 링크</td><td>누르면 같은 탭에서 <a href="#PTN-04">PTN-04</a> 수정('제휴처 쿠폰 수정'). 조회만 있어도 열림(읽기 전용)</td><td><code>COUPON_NAME_KR</code></td></tr>
-      <tr><td><span class="mk">12</span></td><td>제휴처명</td><td>대상 제휴처의 표시명(<a href="#PTN-01">PTN-01</a> ⑧ 규칙). 제휴처 사용여부가 N이면 뒤에 회색 <span class="msg">(사용 안 함)</span></td><td>-</td><td><code>PARTNERID</code>→<code>VJ_DGT_PARTNERS</code>(표시명, <code>USEYN</code>)</td></tr>
+      <tr><td><span class="mk">12</span></td><td>제휴처명</td><td>대상 제휴처의 표시명(<a href="#PTN-01">PTN-01</a> ⑧ 규칙). 연결 콘텐츠명을 쓰면 뒤에 회색 <span class="msg">(콘텐츠명)</span>(D-29⑤, T26), 제휴처 사용여부가 N이면 뒤에 회색 <span class="msg">(사용 안 함)</span>. 둘 다면 <code>표시명 (콘텐츠명) (사용 안 함)</code> 순서</td><td>-</td><td><code>PARTNERID</code>→<code>VJ_DGT_PARTNERS</code>(표시명, <code>USEYN</code>)</td></tr>
       <tr><td><span class="mk">13</span></td><td>발행방식</td><td>공통 / 개별</td><td>-</td><td><code>ISSUE_TYPE</code></td></tr>
       <tr><td><span class="mk">14</span></td><td>운영 유효기간</td><td><code>YYYY-MM-DD ~ YYYY-MM-DD</code>(<a href="cmn.html#CR-03">CR-03</a>)</td><td>-</td><td><code>STDAY</code>, <code>FNSDAY</code></td></tr>
       <tr><td><span class="mk">15</span></td><td>수량현황</td><td>머리글 2줄 '수량현황' / '전체/대기/발급/사용'. 개별: <code>30 / 15 / 9 / 6</code>(전체 = 그 쿠폰의 사용여부 Y 코드 수, 대기 wait, 발급 issued, 사용 used). 공통: <code>무제한</code></td><td>-</td><td><code>VJ_DGT_COUPON_CODE</code>(<code>COUPONID</code>, <code>CODE_STATUS</code>, <code>USEYN</code>)</td></tr>
@@ -854,7 +854,7 @@
       <tr><th scope="row">종류</th><td>화면(PTN-03과 같은 탭 안에서 바뀜, <a href="cmn.html#CR-09">CR-09</a>)</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 제휴처 관리 › 제휴처 쿠폰 관리 (coupon)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="#PTN-03">PTN-03</a> [등록](등록) · PTN-03 쿠폰명 링크(수정)</td><th scope="row">개인정보</th><td>예(쿠폰 메뉴 단위)</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_COUPON</code>, <code>VJ_DGT_COUPON_CODE</code>, <code>VJ_DGT_PARTNERS</code>(대상 제휴처·위치 인증 설정)</td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.8, 4.7(CMN-P02), 7.1(<code>LOCATION_CHECKYN</code>·<code>LOCATION_RADIUS</code>·<code>CONTENTSID</code> 제거), 1.1 D-14②⑤⑥·D-15⑤, 1.3 A-13, 7.2 F-07·U-06</td><th scope="row">구현 작업</th><td>T12</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.8, 4.7(CMN-P02), 7.1(<code>LOCATION_CHECKYN</code>·<code>LOCATION_RADIUS</code>·<code>CONTENTSID</code> 제거), 1.1 D-14②⑤⑥·D-15⑤, 1.3 A-13, 7.2 F-07·U-06, D-29⑤, D-30</td><th scope="row">구현 작업</th><td>T12, T23(유효기간 머리칸 한 줄), T26('(콘텐츠명)'), T27(개별 코드 필수)</td></tr>
     </tbody>
   </table>
 
@@ -1029,12 +1029,12 @@
       <tr><td><span class="mk">6</span></td><td>쿠폰명</td><td>ByteLimitInput 200(한글 66자 / 영문 200자). 국문 <b>필수</b>. 외국어는 노출 Y일 때만 필수(㊱)</td><td>국문이 비면 ㉔. 넘으면 저장 불가(<a href="cmn.html#CR-02">CR-02</a>)</td><td><code>COUPON_NAME_KR</code> … <code>COUPON_NAME_ZH</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>쿠폰 설명</td><td>여러 줄 입력, 선택. 글자 수 제한은 기획서에 없음</td><td>빈 값은 null로 저장</td><td><code>DETAIL_DESCRIPTION_*</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>해당 언어 앱 노출</td><td>YnRadio, <b>필수</b>. 신규 기본 국문 Y, 외국어 N(D-14⑥)</td><td>Y인 언어는 그 언어 쿠폰명 필수(D-14⑤)</td><td><code>USEYN_KR</code> … <code>USEYN_ZH</code></td></tr>
-      <tr><td><span class="mk">9</span></td><td>대상 제휴처</td><td><b>필수</b>. 고른 제휴처의 표시명과 제휴처ID</td><td>비면 ㉕. 저장할 때 실제 제휴처인지 확인하고 없으면 <span class="msg">연결할 대상을 찾을 수 없습니다.</span>(7.2 F-07)</td><td><code>PARTNERID</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>대상 제휴처</td><td><b>필수</b>. 고른 제휴처의 표시명과 제휴처ID. 표시명이 연결 콘텐츠명이면 뒤에 회색 <span class="msg">(콘텐츠명)</span>, 사용여부 N이면 <span class="msg">(사용 안 함)</span>(⑫와 같은 순서, D-29⑤·T26)</td><td>비면 ㉕. 저장할 때 실제 제휴처인지 확인하고 없으면 <span class="msg">연결할 대상을 찾을 수 없습니다.</span>(7.2 F-07)</td><td><code>PARTNERID</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>[제휴처 검색]</td><td>-</td><td><a href="cmn.html#CMN-P02">CMN-P02</a>(1건 모드)를 엶. 사용 중지 제휴처는 목록에 보이지만 고를 수 없음(<a href="cmn.html#Q-CMN-20">Q-CMN-20</a>). [선택]한 제휴처로 ⑨·⑳을 바꿈. 수정 권한이 없으면 숨김(<a href="cmn.html#Q-CMN-18">Q-CMN-18</a>)</td><td><code>PARTNERID</code></td></tr>
       <tr><td><span class="mk">11</span></td><td>혜택 상세 연결 URL</td><td>ByteLimitInput 500(한글 166자 / 영문 500자), 선택. <code>http://</code>·<code>https://</code>로 시작. 안내 <span class="msg">앱에서 새 창으로 열립니다.</span></td><td>형식이 틀리면 ㉙(<a href="cmn.html#CR-22">CR-22(R-02)</a>). 값은 저장만 하고 열지 않음(<a href="cmn.html#CR-19">CR-19</a>)</td><td><code>LINK_URL</code></td></tr>
       <tr><td><span class="mk">12</span></td><td>운영 유효기간 시작 / 종료</td><td>YmdRangeInput, <b>필수</b></td><td>비거나 한쪽만 있으면 ㉖(<a href="cmn.html#CR-21">CR-21(R-01)</a>·<a href="cmn.html#CR-28">CR-28(R-08)</a>). 시작 &gt; 종료 → <span class="msg">종료일은 시작일보다 빠를 수 없습니다.</span></td><td><code>STDAY</code> / <code>FNSDAY</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>발행방식</td><td>라디오 공통 / 개별, <b>필수</b>. 신규 기본 공통. 수정 화면에서 이 쿠폰 코드 중 발급(issued)·사용(used)이 1건이라도 있으면 비활성 + <span class="msg">발급된 코드가 있어 바꿀 수 없습니다.</span>(D-14②)</td><td>공통이면 공통 발행 쿠폰 코드(㉗)가, 개별이면 쿠폰번호 파일(⑭)이 보임. 발행 대기 코드만 있는 개별 쿠폰을 공통으로 바꿔 [저장]하면 확인 창 <span class="msg">발행 대기 코드 n건은 사용하지 않게 됩니다.</span> → [확인]이면 대기 코드를 사용여부 N으로 바꾸고 저장(<a href="#Q-PTN-08">Q-PTN-08</a>)</td><td><code>ISSUE_TYPE</code>(common / individual)</td></tr>
-      <tr><td><span class="mk">14</span></td><td>쿠폰번호 파일</td><td>개별일 때만 보임. 신규 개별 쿠폰은 남은 번호 1건 이상 <b>필수</b>(조건부라 * 없이 그림). 수정 화면에서 올리면 번호를 더함</td><td>신규 개별인데 남은 번호가 없으면 ㉛. [저장] 때 남은 번호를 발행 대기로 넣음(<code>CODEID</code> <code>CD</code> + 8자리, <code>CODE_STATUS</code> wait, 회원·발급·사용 null, <code>USE_COUNT</code> 0, <code>USEYN</code> 'y'). 저장 뒤 업로드 결과(⑰)는 비움</td><td><code>VJ_DGT_COUPON_CODE</code> 추가</td></tr>
+      <tr><td><span class="mk">14</span></td><td>쿠폰번호 파일</td><td>개별일 때만 보임. 개별 쿠폰은 저장 뒤 그 쿠폰의 사용 가능 코드(사용여부 Y, 기존 + 이번 업로드)가 1건 이상이어야 함 — 신규 개별과 수정 화면의 공통 → 개별 전환 모두(D-30②, T27). 기존 사용 가능 코드가 있으면 파일 없이 저장됨. 수정 화면에서 올리면 번호를 더함. 머리칸 * 없이 그림(조건부 표시는 결정 대기, 기획서 1.9 D-36)</td><td>기존 사용 가능 코드 + 이번에 남은 번호가 0건이면 ㉛. 공통 전환으로 사용여부 N이 된 번호는 세지 않고, 같은 번호를 다시 올려도 '이미 등록된 번호'로 빠짐(D-30①). [저장] 때 남은 번호를 발행 대기로 넣음(<code>CODEID</code> <code>CD</code> + 8자리, <code>CODE_STATUS</code> wait, 회원·발급·사용 null, <code>USE_COUNT</code> 0, <code>USEYN</code> 'y'). 저장 뒤 업로드 결과(⑰)는 비움</td><td><code>VJ_DGT_COUPON_CODE</code> 추가</td></tr>
       <tr><td><span class="mk">15</span></td><td>[양식 다운]</td><td>-</td><td><code>쿠폰번호_업로드_양식.xlsx</code>를 내려받음(시트 1개, A1 '쿠폰번호', A2~A4 <code>SAMPLE-0001</code>~<code>SAMPLE-0003</code>). 개인정보가 없어 사유 입력 없음. 수정 권한이 없으면 숨김</td><td>-</td></tr>
       <tr><td><span class="mk">16</span></td><td>[쿠폰번호 파일 업로드]</td><td>파일 1개. xlsx·csv·txt만</td><td>다른 확장자는 ㉜. 읽기: xlsx는 첫 시트 A열, csv는 각 줄 첫 칸(쉼표 앞, 따옴표 제거), txt는 각 줄. 앞뒤 공백 제거, 빈 값 제외, 첫 값이 '쿠폰번호'면 머리글로 보고 제외. 10,000건을 넘으면 <span class="msg">한 번에 10,000건까지 올릴 수 있습니다.</span> 수정 권한이 없으면 숨김</td><td>-</td></tr>
       <tr><td><span class="mk">17</span></td><td>업로드 결과</td><td>파일명 + <span class="msg">총 {a}건 / 중복 제거 후 {b}건</span>. 수정 화면에서 이 쿠폰에 이미 있는 번호와 겹치면 뒤에 <span class="msg"> (이미 등록된 번호 {c}건 제외)</span>. a = 읽은 값 수, b = 파일 안 중복을 뺀 수, c = 그중 이미 있는 번호 수</td><td>다시 올리면 결과를 바꿈. 예: <code>A001</code>·<code>A002</code>·<code>A002</code>·빈 줄·<code>A003</code> → 총 4건 / 중복 제거 후 3건, 저장 뒤 수량 3 / 3 / 0 / 0(T12). 같은 쿠폰 안 번호 중복 없음(U-06)</td><td>-</td></tr>
@@ -1051,7 +1051,7 @@
       <tr><td><span class="mk">28</span></td><td>'Validation..'</td><td>검증에 실패한 저장 버튼</td><td>오류가 있는 첫 탭·첫 입력란으로 이동(D-15⑥). 입력을 고치면 '저장'으로</td><td>-</td></tr>
       <tr><td><span class="mk">29</span></td><td>링크 형식 오류</td><td><span class="msg">링크는 http:// 또는 https://로 시작해야 합니다.</span>(<a href="cmn.html#CR-22">CR-22(R-02)</a>)</td><td>고치거나 비우면 사라짐</td><td>-</td></tr>
       <tr><td><span class="mk">30</span></td><td>공통 코드 형식 오류</td><td><span class="msg">영문 대문자·숫자·하이픈 2~50자로 입력하세요.</span>(T12). 예: 소문자 <code>abc</code></td><td>-</td><td>-</td></tr>
-      <tr><td><span class="mk">31</span></td><td>쿠폰번호 파일 누락</td><td><span class="msg">쿠폰번호 파일을 등록하세요.</span>(<a href="cmn.html#CR-21">CR-21(R-01)</a>). 신규 개별 쿠폰에서 남은 번호가 0건일 때</td><td>번호가 1건 이상 남는 파일을 올리면 사라짐</td><td>-</td></tr>
+      <tr><td><span class="mk">31</span></td><td>쿠폰번호 파일 누락</td><td><span class="msg">쿠폰번호 파일을 등록하세요.</span>(<a href="cmn.html#CR-21">CR-21(R-01)</a>). 개별 쿠폰(신규, 또는 수정에서 공통 → 개별로 바꾼 경우)의 사용 가능 코드가 저장 뒤 0건이 될 때(D-30②, T27)</td><td>번호가 1건 이상 남는 파일을 올리면 사라짐</td><td>-</td></tr>
       <tr><td><span class="mk">32</span></td><td>파일 형식 오류</td><td><span class="msg">xlsx, csv, txt 파일만 올릴 수 있습니다.</span>(예: pdf)</td><td>파일을 받지 않고 이전 업로드 결과를 그대로 둠</td><td>-</td></tr>
       <tr><td><span class="mk">33</span></td><td>공통 쿠폰 요약</td><td><code>무제한 · 발급 회원 n명 · 사용 n회</code>. 발급 회원 = 회원 ID가 있는 코드 수, 사용 = <code>USE_COUNT</code> 합</td><td>-</td><td><code>VJ_DGT_COUPON_CODE</code>(<code>VJ_DGT_RGD_ID</code>, <code>USE_COUNT</code>)</td></tr>
       <tr><td><span class="mk">34</span></td><td>공통 코드 잠금</td><td>발급·사용 코드가 있으면 비활성 + <span class="msg">발급된 코드가 있어 바꿀 수 없습니다.</span>(D-14②)</td><td>-</td><td><code>COMMON_CODE</code></td></tr>
@@ -1070,7 +1070,8 @@
       <tr><td>신규 열기</td><td>제목 '제휴처 쿠폰 등록', 수량 요약 없음, ID <span class="msg">저장 시 자동 생성</span>, 국문 노출 Y·외국어 노출 N, 발행방식 공통(공통 발행 쿠폰 코드 보임), 전체 사용여부 Y, 위치 정보 체크는 안내 한 줄만.</td></tr>
       <tr><td>수정 열기</td><td>제목 '제휴처 쿠폰 수정', 위쪽 수량 요약과 [로그]. 발급·사용 코드가 있으면 발행방식·공통 발행 쿠폰 코드 잠금. 예: 시드의 개별 쿠폰은 '전체 30 · 대기 15 · 발급 9 · 사용 6'이고 발행방식이 비활성.</td></tr>
       <tr><td>발행방식 전환(신규)</td><td>공통 → 개별이면 공통 발행 쿠폰 코드 행이 숨고 쿠폰번호 파일 행이 보입니다. 개별로 저장하면 <code>COMMON_CODE</code>는 null입니다.</td></tr>
-      <tr><td>검증 실패</td><td>국문 쿠폰명·대상 제휴처·운영 유효기간 누락, 공통일 때 코드 누락·형식 오류, 신규 개별일 때 번호 0건, 링크 형식, 기간 역전, 노출 언어 쿠폰명 없음, 글자 수 초과이면 저장하지 않습니다(<a href="cmn.html#CR-10">CR-10</a>, <a href="cmn.html#CR-21">CR-21(R-01)</a>·<a href="cmn.html#CR-27">CR-27(R-07)</a>).</td></tr>
+      <tr><td>공통 → 개별 전환(수정)</td><td>발급·사용 코드가 없어 발행방식을 바꿀 수 있는 공통 쿠폰을 개별로 바꾸면, 공통 코드는 코드 행이 아니라 사용 가능 코드가 0건이므로 쿠폰번호 파일을 올려야 저장됩니다(없으면 ㉛). 예: 공통 <code>TEST2026</code> 쿠폰을 개별로 바꾸고 3건 파일을 올려 저장 → 요약 <code>전체 3 · 대기 3 · 발급 0 · 사용 0</code>(T27). 시드의 기존 개별 쿠폰은 쿠폰명만 고쳐도 파일 없이 저장됩니다.</td></tr>
+      <tr><td>검증 실패</td><td>국문 쿠폰명·대상 제휴처·운영 유효기간 누락, 공통일 때 코드 누락·형식 오류, 개별일 때 사용 가능 코드 0건(신규·전환), 링크 형식, 기간 역전, 노출 언어 쿠폰명 없음, 글자 수 초과이면 저장하지 않습니다(<a href="cmn.html#CR-10">CR-10</a>, <a href="cmn.html#CR-21">CR-21(R-01)</a>·<a href="cmn.html#CR-27">CR-27(R-07)</a>).</td></tr>
       <tr><td>저장 성공</td><td>'설정 저장 완료' 2초 뒤 '저장'. 폼에 머물고 신규는 수정 모드(생성된 ID, 수량 요약 표시). 업로드 결과는 비우고 요약을 갱신합니다. 예: 공통 코드 <code>TEST2026</code>으로 저장 → PTN-03에 '무제한'으로 생김.</td></tr>
       <tr><td>조회만 있음(읽기 전용)</td><td>[저장]·[제휴처 검색]·[양식 다운]·[쿠폰번호 파일 업로드]를 숨기고 폼은 읽기 전용입니다. 요약의 [로그]와 [취소]는 남습니다(시드에서 coupon 조회만 있는 권한은 없음).</td></tr>
       <tr><td>넣지 않는 항목</td><td>쿠폰 위치 체크 여부·반경(<code>LOCATION_CHECKYN</code>·<code>LOCATION_RADIUS</code>), 옛 콘텐츠ID(<code>CONTENTSID</code>) 입력은 없습니다(7.1). 쿠폰·코드는 지우지 않습니다.</td></tr>
@@ -1099,7 +1100,7 @@
       <tr><th scope="row">종류</th><td>화면(PTN-03과 같은 탭 안에서 목록 대신 표시, <a href="cmn.html#CR-09">CR-09</a>)</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 제휴처 관리 › 제휴처 쿠폰 관리 (coupon)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="#PTN-03">PTN-03</a> 관리 열의 [로그] · <a href="#PTN-04">PTN-04</a> 수량 요약의 [로그]</td><th scope="row">개인정보</th><td>예(발급 사용자명)</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b>–</b></span><span>다운로드 <b class="on">●</b></span></span> 조회 전용 화면. 엑셀은 coupon 메뉴의 다운로드 권한</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_COUPON_CODE</code>, <code>VJ_DGT_COUPON</code>(쿠폰명·발행방식), <code>VJ_DGT_PARTNERS</code>(표시명), <code>VJ_DGT_RGD_ID</code>(CMN-P03), <code>NWD_PRIVACY_LOG</code>(CMN-P04)</td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.8 'PTN-05', 4.5(마스킹·엑셀), 4.7(CMN-P03·CMN-P04), 1.1 D-08·D-09, 1.3 A-10·A-13</td><th scope="row">구현 작업</th><td>T13</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.8 'PTN-05', 4.5(마스킹·엑셀), 4.7(CMN-P03·CMN-P04), 1.1 D-08·D-09·D-29⑤, 1.3 A-10·A-13</td><th scope="row">구현 작업</th><td>T13, T26('(콘텐츠명)')</td></tr>
     </tbody>
   </table>
 
@@ -1228,7 +1229,7 @@
     <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
     <tbody>
       <tr><td><span class="mk">1</span></td><td>패널 제목</td><td><code>{국문 쿠폰명} — 업체 제공 코드 관리</code> + '내부망 전용 · 개인정보' 태그(<a href="cmn.html#CR-16">CR-16</a>). 브레드크럼 끝 '로그', 탭 이름은 메뉴명 그대로</td><td>-</td><td><code>VJ_DGT_COUPON.COUPON_NAME_KR</code></td></tr>
-      <tr><td><span class="mk">2</span></td><td>상단 1줄</td><td><code>제휴처: {표시명} | 공통 발행(무제한) 쿠폰 발급/사용 이력</code>, 개별이면 ⑱</td><td>-</td><td><code>PARTNERID</code>→표시명, <code>ISSUE_TYPE</code></td></tr>
+      <tr><td><span class="mk">2</span></td><td>상단 1줄</td><td><code>제휴처: {표시명} | 공통 발행(무제한) 쿠폰 발급/사용 이력</code>, 개별이면 ⑱. 표시명이 연결 콘텐츠명이면 뒤에 회색 <span class="msg">(콘텐츠명)</span>(D-29⑤, T26). 엑셀의 조건 줄·내용에는 붙이지 않음</td><td>-</td><td><code>PARTNERID</code>→표시명, <code>ISSUE_TYPE</code></td></tr>
       <tr><td><span class="mk">3</span></td><td>상단 2줄(회색)</td><td>공통: <span class="msg">공통 쿠폰은 업로드한 코드 대장이 없고, 회원이 쿠폰함에 처음 담을 때 코드가 만들어집니다. 사용 후 다시 받으면 같은 코드가 발행 완료로 돌아가고 사용 횟수가 쌓입니다.</span> 개별: <span class="msg">업로드한 업체 제공 쿠폰번호가 발행 대기로 들어가 회원 1명에게 1개씩 발급됩니다.</span></td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">4</span></td><td>소제목</td><td>'코드 발급 현황'(앞에 ○ 표시)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">5</span></td><td>발급 현황</td><td><code>발급 회원 {a}명 · 사용 {b}회(사용 회원 {c}명)</code>. a = 회원 ID가 있는 코드 수, b = <code>USE_COUNT</code> 합, c = <code>USE_COUNT</code> 1 이상인 코드 수. 대상은 이 쿠폰의 사용여부 Y 코드 전체(⑥ 필터와 무관)</td><td>예: 공통 쿠폰 12명·9회(6명). 시드의 개별 쿠폰은 발급 9 + 사용 6 = 15명, 사용 6회(6명)</td><td><code>VJ_DGT_COUPON_CODE</code>(<code>VJ_DGT_RGD_ID</code>, <code>USE_COUNT</code>)</td></tr>
@@ -1283,7 +1284,7 @@
     <tbody>
       <tr id="Q-PTN-01"><td class="mono">Q-PTN-01</td><td class="mono">PTN-01, PTN-02, PTN-02-P01</td><td>SYS-05에서 스팟 분류 코드를 사용 안 함(N)으로 바꾸면, 검색 선택지와 태그표에는 사용 중 코드만 나온다. 이미 그 코드를 가진 제휴처의 목록 태그를 계속 보일지, 태그표에서 [확인]하면 그 코드가 빠지는지(저장 때 남겨 둘지) 정해져 있지 않다.</td><td>6.7, 6.13, 7.2 F-13</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 목록·폼에 그대로 보이고 '(사용 안 함)' 표시. 태그표에서는 이미 고른 경우만 보이며 해제는 되고 새로 고를 수는 없음. PTN-01 ⑨, PTN-02 ⑨, PTN-02-P01 ③</td></tr>
       <tr id="Q-PTN-02"><td class="mono">Q-PTN-02</td><td class="mono">PTN-02, PTN-04</td><td>작업 단위가 따로 정한 필수 오류 문구(T10 '연결 콘텐츠가 없으면 대표 썸네일이 필요합니다.', '스팟 분류를 1개 이상 고르세요.', '연결 콘텐츠가 없으면 국문 제휴처명이 필요합니다.', T12 '대상 제휴처를 고르세요.', '쿠폰번호 파일을 올려 주세요.')가 <a href="cmn.html#CR-21">CR-21(R-01)</a> 형식('…을(를) 선택하세요.' / '…을(를) 등록하세요.')과 다르다. 작업 단위 문구를 그대로 둘지 R-01 형식으로 맞출지.</td><td>T10, T12, <a href="cmn.html#CR-21">CR-21(R-01)</a></td><td><strong>정리됨(2026-11-30, R-01 확정에 맞춤)</strong>: 다섯 문구를 R-01 형식으로 바꿈 — "대표 썸네일을 등록하세요.", "태그를 선택하세요.", "제휴처명을 입력하세요.", "대상 제휴처를 선택하세요.", "쿠폰번호 파일을 등록하세요."(T10·T12도 같이 고침, <a href="cmn.html#CR-21">CR-21(R-01)</a>). 업무 규칙 문구(예: 노출 언어의 제휴처명)는 그대로</td></tr>
-      <tr id="Q-PTN-03"><td class="mono">Q-PTN-03</td><td class="mono">PTN-02</td><td>숫자 입력의 범위·형식 위반 처리와 문구가 없다: 인증 시 부여 포인트(정수 0 이상)의 음수·소수, 위도(-90~90)·경도(-180~180) 범위와 소수 8자리 초과, 네이버 플레이스 ID의 숫자 외 글자·50자 초과, 위치 인증 반경(정수 1 이상)의 0 이하. 입력을 막을지 오류 문구를 보일지.</td><td>6.7, T10</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 숫자 범위 위반 공통 규칙(<a href="cmn.html#CR-33">CR-33</a>): 입력 상자에서 범위 밖·소수·음수 입력을 막고, 그래도 들어오면 저장 때 형식 오류 공통형 문구(<a href="cmn.html#CR-32">CR-32</a>). PTN-02 ⑥⑮⑯⑲</td></tr>
+      <tr id="Q-PTN-03"><td class="mono">Q-PTN-03</td><td class="mono">PTN-02</td><td>숫자 입력의 범위·형식 위반 처리와 문구가 없다: 인증 시 부여 포인트(정수 0 이상)의 음수·소수, 위도(-90~90)·경도(-180~180) 범위와 소수 8자리 초과, 네이버 플레이스 ID의 숫자 외 글자·50자 초과, 위치 인증 반경(정수 1 이상)의 0 이하. 입력을 막을지 오류 문구를 보일지.</td><td>6.7, T10</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 숫자 범위 위반 공통 규칙(<a href="cmn.html#CR-33">CR-33</a>): 입력 상자에서 범위 밖·소수·음수 입력을 막고, 붙여 넣기 등으로 들어온 값은 칸에 그대로 두었다가(경계값으로 바꾸지 않음, D-29①·T25) 저장 때 형식 오류 공통형 문구(<a href="cmn.html#CR-32">CR-32</a>). PTN-02 ⑥⑮⑯⑲</td></tr>
       <tr id="Q-PTN-04"><td class="mono">Q-PTN-04</td><td class="mono">PTN-02</td><td>연결된 QR 표의 세부: ① 행 정렬 순서 ② '추가 예정' 행(저장 전)의 [연결 해제] 동작(해제 예정으로 둘지, 표에서 바로 뺄지) ③ 해제 예정 TagID를 다시 입력해 '연결됨'으로 되돌릴 때 '이미 연결된 TagID입니다.'를 보일지.</td><td>6.7, T11</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 연결한 순서대로 정렬. '추가 예정' 행의 [연결 해제]는 행을 바로 뺌. '해제 예정' TagID를 다시 넣으면 문구 없이 되돌림. PTN-02 ⑬⑭</td></tr>
       <tr id="Q-PTN-05"><td class="mono">Q-PTN-05</td><td class="mono">PTN-02</td><td>QR 대장의 <code>STORENAME</code>은 새 TagID를 만들 때만 '국문 표시명'으로 채운다. 나중에 제휴처 이름을 바꾸거나 기존 대장 행을 이 제휴처로 다시 연결할 때 <code>STORENAME</code>도 바꿀지.</td><td>6.7 '③ 연결된 QR 규칙', T11</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 새 TagID를 만들 때만 STORENAME을 채움(QR 대장은 다른 업무도 쓰므로 자동 변경하지 않음)</td></tr>
       <tr id="Q-PTN-06"><td class="mono">Q-PTN-06</td><td class="mono">PTN-03</td><td>제휴처 검색 선택 상자의 선택지 범위와 순서: 모든 제휴처(120곳, 기타·사용 중지 포함)인지 쿠폰이 있는 제휴처만인지, 정렬(표시명 가나다순 / 등록순), 사용 중지 제휴처 표시('(사용 안 함)' 등) 여부.</td><td>6.8, T12</td><td><strong>정리됨(2026-11-30, 사용자 결정: 텍스트 입력 검색)</strong>: 선택 상자 대신 \'제휴처명\' 글자 입력(비우면 전체, 표시명 기준 포함 검색)으로 바꿔 선택지 범위·정렬 문제가 없어짐. 기획서 6.8·T12도 같이 고쳐야 함</td></tr>
@@ -1299,7 +1300,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.5 · 제휴처 관리(PTN) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.6 · 제휴처 관리(PTN) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>

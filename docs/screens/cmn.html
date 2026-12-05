@@ -19,7 +19,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">공통 (CMN)</span>
-  <span class="doc-head-meta">v0.5 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.6 · 2026-12-06</span>
 </header>
 
 <div class="doc-layout">
@@ -63,7 +63,7 @@
       <tr><td class="mono"><a href="#CMN-02">CMN-02</a></td><td>공통 레이아웃(헤더·상단 메뉴·좌측 메뉴·탭 바·브레드크럼)</td><td>틀</td><td>-</td><td>T01</td></tr>
       <tr><td class="mono"><a href="#CMN-03">CMN-03</a></td><td>첫 화면(자리표시)</td><td>화면</td><td>-</td><td>T01</td></tr>
       <tr><td class="mono"><a href="#CMN-P01">CMN-P01</a></td><td>비짓제주 콘텐츠 검색 팝업</td><td>팝업</td><td>-</td><td>T04</td></tr>
-      <tr><td class="mono"><a href="#CMN-P02">CMN-P02</a></td><td>제휴처 검색 팝업(1건·여러 건)</td><td>팝업</td><td>-</td><td>T04</td></tr>
+      <tr><td class="mono"><a href="#CMN-P02">CMN-P02</a></td><td>제휴처 검색 팝업(1건·여러 건)</td><td>팝업</td><td>-</td><td>T04, T26</td></tr>
       <tr><td class="mono"><a href="#CMN-P03">CMN-P03</a></td><td>회원 개인정보 팝업(마스킹)</td><td>팝업</td><td>예</td><td>T03</td></tr>
       <tr><td class="mono"><a href="#CMN-P04">CMN-P04</a></td><td>개인정보 엑셀 다운로드 사유 입력 팝업</td><td>팝업</td><td>예</td><td>T03</td></tr>
     </tbody>
@@ -696,7 +696,7 @@
       <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: PTN-04, BDG-02, SYS-08</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="ptn.html#PTN-04">PTN-04</a> 대상 제휴처 [제휴처 검색](1건) · <a href="bdg.html#BDG-02">BDG-02</a> 인증 대상 '지정'의 [제휴처 검색](여러 건) · <a href="sys.html#SYS-08">SYS-08</a> 견본(1건·여러 건)</td><th scope="row">개인정보</th><td>아니오</td></tr>
       <tr><th scope="row">권한 칸</th><td>띄운 화면을 따름</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_PARTNERS</code>, <code>NWD_CODE</code>(nowdaSpotCategory), <code>MOCK_VJ_CONTENTS</code>(표시명)</td></tr>
-      <tr><th scope="row">기획서 절</th><td>4.7, 4.6(PartnerSearchModal), 7.2 저장 규칙</td><th scope="row">구현 작업</th><td>T04</td></tr>
+      <tr><th scope="row">기획서 절</th><td>4.7, 4.6(PartnerSearchModal), 7.2 저장 규칙, D-29⑤</td><th scope="row">구현 작업</th><td>T04, T26('(콘텐츠명)')</td></tr>
     </tbody>
   </table>
 
@@ -721,7 +721,7 @@
                 <tbody>
                   <tr><td class="mono">PTN000012</td><td class="l">협재 귤빛카페</td><td class="l"><span class="wf-tag">식음료</span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm"><span class="mk mk--tl">7</span>선택</span></td></tr>
                   <tr><td class="mono">PTN000034</td><td class="l">성산 오름체험장</td><td class="l"><span class="wf-h"><span class="wf-tag">관광지</span><span class="wf-tag">체험·레포츠</span></span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
-                  <tr><td class="mono">PTN000051</td><td class="l">표선 소품가게</td><td class="l"><span class="wf-tag">쇼핑·소품샵</span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
+                  <tr><td class="mono">PTN000051</td><td class="l">표선 소품가게 <span class="wf-help">(콘텐츠명)</span></td><td class="l"><span class="wf-tag">쇼핑·소품샵</span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
                   <tr><td class="mono">PTN000113</td><td class="l">나우다 포인트 2000점</td><td class="l"><span class="wf-tag">기타</span></td><td><span class="wf-tag wf-tag--y">Y</span></td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
                   <tr><td colspan="5"><span class="wf-annot">10행 중 4행만 그림</span></td></tr>
                 </tbody>
@@ -783,7 +783,7 @@
       <tr><td><span class="mk">3</span></td><td>스팟 분류</td><td>선택 상자: 전체 + 사용 중인 스팟 분류 코드(정렬순서: 관광지 · 체험·레포츠 · 식음료 · 쇼핑·소품샵 · 기타). 기본 전체</td><td>바꾸면 바로 반영. 고른 분류를 가진 제휴처만 남음</td><td><code>VJ_DGT_PARTNERS.CATEGORY</code>, <code>NWD_CODE</code>(nowdaSpotCategory)</td></tr>
       <tr><td><span class="mk">4</span></td><td>키워드</td><td>필드 선택(제휴처명 / 제휴처ID) + 입력 + [×] + [검색]</td><td>Enter·[검색]으로 반영, [×]는 지우고 바로 반영. 제휴처명은 <b>표시명 기준</b> 포함 검색, 제휴처ID는 일치 검색(<a href="#Q-CMN-16">Q-CMN-16</a>, <a href="#CR-25">CR-25</a>)</td><td>표시명 / <code>PARTNERID</code></td></tr>
       <tr><td><span class="mk">5</span></td><td>총 n건</td><td>검색 결과 건수 (D-15①). 시드 기준 사용여부 Y 제휴처 112곳</td><td>-</td><td>-</td></tr>
-      <tr><td><span class="mk">6</span></td><td>제휴처 목록</td><td>열: 제휴처ID, 명칭(표시명), 스팟 분류(코드명 태그 여러 개), 사용여부(Y 파랑·N 회색 태그), [선택](1건 모드). 표시명 = 국문 제휴처명 → 없으면 연결 콘텐츠명 → 둘 다 없으면 <span class="msg">(이름 없음)</span></td><td>최신 등록순(<a href="#Q-CMN-16">Q-CMN-16</a>). 결과가 없으면 <span class="msg">표시할 데이터가 없습니다.</span></td><td><code>PARTNERID</code>, <code>PARTNERNAME_KR</code>, <code>CONTENTSID</code>→<code>MOCK_VJ_CONTENTS.TITLE_KR</code>, <code>CATEGORY</code>, <code>USEYN</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>제휴처 목록</td><td>열: 제휴처ID, 명칭(표시명), 스팟 분류(코드명 태그 여러 개), 사용여부(Y 파랑·N 회색 태그), [선택](1건 모드). 표시명 = 국문 제휴처명 → 없으면 연결 콘텐츠명 → 둘 다 없으면 <span class="msg">(이름 없음)</span>. 연결 콘텐츠명을 쓰면 뒤에 회색 작은 글씨 <span class="msg">(콘텐츠명)</span>(D-29⑤, T26 — PTN-01과 같은 공용 표시 부품 <code>PartnerNameText</code>). 키워드 검색은 표시명 문자열로만 찾음('콘텐츠명'으로 검색해도 걸리지 않음)</td><td>최신 등록순(<a href="#Q-CMN-16">Q-CMN-16</a>). 결과가 없으면 <span class="msg">표시할 데이터가 없습니다.</span></td><td><code>PARTNERID</code>, <code>PARTNERNAME_KR</code>, <code>CONTENTSID</code>→<code>MOCK_VJ_CONTENTS.TITLE_KR</code>, <code>CATEGORY</code>, <code>USEYN</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>[선택](1건 모드)</td><td>행마다 하나</td><td>누르면 그 제휴처 1건을 넘기고 닫힘. PTN-04는 대상 제휴처의 표시명·ID를 보여 줌</td><td><code>VJ_DGT_COUPON.PARTNERID</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>목록개수·페이지</td><td>목록 공통(<a href="#CR-08">CR-08</a>)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">9</span></td><td>[닫기]</td><td>-</td><td>아무것도 바꾸지 않고 닫힘. 다시 열면 검색 조건·페이지·체크를 처음 값으로 되돌림(<a href="#Q-CMN-17">Q-CMN-17</a>)</td><td>-</td></tr>
@@ -1281,7 +1281,7 @@
     <thead><tr><th>부품</th><th>공통 컴포넌트(기획서 4.6)</th><th>만드는 작업</th><th>관련 규칙</th></tr></thead>
     <tbody>
       <tr><td>패널</td><td><code>PagePanel</code></td><td>T03</td><td>CMN-02 ⑬, <a href="#CR-16">CR-16</a></td></tr>
-      <tr><td>검색 줄·기간·키워드·Y/N 선택</td><td><code>SearchBar</code>, <code>SearchItem</code>, <code>DateRangeFilter</code>, <code>KeywordSearch</code>, <code>YnSelect</code></td><td>T03</td><td><a href="#CR-06">CR-06</a>, <a href="#CR-07">CR-07</a></td></tr>
+      <tr><td>검색 줄·기간·키워드·Y/N 선택</td><td><code>SearchBar</code>, <code>SearchItem</code>, <code>DateRangeFilter</code>, <code>KeywordSearch</code>, <code>YnSelect</code>(접근성 이름 <code>ariaLabel</code>, 기본 '사용여부' — T23)</td><td>T03, T23</td><td><a href="#CR-06">CR-06</a>, <a href="#CR-07">CR-07</a></td></tr>
       <tr><td>목록 표·Y/N 태그·마스킹 이름</td><td><code>DataTable</code>, <code>YnTag</code>, <code>MaskedName</code></td><td>T03</td><td><a href="#CR-05">CR-05</a>, <a href="#CR-08">CR-08</a>, <a href="#CR-14">CR-14</a></td></tr>
       <tr><td>엑셀 다운로드·사유 입력</td><td><code>ExcelButton</code>, <code>PrivacyReasonModal</code></td><td>T03</td><td><a href="#CR-15">CR-15</a>, <a href="#CMN-P04">CMN-P04</a></td></tr>
       <tr><td>회원 개인정보 팝업</td><td><code>MemberInfoModal</code></td><td>T03</td><td><a href="#CMN-P03">CMN-P03</a></td></tr>
@@ -1292,6 +1292,7 @@
       <tr><td>웹 에디터</td><td><code>WebEditor</code></td><td>T04</td><td>기획서 4.6</td></tr>
       <tr><td>순서 변경 목록</td><td><code>SortableList</code></td><td>T04</td><td>D-15②</td></tr>
       <tr><td>콘텐츠·제휴처 검색 팝업</td><td><code>ContentSearchModal</code>, <code>PartnerSearchModal</code></td><td>T04</td><td><a href="#CMN-P01">CMN-P01</a>, <a href="#CMN-P02">CMN-P02</a></td></tr>
+      <tr><td>제휴처 표시명(회색 '(콘텐츠명)'·'(사용 안 함)')</td><td><code>PartnerNameText</code></td><td>T26</td><td><a href="#CMN-P02">CMN-P02</a>, <a href="ptn.html#PTN-01">PTN-01</a>·03·04·05, <a href="bdg.html#BDG-02">BDG-02</a></td></tr>
     </tbody>
   </table>
   </div>
@@ -1343,7 +1344,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.5 · 공통(CMN) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.6 · 공통(CMN) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>

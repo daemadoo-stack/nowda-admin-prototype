@@ -24,7 +24,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">회원 관리 (MEM)</span>
-  <span class="doc-head-meta">v0.5 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.6 · 2026-12-06</span>
 </header>
 
 <div class="doc-layout">
@@ -61,8 +61,8 @@
     <tbody>
       <tr><td class="mono"><a href="#MEM-01">MEM-01</a></td><td>발급 회원 관리</td><td>화면</td><td>예</td><td>T03</td></tr>
       <tr><td class="mono"><a href="#MEM-02">MEM-02</a></td><td>회원 인증 관리(디지털 관광증 인증 목록)</td><td>화면</td><td>예</td><td>T03</td></tr>
-      <tr><td class="mono"><a href="#MEM-03">MEM-03</a></td><td>고향사랑 기부 포인트 신청관리</td><td>화면</td><td>예</td><td>T09</td></tr>
-      <tr><td class="mono"><a href="#MEM-03-P01">MEM-03-P01</a></td><td>승인/거절 처리 팝업</td><td>팝업</td><td>예</td><td>T09</td></tr>
+      <tr><td class="mono"><a href="#MEM-03">MEM-03</a></td><td>고향사랑 기부 포인트 신청관리</td><td>화면</td><td>예</td><td>T09, T23</td></tr>
+      <tr><td class="mono"><a href="#MEM-03-P01">MEM-03-P01</a></td><td>승인/거절 처리 팝업</td><td>팝업</td><td>예</td><td>T09, T24</td></tr>
     </tbody>
   </table>
   </div>
@@ -515,7 +515,7 @@
       <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 회원 관리 › 고향사랑 기부 포인트 신청관리 (aprvReq)</td></tr>
       <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '고향사랑 기부 포인트 신청관리' · 주소 <code>#/aprvReq</code></td><th scope="row">개인정보</th><td>예</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span> 수정 = <a href="#MEM-03-P01">MEM-03-P01</a>의 [승인]·[거절]</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID_APRV_REQ</code>, <code>VJ_DGT_RGD_ID</code>(신청자), <code>NWD_ADMIN</code>(처리자), <code>NWD_CODE</code>(aprvReqType·aprvReqFromType·aprvSts)</td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.6, 7.5, 1.3 A-03·A-10, 1.2(<code>APRV_RJCT_CD</code> 제거)</td><th scope="row">구현 작업</th><td>T09</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.6, 7.5, 1.3 A-03·A-10, 1.2(<code>APRV_RJCT_CD</code> 제거)</td><th scope="row">구현 작업</th><td>T09, T23(다중 선택 자리 글자 '전체')</td></tr>
     </tbody>
   </table>
 
@@ -699,7 +699,7 @@
       <tr><th scope="row">종류</th><td>팝업</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MEM-03 (aprvReq 메뉴 권한을 따름)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="#MEM-03">MEM-03</a> 행의 초록 [확인]</td><th scope="row">개인정보</th><td>예</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span> 조회로 열고, [승인]·[거절]과 거절 사유 입력은 수정 권한</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID_APRV_REQ</code>, <code>VJ_DGT_RGD_ID</code>(포인트 적립), <code>NWD_FILE</code>(업로드 첨부 파기 표시), <code>NWD_ADMIN</code></td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.6, D-15④, 4.6(StoredImage), 1.3 A-08·A-10, 1.2(<code>APRV_RJCT_CD</code> 제거)</td><th scope="row">구현 작업</th><td>T09</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.6, D-15④, D-27①, 4.6(StoredImage), 1.3 A-08·A-10, 1.2(<code>APRV_RJCT_CD</code> 제거)</td><th scope="row">구현 작업</th><td>T09, T24(단위 P)</td></tr>
     </tbody>
   </table>
 
@@ -716,7 +716,7 @@
               <dt><span class="mk mk--in">2</span>디지털 관광증 신청자</dt><dd><span class="wf-link">박*연</span></dd>
               <dt><span class="mk mk--in">3</span>승인적립요청타입</dt><dd>승인적립</dd>
               <dt><span class="mk mk--in">4</span>승인적립요청 신청구분</dt><dd>고향사랑 기부</dd>
-              <dt><span class="mk mk--in">5</span>신청 포인트</dt><dd>2,000점</dd>
+              <dt><span class="mk mk--in">5</span>신청 포인트</dt><dd>2,000P</dd>
               <dt><span class="mk mk--in">6</span>비고(사용자입력)</dt><dd class="span3">기부 영수증과 탐나는 제주패스 화면을 함께 올립니다.</dd>
               <dt><span class="mk mk--in">7</span>첨부파일</dt><dd class="span3"><span class="wf-img wf-img--card">탐나는 제주패스 (견본)</span></dd>
               <dt><span class="mk mk--in">8</span>거절 사유</dt><dd class="span3"><span class="wf-textarea w-full"></span><span class="wf-counter">0/1000</span></dd>
@@ -738,13 +738,13 @@
           <div>
             <p class="wf-mini-cap">[승인](⑬)을 누른 상태</p>
             <div class="wf-modal wf-modal--xs"><span class="mk mk--tl">14</span>
-              <div class="wf-modal-body">박*연 님에게 제주사랑포인트 2,000점을 적립합니다. 승인할까요?</div>
+              <div class="wf-modal-body">박*연 님에게 제주사랑포인트 2,000P를 적립합니다. 승인할까요?</div>
               <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div>
             </div>
           </div>
           <div>
             <p class="wf-mini-cap">승인 확인 창에서 [확인] 뒤 안내 메시지</p>
-            <div class="wf-box"><span class="mk mk--tl">15</span>승인했습니다. 제주사랑포인트 2,000점이 적립되었습니다.</div>
+            <div class="wf-box"><span class="mk mk--tl">15</span>승인했습니다. 제주사랑포인트 2,000P가 적립되었습니다.</div>
           </div>
           <div>
             <p class="wf-mini-cap">승인 뒤 같은 팝업(바뀌는 항목)</p>
@@ -844,7 +844,7 @@
       <tr><td><span class="mk">2</span></td><td>디지털 관광증 신청자</td><td>MaskedName, 파란 링크 <span class="badge badge--assume">가정 A-10</span>. 모든 상태에서 같음</td><td>누르면 <a href="cmn.html#CMN-P03">CMN-P03</a> 회원 개인정보 팝업이 이 팝업 위에 열림. 승인 직후 열면 늘어난 포인트가 보임</td><td><code>VJ_DGT_RGD_ID</code> → <code>VJ_DGT_RGD_ID.NAME</code></td></tr>
       <tr><td><span class="mk">3</span></td><td>승인적립요청타입</td><td>코드명(승인적립) <span class="badge badge--assume">가정 A-03</span></td><td>-</td><td><code>APRV_REQ_TYPE</code></td></tr>
       <tr><td><span class="mk">4</span></td><td>승인적립요청 신청구분</td><td>코드명(고향사랑 기부). 값이 없으면 <code>-</code></td><td>-</td><td><code>APRV_REQ_FROM_TYPE</code></td></tr>
-      <tr><td><span class="mk">5</span></td><td>신청 포인트</td><td><code>2,000점</code> 형식(천 단위 쉼표 + '점'). 모든 상태에서 같음 (D-15④)</td><td>승인 때 이 값만큼 적립</td><td><code>APRV_REQ_PNT</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>신청 포인트</td><td><code>2,000P</code> 형식(천 단위 쉼표 + 'P', D-27①·T24). 모든 상태에서 같음 (D-15④)</td><td>승인 때 이 값만큼 적립</td><td><code>APRV_REQ_PNT</code></td></tr>
       <tr><td><span class="mk">6</span></td><td>비고(사용자입력)</td><td>사용자가 신청할 때 쓴 글 그대로, 없으면 <code>-</code>(시드 30%만 있음)</td><td>-</td><td><code>APRV_REQ_MEMO</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>첨부파일</td><td><b>대기</b>: 사용자가 올린 탐나는 제주패스 이미지(StoredImage, 너비 240). 시드 이미지는 <code>/dummy/tamna-pass-sample.svg</code>('탐나는 제주패스 (견본)'). <b>승인·거절</b>: <span class="msg">서류 파기됨(승인·거절 처리 후 자동 삭제)</span>(⑯·⑲). <b>취소</b>: <code>-</code>(⑳)</td><td>대기 이미지를 누르면 크게 보기(㉒). 승인·거절하면 이미지 경로를 지움(<code>FILEPATH</code> null). 업로드 파일(<code>upload://</code>)이면 그 파일 메타도 사용여부 N(파기 표시)</td><td><code>FILEPATH</code>, <code>NWD_FILE.USEYN</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>거절 사유</td><td><b>대기</b>: 여러 줄 입력, <b>1,000자까지</b>(더 입력되지 않음, 아래 글자 수 <code>0/1000</code>. DB 4000바이트 안에 한글이 들어가는 범위, <a href="#Q-MEM-06">Q-MEM-06</a>). 비어 있음. 거절할 때만 <b>필수</b>. <b>승인·취소</b>: <code>-</code>. <b>거절</b>: 저장된 사유. 거절 사유 코드 선택은 없음(<code>APRV_RJCT_CD</code> 제거)</td><td>수정 권한이 없으면 읽기 전용(㉑). 사유를 입력한 채 [승인]하면 사유는 저장하지 않음. 입력이 있는데 [닫기]·×를 누르면 확인 창 <span class="msg">저장하지 않은 내용이 있습니다. 닫을까요?</span>(<a href="cmn.html#Q-CMN-10">Q-CMN-10</a>, <a href="#Q-MEM-07">Q-MEM-07</a>)</td><td><code>APRV_RJCT_RSN</code></td></tr>
@@ -853,8 +853,8 @@
       <tr><td><span class="mk">11</span></td><td>[닫기]</td><td>모든 상태에 있음</td><td>팝업 닫힘. 목록은 처리 결과가 반영된 상태</td><td>-</td></tr>
       <tr><td><span class="mk">12</span></td><td>[거절]</td><td>대기 건 + 수정 권한일 때만. 버튼 순서는 주요 동작([승인])이 맨 오른쪽(<a href="cmn.html#Q-CMN-14">Q-CMN-14</a> 확정)</td><td>거절 사유가 비면 ⑰(빨간 테두리 + 문구, 확인 창 없음). 있으면 확인 창 ⑱ → [확인]: <code>APRV_STS</code> 'RJCT', <code>APRV_RJCT_RSN</code> = 입력값, <code>APRV_ACTOR_ID</code> = 로그인 관리자, <code>APRV_ACT_DTM</code> = 지금, <code>FILEPATH</code> null, <code>CHANGED</code> = 지금. <b>포인트 변화 없음</b>. → <span class="msg">거절했습니다.</span>(T09) → 팝업이 ⑲ 모습, 목록 갱신</td><td><code>APRV_STS</code>, <code>APRV_RJCT_RSN</code>, <code>APRV_ACTOR_ID</code>, <code>APRV_ACT_DTM</code>, <code>FILEPATH</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>[승인]</td><td>주요 버튼. 대기 건 + 수정 권한일 때만</td><td>확인 창 ⑭ → [확인]: 신청 건 <code>APRV_STS</code> 'APRV', <code>APRV_ACTOR_ID</code> = 로그인 관리자, <code>APRV_ACT_DTM</code> = 지금, <code>FILEPATH</code> null, <code>CHANGED</code> = 지금 / 회원 <code>JEJULOVEPOINT</code> += 신청 포인트, <code>CHANGED</code> = 지금(<b>즉시 적립</b>). <code>VERIFICATE_ID</code>는 건드리지 않음 <span class="badge badge--assume">가정 A-08</span>. → ⑮ → 팝업이 ⑯ 모습, 목록 갱신</td><td><code>APRV_STS</code>, <code>APRV_ACTOR_ID</code>, <code>APRV_ACT_DTM</code>, <code>FILEPATH</code>, <code>VJ_DGT_RGD_ID.JEJULOVEPOINT</code></td></tr>
-      <tr><td><span class="mk">14</span></td><td>승인 확인 창</td><td><span class="msg">{마스킹 이름} 님에게 제주사랑포인트 {n}점을 적립합니다. 승인할까요?</span> n은 천 단위 쉼표(예: 2,000). [취소] [확인](<a href="cmn.html#Q-CMN-14">Q-CMN-14</a> 확정, <a href="cmn.html#CR-11">CR-11</a>)</td><td>[확인] → ⑬의 저장. [취소] → 아무것도 바뀌지 않고 팝업은 대기 그대로</td><td>-</td></tr>
-      <tr><td><span class="mk">15</span></td><td>승인 완료 안내</td><td>화면 위 짧은 안내 메시지 <span class="msg">승인했습니다. 제주사랑포인트 {n}점이 적립되었습니다.</span></td><td>잠시 뒤 사라짐</td><td>-</td></tr>
+      <tr><td><span class="mk">14</span></td><td>승인 확인 창</td><td><span class="msg">{마스킹 이름} 님에게 제주사랑포인트 {n}P를 적립합니다. 승인할까요?</span> n은 천 단위 쉼표(예: 2,000P). [취소] [확인](<a href="cmn.html#Q-CMN-14">Q-CMN-14</a> 확정, <a href="cmn.html#CR-11">CR-11</a>)</td><td>[확인] → ⑬의 저장. [취소] → 아무것도 바뀌지 않고 팝업은 대기 그대로</td><td>-</td></tr>
+      <tr><td><span class="mk">15</span></td><td>승인 완료 안내</td><td>화면 위 짧은 안내 메시지 <span class="msg">승인했습니다. 제주사랑포인트 {n}P가 적립되었습니다.</span></td><td>잠시 뒤 사라짐</td><td>-</td></tr>
       <tr><td><span class="mk">16</span></td><td>승인 뒤 모습</td><td>첨부 <span class="msg">서류 파기됨(승인·거절 처리 후 자동 삭제)</span>, 거절 사유 <code>-</code>, 처리 상태 '승인', 처리일시 표시. 버튼은 [닫기]만</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">17</span></td><td>거절 사유 누락</td><td>입력란 빨간 테두리 + 아래 빨간 글자 <span class="msg">거절 사유를 입력하세요.</span></td><td>입력하면 오류 표시가 사라짐</td><td>-</td></tr>
       <tr><td><span class="mk">18</span></td><td>거절 확인 창</td><td><span class="msg">거절할까요? 첨부 서류는 자동 삭제됩니다.</span> [취소] [확인]</td><td>[확인] → ⑫의 저장. [취소] → 입력한 사유는 그대로 남고 대기 유지</td><td>-</td></tr>
@@ -912,7 +912,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.5 · 회원 관리(MEM) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.6 · 회원 관리(MEM) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
