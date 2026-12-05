@@ -273,6 +273,48 @@ export function validatePublish(data: PageData): PublishValidationResult {
             );
           });
           break;
+        case 'cardGroup':
+          pushL10nIfEmpty('title', sec.title, lang, '제목', '제목');
+          sec.cards.forEach((card, idx) => {
+            const n = idx + 1;
+            pushL10nIfEmpty(
+              `cards.${card.id}.title`,
+              card.title,
+              lang,
+              `카드 ${n} 제목`,
+              '카드 제목',
+              card.id
+            );
+            pushL10nIfEmpty(
+              `cards.${card.id}.body`,
+              card.body,
+              lang,
+              `카드 ${n} 설명`,
+              '설명',
+              card.id
+            );
+            if (card.image) {
+              pushL10nIfEmpty(
+                `cards.${card.id}.imageAlt`,
+                card.imageAlt,
+                lang,
+                `카드 ${n} 대체 글`,
+                '대체 글',
+                card.id
+              );
+            }
+            if (!isBlank(card.buttonUrl)) {
+              pushL10nIfEmpty(
+                `cards.${card.id}.buttonLabel`,
+                card.buttonLabel,
+                lang,
+                `카드 ${n} 버튼 글자`,
+                '버튼 글자',
+                card.id
+              );
+            }
+          });
+          break;
         case 'bannerSlide':
           break;
         case 'partnerList':
@@ -303,6 +345,21 @@ export function validatePublish(data: PageData): PublishValidationResult {
         break;
       case 'button':
         pushCommonIfEmpty('url', sec.url, '링크', '링크', 'input');
+        break;
+      case 'cardGroup':
+        sec.cards.forEach((card, idx) => {
+          // 국문 버튼 글자가 있는데 링크가 비면 '버튼 링크' 필수
+          if (!isBlank(card.buttonLabel.kr)) {
+            pushCommonIfEmpty(
+              `cards.${card.id}.buttonUrl`,
+              card.buttonUrl,
+              `카드 ${idx + 1} 버튼 링크`,
+              '버튼 링크',
+              'input',
+              card.id
+            );
+          }
+        });
         break;
       case 'quickLinks':
         sec.items.forEach((item, idx) => {

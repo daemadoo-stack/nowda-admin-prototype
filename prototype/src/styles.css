@@ -5491,3 +5491,97 @@ body,
 .pge-pv-table-note.is-mobile {
   font-size: 12px;
 }
+
+/* 카드 묶음 (cardGroup, T30) */
+.pge-pv-cardgroup {
+  display: grid;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.pge-pv-cardgroup.is-mobile {
+  gap: 14px;
+}
+
+.pge-pv-cardgroup-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.pge-pv-cardgroup-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.pge-pv-cardgroup-media .pge-pv-cardgroup-img,
+.pge-pv-cardgroup-media .stored-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+
+.pge-pv-cardgroup-copy {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 12px;
+  min-width: 0;
+}
+
+.pge-pv-cardgroup.is-mobile .pge-pv-cardgroup-copy {
+  padding: 16px 16px 10px;
+}
+
+.pge-pv-cardgroup-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+}
+
+.pge-pv-cardgroup-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+.pge-pv-cardgroup-action {
+  display: flex;
+  padding: 8px 20px 20px;
+}
+
+.pge-pv-cardgroup.is-mobile .pge-pv-cardgroup-action {
+  padding: 8px 16px 16px;
+}
+
+.pge-pv-cardgroup-btn {
+  min-width: 0;
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+.pge-pv-cardgroup.is-mobile .pge-pv-cardgroup-btn {
+  width: 100%;
+}
+
+.pge-pv-cardgroup-media .stored-image-empty {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+  border-radius: 0;
+}

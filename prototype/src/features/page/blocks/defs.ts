@@ -5,7 +5,9 @@ import {
   type BannerSlideSection,
   type BlockType,
   type ButtonSection,
+  type CardGroupSection,
   type EventListSection,
+  type GroupCard,
   type IconGridSection,
   type IconItem,
   type ImageTextSection,
@@ -136,6 +138,16 @@ export const BLOCK_DEFS: Record<BlockType, BlockDef> = {
     hasBackground: true,
     itemRange: { unit: '행', min: 1, max: 20 },
   },
+  cardGroup: {
+    type: 'cardGroup',
+    group: 'general',
+    name: '카드 묶음',
+    summary: '카드 1~6개(이미지·제목·설명·버튼)',
+    description:
+      '제목·설명·버튼이 있는 카드를 2~3열로 늘어놓습니다. 모바일에서는 세로로 쌓입니다.',
+    hasBackground: true,
+    itemRange: { unit: '카드', min: 1, max: 6 },
+  },
   bannerSlide: {
     type: 'bannerSlide',
     group: 'data',
@@ -224,7 +236,11 @@ export function maxItemNumber(
     }
   };
   for (const sec of sections) {
-    if (sec.type === 'levelCards' || sec.type === 'stepCards') {
+    if (
+      sec.type === 'levelCards' ||
+      sec.type === 'stepCards' ||
+      sec.type === 'cardGroup'
+    ) {
       for (const card of sec.cards) check(card.id);
     } else if (sec.type === 'iconGrid' || sec.type === 'quickLinks') {
       for (const item of sec.items) check(item.id);
@@ -281,6 +297,19 @@ export function createQuickLink(id: string): QuickLink {
     label: emptyL10n(),
     url: '',
     target: 'current',
+  };
+}
+
+export function createGroupCard(id: string): GroupCard {
+  return {
+    id,
+    image: null,
+    imageAlt: emptyL10n(),
+    title: emptyL10n(),
+    body: emptyL10n(),
+    buttonLabel: emptyL10n(),
+    buttonUrl: null,
+    buttonTarget: 'current',
   };
 }
 
@@ -457,6 +486,23 @@ export function createDefaultSection(
           createTableRow(allocItem(), 2),
         ],
         note: emptyL10n(),
+      };
+      return sec;
+    }
+    case 'cardGroup': {
+      const sec: CardGroupSection = {
+        id,
+        type: 'cardGroup',
+        hidden: false,
+        background: 'white',
+        title: emptyL10n(),
+        description: emptyL10n(),
+        columns: 3,
+        cards: [
+          createGroupCard(allocItem()),
+          createGroupCard(allocItem()),
+          createGroupCard(allocItem()),
+        ],
       };
       return sec;
     }
@@ -723,6 +769,17 @@ export function validateSectionForSave(section: PageSection): SectionFieldError[
         });
       }
       break;
+    case 'cardGroup':
+      checkL10nBytes(errors, sid, 'title', section.title, 200);
+      checkL10nBytes(errors, sid, 'description', section.description, 500);
+      for (const card of section.cards) {
+        checkL10nBytes(errors, sid, `cards.${card.id}.imageAlt`, card.imageAlt, 200, card.id);
+        checkL10nBytes(errors, sid, `cards.${card.id}.title`, card.title, 100, card.id);
+        checkL10nBytes(errors, sid, `cards.${card.id}.body`, card.body, 1000, card.id);
+        checkL10nBytes(errors, sid, `cards.${card.id}.buttonLabel`, card.buttonLabel, 50, card.id);
+        checkLinkField(errors, sid, `cards.${card.id}.buttonUrl`, card.buttonUrl, card.id);
+      }
+      break;
     case 'bannerSlide':
       checkIntRange(errors, sid, 'maxCount', '최대 개수', section.maxCount, 1, 10, true);
       checkIntRange(errors, sid, 'intervalSec', '넘김 간격', section.intervalSec, 3, 10, false);
@@ -801,6 +858,12 @@ function collectSectionL10ns(section: PageSection): L10n[] {
         ...section.headers,
         ...section.rows.flatMap((r) => r.cells),
         section.note,
+      ];
+    case 'cardGroup':
+      return [
+        section.title,
+        section.description,
+        ...section.cards.flatMap((c) => [c.imageAlt, c.title, c.body, c.buttonLabel]),
       ];
     case 'bannerSlide':
       return [];
@@ -940,6 +1003,24 @@ export async function translateSection(
         ),
       ]);
       return { ...section, title, description, note, headers, rows };
+    }
+    case 'cardGroup': {
+      const [title, description, cards] = await Promise.all([
+        translateL10n(section.title, targetLang),
+        translateL10n(section.description, targetLang),
+        Promise.all(
+          section.cards.map(async (c) => {
+            const [imageAlt, cTitle, body, buttonLabel] = await Promise.all([
+              translateL10n(c.imageAlt, targetLang),
+              translateL10n(c.title, targetLang),
+              translateL10n(c.body, targetLang),
+              translateL10n(c.buttonLabel, targetLang),
+            ]);
+            return { ...c, imageAlt, title: cTitle, body, buttonLabel };
+          })
+        ),
+      ]);
+      return { ...section, title, description, cards };
     }
     case 'bannerSlide':
       return section;
@@ -1143,6 +1224,34 @@ export function mergeTranslatedSection(
             ...r,
             cells: r.cells.map((c, i) =>
               mergeTranslatedL10n(c, trRow.cells[i], targetLang)
+            ),
+          };
+        }),
+      };
+    }
+    case 'cardGroup': {
+      const tr = translated as CardGroupSection;
+      const trCards = new Map<string, GroupCard>(tr.cards.map((c) => [c.id, c]));
+      return {
+        ...current,
+        title: mergeTranslatedL10n(current.title, tr.title, targetLang),
+        description: mergeTranslatedL10n(
+          current.description,
+          tr.description,
+          targetLang
+        ),
+        cards: current.cards.map((c) => {
+          const tc = trCards.get(c.id);
+          if (!tc) return c;
+          return {
+            ...c,
+            imageAlt: mergeTranslatedL10n(c.imageAlt, tc.imageAlt, targetLang),
+            title: mergeTranslatedL10n(c.title, tc.title, targetLang),
+            body: mergeTranslatedL10n(c.body, tc.body, targetLang),
+            buttonLabel: mergeTranslatedL10n(
+              c.buttonLabel,
+              tc.buttonLabel,
+              targetLang
             ),
           };
         }),

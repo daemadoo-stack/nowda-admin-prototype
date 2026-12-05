@@ -1,6 +1,7 @@
 import type { PageSection } from '../../../../data/pageSchema';
 import { BannerSlideEditor } from './BannerSlideEditor';
 import { ButtonEditor } from './ButtonEditor';
+import { CardGroupEditor } from './CardGroupEditor';
 import { EventListEditor } from './EventListEditor';
 import { IconGridEditor } from './IconGridEditor';
 import { ImageTextEditor } from './ImageTextEditor';
@@ -38,6 +39,8 @@ export function BlockEditorDispatcher(props: BlockEditorProps<PageSection>) {
       return <QuickLinksEditor section={section} onChange={onChange} {...rest} />;
     case 'table':
       return <TableEditor section={section} onChange={onChange} {...rest} />;
+    case 'cardGroup':
+      return <CardGroupEditor section={section} onChange={onChange} {...rest} />;
     case 'bannerSlide':
       return <BannerSlideEditor section={section} onChange={onChange} {...rest} />;
     case 'partnerList':

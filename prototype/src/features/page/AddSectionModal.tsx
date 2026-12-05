@@ -102,6 +102,14 @@ function BlockThumb({ type }: { type: BlockType }) {
           </div>
         </div>
       );
+    case 'cardGroup':
+      return (
+        <div className="pge-thumb pge-thumb-row" aria-hidden="true">
+          <span className="pge-th-card" />
+          <span className="pge-th-card" />
+          <span className="pge-th-card" />
+        </div>
+      );
     case 'bannerSlide':
       return (
         <div className="pge-thumb pge-thumb-center" aria-hidden="true">
