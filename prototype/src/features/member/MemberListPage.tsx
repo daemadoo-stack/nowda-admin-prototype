@@ -20,7 +20,7 @@ import {
   maskPhoneQuery,
   type DateRange,
 } from '../../lib/filters';
-import { fmtNumber } from '../../lib/format';
+import { fmtNumber, fmtPoint } from '../../lib/format';
 import { maskName } from '../../lib/masking';
 import { isWithdrawn, memberCells, WITHDRAWN_NAME } from '../../lib/memberDisplay';
 
@@ -230,7 +230,7 @@ export function MemberListPage() {
         key: 'JEJULOVEPOINT',
         width: 112,
         align: 'right',
-        render: (val: number) => fmtNumber(val),
+        render: (val: number) => fmtPoint(val),
       },
       {
         title: '마케팅 동의',

@@ -240,6 +240,15 @@ export function CouponForm({
     [mode, couponId, couponCodes]
   );
 
+  // [확정 D-36] 쿠폰번호 파일 머리칸 *: 등록 화면(create), 또는 수정 화면에서 저장된 사용여부 Y 코드가 0건일 때
+  // (이번에 올린 파일 결과(uploadResult)와는 무관 — 저장 검증이 보는 저장소 값 기준)
+  const couponFileRequired = useMemo(
+    () =>
+      mode === 'create' ||
+      countActiveCodes({ VJ_DGT_COUPON_CODE: couponCodes }, couponId) === 0,
+    [mode, couponId, couponCodes]
+  );
+
   const quantitySummary = useMemo(() => {
     if (mode !== 'edit' || !targetCoupon) return null;
     const q = couponQuantity(
@@ -788,7 +797,13 @@ export function CouponForm({
               {/* 쿠폰번호 파일 (발행방식 개별일 때만) */}
               {values.issueType === 'individual' && (
                 <div className="sys-form-row">
-                  <div className="sys-form-th">
+                  <div
+                    className={
+                      couponFileRequired
+                        ? 'sys-form-th is-required'
+                        : 'sys-form-th'
+                    }
+                  >
                     <span>쿠폰번호 파일</span>
                   </div>
                   <div className="sys-form-td" ref={couponFileWrapRef}>
