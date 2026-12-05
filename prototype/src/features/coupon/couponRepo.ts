@@ -207,6 +207,19 @@ export function countActiveWaitCodes(
 }
 
 /**
+ * [확정 D-30②] 이 쿠폰의 사용여부 Y 코드 건수(상태 무관, 신규는 0)
+ */
+export function countActiveCodes(
+  tables: Pick<DbTables, 'VJ_DGT_COUPON_CODE'>,
+  couponId: string | null
+): number {
+  if (!couponId) return 0;
+  return tables.VJ_DGT_COUPON_CODE.filter(
+    (c) => c.COUPONID === couponId && c.USEYN === 'y'
+  ).length;
+}
+
+/**
  * 같은 쿠폰 안에 이미 등록된 쿠폰번호 집합 (U-06 준수를 위해 USEYN과 무관하게 전체 확인)
  */
 export function existingCouponCodeSet(
@@ -227,9 +240,9 @@ export function existingCouponCodeSet(
  * PTN-04 쿠폰 등록·수정 검증 (기획서 6.8절, D-14⑤, D-15⑥, R-01·R-02·R-07)
  */
 export function validateCouponForm(
-  mode: 'create' | 'edit',
   values: CouponFormValues,
-  uploadResult: CouponUploadResult | null
+  uploadResult: CouponUploadResult | null,
+  existingActiveCodeCount = 0
 ): CouponValidationResult {
   const errors: CouponFormErrors = {};
 
@@ -295,8 +308,10 @@ export function validateCouponForm(
     } else if (!COMMON_CODE_REGEX.test(trimmedCode)) {
       errors.commonCode = COMMON_CODE_FORMAT_MSG;
     }
-  } else if (mode === 'create') {
-    if (!uploadResult || uploadResult.remainingCodes.length === 0) {
+  } else {
+    // [확정 D-30②] 개별 쿠폰은 저장 뒤 사용여부 Y 코드(기존 + 이번 업로드)가 1건 이상이어야 한다
+    const uploadCount = uploadResult?.remainingCodes.length ?? 0;
+    if (existingActiveCodeCount + uploadCount === 0) {
       errors.couponFile = requiredMsg('쿠폰번호 파일', 'file');
     }
   }

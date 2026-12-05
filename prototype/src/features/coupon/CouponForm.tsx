@@ -32,6 +32,7 @@ import {
   countActiveWaitCodes,
   EXPOSED_LANG_COUPON_NAME_MSG,
   existingCouponCodeSet,
+  countActiveCodes,
   hasIssuedOrUsedCodes,
   isSameCouponValues,
   ISSUE_LOCKED_MSG,
@@ -407,7 +408,15 @@ export function CouponForm({
   const handleSave = async () => {
     if (!canEdit || savingRef.current) return;
 
-    const validation = validateCouponForm(mode, values, uploadResult);
+    const existingActiveCodeCount =
+      mode === 'edit'
+        ? countActiveCodes(useDb.getState().tables, couponId)
+        : 0;
+    const validation = validateCouponForm(
+      values,
+      uploadResult,
+      existingActiveCodeCount
+    );
     if (!validation.valid) {
       setErrors(validation.errors);
       saveState.setInvalid();
