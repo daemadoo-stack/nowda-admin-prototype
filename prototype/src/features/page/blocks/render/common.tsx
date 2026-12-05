@@ -100,6 +100,7 @@ export function RenderText({
  * - 폭 100%, 안쪽 여백 PC 48px · 모바일 24px (fullBleed면 여백 없음)
  * - 배경 white = 흰색, tint = 옅은 회색, dark = 어두운 색(글자 흰색), yellow = 옅은 노랑, green = 옅은 초록
  * - 소개 문단에 배경 이미지가 있으면 섹션 전체에 깔고 어두운 막 + 흰 글자(배경 색은 안 보임)
+ *   '이미지 위 글자'가 dark면 막 없이 그림만 깔고 어두운 글자(is-bg-text-dark)
  */
 export function SectionShell({
   section,
@@ -116,11 +117,14 @@ export function SectionShell({
   const bgImageUrl = useFileUrl(bgImagePath);
   // 경로가 있고 그림 주소도 얻었을 때만 배경 그림 모드(못 찾으면 배경 색 기준 글자색)
   const hasBgImage = Boolean(bgImagePath && bgImageUrl);
+  const darkText =
+    hasBgImage && section.type === 'intro' && section.backgroundTextTone === 'dark';
   const classes = [
     'pge-pv-section',
     `is-${device}`,
     `is-${section.background}`,
     hasBgImage ? 'has-bg-image' : '',
+    darkText ? 'is-bg-text-dark' : '',
     fullBleed ? 'is-fullbleed' : '',
   ]
     .filter(Boolean)
@@ -128,7 +132,9 @@ export function SectionShell({
   const style: CSSProperties | undefined =
     hasBgImage
       ? {
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("${bgImageUrl}")`,
+          backgroundImage: darkText
+            ? `url("${bgImageUrl}")`
+            : `linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("${bgImageUrl}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',

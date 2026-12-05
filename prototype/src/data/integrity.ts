@@ -91,6 +91,13 @@ function isValidPageDataStructure(data: PageData | null | undefined): boolean {
     ) {
       return false;
     }
+    if (
+      sec.type === 'intro' &&
+      sec.backgroundTextTone !== 'light' &&
+      sec.backgroundTextTone !== 'dark'
+    ) {
+      return false;
+    }
     if (sec.type === 'levelCards') {
       if (!checkItems(sec.cards, 1, 6)) return false;
     } else if (sec.type === 'stepCards') {
