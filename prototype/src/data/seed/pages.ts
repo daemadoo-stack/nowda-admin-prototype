@@ -292,7 +292,7 @@ function buildGuideSectionsV2(opts: {
       type: 'cardGroup',
       hidden: false,
       background: 'white',
-      title: emptyL10n(),
+      title: makeL10n('나우다를 즐기는 세 가지 방법', langs),
       description: emptyL10n(),
       columns: 3,
       cards: [
