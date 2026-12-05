@@ -64,7 +64,7 @@ export function IntroEditor({
       </FieldRow>
       <FieldRow
         label="배경 이미지"
-        help="넣으면 섹션 전체에 깔리고 글자는 흰색으로 보입니다. 배경 색은 이미지가 없을 때만 보입니다. 모든 언어에 공통입니다. jpg, png, webp, svg (최대 5MB)"
+        help="넣으면 섹션 전체에 깔리고 글자색은 아래 '이미지 위 글자'를 따릅니다. 배경 색은 이미지가 없을 때만 보입니다. 모든 언어에 공통입니다. jpg, png, webp, svg (최대 5MB)"
         error={getError('backgroundImage', null)}
         errorKey={makeErrorDomKey(section.id, 'backgroundImage', null)}
       >
@@ -76,6 +76,26 @@ export function IntroEditor({
           recommend={{ width: 1920, height: 800 }}
           disabled={disabled}
           status={getError('backgroundImage', null) ? 'error' : undefined}
+        />
+      </FieldRow>
+      <FieldRow
+        label="이미지 위 글자"
+        help="배경 이미지가 있을 때만 쓰입니다. 밝은 그림이면 '어두운 글자'를 고르세요."
+      >
+        <Radio.Group
+          aria-label="이미지 위 글자"
+          value={section.backgroundTextTone}
+          disabled={disabled || !section.backgroundImage}
+          onChange={(e) =>
+            onChange({
+              ...section,
+              backgroundTextTone: e.target.value as 'light' | 'dark',
+            })
+          }
+          options={[
+            { label: '흰 글자(어두운 막)', value: 'light' },
+            { label: '어두운 글자(막 없음)', value: 'dark' },
+          ]}
         />
       </FieldRow>
     </div>

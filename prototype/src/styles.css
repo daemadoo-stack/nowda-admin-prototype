@@ -4386,6 +4386,10 @@ body,
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
+.pge-pv-section.has-bg-image.is-bg-text-dark {
+  border-bottom-color: #eef2f6;
+}
+
 .pge-pv-section:last-child {
   border-bottom: 0;
 }
@@ -4453,6 +4457,19 @@ body,
 
 .pge-pv-section.is-dark .pge-pv-step-arrow {
   color: #8ccbff;
+}
+
+/* 소개 문단 배경 이미지 + '어두운 글자': 그림이 보이는 동안은 배경 색과 상관없이 어두운 글자 */
+.pge-pv-section.has-bg-image.is-bg-text-dark .pge-pv-intro-title {
+  color: #0f172a;
+}
+
+.pge-pv-section.has-bg-image.is-bg-text-dark .pge-pv-intro-body {
+  color: #334155;
+}
+
+.pge-pv-section.has-bg-image.is-bg-text-dark .pge-pv-intro-eyebrow {
+  color: #2d8fd5;
 }
 
 .pge-pv-inner {

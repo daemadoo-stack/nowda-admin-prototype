@@ -56,7 +56,7 @@ type SectionBase = {
 /** 데이터 연결 블록 공통: '전체보기' 링크 */
 export type MoreLink = { show: boolean; url: string | null };
 
-export type IntroSection      = SectionBase & { type: 'intro'; eyebrow: L10n; title: L10n; body: L10n; align: 'center' | 'left'; backgroundImage: FilePath | null };
+export type IntroSection      = SectionBase & { type: 'intro'; eyebrow: L10n; title: L10n; body: L10n; align: 'center' | 'left'; backgroundImage: FilePath | null; backgroundTextTone: 'light' | 'dark' };
 export type ImageTextSection  = SectionBase & { type: 'imageText'; title: L10n; body: L10n; image: FilePath | null; imageAlt: L10n; imagePosition: 'left' | 'right' };
 export type LevelCard         = { id: string; level: L10n; name: L10n; condition: L10n; benefits: L10n; image: FilePath | null };
 export type LevelCardsSection = SectionBase & { type: 'levelCards'; title: L10n; description: L10n; cards: LevelCard[] };
