@@ -12,6 +12,7 @@ import { ByteLimitInput } from '../../components/ByteLimitInput';
 import { FormFooter } from '../../components/FormFooter';
 import { LangTabs } from '../../components/LangTabs';
 import { PagePanel } from '../../components/PagePanel';
+import { PartnerNameText } from '../../components/PartnerNameText';
 import { PartnerSearchModal } from '../../components/PartnerSearchModal';
 import { RecordIdRow } from '../../components/RecordIdRow';
 import { SaveButton, useSaveState } from '../../components/SaveButton';
@@ -21,7 +22,6 @@ import { useDb } from '../../data/db';
 import {
   buildContentsMap,
   couponQuantity,
-  partnerDisplayName,
 } from '../../data/selectors';
 import type { IssueType, LangCd, VjDgtPartner } from '../../data/types';
 import { fmtNumber } from '../../lib/format';
@@ -626,13 +626,11 @@ export function CouponForm({
                       {selectedPartner ? (
                         <div className="coupon-selected-partner">
                           <span className="coupon-selected-partner-name">
-                            {partnerDisplayName(selectedPartner, contentsMap)}
-                            {selectedPartner.USEYN === 'n' && (
-                              <span className="coupon-partner-inactive">
-                                {' '}
-                                (사용 안 함)
-                              </span>
-                            )}
+                            <PartnerNameText
+                              partner={selectedPartner}
+                              contentsMap={contentsMap}
+                              inactive={selectedPartner.USEYN === 'n'}
+                            />
                           </span>
                           <span className="mono-text coupon-selected-partner-id">
                             {selectedPartner.PARTNERID}

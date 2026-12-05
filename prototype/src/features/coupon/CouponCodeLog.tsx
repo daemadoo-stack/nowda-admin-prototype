@@ -10,11 +10,11 @@ import { ExcelButton, type ExcelColumn } from '../../components/ExcelButton';
 import { FormFooter } from '../../components/FormFooter';
 import { MemberInfoModal } from '../../components/MemberInfoModal';
 import { PagePanel } from '../../components/PagePanel';
+import { PartnerNameText } from '../../components/PartnerNameText';
 import { useDb } from '../../data/db';
 import {
   buildContentsMap,
   couponCodeStats,
-  partnerDisplayName,
 } from '../../data/selectors';
 import type {
   CodeStatus,
@@ -116,11 +116,11 @@ export function CouponCodeLog({ couponId, onClose }: CouponCodeLogProps) {
 
   const contentsMap = useMemo(() => buildContentsMap(contents), [contents]);
 
-  const partnerName = useMemo(() => {
-    if (!coupon) return '(이름 없음)';
-    const partner = partners.find((p) => p.PARTNERID === coupon.PARTNERID);
-    return partnerDisplayName(partner, contentsMap);
-  }, [coupon, partners, contentsMap]);
+  const couponPartner = useMemo(
+    () =>
+      coupon ? partners.find((p) => p.PARTNERID === coupon.PARTNERID) : undefined,
+    [coupon, partners]
+  );
 
   const memberMap = useMemo(
     () => new Map<string, VjDgtRgdId>(members.map((m) => [m.ID, m])),
@@ -278,7 +278,9 @@ export function CouponCodeLog({ couponId, onClose }: CouponCodeLogProps) {
     >
       <div className="coupon-log-info">
         <p className="coupon-log-info-main">
-          {`제휴처: ${partnerName} | ${
+          제휴처:{' '}
+          <PartnerNameText partner={couponPartner} contentsMap={contentsMap} />
+          {` | ${
             isCommon
               ? '공통 발행(무제한) 쿠폰 발급/사용 이력'
               : '개별 발행(1인 1매) 쿠폰 발급/사용 이력'

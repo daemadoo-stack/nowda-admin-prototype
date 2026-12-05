@@ -13,6 +13,7 @@ import type { VjDgtPartner } from '../data/types';
 import { equalsId, includesText } from '../lib/filters';
 import { DataTable } from './DataTable';
 import { KeywordSearch } from './KeywordSearch';
+import { PartnerNameText } from './PartnerNameText';
 import { SearchBar, SearchItem } from './SearchBar';
 import { YnSelect, type YnSelectValue } from './YnSelect';
 import { YnTag } from './YnTag';
@@ -113,7 +114,9 @@ function PartnerSearchBody({
       {
         title: '명칭',
         key: 'displayName',
-        render: (_val, record) => partnerDisplayName(record, contentsMap),
+        render: (_val, record) => (
+          <PartnerNameText partner={record} contentsMap={contentsMap} />
+        ),
       },
       {
         title: '스팟 분류',

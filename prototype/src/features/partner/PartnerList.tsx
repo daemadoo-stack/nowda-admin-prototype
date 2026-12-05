@@ -9,6 +9,7 @@ import {
   type KeywordFieldOption,
 } from '../../components/KeywordSearch';
 import { PagePanel } from '../../components/PagePanel';
+import { PartnerNameText } from '../../components/PartnerNameText';
 import { SearchBar, SearchItem } from '../../components/SearchBar';
 import { YnSelect, type YnSelectValue } from '../../components/YnSelect';
 import { YnTag } from '../../components/YnTag';
@@ -17,7 +18,6 @@ import {
   activeCodes,
   buildContentsMap,
   partnerDisplayName,
-  partnerUsesContentName,
 } from '../../data/selectors';
 import type { VjDgtPartner } from '../../data/types';
 import {
@@ -132,24 +132,9 @@ export function PartnerList({ onCreate, onSelect }: PartnerListProps) {
         title: '명칭',
         key: 'displayName',
         align: 'left',
-        render: (_val, record) => {
-          const displayName = partnerDisplayName(record, contentsMap);
-          const usesContentName =
-            partnerUsesContentName(record) &&
-            Boolean(
-              record.CONTENTSID &&
-                contentsMap.get(record.CONTENTSID)?.TITLE_KR?.trim()
-            );
-
-          return (
-            <span>
-              {displayName}
-              {usesContentName && (
-                <span className="partner-content-name-badge"> (콘텐츠명)</span>
-              )}
-            </span>
-          );
-        },
+        render: (_val, record) => (
+          <PartnerNameText partner={record} contentsMap={contentsMap} />
+        ),
       },
       {
         title: '스팟 분류',
