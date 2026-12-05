@@ -41,7 +41,7 @@ function confirmColumnDelete(): Promise<boolean> {
 
 /**
  * 표 편집 폼 (기획서 6.19·7.8.1절):
- * 제목 · 설명 · 열 머리(2~4, 가로 입력) · 행 목록(1~20) · 표 아래 주석
+ * 제목(선택) · 설명 · 열 머리(2~4, 가로 입력) · 행 목록(1~20) · 표 아래 주석
  * - 열 수·순서는 언어 공통, 열 머리·칸 문구는 고른 언어 탭의 값만 보인다.
  */
 export function TableEditor({
@@ -110,11 +110,11 @@ export function TableEditor({
       <div className="sys-form-table">
         <L10nInput
           label="제목"
-          required
           value={section.title}
           lang={lang}
           onChange={(title) => onChange({ ...section, title })}
           maxBytes={200}
+          help="비우면 제목 없이 표만 보입니다."
           disabled={disabled}
           error={getError('title', lang)}
           errorKey={makeErrorDomKey(section.id, 'title', lang)}
@@ -224,17 +224,21 @@ export function TableEditor({
         forceExpand={forceExpand}
         getTitle={(row) => {
           const first = row.cells[0];
-          return first ? first[lang] || first.kr || '' : '';
+          const text = first ? first[lang] || first.kr || '' : '';
+          // 칸 안 줄바꿈이 있으면 첫 줄만 머리에 보인다
+          return text.split(/\r?\n/)[0];
         }}
         onChange={(rows) => onChange({ ...section, rows })}
         onCreateItem={() => createTableRow(allocItemId(), colCount)}
         renderBody={(row, rowIdx) => (
           <div className="sys-form-table">
             {section.headers.map((_, cellIdx) => (
-              <L10nInput
+              <L10nTextArea
                 key={cellIdx}
                 label={columnLabel(cellIdx)}
                 required={cellIdx === 0}
+                rows={2}
+                help={cellIdx === 0 ? '줄바꿈은 그대로 표시됩니다.' : undefined}
                 value={row.cells[cellIdx] ?? emptyL10n()}
                 lang={lang}
                 onChange={(next) => updateCell(rowIdx, cellIdx, next)}

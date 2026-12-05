@@ -251,7 +251,7 @@ export function validatePublish(data: PageData): PublishValidationResult {
           });
           break;
         case 'table':
-          pushL10nIfEmpty('title', sec.title, lang, '제목', '제목');
+          // 제목은 선택 입력 (D-37②) — 게시 검증에서 뺀다
           sec.headers.forEach((header, idx) => {
             pushL10nIfEmpty(
               `headers.${idx}`,
