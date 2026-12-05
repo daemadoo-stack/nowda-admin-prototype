@@ -91,7 +91,8 @@ export function SpotCategoryModal({
     >
       <div className="spot-category-modal-body">
         <p className="spot-category-modal-guide">
-          포인트 지급·홍보용 QR은 &apos;기타&apos;를 고르세요.
+          포인트 지급·홍보용 QR은 &apos;기타&apos;를 고르세요. 사용자 목록에
+          보이지 않게 하려면 &apos;해당 언어 앱 노출&apos;을 모두 N으로 두세요.
         </p>
 
         {options.length === 0 ? (

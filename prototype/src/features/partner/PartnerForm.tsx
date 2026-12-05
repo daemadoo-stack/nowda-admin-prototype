@@ -32,10 +32,14 @@ import { SpotCategoryModal } from './SpotCategoryModal';
 import {
   buildPartnerInitialValues,
   buildPartnerQrItems,
+  coordToRaw,
   countActivePartnerDependencies,
   EXPOSED_LANG_NAME_MSG,
+  hasAtMostDecimals,
   hasPendingQrChanges,
   isSamePartnerValues,
+  parseStrictCoord,
+  parseStrictInt,
   resolveSpotCategories,
   savePartner,
   sortSpotCategoryCodes,
@@ -156,6 +160,39 @@ function makeCoordKeyDown(min: number, max: number, maxDecimals: number) {
 const handleLatKeyDown = makeCoordKeyDown(-90, 90, 8);
 const handleLngKeyDown = makeCoordKeyDown(-180, 180, 8);
 
+/** 0 이상 정수 InputNumber 파서 (붙여 넣은 비정상 문자열이 DOM을 덮지 않게 차단, CR-33·D-29①) */
+function strictNonNegIntParser(displayValue: string | undefined): number {
+  const trimmed = (displayValue ?? '').trim();
+  if (trimmed === '') return '' as unknown as number;
+  const parsed = parseStrictInt(trimmed);
+  return parsed != null && parsed >= 0
+    ? (trimmed as unknown as number)
+    : Number.NaN;
+}
+
+/** 1 이상 정수 InputNumber 파서 (CR-33·D-29①) */
+function strictPositiveIntParser(displayValue: string | undefined): number {
+  const trimmed = (displayValue ?? '').trim();
+  if (trimmed === '') return '' as unknown as number;
+  const parsed = parseStrictInt(trimmed);
+  return parsed != null && parsed >= 1
+    ? (trimmed as unknown as number)
+    : Number.NaN;
+}
+
+/** 좌표 InputNumber 파서 (범위·소수 8자리 이내만 통과, CR-33·D-29①) */
+function makeStrictCoordParser(min: number, max: number) {
+  return (displayValue: string | undefined): number => {
+    const trimmed = (displayValue ?? '').trim();
+    if (trimmed === '') return '' as unknown as number;
+    const parsed = parseStrictCoord(trimmed, min, max, 8);
+    return parsed != null ? (trimmed as unknown as number) : Number.NaN;
+  };
+}
+
+const strictLatParser = makeStrictCoordParser(-90, 90);
+const strictLngParser = makeStrictCoordParser(-180, 180);
+
 export type PartnerFormProps = {
   mode: 'create' | 'edit';
   partnerId: string | null;
@@ -207,6 +244,7 @@ export function PartnerForm({
   const [errors, setErrors] = useState<PartnerFormErrors>({});
   const [contentModalOpen, setContentModalOpen] = useState<boolean>(false);
   const [tagModalOpen, setTagModalOpen] = useState<boolean>(false);
+  const [numInputEpoch, setNumInputEpoch] = useState<number>(0);
   const saveState = useSaveState();
 
   const isMountedRef = useRef(true);
@@ -462,14 +500,77 @@ export function PartnerForm({
     saveState.reset();
   };
 
-  const updateCoord = (
-    field: 'latitude' | 'longitude',
-    nextVal: number | null
-  ) => {
-    const nextLat = field === 'latitude' ? nextVal : values.latitude;
-    const nextLng = field === 'longitude' ? nextVal : values.longitude;
+  const clearNumberError = (field: 'rewardPoint' | 'authRadius') => {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
 
-    setValues((prev) => ({ ...prev, [field]: nextVal }));
+  const handleRewardPointChange = (val: number | null) => {
+    if (val !== null && (!Number.isInteger(val) || val < 0)) {
+      return;
+    }
+    setValues((prev) => ({
+      ...prev,
+      rewardPoint: val,
+      rewardPointRaw: val == null ? '' : String(val),
+    }));
+    clearNumberError('rewardPoint');
+    saveState.reset();
+  };
+
+  const handleRewardPointInput = (raw: string) => {
+    setValues((prev) => ({
+      ...prev,
+      rewardPointRaw: raw,
+    }));
+    clearNumberError('rewardPoint');
+    saveState.reset();
+  };
+
+  const handleRewardPointPressEnter = () => {
+    setValues((prev) => ({
+      ...prev,
+      rewardPointRaw: prev.rewardPoint == null ? '' : String(prev.rewardPoint),
+    }));
+  };
+
+  const handleAuthRadiusChange = (val: number | null) => {
+    if (val !== null && (!Number.isInteger(val) || val < 1)) {
+      return;
+    }
+    setValues((prev) => ({
+      ...prev,
+      authRadius: val,
+      authRadiusRaw: val == null ? '' : String(val),
+    }));
+    clearNumberError('authRadius');
+    saveState.reset();
+  };
+
+  const handleAuthRadiusInput = (raw: string) => {
+    setValues((prev) => ({
+      ...prev,
+      authRadiusRaw: raw,
+    }));
+    clearNumberError('authRadius');
+    saveState.reset();
+  };
+
+  const handleAuthRadiusPressEnter = () => {
+    setValues((prev) => ({
+      ...prev,
+      authRadiusRaw: prev.authRadius == null ? '' : String(prev.authRadius),
+    }));
+  };
+
+  const clearCoordErrors = (
+    field: 'latitude' | 'longitude',
+    pairBalanced: boolean
+  ) => {
     setErrors((prevErr) => {
       let changed = false;
       const nextErr = { ...prevErr };
@@ -477,18 +578,90 @@ export function PartnerForm({
         delete nextErr[field];
         changed = true;
       }
-      if (nextErr.coords && (nextLat != null) === (nextLng != null)) {
+      if (nextErr.coords && pairBalanced) {
         delete nextErr.coords;
         changed = true;
       }
       return changed ? nextErr : prevErr;
     });
+  };
+
+  const handleCoordChange = (
+    field: 'latitude' | 'longitude',
+    nextVal: number | null
+  ) => {
+    const min = field === 'latitude' ? -90 : -180;
+    const max = field === 'latitude' ? 90 : 180;
+    if (
+      nextVal !== null &&
+      (!Number.isFinite(nextVal) ||
+        nextVal < min ||
+        nextVal > max ||
+        !hasAtMostDecimals(nextVal, 8))
+    ) {
+      return;
+    }
+
+    const rawField = field === 'latitude' ? 'latitudeRaw' : 'longitudeRaw';
+    const nextRaw = coordToRaw(nextVal);
+    const nextLatHas =
+      field === 'latitude'
+        ? nextRaw.trim().length > 0
+        : values.latitudeRaw.trim().length > 0;
+    const nextLngHas =
+      field === 'longitude'
+        ? nextRaw.trim().length > 0
+        : values.longitudeRaw.trim().length > 0;
+
+    setValues((prev) => ({
+      ...prev,
+      [field]: nextVal,
+      [rawField]: nextRaw,
+    }));
+    clearCoordErrors(field, nextLatHas === nextLngHas);
     saveState.reset();
+  };
+
+  const handleCoordInput = (field: 'latitude' | 'longitude', raw: string) => {
+    const rawField = field === 'latitude' ? 'latitudeRaw' : 'longitudeRaw';
+    const nextLatHas =
+      field === 'latitude'
+        ? raw.trim().length > 0
+        : values.latitudeRaw.trim().length > 0;
+    const nextLngHas =
+      field === 'longitude'
+        ? raw.trim().length > 0
+        : values.longitudeRaw.trim().length > 0;
+
+    setValues((prev) => ({
+      ...prev,
+      [rawField]: raw,
+    }));
+    clearCoordErrors(field, nextLatHas === nextLngHas);
+    saveState.reset();
+  };
+
+  const handleCoordPressEnter = (field: 'latitude' | 'longitude') => {
+    const rawField = field === 'latitude' ? 'latitudeRaw' : 'longitudeRaw';
+    setValues((prev) => ({
+      ...prev,
+      [rawField]: coordToRaw(prev[field]),
+    }));
   };
 
   const handleLocationAuthYnChange = (nextYn: YN) => {
     // N으로 바꿔도 기존 AUTH_RADIUS 값은 지우지 않는다 (기획서 6.7절, T10)
-    setValues((prev) => ({ ...prev, locationAuthYn: nextYn }));
+    // 단, 반경 입력란이 언마운트되었다가 다시 열릴 때 DOM과 어긋나지 않게 미확정 원문만 기존 값에 맞춘다
+    setValues((prev) => ({
+      ...prev,
+      locationAuthYn: nextYn,
+      authRadiusRaw:
+        nextYn === 'n'
+          ? prev.authRadius == null
+            ? ''
+            : String(prev.authRadius)
+          : prev.authRadiusRaw,
+    }));
     if (nextYn === 'n') {
       setErrors((prev) => {
         if (!prev.authRadius) return prev;
@@ -736,11 +909,18 @@ export function PartnerForm({
       return;
     }
 
+    const needNumSync =
+      values.rewardPointRaw !== result.normalizedValues.rewardPointRaw ||
+      values.latitudeRaw !== result.normalizedValues.latitudeRaw ||
+      values.longitudeRaw !== result.normalizedValues.longitudeRaw ||
+      values.authRadiusRaw !== result.normalizedValues.authRadiusRaw;
+
     setErrors({});
     setValues(result.normalizedValues);
     setSavedSnapshot(result.normalizedValues);
     setQrItems(result.savedQrItems);
     setTranslatedLangs({});
+    if (needNumSync) setNumInputEpoch((e) => e + 1);
     saveState.setSaved();
 
     if (mode === 'create') {
@@ -797,7 +977,8 @@ export function PartnerForm({
                         </Button>
                       )}
                       <span className="sys-form-help">
-                        없어도 등록할 수 있습니다.
+                        없어도 등록할 수 있습니다. 연결하면 사용자 제휴처 상세에
+                        &apos;비짓제주에서 자세히 보기&apos; 링크가 생깁니다.
                       </span>
                     </div>
 
@@ -869,16 +1050,21 @@ export function PartnerForm({
                   <div className="sys-form-field">
                     <div className="sys-form-inline">
                       <InputNumber<number>
+                        key={`reward-${numInputEpoch}`}
                         ref={rewardPointRef}
                         id={rewardPointInputId}
                         min={0}
                         step={1}
                         precision={0}
                         changeOnWheel={false}
+                        changeOnBlur={false}
+                        parser={strictNonNegIntParser}
                         value={values.rewardPoint}
                         status={errors.rewardPoint ? 'error' : undefined}
                         onKeyDown={handleNonNegIntKeyDown}
-                        onChange={(val) => updateField('rewardPoint', val)}
+                        onChange={handleRewardPointChange}
+                        onInput={handleRewardPointInput}
+                        onPressEnter={handleRewardPointPressEnter}
                         disabled={!canEdit}
                         style={{ width: 140 }}
                       />
@@ -1021,6 +1207,7 @@ export function PartnerForm({
                   <div className="sys-form-field">
                     <div className="sys-form-inline">
                       <InputNumber<number>
+                        key={`lat-${numInputEpoch}`}
                         ref={latRef}
                         id={latInputId}
                         aria-label="위도"
@@ -1029,19 +1216,24 @@ export function PartnerForm({
                         max={90}
                         controls={false}
                         changeOnWheel={false}
+                        changeOnBlur={false}
+                        parser={strictLatParser}
                         value={values.latitude}
                         status={
                           errors.latitude ||
-                          (errors.coords && values.latitude == null)
+                          (errors.coords && values.latitudeRaw.trim() === '')
                             ? 'error'
                             : undefined
                         }
                         onKeyDown={handleLatKeyDown}
-                        onChange={(val) => updateCoord('latitude', val)}
+                        onChange={(val) => handleCoordChange('latitude', val)}
+                        onInput={(raw) => handleCoordInput('latitude', raw)}
+                        onPressEnter={() => handleCoordPressEnter('latitude')}
                         disabled={!canEdit}
                         style={{ width: 170 }}
                       />
                       <InputNumber<number>
+                        key={`lng-${numInputEpoch}`}
                         ref={lngRef}
                         id={lngInputId}
                         aria-label="경도"
@@ -1050,15 +1242,19 @@ export function PartnerForm({
                         max={180}
                         controls={false}
                         changeOnWheel={false}
+                        changeOnBlur={false}
+                        parser={strictLngParser}
                         value={values.longitude}
                         status={
                           errors.longitude ||
-                          (errors.coords && values.longitude == null)
+                          (errors.coords && values.longitudeRaw.trim() === '')
                             ? 'error'
                             : undefined
                         }
                         onKeyDown={handleLngKeyDown}
-                        onChange={(val) => updateCoord('longitude', val)}
+                        onChange={(val) => handleCoordChange('longitude', val)}
+                        onInput={(raw) => handleCoordInput('longitude', raw)}
+                        onPressEnter={() => handleCoordPressEnter('longitude')}
                         disabled={!canEdit}
                         style={{ width: 170 }}
                       />
@@ -1117,8 +1313,8 @@ export function PartnerForm({
                         className="partner-input-md"
                       />
                       <span className="sys-form-help">
-                        앱 스팟 상세 &apos;네이버 지도에서 자세히보기&apos;
-                        링크에 쓰입니다.
+                        사용자 제휴처 상세의 &apos;네이버지도에서 자세히
+                        보기(길찾기)&apos; 링크에 쓰입니다.
                       </span>
                     </div>
                     {errors.naverPlaceId && (
@@ -1185,16 +1381,21 @@ export function PartnerForm({
                     <div className="sys-form-field">
                       <div className="sys-form-inline">
                         <InputNumber<number>
+                          key={`radius-${numInputEpoch}`}
                           ref={authRadiusRef}
                           id={authRadiusInputId}
                           min={1}
                           step={1}
                           precision={0}
                           changeOnWheel={false}
+                          changeOnBlur={false}
+                          parser={strictPositiveIntParser}
                           value={values.authRadius}
                           status={errors.authRadius ? 'error' : undefined}
                           onKeyDown={handlePositiveIntKeyDown}
-                          onChange={(val) => updateField('authRadius', val)}
+                          onChange={handleAuthRadiusChange}
+                          onInput={handleAuthRadiusInput}
+                          onPressEnter={handleAuthRadiusPressEnter}
                           disabled={!canEdit}
                           style={{ width: 140 }}
                         />
@@ -1370,6 +1571,9 @@ export function PartnerForm({
                             status={langErr?.benefitStep1 ? 'error' : undefined}
                             disabled={!canEdit}
                           />
+                          <div className="sys-form-help">
+                            앱·웹 제휴처 목록 카드에도 한 줄로 보입니다.
+                          </div>
                           {langErr?.benefitStep1 && (
                             <div className="sys-form-error" role="alert">
                               {langErr.benefitStep1}

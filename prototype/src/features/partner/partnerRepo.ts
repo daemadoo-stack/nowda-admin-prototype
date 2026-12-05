@@ -79,16 +79,20 @@ export type PartnerLangEntry = {
 export type PartnerFormValues = {
   contentsId: string | null;
   rewardPoint: number | null;
+  rewardPointRaw: string;
   thumbnail: string | null;
   stday: string | null;
   fnsday: string | null;
   categories: string[];
   latitude: number | null;
+  latitudeRaw: string;
   longitude: number | null;
+  longitudeRaw: string;
   naverPlaceId: string;
   useYn: YN;
   locationAuthYn: YN;
   authRadius: number | null;
+  authRadiusRaw: string;
   langs: Record<LangCd, PartnerLangEntry>;
   successImage: string | null;
 };
@@ -290,6 +294,38 @@ export function hasAtMostDecimals(value: number, maxDecimals: number): boolean {
   return fixed.length - dotIdx - 1 <= maxDecimals;
 }
 
+/** 엄격한 0 이상 정수 파싱 (음수·소수·지수·문자 거부, CR-33·D-29①) */
+export function parseStrictInt(raw: string): number | null {
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) return null;
+  const num = Number(trimmed);
+  if (!Number.isSafeInteger(num)) return null;
+  return num;
+}
+
+/** 엄격한 좌표 실수 파싱 (범위·소수 자릿수 검사, 지수·문자 거부, CR-33·D-29①) */
+export function parseStrictCoord(
+  raw: string,
+  min: number,
+  max: number,
+  maxDecimals = 8
+): number | null {
+  const trimmed = raw.trim();
+  const re = new RegExp(`^-?\\d+(?:\\.\\d{1,${maxDecimals}})?$`);
+  if (!re.test(trimmed)) return null;
+  const num = Number(trimmed);
+  if (!Number.isFinite(num) || num < min || num > max) return null;
+  return Object.is(num, -0) ? 0 : num;
+}
+
+/** 좌표 숫자를 지수 표기 없는 원문 문자열로 변환 */
+export function coordToRaw(value: number | null): string {
+  if (value == null) return '';
+  const str = String(value);
+  if (!/e/i.test(str)) return str;
+  return value.toFixed(8).replace(/\.?0+$/, '');
+}
+
 export function buildPartnerInitialValues(
   partner: VjDgtPartner | null,
   tables: Pick<DbTables, 'NWD_CODE'>
@@ -298,16 +334,20 @@ export function buildPartnerInitialValues(
     return {
       contentsId: null,
       rewardPoint: 200,
+      rewardPointRaw: '200',
       thumbnail: null,
       stday: null,
       fnsday: null,
       categories: [],
       latitude: null,
+      latitudeRaw: '',
       longitude: null,
+      longitudeRaw: '',
       naverPlaceId: '',
       useYn: 'y',
       locationAuthYn: 'y',
       authRadius: 1000,
+      authRadiusRaw: '1000',
       langs: {
         kr: {
           useYn: 'y',
@@ -357,16 +397,20 @@ export function buildPartnerInitialValues(
   return {
     contentsId: partner.CONTENTSID,
     rewardPoint: partner.REWARDPOINT,
+    rewardPointRaw: String(partner.REWARDPOINT),
     thumbnail: partner.THUMBNAIL,
     stday: partner.STDAY,
     fnsday: partner.FNSDAY,
     categories: sortSpotCategoryCodes(tables, parseCategoryCsv(partner.CATEGORY)),
     latitude: partner.LATITUDE,
+    latitudeRaw: coordToRaw(partner.LATITUDE),
     longitude: partner.LONGITUDE,
+    longitudeRaw: coordToRaw(partner.LONGITUDE),
     naverPlaceId: partner.NAVER_PLACE_ID ?? '',
     useYn: partner.USEYN,
     locationAuthYn: partner.LOCATION_AUTHYN,
     authRadius: partner.AUTH_RADIUS,
+    authRadiusRaw: partner.AUTH_RADIUS == null ? '' : String(partner.AUTH_RADIUS),
     langs: {
       kr: {
         useYn: partner.USEYN_KR,
@@ -420,15 +464,19 @@ export function isSamePartnerValues(
   if (
     a.contentsId !== b.contentsId ||
     a.rewardPoint !== b.rewardPoint ||
+    a.rewardPointRaw.trim() !== b.rewardPointRaw.trim() ||
     a.thumbnail !== b.thumbnail ||
     a.stday !== b.stday ||
     a.fnsday !== b.fnsday ||
     a.latitude !== b.latitude ||
+    a.latitudeRaw.trim() !== b.latitudeRaw.trim() ||
     a.longitude !== b.longitude ||
+    a.longitudeRaw.trim() !== b.longitudeRaw.trim() ||
     a.naverPlaceId !== b.naverPlaceId ||
     a.useYn !== b.useYn ||
     a.locationAuthYn !== b.locationAuthYn ||
     a.authRadius !== b.authRadius ||
+    a.authRadiusRaw.trim() !== b.authRadiusRaw.trim() ||
     a.successImage !== b.successImage
   ) {
     return false;
@@ -474,14 +522,15 @@ export function validatePartnerForm(
   const errors: PartnerFormErrors = {};
   const hasContent = Boolean(values.contentsId);
 
-  // ① 인증 시 부여 포인트 (필수, 0 이상 정수)
-  if (values.rewardPoint == null) {
+  // ① 인증 시 부여 포인트 (필수, 0 이상 정수, CR-33·D-29①)
+  const rewardPointTrimmed = values.rewardPointRaw.trim();
+  if (!rewardPointTrimmed) {
     errors.rewardPoint = requiredMsg('인증 시 부여 포인트', 'input');
-  } else if (
-    !Number.isInteger(values.rewardPoint) ||
-    values.rewardPoint < 0
-  ) {
-    errors.rewardPoint = REWARD_POINT_FORMAT_MSG;
+  } else {
+    const parsedRewardPoint = parseStrictInt(rewardPointTrimmed);
+    if (parsedRewardPoint == null || parsedRewardPoint < 0) {
+      errors.rewardPoint = REWARD_POINT_FORMAT_MSG;
+    }
   }
 
   // ① 대표 썸네일 (연결 콘텐츠가 없으면 필수)
@@ -501,26 +550,18 @@ export function validatePartnerForm(
     errors.categories = requiredMsg('태그', 'select');
   }
 
-  // ④ 위도 / 경도 (하나만 입력 금지, 범위·소수 8자리 이내)
-  const hasLat = values.latitude != null;
-  const hasLng = values.longitude != null;
+  // ④ 위도 / 경도 (하나만 입력 금지, 범위·소수 8자리 이내, CR-33·D-29①)
+  const latTrimmed = values.latitudeRaw.trim();
+  const lngTrimmed = values.longitudeRaw.trim();
+  const hasLat = latTrimmed.length > 0;
+  const hasLng = lngTrimmed.length > 0;
   if (hasLat !== hasLng) {
     errors.coords = COORDS_PAIR_MSG;
   }
-  if (
-    hasLat &&
-    (values.latitude! < -90 ||
-      values.latitude! > 90 ||
-      !hasAtMostDecimals(values.latitude!, 8))
-  ) {
+  if (hasLat && parseStrictCoord(latTrimmed, -90, 90, 8) == null) {
     errors.latitude = LATITUDE_FORMAT_MSG;
   }
-  if (
-    hasLng &&
-    (values.longitude! < -180 ||
-      values.longitude! > 180 ||
-      !hasAtMostDecimals(values.longitude!, 8))
-  ) {
+  if (hasLng && parseStrictCoord(lngTrimmed, -180, 180, 8) == null) {
     errors.longitude = LONGITUDE_FORMAT_MSG;
   }
 
@@ -530,15 +571,16 @@ export function validatePartnerForm(
     errors.naverPlaceId = NAVER_PLACE_ID_FORMAT_MSG;
   }
 
-  // ⑤ 위치 인증 반경(m) (위치 인증 적용 Y일 때만 검증: 필수, 1 이상 정수)
+  // ⑤ 위치 인증 반경(m) (위치 인증 적용 Y일 때만 검증: 필수, 1 이상 정수, CR-33·D-29①)
   if (values.locationAuthYn === 'y') {
-    if (values.authRadius == null) {
+    const authRadiusTrimmed = values.authRadiusRaw.trim();
+    if (!authRadiusTrimmed) {
       errors.authRadius = AUTH_RADIUS_REQUIRED_MSG;
-    } else if (
-      !Number.isInteger(values.authRadius) ||
-      values.authRadius < 1
-    ) {
-      errors.authRadius = AUTH_RADIUS_FORMAT_MSG;
+    } else {
+      const parsedAuthRadius = parseStrictInt(authRadiusTrimmed);
+      if (parsedAuthRadius == null || parsedAuthRadius < 1) {
+        errors.authRadius = AUTH_RADIUS_FORMAT_MSG;
+      }
     }
   }
 
@@ -939,6 +981,35 @@ export function savePartner(input: SavePartnerInput): SavePartnerResult {
     }
   }
 
+  const parsedRewardPoint = parseStrictInt(values.rewardPointRaw);
+  if (parsedRewardPoint == null || parsedRewardPoint < 0) {
+    return { ok: false, message: REWARD_POINT_FORMAT_MSG };
+  }
+
+  const latTrimmed = values.latitudeRaw.trim();
+  const lngTrimmed = values.longitudeRaw.trim();
+  const parsedLatitude = latTrimmed
+    ? parseStrictCoord(latTrimmed, -90, 90, 8)
+    : null;
+  const parsedLongitude = lngTrimmed
+    ? parseStrictCoord(lngTrimmed, -180, 180, 8)
+    : null;
+  if (latTrimmed && parsedLatitude == null) {
+    return { ok: false, message: LATITUDE_FORMAT_MSG };
+  }
+  if (lngTrimmed && parsedLongitude == null) {
+    return { ok: false, message: LONGITUDE_FORMAT_MSG };
+  }
+
+  let savedAuthRadius: number | null = values.authRadius;
+  if (values.locationAuthYn === 'y') {
+    const parsedAuthRadius = parseStrictInt(values.authRadiusRaw);
+    if (parsedAuthRadius == null || parsedAuthRadius < 1) {
+      return { ok: false, message: AUTH_RADIUS_FORMAT_MSG };
+    }
+    savedAuthRadius = parsedAuthRadius;
+  }
+
   const normalizedNaverId = emptyToNull(values.naverPlaceId);
 
   const krName = emptyToNull(values.langs.kr.partnerName);
@@ -974,16 +1045,16 @@ export function savePartner(input: SavePartnerInput): SavePartnerResult {
   const payload = {
     CONTENTSID: values.contentsId,
     THUMBNAIL: values.thumbnail,
-    LATITUDE: values.latitude,
-    LONGITUDE: values.longitude,
+    LATITUDE: parsedLatitude,
+    LONGITUDE: parsedLongitude,
     NAVER_PLACE_ID: normalizedNaverId,
     STDAY: values.stday || null,
     FNSDAY: values.fnsday || null,
-    REWARDPOINT: values.rewardPoint as number,
+    REWARDPOINT: parsedRewardPoint,
     CATEGORY: sortedCategories.join(','),
     SUCCESS_IMAGE: values.successImage,
     LOCATION_AUTHYN: values.locationAuthYn,
-    AUTH_RADIUS: values.authRadius,
+    AUTH_RADIUS: savedAuthRadius,
     USEYN: values.useYn,
     PARTNERNAME_KR: krName,
     PARTNERNAME_EN: enName,
