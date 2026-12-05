@@ -19,7 +19,7 @@ import type {
   VjDgtRgdIdAprvReq,
 } from '../../data/types';
 import { includesText, inDateRange, type DateRange } from '../../lib/filters';
-import { fmtDateTime, fmtNumber } from '../../lib/format';
+import { fmtDateTime, fmtPoint } from '../../lib/format';
 import { isWithdrawn } from '../../lib/memberDisplay';
 import { AprvReqModal } from './AprvReqModal';
 
@@ -207,7 +207,7 @@ export function AprvReqPage() {
         key: 'APRV_REQ_PNT',
         width: 118,
         align: 'right',
-        render: (_val, item) => fmtNumber(item.row.APRV_REQ_PNT),
+        render: (_val, item) => fmtPoint(item.row.APRV_REQ_PNT),
       },
       {
         title: '등록일',

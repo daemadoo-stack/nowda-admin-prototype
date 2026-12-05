@@ -14,7 +14,7 @@ import { YnTag } from '../../components/YnTag';
 import { useDb } from '../../data/db';
 import type { VjDgtBadgePolicy, YN } from '../../data/types';
 import { includesText } from '../../lib/filters';
-import { fmtNumber, fmtPeriod } from '../../lib/format';
+import { fmtPeriod, fmtPoint } from '../../lib/format';
 
 const KEYWORD_FIELDS: KeywordFieldOption[] = [
   { value: 'badgeNameKr', label: '배지 명칭(국문)' },
@@ -87,7 +87,7 @@ export function BadgeList({ onCreate, onSelect }: BadgeListProps) {
         key: 'REWARDPOINT',
         width: 110,
         align: 'right',
-        render: (val: number) => fmtNumber(val),
+        render: (val: number) => fmtPoint(val),
       },
       {
         title: '사용여부',
