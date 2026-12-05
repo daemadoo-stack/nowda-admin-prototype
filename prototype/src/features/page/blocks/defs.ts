@@ -361,6 +361,7 @@ export function createDefaultSection(
         title: emptyL10n(),
         body: emptyL10n(),
         align: 'center',
+        backgroundImage: null,
       };
       return sec;
     }

@@ -3,6 +3,16 @@ import type { FilePath, LangCd, LinkTarget } from './types';
 /** 언어별 문구. 섹션 구성은 언어 공통, 문구만 언어별. 빈 값은 null */
 export type L10n = Record<LangCd, string | null>; // { kr, en, jp, cn, zh }
 
+export type SectionBackground = 'white' | 'tint' | 'dark' | 'yellow' | 'green';
+
+export const SECTION_BACKGROUNDS: readonly SectionBackground[] = [
+  'white',
+  'tint',
+  'dark',
+  'yellow',
+  'green',
+];
+
 export type PageData = {
   schemaVersion: 1;
   langs: LangCd[];              // 게시 언어. 'kr'은 늘 들어 있고 맨 앞
@@ -40,13 +50,13 @@ type SectionBase = {
   id: string;                   // 'sec_' + 일련번호(페이지 안 유일)
   type: BlockType;
   hidden: boolean;              // true면 미리보기·사용자 페이지에 그리지 않음
-  background: 'white' | 'tint'; // 섹션 배경(bannerSlide는 'white' 고정)
+  background: SectionBackground; // 섹션 배경(bannerSlide는 'white' 고정)
 };
 
 /** 데이터 연결 블록 공통: '전체보기' 링크 */
 export type MoreLink = { show: boolean; url: string | null };
 
-export type IntroSection      = SectionBase & { type: 'intro'; eyebrow: L10n; title: L10n; body: L10n; align: 'center' | 'left' };
+export type IntroSection      = SectionBase & { type: 'intro'; eyebrow: L10n; title: L10n; body: L10n; align: 'center' | 'left'; backgroundImage: FilePath | null };
 export type ImageTextSection  = SectionBase & { type: 'imageText'; title: L10n; body: L10n; image: FilePath | null; imageAlt: L10n; imagePosition: 'left' | 'right' };
 export type LevelCard         = { id: string; level: L10n; name: L10n; condition: L10n; benefits: L10n; image: FilePath | null };
 export type LevelCardsSection = SectionBase & { type: 'levelCards'; title: L10n; description: L10n; cards: LevelCard[] };

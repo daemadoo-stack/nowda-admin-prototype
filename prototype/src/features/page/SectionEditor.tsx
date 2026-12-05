@@ -6,7 +6,7 @@ import { useTabsStore } from '../../app/tabsStore';
 import { getMessageApi, getModalApi } from '../../app/unsaved';
 import { LangTabs, MockTranslateNotice } from '../../components/LangTabs';
 import { useDb } from '../../data/db';
-import type { PageSection } from '../../data/pageSchema';
+import type { PageSection, SectionBackground } from '../../data/pageSchema';
 import { pageBlockData } from '../../data/selectors';
 import type { LangCd } from '../../data/types';
 import { getLangInfo, type LangInfo } from '../../lib/langs';
@@ -219,12 +219,15 @@ export function SectionEditor({
                 onChange={(e) =>
                   onChangeSection({
                     ...section,
-                    background: e.target.value as 'white' | 'tint',
+                    background: e.target.value as SectionBackground,
                   })
                 }
                 options={[
                   { label: '흰색', value: 'white' },
                   { label: '연한 색', value: 'tint' },
+                  { label: '어두운 색', value: 'dark' },
+                  { label: '노랑', value: 'yellow' },
+                  { label: '초록', value: 'green' },
                 ]}
               />
             </div>
