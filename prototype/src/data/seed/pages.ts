@@ -2,9 +2,12 @@ import type dayjs from 'dayjs';
 import {
   emptyL10n,
   type IconItem,
+  type ImageTextSection,
   type L10n,
+  type LevelCardsSection,
   type PageData,
   type PageSection,
+  type StepCardsSection,
 } from '../pageSchema';
 import type { LangCd, NwdPage, NwdPageRevision } from '../types';
 import type { SeedSeq } from './random';
@@ -183,6 +186,250 @@ function buildGuideSections(opts: {
   return sections;
 }
 
+/**
+ * 이용안내 게시본 #2·작성 중 데이터 (T32): 운영 페이지 구성에 가깝게
+ * 배너 → 바로가기 → 소개 문단 2 → 레벨 카드(초록) → 단계 카드(어두운 색) → '이렇게 즐겨요' → … → 점검 안내(숨김).
+ * 레벨 카드·단계 카드와 소개 문단 문구는 옛 구성(buildGuideSections)의 sec_1~sec_4를 그대로 쓴다.
+ */
+function buildGuideSectionsV2(opts: {
+  levelTitleKr: string;
+  step2TitleKr: string;
+}): PageSection[] {
+  const langs = GUIDE_LANGS;
+  const old = buildGuideSections({ ...opts, includeNotice: false });
+  const oldIntro = old.find((s): s is ImageTextSection => s.id === 'sec_1');
+  const oldAbout = old.find((s): s is ImageTextSection => s.id === 'sec_2');
+  const oldLevel = old.find((s): s is LevelCardsSection => s.id === 'sec_3');
+  const oldStep = old.find((s): s is StepCardsSection => s.id === 'sec_4');
+  if (!oldIntro || !oldAbout || !oldLevel || !oldStep) {
+    throw new Error('seed: 이용안내 옛 구성 sec_1~sec_4를 찾을 수 없습니다');
+  }
+
+  const badgeIcons = ['누적 10곳', '누적 25곳', '누적 50곳'];
+  const themeIcons = [
+    '헤리티지 1단계',
+    '헤리티지 2단계',
+    '웰니스 1단계',
+    '웰니스 2단계',
+    '로컬 1단계',
+    '로컬 2단계',
+  ];
+
+  return [
+    {
+      id: 'sec_7',
+      type: 'bannerSlide',
+      hidden: false,
+      background: 'white',
+      maxCount: null,
+      autoplay: true,
+      intervalSec: 5,
+    },
+    {
+      id: 'sec_8',
+      type: 'quickLinks',
+      hidden: false,
+      background: 'white',
+      items: [
+        { id: 'itm_19', label: makeL10n('나우다', langs), url: '/kr/nowda', target: 'current' },
+        {
+          id: 'itm_20',
+          label: makeL10n('나우다 이용안내', langs),
+          url: '/kr/nowda/guide',
+          target: 'current',
+        },
+        {
+          id: 'itm_21',
+          label: makeL10n('나우다 혜택', langs),
+          url: '/kr/nowda/benefit',
+          target: 'current',
+        },
+        {
+          id: 'itm_22',
+          label: makeL10n('이벤트', langs),
+          url: '/kr/nowda/event',
+          target: 'current',
+        },
+      ],
+    },
+    {
+      id: 'sec_9',
+      type: 'intro',
+      hidden: false,
+      background: 'tint',
+      eyebrow: makeL10n('나우다 멤버십', langs),
+      title: oldIntro.title,
+      body: oldIntro.body,
+      align: 'center',
+      backgroundImage: '/dummy/guide-intro.svg',
+    },
+    {
+      id: 'sec_10',
+      type: 'intro',
+      hidden: false,
+      background: 'white',
+      eyebrow: emptyL10n(),
+      title: oldAbout.title,
+      body: oldAbout.body,
+      align: 'center',
+      backgroundImage: '/dummy/guide-about.svg',
+    },
+    { ...oldLevel, background: 'green' },
+    { ...oldStep, background: 'dark' },
+    {
+      id: 'sec_11',
+      type: 'intro',
+      hidden: false,
+      background: 'white',
+      eyebrow: emptyL10n(),
+      title: makeL10n('이렇게 즐겨요', langs),
+      body: makeL10n('나우다로 포인트를 쌓고, 미션에 참여하고, 배지를 모아 보세요.', langs),
+      align: 'center',
+      backgroundImage: null,
+    },
+    {
+      id: 'sec_12',
+      type: 'cardGroup',
+      hidden: false,
+      background: 'white',
+      title: emptyL10n(),
+      description: emptyL10n(),
+      columns: 3,
+      cards: [
+        {
+          id: 'itm_23',
+          image: '/dummy/guide-step-1.svg',
+          imageAlt: makeL10n('포인트 쌓기 그림', langs),
+          title: makeL10n('포인트 쌓기', langs),
+          body: makeL10n(
+            '제휴처 인증, 고향사랑기부제 참여, 탐나는전 사용으로 포인트가 쌓여요.',
+            langs
+          ),
+          buttonLabel: emptyL10n(),
+          buttonUrl: null,
+          buttonTarget: 'current',
+        },
+        {
+          id: 'itm_24',
+          image: '/dummy/guide-step-2.svg',
+          imageAlt: makeL10n('미션챌린지 그림', langs),
+          title: makeL10n('미션챌린지 참여하기', langs),
+          body: makeL10n('정해진 코스와 이벤트 미션을 완료하면 리워드를 드려요.', langs),
+          buttonLabel: makeL10n('미션챌린지 보기', langs),
+          buttonUrl: '/kr/nowda/event',
+          buttonTarget: 'current',
+        },
+        {
+          id: 'itm_25',
+          image: '/dummy/guide-step-3.svg',
+          imageAlt: makeL10n('배지 그림', langs),
+          title: makeL10n('배지 모으기', langs),
+          body: makeL10n('여러 제휴처를 인증하면 누적 배지와 테마 배지를 받을 수 있어요.', langs),
+          buttonLabel: makeL10n('내 배지 보기', langs),
+          buttonUrl: '/kr/nowda/mypage?tab=badges',
+          buttonTarget: 'current',
+        },
+      ],
+    },
+    {
+      id: 'sec_13',
+      type: 'table',
+      hidden: false,
+      background: 'white',
+      title: makeL10n('포인트 적립 기준', langs),
+      description: emptyL10n(),
+      headers: [makeL10n('적립 활동', langs), makeL10n('적립 포인트', langs)],
+      rows: [
+        {
+          id: 'itm_26',
+          cells: [
+            makeL10n('제휴처 QR 인증', langs),
+            makeL10n('제휴처마다 정한 포인트(기본 200P)', langs),
+          ],
+        },
+        {
+          id: 'itm_27',
+          cells: [makeL10n('고향사랑기부제 참여', langs), makeL10n('2,000P', langs)],
+        },
+        {
+          id: 'itm_28',
+          cells: [
+            makeL10n('탐나는전 사용(건별 1만 원 이상)', langs),
+            makeL10n('100P(연 20회까지)', langs),
+          ],
+        },
+      ],
+      note: makeL10n('포인트 사용처와 유효기간은 나우다 앱 공지를 확인하세요.', langs),
+    },
+    {
+      id: 'sec_14',
+      type: 'notice',
+      hidden: false,
+      background: 'white',
+      title: makeL10n('고향사랑기부제란?', langs),
+      body: makeL10n(
+        '고향이나 응원하고 싶은 지역에 기부하면 세액 공제와 답례품을 받는 제도입니다. 기부 내역을 확인하면 나우다 포인트를 드립니다.',
+        langs
+      ),
+      tone: 'info',
+    },
+    {
+      id: 'sec_15',
+      type: 'notice',
+      hidden: false,
+      background: 'white',
+      title: makeL10n('탐나는전이란?', langs),
+      body: makeL10n(
+        '제주 지역 화폐입니다. 나우다와 연계한 뒤 탐나는전으로 결제하면 포인트가 쌓입니다.',
+        langs
+      ),
+      tone: 'info',
+    },
+    {
+      id: 'sec_16',
+      type: 'iconGrid',
+      hidden: false,
+      background: 'tint',
+      title: makeL10n('나우다 배지', langs),
+      description: makeL10n('제휴처를 많이 인증할수록 높은 배지를 받아요.', langs),
+      columns: 3,
+      items: badgeIcons.map((label, idx) => ({
+        id: `itm_${idx + 29}`,
+        icon: `/dummy/guide-icon-${idx + 1}.svg`,
+        label: makeL10n(label, langs),
+        text: emptyL10n(),
+      })),
+    },
+    {
+      id: 'sec_17',
+      type: 'iconGrid',
+      hidden: false,
+      background: 'tint',
+      title: makeL10n('테마 배지', langs),
+      description: makeL10n('테마별 제휴처를 인증하면 단계별 배지를 받아요.', langs),
+      columns: 6,
+      items: themeIcons.map((label, idx) => ({
+        id: `itm_${idx + 32}`,
+        icon: `/dummy/guide-icon-${idx + 4}.svg`,
+        label: makeL10n(label, langs),
+        text: emptyL10n(),
+      })),
+    },
+    {
+      id: 'sec_6',
+      type: 'notice',
+      hidden: true,
+      background: 'white',
+      title: makeL10n('앱 점검 안내', langs),
+      body: makeL10n(
+        '매주 수요일 02:00~04:00에는 앱 점검으로 인증이 잠시 멈출 수 있습니다.',
+        langs
+      ),
+      tone: 'warning',
+    },
+  ];
+}
+
 function buildMainData(): PageData {
   const langs = MAIN_LANGS;
   const sections: PageSection[] = [
@@ -201,6 +448,12 @@ function buildMainData(): PageData {
       hidden: false,
       background: 'white',
       items: [
+        {
+          id: 'itm_4',
+          label: makeL10n('나우다', langs),
+          url: '/kr/nowda',
+          target: 'current',
+        },
         {
           id: 'itm_1',
           label: makeL10n('나우다 이용안내', langs),
@@ -237,7 +490,7 @@ function buildMainData(): PageData {
       id: 'sec_4',
       type: 'eventList',
       hidden: false,
-      background: 'white',
+      background: 'dark',
       title: makeL10n('나우다 이벤트', langs),
       count: 5,
       autoplay: true,
@@ -302,20 +555,18 @@ export function buildPagesSeed(
   const guideRev2Data: PageData = {
     schemaVersion: 1,
     langs: [...GUIDE_LANGS],
-    sections: buildGuideSections({
+    sections: buildGuideSectionsV2({
       levelTitleKr: '레벨별 혜택',
       step2TitleKr: '제휴처에서 QR 인증',
-      includeNotice: true,
     }),
   };
 
   const guideDraftData: PageData = {
     schemaVersion: 1,
     langs: [...GUIDE_LANGS],
-    sections: buildGuideSections({
+    sections: buildGuideSectionsV2({
       levelTitleKr: '레벨이 오를수록 커지는 혜택',
       step2TitleKr: '제휴처에서 QR 인증',
-      includeNotice: true,
     }),
   };
 
