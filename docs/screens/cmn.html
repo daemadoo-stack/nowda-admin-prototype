@@ -19,7 +19,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">공통 (CMN)</span>
-  <span class="doc-head-meta">v0.6 · 2026-12-06</span>
+  <span class="doc-head-meta">v0.7 · 2026-12-06</span>
 </header>
 
 <div class="doc-layout">
@@ -64,7 +64,7 @@
       <tr><td class="mono"><a href="#CMN-03">CMN-03</a></td><td>첫 화면(자리표시)</td><td>화면</td><td>-</td><td>T01</td></tr>
       <tr><td class="mono"><a href="#CMN-P01">CMN-P01</a></td><td>비짓제주 콘텐츠 검색 팝업</td><td>팝업</td><td>-</td><td>T04</td></tr>
       <tr><td class="mono"><a href="#CMN-P02">CMN-P02</a></td><td>제휴처 검색 팝업(1건·여러 건)</td><td>팝업</td><td>-</td><td>T04, T26</td></tr>
-      <tr><td class="mono"><a href="#CMN-P03">CMN-P03</a></td><td>회원 개인정보 팝업(마스킹)</td><td>팝업</td><td>예</td><td>T03</td></tr>
+      <tr><td class="mono"><a href="#CMN-P03">CMN-P03</a></td><td>회원 개인정보 팝업(마스킹)</td><td>팝업</td><td>예</td><td>T03, T22, T34(예정)</td></tr>
       <tr><td class="mono"><a href="#CMN-P04">CMN-P04</a></td><td>개인정보 엑셀 다운로드 사유 입력 팝업</td><td>팝업</td><td>예</td><td>T03</td></tr>
     </tbody>
   </table>
@@ -309,10 +309,10 @@
                       <table class="wf-table">
                         <thead><tr><th>번호</th><th>이름</th><th>생년</th><th>성별</th><th>연락처</th><th>국가</th><th>지역</th><th>레벨</th><th>인증회차</th><th>제주사랑포인트</th><th>⋯</th><th>등록일자 ▼</th><th>회원키</th></tr></thead>
                         <tbody>
-                          <tr><td>300</td><td><span class="wf-link">홍*동</span></td><td>1988</td><td>남</td><td>010-****-5821</td><td>-</td><td>제주</td><td>4</td><td>13</td><td class="r">4,600</td><td>⋯</td><td>2026-11-30 10:12</td><td class="mono">7c2e…b3e6</td></tr>
-                          <tr><td>299</td><td><span class="wf-link">김*수</span></td><td>1995</td><td>여</td><td>010-****-0937</td><td>-</td><td>서울</td><td>1</td><td>4</td><td class="r">800</td><td>⋯</td><td>2026-11-30 08:47</td><td class="mono">1a9d…04fc</td></tr>
-                          <tr><td>298</td><td><span class="wf-link">E**** C*****</span></td><td>1991</td><td>여</td><td>-</td><td>미국(US)</td><td>해외</td><td>0</td><td>2</td><td class="r">400</td><td>⋯</td><td>2026-11-29 21:03</td><td class="mono">e51b…9a27</td></tr>
-                          <tr><td>297</td><td><span class="wf-link">이*영</span></td><td>1979</td><td>남</td><td>010-****-4410</td><td>-</td><td>경기</td><td>2</td><td>7</td><td class="r">3,400</td><td>⋯</td><td>2026-11-29 16:25</td><td class="mono">6f30…c81d</td></tr>
+                          <tr><td>300</td><td><span class="wf-link">홍*동</span></td><td>1988</td><td>남</td><td>010-****-5821</td><td>-</td><td>제주</td><td>4</td><td>13</td><td class="r">4,600P</td><td>⋯</td><td>2026-11-30 10:12</td><td class="mono">7c2e…b3e6</td></tr>
+                          <tr><td>299</td><td><span class="wf-link">김*수</span></td><td>1995</td><td>여</td><td>010-****-0937</td><td>-</td><td>서울</td><td>1</td><td>4</td><td class="r">800P</td><td>⋯</td><td>2026-11-30 08:47</td><td class="mono">1a9d…04fc</td></tr>
+                          <tr><td>298</td><td><span class="wf-link">E**** C*****</span></td><td>1991</td><td>여</td><td>-</td><td>미국(US)</td><td>해외</td><td>0</td><td>2</td><td class="r">400P</td><td>⋯</td><td>2026-11-29 21:03</td><td class="mono">e51b…9a27</td></tr>
+                          <tr><td>297</td><td><span class="wf-link">이*영</span></td><td>1979</td><td>남</td><td>010-****-4410</td><td>-</td><td>경기</td><td>2</td><td>7</td><td class="r">3,400P</td><td>⋯</td><td>2026-11-29 16:25</td><td class="mono">6f30…c81d</td></tr>
                         </tbody>
                       </table>
                     </div>
@@ -830,7 +830,7 @@
       <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MEM-01, MEM-03, MEM-03-P01, PTN-05</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="mem.html#MEM-01">MEM-01</a> 이름 링크 · <a href="mem.html#MEM-03">MEM-03</a> 신청자 링크 · <a href="mem.html#MEM-03-P01">MEM-03-P01</a> 신청자 링크 · <a href="ptn.html#PTN-05">PTN-05</a> 발급 사용자명 링크 <span class="badge badge--assume">가정 A-10</span></td><th scope="row">개인정보</th><td>예</td></tr>
       <tr><th scope="row">권한 칸</th><td>띄운 화면을 따름(조회)</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID</code></td></tr>
-      <tr><th scope="row">기획서 절</th><td>4.7, 4.6(MaskedName·MemberInfoModal), 4.5 마스킹, 1.3 A-04·A-10</td><th scope="row">구현 작업</th><td>T03, T22(탈퇴 회원 표시)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>4.7, 4.6(MaskedName·MemberInfoModal), 4.5 마스킹, 1.3 A-04·A-10, D-35</td><th scope="row">구현 작업</th><td>T03, T22(탈퇴 회원 표시), T34(예정, 포인트 P)</td></tr>
     </tbody>
   </table>
 
@@ -854,7 +854,7 @@
               <dt><span class="mk mk--in">9</span>지역</dt><dd>제주</dd>
               <dt><span class="mk mk--in">10</span>레벨</dt><dd>4</dd>
               <dt>인증회차</dt><dd>13</dd>
-              <dt><span class="mk mk--in">11</span>제주사랑포인트</dt><dd>4,600</dd>
+              <dt><span class="mk mk--in">11</span>제주사랑포인트</dt><dd>4,600P</dd>
               <dt><span class="mk mk--in">12</span>마케팅 동의</dt><dd>Y (변경일 2026-03-14 11:20)</dd>
               <dt><span class="mk mk--in">13</span>등록일자</dt><dd class="span3">2026-02-03 14:27</dd>
             </dl>
@@ -902,7 +902,7 @@
       <tr><td><span class="mk">8</span></td><td>국가</td><td>외국인만 <code>미국(US)</code> 형식(한글 국가명 + 코드: US 미국, JP 일본, CN 중국, TW 대만, HK 홍콩, SG 싱가포르, VN 베트남, TH 태국, FR 프랑스, DE 독일). 내국인은 항목을 두고 <code>-</code>(<a href="#Q-CMN-22">Q-CMN-22</a> 정리됨)</td><td>-</td><td><code>NATION</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>지역</td><td>그대로(시·도 이름, 외국인 '해외'). 마스킹하지 않음 <span class="badge badge--assume">가정 A-04</span></td><td>-</td><td><code>REGION</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>레벨 · 인증회차</td><td>숫자 그대로</td><td>-</td><td><code>LVL</code>, <code>VERIFYCNT</code></td></tr>
-      <tr><td><span class="mk">11</span></td><td>제주사랑포인트</td><td>천 단위 쉼표</td><td>-</td><td><code>JEJULOVEPOINT</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>제주사랑포인트</td><td>천 단위 쉼표 + 'P'(예 <code>4,600P</code>) <span class="badge badge--fixed">확정 D-35 · T34(예정)</span>. T34 전까지는 숫자만</td><td>-</td><td><code>JEJULOVEPOINT</code></td></tr>
       <tr><td><span class="mk">12</span></td><td>마케팅 동의</td><td>Y / N / 미응답(값 없음) + 변경일(<code>YYYY-MM-DD HH:mm</code>, 미응답이면 없음)</td><td>-</td><td><code>MARKETING_AGREE</code>, <code>MARKETING_AGREED_AT</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>등록일자</td><td><code>YYYY-MM-DD HH:mm</code></td><td>-</td><td><code>CREATED</code></td></tr>
       <tr><td><span class="mk">14</span></td><td>[닫기]</td><td>-</td><td>닫힘. 조회만 하며 고치는 기능은 없음(회원 상세·수정 화면 없음)</td><td>-</td></tr>
@@ -1059,7 +1059,7 @@
         </ul></td><td>4.4, D-10~D-12</td></tr>
       <tr id="CR-02"><td class="mono">CR-02</td><td>글자 수 제한</td><td>DB 크기(바이트) 기준. 한글·일문·중문 3바이트, 영문·숫자·기호 1바이트. 입력란 아래 <code>n / 최대 byte (한글 a자 / 영문 b자)</code>. 넘으면 카운터가 빨간색이고 저장 불가(입력은 막지 않음). 200바이트 = 한글 66자 / 영문 200자, 300바이트 = 한글 100자 / 영문 300자, 500바이트 = 한글 166자 / 영문 500자.</td><td>4.5</td></tr>
       <tr id="CR-03"><td class="mono">CR-03</td><td>날짜·일시</td><td>저장: 시작·종료일은 8자리 <code>YYYYMMDD</code>, 등록·수정·처리 일시는 <code>YYYY-MM-DD HH:mm:ss</code>. 표시: 날짜 <code>YYYY-MM-DD</code>, 일시 <code>YYYY-MM-DD HH:mm</code>, 기간 <code>YYYY-MM-DD ~ YYYY-MM-DD</code>. 값이 없으면 <code>-</code>.</td><td>4.5</td></tr>
-      <tr id="CR-04"><td class="mono">CR-04</td><td>숫자</td><td>포인트·건수는 천 단위 쉼표.</td><td>4.5</td></tr>
+      <tr id="CR-04"><td class="mono">CR-04</td><td>숫자</td><td>포인트·건수는 천 단위 쉼표. 포인트는 숫자 뒤 'P'(예 <code>2,000P</code> — 확정 D-27①·D-35, 목록 열·팝업은 T34(예정)). 엑셀 값은 단위 없는 숫자.</td><td>4.5, 1.9</td></tr>
       <tr id="CR-05"><td class="mono">CR-05</td><td>Y/N</td><td>저장은 현행 관례(나우다 신규 테이블 소문자 y/n, 회원 계열 대문자 Y/N). 화면에는 항상 대문자. 목록에서 Y는 파란 태그, N은 회색 태그, 값이 없으면 <code>-</code>.</td><td>4.5</td></tr>
       <tr id="CR-06"><td class="mono">CR-06</td><td>검색 반영</td><td>선택 상자·날짜·라디오는 바꾸는 즉시 반영. 키워드는 Enter 또는 [검색]. 키워드 옆 [×]는 글자를 지우고 바로 반영. 검색 조건이 바뀌면 1페이지로.</td><td>4.5, T03</td></tr>
       <tr id="CR-07"><td class="mono">CR-07</td><td>기간 빠른 선택</td><td>전체(기간 비움) / 오늘 / 어제 / 최근 7일(오늘 포함) / 최근 15일 / 최근 30일. 날짜를 직접 고르면 '직접 선택'. 일시는 날짜 부분으로 비교(시작일 00:00 ~ 종료일 23:59).</td><td>4.5</td></tr>
@@ -1344,7 +1344,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.6 · 공통(CMN) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.7 · 공통(CMN) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>

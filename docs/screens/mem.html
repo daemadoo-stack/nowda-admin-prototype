@@ -24,7 +24,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">회원 관리 (MEM)</span>
-  <span class="doc-head-meta">v0.6 · 2026-12-06</span>
+  <span class="doc-head-meta">v0.7 · 2026-12-06</span>
 </header>
 
 <div class="doc-layout">
@@ -59,9 +59,9 @@
   <table class="tbl">
     <thead><tr><th>화면 ID</th><th>화면명</th><th>종류</th><th>개인정보</th><th>구현 작업</th></tr></thead>
     <tbody>
-      <tr><td class="mono"><a href="#MEM-01">MEM-01</a></td><td>발급 회원 관리</td><td>화면</td><td>예</td><td>T03</td></tr>
+      <tr><td class="mono"><a href="#MEM-01">MEM-01</a></td><td>발급 회원 관리</td><td>화면</td><td>예</td><td>T03, T22, T34(예정)</td></tr>
       <tr><td class="mono"><a href="#MEM-02">MEM-02</a></td><td>회원 인증 관리(디지털 관광증 인증 목록)</td><td>화면</td><td>예</td><td>T03</td></tr>
-      <tr><td class="mono"><a href="#MEM-03">MEM-03</a></td><td>고향사랑 기부 포인트 신청관리</td><td>화면</td><td>예</td><td>T09, T23</td></tr>
+      <tr><td class="mono"><a href="#MEM-03">MEM-03</a></td><td>고향사랑 기부 포인트 신청관리</td><td>화면</td><td>예</td><td>T09, T23, T34(예정)</td></tr>
       <tr><td class="mono"><a href="#MEM-03-P01">MEM-03-P01</a></td><td>승인/거절 처리 팝업</td><td>팝업</td><td>예</td><td>T09, T24</td></tr>
     </tbody>
   </table>
@@ -92,7 +92,7 @@
       <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 회원 관리 › 발급 회원 관리 (member)</td></tr>
       <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '발급 회원 관리' · 주소 <code>#/member</code></td><th scope="row">개인정보</th><td>예</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b>–</b></span><span>다운로드 <b class="on">●</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID</code>, <code>NWD_PRIVACY_LOG</code>(엑셀 이력)</td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.4, 4.5(마스킹·엑셀), 4.7(CMN-P03·P04), 1.3 A-04·A-07·A-09·A-10, D-08·D-09, 1.6 Q-SYS-22·23(탈퇴 회원, v0.5)</td><th scope="row">구현 작업</th><td>T03, T22(탈퇴 회원 표시)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.4, 4.5(마스킹·엑셀), 4.7(CMN-P03·P04), 1.3 A-04·A-07·A-09·A-10, D-08·D-09, 1.6 Q-SYS-22·23(탈퇴 회원, v0.5)</td><th scope="row">구현 작업</th><td>T03, T22(탈퇴 회원 표시), T34(예정, 포인트 열 P)</td></tr>
     </tbody>
   </table>
 
@@ -151,10 +151,10 @@
                       <table class="wf-table">
                         <thead><tr><th>번호</th><th><span class="mk mk--in">8</span>이름</th><th>생년</th><th>성별</th><th><span class="mk mk--in">9</span>연락처</th><th><span class="mk mk--in">10</span>국가</th><th>지역</th><th>레벨</th><th><span class="mk mk--in">11</span>유입경로</th><th>인증<br>회차</th><th>제주사랑<br>포인트</th><th><span class="mk mk--in">12</span>마케팅<br>동의</th><th>마케팅 동의<br>변경일</th><th><span class="mk mk--in">13</span>등록일자 ▼</th><th><span class="mk mk--in">14</span>회원키</th></tr></thead>
                         <tbody>
-                          <tr><td>300</td><td><span class="wf-link">홍*동</span></td><td>1988</td><td>남</td><td>010-****-5821</td><td>-</td><td>제주</td><td>4</td><td>-</td><td>13</td><td class="r">4,600</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-30 10:12</td><td>2026-11-30 10:12</td><td class="mono">7c2e…b3e6</td></tr>
-                          <tr><td>299</td><td><span class="wf-link">김*수</span></td><td>1995</td><td>여</td><td>010-****-0937</td><td>-</td><td>서울</td><td>1</td><td>부스</td><td>4</td><td class="r">800</td><td><span class="wf-tag wf-tag--n">N</span></td><td>2026-11-30 08:47</td><td>2026-11-30 08:47</td><td class="mono">1a9d…04fc</td></tr>
-                          <tr><td>298</td><td><span class="wf-link">E**** C*****</span></td><td>1991</td><td>여</td><td>-</td><td>미국(US)</td><td>해외</td><td>0</td><td>인스타그램</td><td>2</td><td class="r">400</td><td>-</td><td>-</td><td>2026-11-29 21:03</td><td class="mono">e51b…9a27</td></tr>
-                          <tr><td>297</td><td><span class="wf-link">이*영</span></td><td>1979</td><td>남</td><td>010-****-4410</td><td>-</td><td>경기</td><td>2</td><td>공항 광고</td><td>7</td><td class="r">3,400</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-29 16:31</td><td>2026-11-29 16:25</td><td class="mono">6f30…c81d</td></tr>
+                          <tr><td>300</td><td><span class="wf-link">홍*동</span></td><td>1988</td><td>남</td><td>010-****-5821</td><td>-</td><td>제주</td><td>4</td><td>-</td><td>13</td><td class="r">4,600P</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-30 10:12</td><td>2026-11-30 10:12</td><td class="mono">7c2e…b3e6</td></tr>
+                          <tr><td>299</td><td><span class="wf-link">김*수</span></td><td>1995</td><td>여</td><td>010-****-0937</td><td>-</td><td>서울</td><td>1</td><td>부스</td><td>4</td><td class="r">800P</td><td><span class="wf-tag wf-tag--n">N</span></td><td>2026-11-30 08:47</td><td>2026-11-30 08:47</td><td class="mono">1a9d…04fc</td></tr>
+                          <tr><td>298</td><td><span class="wf-link">E**** C*****</span></td><td>1991</td><td>여</td><td>-</td><td>미국(US)</td><td>해외</td><td>0</td><td>인스타그램</td><td>2</td><td class="r">400P</td><td>-</td><td>-</td><td>2026-11-29 21:03</td><td class="mono">e51b…9a27</td></tr>
+                          <tr><td>297</td><td><span class="wf-link">이*영</span></td><td>1979</td><td>남</td><td>010-****-4410</td><td>-</td><td>경기</td><td>2</td><td>공항 광고</td><td>7</td><td class="r">3,400P</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-29 16:31</td><td>2026-11-29 16:25</td><td class="mono">6f30…c81d</td></tr>
                           <tr><td colspan="15"><span class="wf-annot">10행 중 4행만 그림. 회원키는 32자리를 줄여 그림(실제 화면은 32자리 그대로)</span></td></tr>
                         </tbody>
                       </table>
@@ -246,8 +246,8 @@
           <table class="wf-table">
             <thead><tr><th>번호</th><th>이름</th><th>생년</th><th>성별</th><th>연락처</th><th>국가</th><th>지역</th><th>레벨</th><th>유입경로</th><th>인증<br>회차</th><th>제주사랑<br>포인트</th><th>마케팅<br>동의</th><th>마케팅 동의<br>변경일</th><th>등록일자 ▼</th><th><span class="mk mk--in">25</span>상태</th><th><span class="mk mk--in">26</span>탈퇴일시</th><th>회원키</th></tr></thead>
             <tbody>
-              <tr><td>336</td><td><span class="wf-link">홍*동</span></td><td>1988</td><td>남</td><td>010-****-5821</td><td>-</td><td>제주</td><td>4</td><td>-</td><td>13</td><td class="r">4,600</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-30 10:12</td><td>2026-11-30 10:12</td><td>정상</td><td>-</td><td class="mono">7c2e…b3e6</td></tr>
-              <tr><td>335</td><td><span class="mk mk--in">27</span>탈퇴회원</td><td>*</td><td>*</td><td>*</td><td>*</td><td>*</td><td>1</td><td>부스</td><td>3</td><td class="r">600</td><td>-</td><td>-</td><td>2026-11-02 14:20</td><td><span class="wf-tag wf-tag--n">탈퇴</span></td><td>2026-11-21 19:05</td><td class="mono">9b41…7d02</td></tr>
+              <tr><td>336</td><td><span class="wf-link">홍*동</span></td><td>1988</td><td>남</td><td>010-****-5821</td><td>-</td><td>제주</td><td>4</td><td>-</td><td>13</td><td class="r">4,600P</td><td><span class="wf-tag wf-tag--y">Y</span></td><td>2026-11-30 10:12</td><td>2026-11-30 10:12</td><td>정상</td><td>-</td><td class="mono">7c2e…b3e6</td></tr>
+              <tr><td>335</td><td><span class="mk mk--in">27</span>탈퇴회원</td><td>*</td><td>*</td><td>*</td><td>*</td><td>*</td><td>1</td><td>부스</td><td>3</td><td class="r">600P</td><td>-</td><td>-</td><td>2026-11-02 14:20</td><td><span class="wf-tag wf-tag--n">탈퇴</span></td><td>2026-11-21 19:05</td><td class="mono">9b41…7d02</td></tr>
               <tr><td colspan="17"><span class="wf-annot">탈퇴 회원 행 예시. 이름은 링크가 아니고 마스킹하지 않음. 레벨·유입경로·인증회차·포인트·등록일자·회원키는 활동 기록이라 그대로</span></td></tr>
             </tbody>
           </table>
@@ -266,9 +266,9 @@
       <tr><td><span class="mk">2</span></td><td>회원 구분</td><td>선택 상자 전체 / 내국인 / 외국인(⑰). <b>기본 전체</b></td><td>바꾸면 바로 반영. 시드 기준 외국인 30건, 내국인 270건</td><td><code>FRGN_YN</code>(내국인 N, 외국인 Y)</td></tr>
       <tr><td><span class="mk">3</span></td><td>마케팅 동의</td><td>선택 상자 전체 / 동의(Y) / 미동의(N) / 미응답(⑱). <b>기본 전체</b></td><td>바꾸면 바로 반영. 미응답 = 값 없음(null)</td><td><code>MARKETING_AGREE</code>(Y / N / null)</td></tr>
       <tr><td><span class="mk">4</span></td><td>키워드</td><td>KeywordSearch: 필드 선택 이름 / 연락처 / 회원키(⑲, <b>기본 이름</b>) + 입력 + [×](aria-label '검색어 지우기') + [검색](aria-label '검색')</td><td>Enter·[검색]으로 반영, [×]는 지우고 바로 반영(<a href="cmn.html#CR-06">CR-06</a>). <b>이름</b>: 원래 이름으로 포함 검색(대소문자 무시·앞뒤 공백 제거, cmn.html <a href="cmn.html#CR-25">CR-25(R-05)</a>). <b>연락처</b>: 입력값과 저장값을 숫자만 남겨 비교(예: <code>5821</code> → <code>010-0123-5821</code>을 찾음). 입력에 숫자가 없으면 검색하지 않고 입력란 아래 <span class="msg">연락처는 숫자로 입력하세요.</span>(<a href="#Q-MEM-02">Q-MEM-02</a>). <b>회원키</b>: 포함 검색 — <a href="cmn.html#CR-25">CR-25(R-05)</a>의 예외(운영자가 회원키 일부로 찾는 일이 잦음, <a href="#Q-MEM-01">Q-MEM-01</a>). 검색은 원래 값으로 하지만 원래 값은 어디에도 보이지 않음(<a href="cmn.html#CR-14">CR-14</a>)</td><td><code>NAME</code>, <code>MOBILE</code>, <code>ID</code></td></tr>
-      <tr><td><span class="mk">5</span></td><td>[엑셀 다운로드]</td><td>ExcelButton(초록), 검색 줄 아래 오른쪽. fileBaseName <code>발급회원</code></td><td>누르면 <a href="cmn.html#CMN-P04">CMN-P04</a> 사유 입력 → 이력 1건 저장(화면 ID <code>MEM-01</code>) → <code>발급회원_YYYYMMDD_HHmmss.xlsx</code> 다운로드 → 팝업 닫힘 + <span class="msg">다운로드했습니다.</span>(<a href="cmn.html#Q-CMN-25">Q-CMN-25</a> 확정). 파일: 현재 검색 조건에 맞는 전체 행(페이지 무관), 표와 같은 15개 열·순서, 이름·연락처 마스킹(D-08, <a href="cmn.html#CR-15">CR-15</a>). 이력의 검색 조건 요약은 <code>항목=값; 항목=값</code> 형식으로 빈 조건은 넣지 않음(<a href="cmn.html#Q-CMN-24">Q-CMN-24</a> 확정. 예: <code>등록일=2026-11-01~2026-11-30; 회원 구분=외국인; 이름=김</code>). 0건이면 ㉑. 다운로드 권한이 없으면 버튼이 없음(㉒)</td><td><code>NWD_PRIVACY_LOG</code>(<code>SCREEN_ID</code> MEM-01, <code>ROW_COUNT</code>, <code>CONDITIONS</code>)</td></tr>
+      <tr><td><span class="mk">5</span></td><td>[엑셀 다운로드]</td><td>ExcelButton(초록), 검색 줄 아래 오른쪽. fileBaseName <code>발급회원</code></td><td>누르면 <a href="cmn.html#CMN-P04">CMN-P04</a> 사유 입력 → 이력 1건 저장(화면 ID <code>MEM-01</code>) → <code>발급회원_YYYYMMDD_HHmmss.xlsx</code> 다운로드 → 팝업 닫힘 + <span class="msg">다운로드했습니다.</span>(<a href="cmn.html#Q-CMN-25">Q-CMN-25</a> 확정). 파일: 현재 검색 조건에 맞는 전체 행(페이지 무관), 표와 같은 15개 열·순서, 이름·연락처 마스킹(D-08, <a href="cmn.html#CR-15">CR-15</a>). '제주사랑포인트' 열 값은 화면과 달리 'P' 없는 숫자(D-35, 계산에 쓰이므로). 이력의 검색 조건 요약은 <code>항목=값; 항목=값</code> 형식으로 빈 조건은 넣지 않음(<a href="cmn.html#Q-CMN-24">Q-CMN-24</a> 확정. 예: <code>등록일=2026-11-01~2026-11-30; 회원 구분=외국인; 이름=김</code>). 0건이면 ㉑. 다운로드 권한이 없으면 버튼이 없음(㉒)</td><td><code>NWD_PRIVACY_LOG</code>(<code>SCREEN_ID</code> MEM-01, <code>ROW_COUNT</code>, <code>CONDITIONS</code>)</td></tr>
       <tr><td><span class="mk">6</span></td><td>총 n건</td><td>표 위 왼쪽, 검색 결과 건수(천 단위 쉼표, D-15①)</td><td>조건에 따라 바뀜</td><td>-</td></tr>
-      <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열(이 순서): 번호, 이름, 생년, 성별, 연락처, 국가, 지역, 레벨, 유입경로, 인증회차, 제주사랑포인트, 마케팅 동의, 마케팅 동의 변경일, 등록일자, 회원키. 번호는 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 생년 <code>YYYY</code> 그대로, 성별 M → 남·F → 여 <span class="badge badge--assume">가정 A-04</span>, 지역 그대로(시·도 이름, 외국인 '해외'), 레벨·인증회차 숫자, 제주사랑포인트 천 단위 쉼표(<a href="cmn.html#CR-04">CR-04</a>)</td><td>행을 눌러도 아무 일 없음(회원 상세·수정 화면 없음). 개인정보 팝업은 이름 링크(⑧)로만 엶. 결과가 없으면 ⑳</td><td><code>BIRTHYEAR</code>, <code>GENDER</code>, <code>REGION</code>, <code>LVL</code>, <code>VERIFYCNT</code>, <code>JEJULOVEPOINT</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열(이 순서): 번호, 이름, 생년, 성별, 연락처, 국가, 지역, 레벨, 유입경로, 인증회차, 제주사랑포인트, 마케팅 동의, 마케팅 동의 변경일, 등록일자, 회원키. 번호는 전체 건수부터 내려가는 번호 <span class="badge badge--assume">가정 A-07</span>. 생년 <code>YYYY</code> 그대로, 성별 M → 남·F → 여 <span class="badge badge--assume">가정 A-04</span>, 지역 그대로(시·도 이름, 외국인 '해외'), 레벨·인증회차 숫자, 제주사랑포인트 천 단위 쉼표 + 'P'(예 <code>4,600P</code>, <span class="badge badge--fixed">확정 D-35 · T34(예정)</span>. T34 전까지는 숫자만)(<a href="cmn.html#CR-04">CR-04</a>)</td><td>행을 눌러도 아무 일 없음(회원 상세·수정 화면 없음). 개인정보 팝업은 이름 링크(⑧)로만 엶. 결과가 없으면 ⑳</td><td><code>BIRTHYEAR</code>, <code>GENDER</code>, <code>REGION</code>, <code>LVL</code>, <code>VERIFYCNT</code>, <code>JEJULOVEPOINT</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>이름</td><td>MaskedName: 2자 <code>홍*</code>, 3자 <code>홍*동</code>, 4자 이상은 첫·끝 글자만, 영문은 단어마다 첫 글자만(<code>E**** C*****</code>) (<a href="cmn.html#CR-14">CR-14</a>). 파란 링크</td><td>누르면 그 회원의 <a href="cmn.html#CMN-P03">CMN-P03</a> 회원 개인정보 팝업(마스킹)</td><td><code>NAME</code>, <code>ID</code>(팝업에 넘김)</td></tr>
       <tr><td><span class="mk">9</span></td><td>연락처</td><td>마스킹 <code>010-****-1234</code>. 외국인 이메일 회원은 <code>-</code> 그대로 <span class="badge badge--assume">가정 A-04</span></td><td>-</td><td><code>MOBILE</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>국가</td><td>외국인만 <code>미국(US)</code> 형식(한글 국가명 + 코드: US 미국, JP 일본, CN 중국, TW 대만, HK 홍콩, SG 싱가포르, VN 베트남, TH 태국, FR 프랑스, DE 독일). 내국인은 <code>-</code>(<a href="cmn.html#Q-CMN-22">Q-CMN-22</a> 확정과 같음)</td><td>-</td><td><code>NATION</code>, <code>FRGN_YN</code></td></tr>
@@ -515,7 +515,7 @@
       <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 회원 관리 › 고향사랑 기부 포인트 신청관리 (aprvReq)</td></tr>
       <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '고향사랑 기부 포인트 신청관리' · 주소 <code>#/aprvReq</code></td><th scope="row">개인정보</th><td>예</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span> 수정 = <a href="#MEM-03-P01">MEM-03-P01</a>의 [승인]·[거절]</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID_APRV_REQ</code>, <code>VJ_DGT_RGD_ID</code>(신청자), <code>NWD_ADMIN</code>(처리자), <code>NWD_CODE</code>(aprvReqType·aprvReqFromType·aprvSts)</td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.6, 7.5, 1.3 A-03·A-10, 1.2(<code>APRV_RJCT_CD</code> 제거)</td><th scope="row">구현 작업</th><td>T09, T23(다중 선택 자리 글자 '전체')</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.6, 7.5, 1.3 A-03·A-10, 1.2(<code>APRV_RJCT_CD</code> 제거)</td><th scope="row">구현 작업</th><td>T09, T23(다중 선택 자리 글자 '전체'), T34(예정, 포인트 열 P)</td></tr>
     </tbody>
   </table>
 
@@ -574,11 +574,11 @@
                       <table class="wf-table">
                         <thead><tr><th>승인적립요청타입</th><th>승인적립요청 신청구분</th><th><span class="mk mk--in">8</span>신청자</th><th>제주사랑포인트</th><th>등록일</th><th><span class="mk mk--in">9</span>요청상태</th><th><span class="mk mk--in">10</span>처리자</th><th>조치일시</th><th>처리</th></tr></thead>
                         <tbody>
-                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">박*연</span></td><td class="r">2,000</td><td>2026-11-30 09:41</td><td><span class="wf-tag pg-tag--warn">대기</span></td><td>-</td><td>-</td><td><span class="wf-btn wf-btn--ok wf-btn--sm"><span class="mk mk--tl">11</span>확인</span></td></tr>
-                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">최*호</span></td><td class="r">2,000</td><td>2026-11-28 15:06</td><td><span class="wf-tag pg-tag--warn">대기</span></td><td>-</td><td>-</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
-                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">홍*동</span></td><td class="r">2,000</td><td>2026-11-20 11:32</td><td><span class="wf-tag wf-tag--y">승인</span></td><td>운영담당자</td><td>2026-11-21 10:05</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
-                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">정*</span></td><td class="r">2,000</td><td>2026-11-12 19:48</td><td><span class="wf-tag pg-tag--danger">거절</span></td><td>시스템관리자</td><td>2026-11-13 09:20</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
-                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">윤*아</span></td><td class="r">2,000</td><td>2026-11-03 08:15</td><td><span class="wf-tag wf-tag--n">취소</span></td><td>-</td><td>2026-11-04 13:37</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
+                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">박*연</span></td><td class="r">2,000P</td><td>2026-11-30 09:41</td><td><span class="wf-tag pg-tag--warn">대기</span></td><td>-</td><td>-</td><td><span class="wf-btn wf-btn--ok wf-btn--sm"><span class="mk mk--tl">11</span>확인</span></td></tr>
+                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">최*호</span></td><td class="r">2,000P</td><td>2026-11-28 15:06</td><td><span class="wf-tag pg-tag--warn">대기</span></td><td>-</td><td>-</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
+                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">홍*동</span></td><td class="r">2,000P</td><td>2026-11-20 11:32</td><td><span class="wf-tag wf-tag--y">승인</span></td><td>운영담당자</td><td>2026-11-21 10:05</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
+                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">정*</span></td><td class="r">2,000P</td><td>2026-11-12 19:48</td><td><span class="wf-tag pg-tag--danger">거절</span></td><td>시스템관리자</td><td>2026-11-13 09:20</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
+                          <tr><td>승인적립</td><td>고향사랑 기부</td><td><span class="wf-link">윤*아</span></td><td class="r">2,000P</td><td>2026-11-03 08:15</td><td><span class="wf-tag wf-tag--n">취소</span></td><td>-</td><td>2026-11-04 13:37</td><td><span class="wf-btn wf-btn--ok wf-btn--sm">확인</span></td></tr>
                           <tr><td colspan="9"><span class="wf-annot">10행 중 5행만 그림(시드: 대기 12 · 승인 20 · 거절 6 · 취소 2)</span></td></tr>
                         </tbody>
                       </table>
@@ -647,7 +647,7 @@
       <tr><td><span class="mk">4</span></td><td>조치일시</td><td>DateRangeFilter + 빠른 선택. <b>기본 전체</b></td><td>바꾸면 바로 반영. 기간을 넣으면 조치일시가 없는 대기 건은 빠짐</td><td><code>APRV_ACT_DTM</code></td></tr>
       <tr><td><span class="mk">5</span></td><td>키워드</td><td>KeywordSearch: 신청자 / 처리자(<b>기본 신청자</b>) + [×] + [검색]</td><td>Enter·[검색]으로 반영. <b>신청자</b>: 회원 원래 이름 포함 검색. <b>처리자</b>: 관리자 이름 또는 아이디 포함 검색(예: '운영담당자' → 처리자가 운영담당자인 행). 포함 검색 규칙은 cmn.html <a href="cmn.html#CR-25">CR-25(R-05)</a></td><td><code>VJ_DGT_RGD_ID</code> → <code>NAME</code>, <code>APRV_ACTOR_ID</code> → <code>NWD_ADMIN.ADMIN_NAME</code>·<code>ADMIN_ID</code></td></tr>
       <tr><td><span class="mk">6</span></td><td>총 n건</td><td>표 위 왼쪽(D-15①)</td><td>-</td><td>-</td></tr>
-      <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열(이 순서): 승인적립요청타입, 승인적립요청 신청구분, 신청자, 제주사랑포인트, 등록일, 요청상태, 처리자, 조치일시, 처리. <b>번호 열 없음</b>(현행). 타입·신청구분은 코드명(승인적립, 고향사랑 기부), 제주사랑포인트는 신청 포인트(천 단위 쉼표), 등록일·조치일시 <code>YYYY-MM-DD HH:mm</code>(조치일시가 없으면 <code>-</code>). 정렬은 등록일 내림차순 고정</td><td>행 클릭 동작 없음(처리는 ⑪). 결과가 없으면 ⑯. 엑셀 버튼 없음(현행)</td><td><code>APRV_REQ_TYPE</code>, <code>APRV_REQ_FROM_TYPE</code>, <code>APRV_REQ_PNT</code>, <code>CREATED</code>, <code>APRV_ACT_DTM</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>목록 표</td><td>열(이 순서): 승인적립요청타입, 승인적립요청 신청구분, 신청자, 제주사랑포인트, 등록일, 요청상태, 처리자, 조치일시, 처리. <b>번호 열 없음</b>(현행). 타입·신청구분은 코드명(승인적립, 고향사랑 기부), 제주사랑포인트는 신청 포인트(천 단위 쉼표 + 'P', 예 <code>2,000P</code>, <span class="badge badge--fixed">확정 D-35 · T34(예정)</span>. T34 전까지는 숫자만), 등록일·조치일시 <code>YYYY-MM-DD HH:mm</code>(조치일시가 없으면 <code>-</code>). 정렬은 등록일 내림차순 고정</td><td>행 클릭 동작 없음(처리는 ⑪). 결과가 없으면 ⑯. 엑셀 버튼 없음(현행)</td><td><code>APRV_REQ_TYPE</code>, <code>APRV_REQ_FROM_TYPE</code>, <code>APRV_REQ_PNT</code>, <code>CREATED</code>, <code>APRV_ACT_DTM</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>신청자</td><td>MaskedName(<a href="cmn.html#CR-14">CR-14</a>), 파란 링크 <span class="badge badge--assume">가정 A-10</span></td><td>누르면 <a href="cmn.html#CMN-P03">CMN-P03</a> 회원 개인정보 팝업</td><td><code>VJ_DGT_RGD_ID</code> → <code>VJ_DGT_RGD_ID.NAME</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>요청상태</td><td>태그: 대기(주황) · 승인(파랑) · 거절(빨강) · 취소(회색). 글자는 공통코드 aprvSts 코드명</td><td>처리하면 바로 바뀜</td><td><code>APRV_STS</code>, <code>NWD_CODE</code>(aprvSts)</td></tr>
       <tr><td><span class="mk">10</span></td><td>처리자</td><td>처리한 관리자 이름(마스킹하지 않음), 없으면 <code>-</code>. 취소 건은 사용자가 취소해 처리자 없음</td><td>-</td><td><code>APRV_ACTOR_ID</code> → <code>NWD_ADMIN.ADMIN_NAME</code></td></tr>
@@ -912,7 +912,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.6 · 회원 관리(MEM) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.7 · 회원 관리(MEM) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
