@@ -32,7 +32,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">시스템 관리 (SYS)</span>
-  <span class="doc-head-meta">v0.5 · 2026-12-01</span>
+  <span class="doc-head-meta">v0.8 · 2026-12-06</span>
 </header>
 
 <div class="doc-layout">
@@ -391,7 +391,7 @@
               <div class="wf-row"><div class="wf-th wf-req">사용여부</div><div class="wf-td"><span class="wf-radio is-on"><span class="mk mk--tl">20</span>Y</span><span class="wf-radio">N</span><span class="wf-help">N이면 로그인할 수 없습니다.</span></div></div>
             </div>
             <p class="wf-notice">프로토타입은 비밀번호를 브라우저에 그대로 저장합니다. 실제 개발에서는 해시 저장·로그인 실패 잠금·접속 기록이 필요합니다.</p>
-            <div class="wf-h wf-end"><span class="wf-btn">취소</span><span class="wf-btn is-error"><span class="mk mk--tl">21</span>Validation..</span></div>
+            <div class="wf-h wf-end"><span class="wf-btn">취소</span><span class="wf-btn is-error"><span class="mk mk--tl">21</span>입력 확인 필요</span></div>
           </div>
         </div>
       </div>
@@ -512,7 +512,7 @@
       <tr><td><span class="mk">18</span></td><td>비밀번호 불일치</td><td><span class="msg">비밀번호가 일치하지 않습니다.</span></td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">19</span></td><td>권한 누락</td><td><span class="msg">권한을 선택하세요.</span>(<a href="cmn.html#CR-21">CR-21</a>)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">20</span></td><td>사용여부 신규 기본값</td><td>Y</td><td>-</td><td>-</td></tr>
-      <tr><td><span class="mk">21</span></td><td>'Validation..'</td><td>검증에 실패한 저장 버튼(<a href="cmn.html#CR-10">CR-10</a>)</td><td>첫 오류 입력란(그림에서는 아이디)으로 이동(D-15⑥). 입력을 고치면 '저장'으로 돌아옴</td><td>-</td></tr>
+      <tr><td><span class="mk">21</span></td><td>'입력 확인 필요'</td><td>검증에 실패한 저장 버튼(<a href="cmn.html#CR-10">CR-10</a>)</td><td>첫 오류 입력란(그림에서는 아이디)으로 이동(D-15⑥). 입력을 고치면 '저장'으로 돌아옴</td><td>-</td></tr>
       <tr><td><span class="mk">22</span></td><td>아이디 중복</td><td><span class="msg">이미 있는 아이디입니다.</span> 사용여부 N 계정의 아이디와도 겹칠 수 없음(아이디가 기본키)</td><td>-</td><td><code>ADMIN_ID</code>(U-05)</td></tr>
       <tr><td><span class="mk">23</span></td><td>이메일 중복</td><td><span class="msg">이미 있는 이메일입니다.</span> 사용여부 N 계정을 포함한 모든 관리자 계정과 겹칠 수 없음. 앞뒤 공백을 지우고 대소문자 무시로 비교(예: <code>ADMIN@example.go.kr</code>도 admin과 같은 주소, D-16)</td><td>입력을 고치면 사라짐</td><td><code>EMAIL</code></td></tr>
       <tr><td><span class="mk">24</span></td><td>본인 계정 보호</td><td>로그인한 본인 계정을 열면 권한·사용여부가 비활성이고 아래에 <span class="msg">본인 계정은 바꿀 수 없습니다.</span>(D-12⑤)</td><td>이름·비밀번호는 바꿀 수 있음</td><td>세션 <code>ADMIN_ID</code></td></tr>
@@ -535,7 +535,7 @@
     <tbody>
       <tr><td>신규 열기</td><td>제목 '관리자 계정 등록'. 아이디·이름·이메일·비밀번호·비밀번호 확인 비어 있음, 권한 선택 없음, 사용여부 Y.</td></tr>
       <tr><td>수정 열기</td><td>제목 '관리자 계정 수정'. 아이디 읽기 전용, 비밀번호 두 칸은 비어 있고 '바꿀 때만 입력'. 권한 요약이 바로 보입니다.</td></tr>
-      <tr><td>검증 실패</td><td>필수 누락·아이디 형식·중복·이메일 형식·중복·비밀번호 규칙·불일치·글자 수 초과면 저장하지 않습니다. 오류 입력란 빨간 테두리 + 아래 문구, 버튼 'Validation..', 첫 오류 입력란으로 이동(<a href="cmn.html#CR-10">CR-10</a>, <a href="cmn.html#CR-21">CR-21</a>).</td></tr>
+      <tr><td>검증 실패</td><td>필수 누락·아이디 형식·중복·이메일 형식·중복·비밀번호 규칙·불일치·글자 수 초과면 저장하지 않습니다. 오류 입력란 빨간 테두리 + 아래 문구, 버튼 '입력 확인 필요', 첫 오류 입력란으로 이동(<a href="cmn.html#CR-10">CR-10</a>, <a href="cmn.html#CR-21">CR-21</a>).</td></tr>
       <tr><td>저장 성공</td><td>메시지(㉗) + '설정 저장 완료' 2초. 폼에 머물고, 신규는 수정 모드로 바뀝니다. 새 계정은 바로 로그인할 수 있습니다(예: test01 / test1234).</td></tr>
       <tr><td>본인 계정</td><td>권한·사용여부 비활성 + <span class="msg">본인 계정은 바꿀 수 없습니다.</span>(㉔). 자기 계정을 사용 중지하거나 권한을 낮춰 관리할 수 없게 되는 일을 막습니다.</td></tr>
       <tr><td>최고관리자가 아닌 관리자(D-22)</td><td>관리자 계정 관리 수정 권한이 있어도 최고관리자 권한을 지정할 수 없고(㉚), 최고관리자 계정의 비밀번호·권한·사용여부를 바꿀 수 없습니다(㉛). 시드에서는 최고관리자만 이 메뉴를 쓰므로, 확인하려면 SYS-04에서 다른 권한에 관리자 계정 관리 수정을 켭니다(T19).</td></tr>
@@ -971,7 +971,7 @@
       <tr><td>신규 열기</td><td>제목 '권한 등록'. 권한 ID·권한명·설명 비어 있음, 권한 표 모든 칸 꺼짐. [삭제] 없음.</td></tr>
       <tr><td>수정 열기</td><td>저장된 화면 권한 행대로 체크 상자가 채워집니다. 권한 ID는 읽기 전용.</td></tr>
       <tr><td>최고관리자</td><td>⑮. 모든 칸 켜짐·비활성, [저장]·[삭제] 없음. 최고관리자 권한은 화면 권한 행을 만들거나 고치지 않습니다(T05).</td></tr>
-      <tr><td>검증 실패</td><td>필수 누락·권한 ID 형식·중복·권한명 중복·글자 수 초과면 저장하지 않습니다. 빨간 테두리 + 아래 문구, 'Validation..', 첫 오류 입력란으로 이동(<a href="cmn.html#CR-10">CR-10</a>).</td></tr>
+      <tr><td>검증 실패</td><td>필수 누락·권한 ID 형식·중복·권한명 중복·글자 수 초과면 저장하지 않습니다. 빨간 테두리 + 아래 문구, '입력 확인 필요', 첫 오류 입력란으로 이동(<a href="cmn.html#CR-10">CR-10</a>).</td></tr>
       <tr><td>저장 즉시 반영</td><td>예: 운영자의 발급 회원 관리 '조회'를 끄고 저장하면 operator에게 발급 회원 관리 메뉴가 바로 사라지고, '다운로드'만 끄면 그 화면의 [엑셀 다운로드]가 사라집니다(T05).</td></tr>
       <tr><td>자기 권한을 바꿀 때</td><td>로그인한 관리자에게 지정된 권한은 스스로 넓힐 수 없도록 읽기 전용으로 열리고 [저장]·[삭제]가 없습니다(최고관리자처럼 바뀌지 않는 권한과 같은 모습, <a href="#Q-SYS-09">Q-SYS-09</a>).</td></tr>
       <tr><td>삭제</td><td>쓰는 관리자가 있으면 ⑳으로 막고, 없으면 ㉑ 확인 뒤 사용여부 N. 행은 남고 SYS-03에 N으로 보입니다. 관리자 계정 폼의 권한 선택지에서는 빠집니다.</td></tr>
@@ -1207,7 +1207,7 @@
               <div class="wf-field"><span class="wf-label"><span class="mk mk--in">4</span>설명</span><span class="wf-textarea w-full"></span><span class="wf-counter">0 / 200</span></div>
               <div class="wf-field"><span class="wf-label wf-req"><span class="mk mk--in">5</span>사용여부</span><span class="wf-h"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></span></div>
             </div>
-            <div class="wf-modal-foot"><span class="wf-btn"><span class="mk mk--tl">6</span>닫기</span><span class="wf-btn is-error"><span class="mk mk--tl">7</span>Validation..</span></div>
+            <div class="wf-modal-foot"><span class="wf-btn"><span class="mk mk--tl">6</span>닫기</span><span class="wf-btn is-error"><span class="mk mk--tl">7</span>입력 확인 필요</span></div>
           </div>
           <div class="wf-modal wf-modal--sm">
             <div class="wf-modal-head">코드 그룹 수정<span class="wf-modal-x">×</span></div>
@@ -1234,7 +1234,7 @@
         <tr><td><span class="mk">4</span></td><td>설명</td><td>여러 줄 입력, 선택, 200자(T06)</td><td>-</td><td><code>DESCRIPTION</code></td></tr>
         <tr><td><span class="mk">5</span></td><td>사용여부</td><td>YnRadio, <b>필수</b>. 신규 기본 Y(<a href="cmn.html#CR-26">CR-26</a>)</td><td>N이면 그 그룹 코드가 모두 다른 화면 선택지에서 빠짐</td><td><code>USEYN</code></td></tr>
         <tr><td><span class="mk">6</span></td><td>[닫기]</td><td>아래 오른쪽, [저장] 왼쪽(<a href="cmn.html#Q-CMN-14">Q-CMN-14</a>)</td><td>저장하지 않고 닫음. 입력이 바뀐 채 닫으면(× 포함) 확인 창 <span class="msg">저장하지 않은 내용이 있습니다. 닫을까요?</span>(<a href="#Q-SYS-11">Q-SYS-11</a>)</td><td>-</td></tr>
-        <tr><td><span class="mk">7</span></td><td>[저장]</td><td>SaveButton, 맨 오른쪽. 그림은 검증 실패 상태 'Validation..'</td><td>검증 → 신규 추가(시스템 n) / 수정 갱신. 감사 컬럼 자동. <span class="msg">코드 그룹을 저장했습니다.</span> 저장에 성공하면 팝업이 닫히고 왼쪽 그룹 표가 바로 바뀌며, 새 그룹이면 그 그룹이 선택됨(<a href="#Q-SYS-10">Q-SYS-10</a>·<a href="#Q-SYS-11">Q-SYS-11</a>)</td><td><code>NWD_CODE_GROUP</code>, 감사 컬럼</td></tr>
+        <tr><td><span class="mk">7</span></td><td>[저장]</td><td>SaveButton, 맨 오른쪽. 그림은 검증 실패 상태 '입력 확인 필요'</td><td>검증 → 신규 추가(시스템 n) / 수정 갱신. 감사 컬럼 자동. <span class="msg">코드 그룹을 저장했습니다.</span> 저장에 성공하면 팝업이 닫히고 왼쪽 그룹 표가 바로 바뀌며, 새 그룹이면 그 그룹이 선택됨(<a href="#Q-SYS-10">Q-SYS-10</a>·<a href="#Q-SYS-11">Q-SYS-11</a>)</td><td><code>NWD_CODE_GROUP</code>, 감사 컬럼</td></tr>
         <tr><td><span class="mk">8</span></td><td>그룹 ID(수정)</td><td>읽기 전용(D-14③)</td><td>-</td><td><code>GROUP_ID</code></td></tr>
         <tr><td><span class="mk">9</span></td><td>사용여부(시스템 그룹)</td><td>시스템 그룹은 비활성. 그룹명·설명은 수정 가능</td><td>-</td><td><code>SYSTEM_YN</code> = 'y'</td></tr>
       </tbody>
@@ -1246,7 +1246,7 @@
       <colgroup><col class="c-case"><col></colgroup>
       <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
       <tbody>
-        <tr><td>검증 실패</td><td>그룹 ID 누락·형식·중복, 그룹명 누락, 글자 수 초과면 저장하지 않습니다. 빨간 테두리 + 아래 문구, [저장] 'Validation..'.</td></tr>
+        <tr><td>검증 실패</td><td>그룹 ID 누락·형식·중복, 그룹명 누락, 글자 수 초과면 저장하지 않습니다. 빨간 테두리 + 아래 문구, [저장] '입력 확인 필요'.</td></tr>
         <tr><td>새로 만드는 그룹</td><td>시스템 여부는 항상 n입니다(화면에 입력 없음). 예: <code>testGroup</code> '시험 그룹'을 저장하면 왼쪽 목록에 생깁니다. <code>1abc</code>는 형식 오류로 저장되지 않습니다(T06).</td></tr>
         <tr><td>수정 권한 없음</td><td>[그룹 추가]·[수정]이 숨어 이 팝업을 열 수 없습니다.</td></tr>
       </tbody>
@@ -1294,7 +1294,7 @@
               <div class="wf-field"><span class="wf-label">정렬순서</span><span class="wf-input w-80">7</span></div>
               <div class="wf-field"><span class="wf-label wf-req">사용여부</span><span class="wf-h"><span class="wf-radio is-on">Y</span><span class="wf-radio">N</span></span></div>
             </div>
-            <div class="wf-modal-foot"><span class="wf-btn">닫기</span><span class="wf-btn is-error">Validation..</span></div>
+            <div class="wf-modal-foot"><span class="wf-btn">닫기</span><span class="wf-btn is-error">입력 확인 필요</span></div>
           </div>
         </div>
       </div>
@@ -1326,7 +1326,7 @@
       <colgroup><col class="c-case"><col></colgroup>
       <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
       <tbody>
-        <tr><td>검증 실패</td><td>코드 누락·형식·중복, 코드명 누락, 글자 수 초과면 저장하지 않습니다. 빨간 테두리 + 아래 문구, 'Validation..'.</td></tr>
+        <tr><td>검증 실패</td><td>코드 누락·형식·중복, 코드명 누락, 글자 수 초과면 저장하지 않습니다. 빨간 테두리 + 아래 문구, '입력 확인 필요'.</td></tr>
         <tr><td>시스템 그룹</td><td>신규로는 열 수 없습니다([코드 추가] 없음). 수정에서는 코드명·정렬순서만 바뀝니다. langcd에 코드를 더하거나 말레이시아어를 넣을 수 없습니다.</td></tr>
         <tr><td>저장 결과 확인</td><td>nowdaSpotCategory에 <code>night</code> '야간 관광'을 저장하면 정렬순서 6으로 목록 맨 끝에 생기고, 같은 코드를 다시 추가하면 ⑫(T06).</td></tr>
         <tr><td>수정 권한 없음</td><td>[코드 추가]·[수정]이 숨어 이 팝업을 열 수 없습니다.</td></tr>
@@ -1919,7 +1919,7 @@
                           <div class="wf-row"><div class="wf-th">ID</div><div class="wf-td"><span class="wf-ph">저장 시 자동 생성</span></div></div>
                           <div class="wf-row"><div class="wf-th wf-req">견본 이름</div><div class="wf-td"><div class="wf-v" style="gap:4px"><span class="wf-input w-200 is-error"></span><span class="wf-error">견본 이름을 입력하세요.</span></div></div></div>
                         </div>
-                        <div class="wf-h wf-end"><span class="wf-btn">취소</span><span class="wf-btn is-error">Validation..</span></div>
+                        <div class="wf-h wf-end"><span class="wf-btn">취소</span><span class="wf-btn is-error">입력 확인 필요</span></div>
                         <p class="wf-help mono">현재 값: {"name":""}</p>
                       </div>
                       <div class="wf-box wf-v"><span class="mk mk--tl">12</span>
@@ -1984,7 +1984,7 @@
       <tr><td><span class="mk">8</span></td><td>ContentSearchModal</td><td>[장소 검색](실제 화면 PTN-02와 같은 글자, <a href="#Q-SYS-17">Q-SYS-17</a>)</td><td><a href="cmn.html#CMN-P01">CMN-P01</a>을 엶. [선택]하면 닫히고 고른 콘텐츠 ID·이름을 보여 줌</td><td><code>MOCK_VJ_CONTENTS</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>PartnerSearchModal</td><td>[제휴처 검색](1건)·[제휴처 검색](여러 건)(실제 화면 PTN-04·BDG-02와 같은 글자, 옆에 1건·여러 건 표시)</td><td><a href="cmn.html#CMN-P02">CMN-P02</a>를 1건·여러 건 모드로 엶. 기본은 사용여부 Y 제휴처만. 스팟 분류 선택지는 공통코드(SYS-05)를 바로 따름. 이 화면은 수정 권한이 없어도 버튼이 보임(견본 예외, 기획서 4.7)</td><td><code>VJ_DGT_PARTNERS</code>, <code>NWD_CODE</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>SortableList</td><td>항목 A~E, 손잡이 ☰ 끌어 놓기 + [↑]·[↓](D-15②)</td><td>순서를 바꾸면 현재 값 배열 순서도 바뀜</td><td>-</td></tr>
-      <tr><td><span class="mk">11</span></td><td>폼 견본</td><td>맨 위 읽기 전용 'ID' 행(값이 없어 <code>저장 시 자동 생성</code>, RecordIdRow, <a href="cmn.html#CR-23">CR-23</a>) + 필수 입력란 '견본 이름' 1개 + 폼 아래 오른쪽 [취소] [저장](FormFooter, [저장]이 맨 오른쪽, <a href="cmn.html#CR-24">CR-24</a>). [저장]은 SaveButton(<a href="cmn.html#CR-10">CR-10</a>). [취소]는 입력을 처음 값으로 되돌림(<a href="#Q-SYS-17">Q-SYS-17</a>)</td><td>비우고 [저장] → 빨간 테두리 + <span class="msg">견본 이름을 입력하세요.</span>(<a href="cmn.html#CR-21">CR-21</a>) + 'Validation..'. 채우고 [저장] → '설정 저장 완료' 2초 뒤 '저장'(⑭). 글자를 넣으면 이 탭이 '저장하지 않은 입력이 있는 탭'이 되고 저장하면 풀림(⑮)</td><td>-</td></tr>
+      <tr><td><span class="mk">11</span></td><td>폼 견본</td><td>맨 위 읽기 전용 'ID' 행(값이 없어 <code>저장 시 자동 생성</code>, RecordIdRow, <a href="cmn.html#CR-23">CR-23</a>) + 필수 입력란 '견본 이름' 1개 + 폼 아래 오른쪽 [취소] [저장](FormFooter, [저장]이 맨 오른쪽, <a href="cmn.html#CR-24">CR-24</a>). [저장]은 SaveButton(<a href="cmn.html#CR-10">CR-10</a>). [취소]는 입력을 처음 값으로 되돌림(<a href="#Q-SYS-17">Q-SYS-17</a>)</td><td>비우고 [저장] → 빨간 테두리 + <span class="msg">견본 이름을 입력하세요.</span>(<a href="cmn.html#CR-21">CR-21</a>) + '입력 확인 필요'. 채우고 [저장] → '설정 저장 완료' 2초 뒤 '저장'(⑭). 글자를 넣으면 이 탭이 '저장하지 않은 입력이 있는 탭'이 되고 저장하면 풀림(⑮)</td><td>-</td></tr>
       <tr><td><span class="mk">12</span></td><td>LangTabs 오류 표시 견본</td><td>[오류 표시] 버튼 + 다국어 탭</td><td>누르면 EN·JP 탭 이름 옆에 빨간 점이 생기고 EN 탭이 열림(오류가 있는 첫 탭, <a href="cmn.html#CR-27">CR-27</a>)</td><td>-</td></tr>
       <tr><td><span class="mk">13</span></td><td>[등록] 비활성</td><td>국문 제목이 비면 비활성 + <span class="msg">국문을 먼저 입력하세요</span>(<a href="cmn.html#CR-17">CR-17</a>)</td><td>국문을 넣으면 활성</td><td>-</td></tr>
       <tr><td><span class="mk">14</span></td><td>'설정 저장 완료'</td><td>저장 성공 상태의 버튼</td><td>2초 뒤 '저장'. 견본 값은 저장소에 쓰지 않음</td><td>-</td></tr>
@@ -2241,7 +2241,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.5 · 시스템 관리(SYS) · 2026-12-01 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md, 공통 결정(2026-11-30) · 화면의 모든 이름·이메일·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.8 · 시스템 관리(SYS) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md, 공통 결정(2026-11-30) · 화면의 모든 이름·이메일·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
