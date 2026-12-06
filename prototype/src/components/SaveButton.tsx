@@ -13,7 +13,7 @@ export type UseSaveStateReturn = {
 /**
  * 저장 버튼 상태 훅 (기획서 4.5절 CR-10, 4.6절)
  * - idle: '저장'
- * - invalid: 'Validation..' (빨간 테두리)
+ * - invalid: '입력 확인 필요' (빨간 테두리, D-41)
  * - saved: '설정 저장 완료' (2초 뒤 자동 'idle')
  */
 export function useSaveState(): UseSaveStateReturn {
@@ -80,7 +80,7 @@ export function SaveButton({
         disabled={disabled}
         loading={loading}
       >
-        Validation..
+        입력 확인 필요
       </Button>
     );
   }
