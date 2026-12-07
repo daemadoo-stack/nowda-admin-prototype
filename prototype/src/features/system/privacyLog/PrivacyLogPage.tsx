@@ -13,6 +13,7 @@ import { fmtDateTime, fmtNumber } from '../../../lib/format';
 const SCREEN_LABEL_MAP: Record<string, string> = {
   'MEM-01': 'MEM-01 발급 회원 관리',
   'MEM-02': 'MEM-02 회원 인증 관리',
+  'MEM-04': 'MEM-04 포인트 부여내역',
   'PTN-05': 'PTN-05 업체 제공 코드 관리',
   'BDG-03': 'BDG-03 배지 획득 통계',
 };
@@ -21,6 +22,7 @@ const SCREEN_OPTIONS: Array<{ value: string; label: string }> = [
   { value: 'all', label: '전체' },
   { value: 'MEM-01', label: 'MEM-01 발급 회원 관리' },
   { value: 'MEM-02', label: 'MEM-02 회원 인증 관리' },
+  { value: 'MEM-04', label: 'MEM-04 포인트 부여내역' },
   { value: 'PTN-05', label: 'PTN-05 업체 제공 코드 관리' },
   { value: 'BDG-03', label: 'BDG-03 배지 획득 통계' },
 ];

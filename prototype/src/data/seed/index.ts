@@ -13,12 +13,13 @@ import {
   MEMBER_STAT_SEED_NUMBER,
 } from './memberStat';
 import { buildPartnersAndStoresSeed } from './partners';
+import { buildPointGrantsSeed } from './pointGrants';
 import { buildPagesSeed } from './pages';
 import { createSeq, mulberry32 } from './random';
 import { buildPrivacyLogSeed, buildSystemSeed } from './system';
 import { buildTermsSeed } from './terms';
 
-export const SEED_VERSION = 10;
+export const SEED_VERSION = 11;
 const SEED_NUMBER = 20261130;
 
 export type DbMeta = {
@@ -147,6 +148,40 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
 
   const NWD_MEMBER_DAILY_STAT = buildMemberDailyStatSeed(VJ_DGT_RGD_ID, d0, statRng);
 
+  // 14-1) 포인트 부여내역 (원장 1,500) · 변경 이력 (6) · 관리자 등록 인증 이력 (4, 인증 이력 배열 끝에 추가) — 별도 난수(20261207)
+  // 탈퇴 회원·탈퇴 회원 인증 60건을 붙인 뒤에 만든다. 기존 시드의 난수 흐름·결과는 바뀌지 않는다.
+  const { NWD_POINT_GRANT, NWD_POINT_GRANT_LOG } = buildPointGrantsSeed({
+    d0,
+    seq,
+    members: VJ_DGT_RGD_ID,
+    verifications: VJ_DGT_RGD_ID_VERIFICATE,
+    aprvReqs: VJ_DGT_RGD_ID_APRV_REQ,
+    badges: VJ_DGT_BADGE_POLICY,
+    acquires: VJ_DGT_BADGE_ACQUIRE,
+    partners: VJ_DGT_PARTNERS,
+  });
+
+  // 모든 회원(탈퇴 회원 포함)의 제주사랑포인트·인증회차·레벨을 원장·정상 인증 이력으로 다시 넣는다(회원 CHANGED는 바꾸지 않음)
+  // JEJULOVEPOINT = 정상(USEYN 'y') 원장 내역 POINT 합, VERIFYCNT = 정상(USEYN 'Y') 인증 이력 수, LVL = min(10, floor(VERIFYCNT / 3)) [A-09]
+  {
+    const pointSum = new Map<string, number>();
+    for (const g of NWD_POINT_GRANT) {
+      if (g.USEYN !== 'y') continue;
+      pointSum.set(g.VJ_DGT_RGD_ID, (pointSum.get(g.VJ_DGT_RGD_ID) ?? 0) + g.POINT);
+    }
+    const verifCnt = new Map<string, number>();
+    for (const v of VJ_DGT_RGD_ID_VERIFICATE) {
+      if (!v.VJ_DGT_RGD_ID || v.USEYN !== 'Y') continue;
+      verifCnt.set(v.VJ_DGT_RGD_ID, (verifCnt.get(v.VJ_DGT_RGD_ID) ?? 0) + 1);
+    }
+    for (const member of VJ_DGT_RGD_ID) {
+      const cnt = verifCnt.get(member.ID) ?? 0;
+      member.JEJULOVEPOINT = pointSum.get(member.ID) ?? 0;
+      member.VERIFYCNT = cnt;
+      member.LVL = Math.min(10, Math.floor(cnt / 3));
+    }
+  }
+
   // 15) 나우다 약관 버전 (11)
   const NWD_TERMS_VERSION = buildTermsSeed(d0, seq);
 
@@ -188,6 +223,8 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
     NWD_BOARD_ATTACH,
     NWD_PAGE,
     NWD_PAGE_REVISION,
+    NWD_POINT_GRANT,
+    NWD_POINT_GRANT_LOG,
   };
 
   const meta: DbMeta = {
