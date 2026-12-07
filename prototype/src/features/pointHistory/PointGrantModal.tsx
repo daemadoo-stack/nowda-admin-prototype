@@ -468,8 +468,8 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
       (livePartner && partnerId !== grant.PARTNERID) ||
       (liveBadge && badgeId !== grant.BADGEID);
 
-    // 바뀐 것이 없고 사유가 있으면 확인 창 없이 안내만 한다
-    if (!changed && reason.trim()) {
+    // 기획서 6.21: 바뀐 것이 없으면 사유 입력 여부와 관계없이 안내만 하고 끝낸다
+    if (!changed) {
       getMessageApi().info('바뀐 내용이 없습니다.');
       return;
     }
@@ -506,10 +506,6 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
 
     if (Object.keys(next).length > 0) {
       showErrors(next);
-      return;
-    }
-    if (!changed) {
-      getMessageApi().info('바뀐 내용이 없습니다.');
       return;
     }
 
@@ -817,7 +813,7 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
             label="포인트"
             required={!readOnly}
             error={errors.point}
-            hint={!readOnly && activeType ? POINT_GUIDE[activeType] : undefined}
+            hint={mode === 'create' && activeType ? POINT_GUIDE[activeType] : undefined}
           >
             {readOnly ? (
               <span>{grant ? fmtPoint(grant.POINT) : '-'}</span>
@@ -828,7 +824,7 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
                 controls={false}
                 changeOnWheel={false}
                 step={1}
-                addonAfter="P"
+                suffix="P"
                 placeholder={`${POINT_MIN.toLocaleString('ko-KR')}~${POINT_MAX.toLocaleString('ko-KR')}`}
                 status={errors.point ? 'error' : undefined}
                 onKeyDown={handlePointKeyDown}
@@ -843,11 +839,11 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
 
           {/* ⑦ 탐나는전 적립 횟수 */}
           {activeType === 'TAMNA' && member && tamnaCount != null && (
-            <FormRow id="tamna" label="탐나는전 적립 횟수" error={mode === 'create' ? errors.tamna : undefined}>
+            <FormRow id="tamna" label="탐나는전 적립 횟수">
               <span>
                 올해 탐나는전 적립 {tamnaCount} / {TAMNA_YEAR_LIMIT}회
               </span>
-              {mode === 'create' && tamnaCount >= TAMNA_YEAR_LIMIT && (
+              {mode === 'create' && (tamnaCount >= TAMNA_YEAR_LIMIT || errors.tamna) && (
                 <div className="pg-error" role="alert">
                   올해 탐나는전 적립이 20회라 더 부여할 수 없습니다.
                 </div>
