@@ -154,7 +154,7 @@ function makeCollector(id: string, desc: string) {
 
 /**
  * 기획서 7.2절 정합성 점검 규칙 실행:
- * F-01~F-41, L-01~L-02, U-01~U-12, IR-01~IR-18
+ * F-01~F-41, L-01~L-02, U-01~U-12, IR-01~IR-19
  */
 export function runIntegrityChecks(
   tables: DbTables,
@@ -1214,6 +1214,17 @@ export function runIntegrityChecks(
         if (g.BADGEID == null) ok = false;
       } else if (g.POINT_TYPE === 'TAMNA' || g.POINT_TYPE === 'HOMETOWN') {
         if (g.PARTNERID != null || g.BADGEID != null) ok = false;
+      } else if (g.POINT_TYPE === 'PLEDGE') {
+        // [D-43] 가입 서약은 대상·출처 컬럼이 모두 null
+        if (
+          g.PARTNERID != null ||
+          g.BADGEID != null ||
+          g.VERIFICATE_ID != null ||
+          g.APRV_REQ_ID != null ||
+          g.ACQUIREID != null
+        ) {
+          ok = false;
+        }
       }
 
       if (g.GRANT_METHOD === 'auto') {
@@ -1366,6 +1377,27 @@ export function runIntegrityChecks(
         c.add(pkOf('VJ_DGT_RGD_ID', member));
       }
     }
+    results.push(c.result());
+  }
+
+  // IR-19 [D-43]: 가입 서약은 회원당 1회 — 정상 내역 1건 이하, 자동 내역은 삭제분 포함 1건 이하, 자동 내역의 GRANT_AT = 회원 CREATED
+  {
+    const c = makeCollector('IR-19', '가입 서약 포인트 회원당 1회');
+    const memberCreated = new Map(tables.VJ_DGT_RGD_ID.map((m) => [m.ID, m.CREATED]));
+    const activeCnt = new Map<string, number>();
+    const autoCnt = new Map<string, number>();
+    const bad = new Set<string>();
+    for (const g of tables.NWD_POINT_GRANT) {
+      if (g.POINT_TYPE !== 'PLEDGE') continue;
+      if (g.USEYN === 'y') activeCnt.set(g.VJ_DGT_RGD_ID, (activeCnt.get(g.VJ_DGT_RGD_ID) ?? 0) + 1);
+      if (g.GRANT_METHOD === 'auto') {
+        autoCnt.set(g.VJ_DGT_RGD_ID, (autoCnt.get(g.VJ_DGT_RGD_ID) ?? 0) + 1);
+        if (g.GRANT_AT !== memberCreated.get(g.VJ_DGT_RGD_ID)) bad.add(g.VJ_DGT_RGD_ID);
+      }
+    }
+    for (const [id, n] of activeCnt) if (n > 1) bad.add(id);
+    for (const [id, n] of autoCnt) if (n > 1) bad.add(id);
+    for (const id of bad) c.add(id);
     results.push(c.result());
   }
 

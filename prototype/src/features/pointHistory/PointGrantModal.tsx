@@ -32,6 +32,8 @@ import {
   defaultPoint,
   GRANT_METHOD_LABEL,
   HOMETOWN_POINT,
+  PLEDGE_POINT,
+  findActivePledgeGrant,
   isValidPoint,
   POINT_MAX,
   POINT_MIN,
@@ -50,10 +52,10 @@ export type PointGrantModalProps = {
 };
 
 type Mode = 'create' | 'edit' | 'view';
-type FieldKey = 'member' | 'type' | 'partner' | 'badge' | 'point' | 'tamna' | 'memo' | 'reason';
+type FieldKey = 'member' | 'type' | 'partner' | 'badge' | 'point' | 'tamna' | 'pledge' | 'memo' | 'reason';
 type Errors = Partial<Record<FieldKey, string>>;
 
-const FIELD_ORDER: FieldKey[] = ['member', 'type', 'partner', 'badge', 'point', 'tamna', 'memo', 'reason'];
+const FIELD_ORDER: FieldKey[] = ['member', 'type', 'partner', 'badge', 'point', 'tamna', 'pledge', 'memo', 'reason'];
 const MEMO_MAX_BYTES = 500;
 const REASON_MAX_BYTES = 300;
 
@@ -62,7 +64,12 @@ const POINT_GUIDE: Record<PointType, string> = {
   TAMNA: `건당 ${TAMNA_POINT}P입니다.`,
   BADGE: "배지의 '획득 보상 포인트'를 채웠습니다. 고칠 수 있습니다.",
   HOMETOWN: `고향사랑 기부 참여 포인트 ${fmtNumber(HOMETOWN_POINT)}P입니다.`,
+  PLEDGE: `가입 서약 포인트 ${fmtNumber(PLEDGE_POINT)}P입니다(회원당 1회).`,
 };
+
+function pledgeDupText(grantId: string): string {
+  return `이미 가입 서약 포인트를 받은 회원입니다(부여 내역 ${grantId}).`;
+}
 
 function fieldId(key: FieldKey): string {
   return `pg-row-${key}`;
@@ -237,7 +244,7 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
 
   const handleSelectMember = (m: VjDgtRgdId) => {
     setMemberId(m.ID);
-    clearError('member', 'tamna', 'badge');
+    clearError('member', 'tamna', 'badge', 'pledge');
   };
 
   const handleSelectType = (t: PointType) => {
@@ -245,7 +252,7 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
     setPartnerId(null);
     setBadgeId(null);
     setPoint(defaultPoint(t, {}));
-    clearError('type', 'partner', 'badge', 'point', 'tamna');
+    clearError('type', 'partner', 'badge', 'point', 'tamna', 'pledge');
   };
 
   const handleSelectPartner = (p: VjDgtPartner) => {
@@ -274,6 +281,11 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
   const memberName = member ? maskName(member.NAME) || '-' : '-';
   const tamnaCount =
     activeType === 'TAMNA' && memberId ? tamnaCountThisYear(grants, memberId) : null;
+  // ⑦-1 가입 서약(부여 모드): 그 회원의 정상 가입 서약 내역
+  const pledgeExisting =
+    mode === 'create' && activeType === 'PLEDGE' && memberId
+      ? findActivePledgeGrant(grants, memberId)
+      : null;
   const pendCount = memberId
     ? tables.VJ_DGT_RGD_ID_APRV_REQ.filter(
         (r) => r.VJ_DGT_RGD_ID === memberId && r.APRV_STS === 'PEND'
@@ -325,6 +337,7 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
     if (grant.POINT_TYPE === 'BADGE' && grant.ACQUIREID) return `배지 획득 ${grant.ACQUIREID}`;
     if (grant.GRANT_METHOD === 'approval' && grant.APRV_REQ_ID) return `신청 ${grant.APRV_REQ_ID}`;
     if (grant.POINT_TYPE === 'TAMNA' && grant.GRANT_METHOD === 'auto') return '탐나는전 적립 배치';
+    if (grant.POINT_TYPE === 'PLEDGE' && grant.GRANT_METHOD === 'auto') return '가입 시 자동 부여';
     return null;
   };
 
@@ -385,6 +398,11 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
     if (point == null) next.point = '포인트를 입력하세요.';
     else if (!isValidPoint(point)) next.point = '포인트는 1~100,000 정수로 입력하세요.';
 
+    if (pointType === 'PLEDGE' && memberId) {
+      const dup = findActivePledgeGrant(db.tables.NWD_POINT_GRANT, memberId);
+      if (dup) next.pledge = pledgeDupText(dup.GRANTID);
+    }
+
     if (pointType === 'TAMNA' && memberId) {
       if (tamnaCountThisYear(db.tables.NWD_POINT_GRANT, memberId) >= TAMNA_YEAR_LIMIT) {
         next.tamna = '올해 탐나는전 적립이 20회라 더 부여할 수 없습니다.';
@@ -435,6 +453,8 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
             showErrors({
               badge: `이미 이 배지의 포인트를 받은 회원입니다(부여 내역 ${result.grantId}).`,
             });
+          } else if (result.reason === 'pledgeDup') {
+            showErrors({ pledge: pledgeDupText(result.grantId ?? '') });
           } else if (result.reason === 'tamnaLimit') {
             showErrors({ tamna: '올해 탐나는전 적립이 20회라 더 부여할 수 없습니다.' });
           } else if (result.reason === 'target') {
@@ -577,6 +597,9 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
     }
     if (grant.POINT_TYPE === 'TAMNA' && grant.GRANT_METHOD === 'auto') {
       return '탐나는전 적립 배치 기록은 바뀌지 않습니다.';
+    }
+    if (grant.POINT_TYPE === 'PLEDGE' && grant.GRANT_METHOD === 'auto') {
+      return '회원 가입 정보는 바뀌지 않습니다. 삭제한 뒤에는 이 회원에게 가입 서약 포인트를 다시 부여할 수 있습니다.';
     }
     return null;
   };
@@ -847,6 +870,19 @@ function PointGrantBody({ open, grantId, onClose, onDirtyChange }: BodyProps) {
                 <div className="pg-error" role="alert">
                   올해 탐나는전 적립이 20회라 더 부여할 수 없습니다.
                 </div>
+              )}
+            </FormRow>
+          )}
+
+          {/* ⑦-1 가입 서약 포인트(부여 모드, 회원을 고른 뒤) */}
+          {mode === 'create' && activeType === 'PLEDGE' && member && (
+            <FormRow id="pledge" label="가입 서약 포인트">
+              {pledgeExisting ? (
+                <div className="pg-error" role="alert">
+                  {pledgeDupText(pledgeExisting.GRANTID)}
+                </div>
+              ) : (
+                <span className="pg-hint pg-hint-inline">가입 서약 포인트를 아직 받지 않은 회원입니다.</span>
               )}
             </FormRow>
           )}

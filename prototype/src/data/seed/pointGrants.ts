@@ -31,6 +31,7 @@ function memberCreatedDay(m: VjDgtRgdId): string {
  * 포인트 부여내역(원장) 시드 (기획서 7.6절, T38)
  * ① 자동 방문인증 1,260 ② 신청 승인 20 ③ 자동 배지획득 51 ④ 자동 탐나는전 160
  * ⑤ 관리자 부여 9건 + 자동 내역 변경 2건 + 변경 이력 6건 + 관리자 등록 인증 이력 4건(verifications 배열 끝에 붙임)
+ * ⑥ 가입 서약(D-43, T39) 자동 333 + 관리자 부여 1 — 난수를 쓰지 않고 ①~⑤ 뒤에 붙인다(기존 GRANTID 불변).
  * 난수는 mulberry32(20261207) 하나만 쓴다. 회원 JEJULOVEPOINT·VERIFYCNT·LVL 다시 계산은 호출한 쪽(seed/index.ts)이 한다.
  */
 export function buildPointGrantsSeed(args: {
@@ -533,6 +534,47 @@ export function buildPointGrantsSeed(args: {
     });
     g.VERIFICATE_ID = id;
   }
+
+  // ⑥ 가입 서약 [D-43] — 난수 없음. ①~⑤ 뒤에 붙이므로 기존 GRANTID(PNT00000001~PNT00001500)는 그대로다.
+  // 누락 예시 회원 N1·N2·N3 = 보유 내국인 중 CREATED가 D0-3일 00:00:00보다 이른 회원을 CREATED 내림차순(같으면 ID 오름차순)으로 앞 3명
+  const pledgeCutoff = `${dayStr(d0, -3)} 00:00:00`;
+  const [n1, n2, n3] = members
+    .filter((m) => m.FRGN_YN === 'N' && !m.WITHDRAWN_AT && m.CREATED < pledgeCutoff)
+    .sort((a, b) =>
+      a.CREATED !== b.CREATED ? (a.CREATED < b.CREATED ? 1 : -1) : a.ID < b.ID ? -1 : 1
+    );
+  if (!n1 || !n2 || !n3) throw new Error('포인트 부여내역 시드: 가입 서약 누락 예시 회원이 부족합니다.');
+  const pledgeBase = {
+    POINT_TYPE: 'PLEDGE' as const,
+    POINT: 100,
+    PARTNERID: null,
+    VERIFICATE_ID: null,
+    APRV_REQ_ID: null,
+    BADGEID: null,
+    ACQUIREID: null,
+    USEYN: 'y' as const,
+  };
+  // 자동 333건: 회원 배열 순서대로 N1·N2·N3을 뺀 모든 회원(탈퇴 회원 포함)
+  for (const m of members) {
+    if (m.ID === n1.ID || m.ID === n2.ID || m.ID === n3.ID) continue;
+    newGrant({
+      ...pledgeBase,
+      VJ_DGT_RGD_ID: m.ID,
+      GRANT_METHOD: 'auto',
+      GRANT_AT: m.CREATED,
+      GRANTED_BY: null,
+      MEMO: null,
+    });
+  }
+  // 관리자 부여 1건: N1 — 가입 다음 날 10:00:00, 누락 보정
+  newGrant({
+    ...pledgeBase,
+    VJ_DGT_RGD_ID: n1.ID,
+    GRANT_METHOD: 'manual',
+    GRANT_AT: `${dayjs(n1.CREATED.slice(0, 10)).add(1, 'day').format('YYYY-MM-DD')} 10:00:00`,
+    GRANTED_BY: 'operator',
+    MEMO: '가입 서약 포인트 자동 부여 누락 보정(앱 오류 확인)',
+  });
 
   return { NWD_POINT_GRANT: grants, NWD_POINT_GRANT_LOG: logs };
 }

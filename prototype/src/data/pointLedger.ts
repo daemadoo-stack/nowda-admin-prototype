@@ -1,6 +1,11 @@
 import { useAuthStore } from '../app/authStore';
 import { getPerm } from '../app/permission';
-import { isValidPoint, TAMNA_YEAR_LIMIT, tamnaCountThisYear } from '../lib/pointRules';
+import {
+  findActivePledgeGrant,
+  isValidPoint,
+  TAMNA_YEAR_LIMIT,
+  tamnaCountThisYear,
+} from '../lib/pointRules';
 import { nowStr } from '../lib/format';
 import { isWithdrawn } from '../lib/memberDisplay';
 import { useDb } from './db';
@@ -103,7 +108,8 @@ export type GrantFailReason =
   | 'point'
   | 'target'
   | 'badgeDup'
-  | 'tamnaLimit';
+  | 'tamnaLimit'
+  | 'pledgeDup';
 
 export type GrantResult =
   | { ok: true; grant: NwdPointGrant; memberPoint: number; verifyCnt: number | null }
@@ -146,6 +152,12 @@ export function grantPoint(input: GrantInput): GrantResult {
     if (tamnaCountThisYear(db.tables.NWD_POINT_GRANT, member.ID) >= TAMNA_YEAR_LIMIT) {
       return { ok: false, reason: 'tamnaLimit' };
     }
+  }
+
+  if (type === 'PLEDGE') {
+    // [D-43] 가입 서약은 회원당 1회: 정상 내역이 있으면 저장하지 않는다(삭제분만 있으면 허용)
+    const dup = findActivePledgeGrant(db.tables.NWD_POINT_GRANT, member.ID);
+    if (dup) return { ok: false, reason: 'pledgeDup', grantId: dup.GRANTID };
   }
 
   let grantAt = nowStr();

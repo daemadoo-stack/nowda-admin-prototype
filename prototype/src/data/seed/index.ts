@@ -19,7 +19,7 @@ import { createSeq, mulberry32 } from './random';
 import { buildPrivacyLogSeed, buildSystemSeed } from './system';
 import { buildTermsSeed } from './terms';
 
-export const SEED_VERSION = 11;
+export const SEED_VERSION = 12;
 const SEED_NUMBER = 20261130;
 
 export type DbMeta = {
