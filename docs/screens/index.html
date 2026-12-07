@@ -19,7 +19,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">목차</span>
-  <span class="doc-head-meta">v0.8 · 2026-12-06</span>
+  <span class="doc-head-meta">v0.9 · 2026-12-07</span>
 </header>
 
 <div class="doc-layout">
@@ -61,13 +61,13 @@
   <table class="tbl">
     <tbody>
       <tr><th scope="row" class="nowrap">문서명</th><td>나우다 관리자 화면설계서</td></tr>
-      <tr><th scope="row">버전</th><td>0.8 <span class="badge badge--done">T23~T32 구현 결과 반영</span> <span class="badge badge--fixed">D-35~D-40 확정 반영(T34~T36 예정)</span> <span class="badge badge--fixed">D-41 확정 반영(T37 예정)</span></td></tr>
-      <tr><th scope="row">작성일</th><td>2026-11-30 (최종 수정 2026-12-06)</td></tr>
+      <tr><th scope="row">버전</th><td>0.9 <span class="badge badge--done">T23~T32 구현 결과 반영</span> <span class="badge badge--fixed">D-35~D-40 확정 반영(T34~T36 예정)</span> <span class="badge badge--fixed">D-41 확정 반영(T37 예정)</span> <span class="badge badge--q">D-42 결정 대기(T38 예정)</span></td></tr>
+      <tr><th scope="row">작성일</th><td>2026-11-30 (최종 수정 2026-12-07)</td></tr>
       <tr><th scope="row">기준 문서</th><td><code>docs/02_기획서.md</code>(4장 공통 레이아웃, 5장 화면 목록, 6장 화면별 명세, 7장 데이터 구조), <code>docs/01_현행기능정리.md</code></td></tr>
-      <tr><th scope="row">함께 보는 문서</th><td><code>docs/tasks/T01~T37</code>(구현 작업 단위), <code>docs/screens/README.md</code>(이 문서의 작성 가이드)</td></tr>
+      <tr><th scope="row">함께 보는 문서</th><td><code>docs/tasks/T01~T38</code>(구현 작업 단위, T38은 D-42 결정 확정 뒤 구현할 초안), <code>docs/screens/README.md</code>(이 문서의 작성 가이드)</td></tr>
       <tr><th scope="row">독자</th><td>2027 고도화 개발사, 프로토타입 구현 담당, 검증 담당</td></tr>
-      <tr><th scope="row">범위</th><td>화면·팝업 47개(기획서 5.3절). 47개를 모두 작성했습니다(v0.4에서 약관 관리 3개·페이지 관리 6개·게시판 4개, v0.5에서 개인정보 삭제 내역 1개 추가). 로그인 2단계(이메일 인증, CMN-01-S2)는 CMN-01 안의, 분류 입력 팝업 BRD-02-P01은 BRD-02 안의 하위 블록입니다.
-        <div class="progress mt-6"><span class="progress-bar" aria-hidden="true"><i style="width: 100%"></i></span>작성 47 / 47</div></td></tr>
+      <tr><th scope="row">범위</th><td>화면·팝업 50개(기획서 5.3절). 50개를 모두 작성했습니다(v0.4에서 약관 관리 3개·페이지 관리 6개·게시판 4개, v0.5에서 개인정보 삭제 내역 1개, v0.9에서 포인트 부여내역 3개(MEM-04·MEM-04-P01·MEM-04-P02, D-42 결정 대기 — 추천안으로 작성) 추가). 로그인 2단계(이메일 인증, CMN-01-S2)는 CMN-01 안의, 분류 입력 팝업 BRD-02-P01은 BRD-02 안의 하위 블록입니다.
+        <div class="progress mt-6"><span class="progress-bar" aria-hidden="true"><i style="width: 100%"></i></span>작성 50 / 50</div></td></tr>
       <tr><th scope="row">기준 환경</th><td>내부망 기준. 개인정보 화면까지 모두 포함하며, 화면의 개인정보는 가상의 더미 값을 마스킹해 보여 줍니다.</td></tr>
       <tr><th scope="row">화면 ID</th><td>기획서 5.2절 체계(<code>{그룹}-{두 자리}</code>, 팝업 <code>-P{두 자리}</code>). 작업 단위·검증 보고서와 같은 값을 씁니다.</td></tr>
     </tbody>
@@ -88,7 +88,7 @@
     <tbody>
       <tr><td><a href="cmn.html"><code>cmn.html</code></a></td><td>공통 — 로그인, 공통 레이아웃, 첫 화면, 공통 팝업 4개 + 공통 규칙·공통 부품 표기</td><td class="mono nowrap">CMN-01~03, CMN-P01~P04</td><td>7</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td><a href="main-evt.html"><code>main-evt.html</code></a></td><td>메인페이지 관리, 나우다 이벤트 관리</td><td class="mono nowrap">MAIN-01~02, EVT-01~02, EVT-01-P01</td><td>5</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
-      <tr><td><a href="mem.html"><code>mem.html</code></a></td><td>회원 관리</td><td class="mono nowrap">MEM-01~03, MEM-03-P01</td><td>4</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
+      <tr><td><a href="mem.html"><code>mem.html</code></a></td><td>회원 관리</td><td class="mono nowrap">MEM-01~04, MEM-03-P01, MEM-04-P01·P02</td><td>7</td><td><span class="badge badge--done">작성 0.2</span> <span class="badge badge--q">MEM-04 계열 0.9 결정 대기</span></td></tr>
       <tr><td><a href="ptn.html"><code>ptn.html</code></a></td><td>제휴처 관리</td><td class="mono nowrap">PTN-01~05, PTN-02-P01</td><td>6</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td><a href="bdg.html"><code>bdg.html</code></a></td><td>배지 관리</td><td class="mono nowrap">BDG-01~03</td><td>3</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td><a href="trm.html"><code>trm.html</code></a></td><td>나우다 약관 관리(D-19)</td><td class="mono nowrap">TRM-01~02, TRM-01-P01</td><td>3</td><td><span class="badge badge--done">작성 0.4</span></td></tr>
@@ -194,7 +194,7 @@
 <!-- ===================== 전체 화면 목록 ===================== -->
 <section id="screens" class="sec">
   <h2>전체 화면 목록</h2>
-  <p>기획서 5.3절의 47개 화면·팝업입니다. 화면 ID를 누르면 그 그룹 페이지의 화면 위치(<code>#화면ID</code>)로 갑니다. 공통코드 관리의 입력 팝업 SYS-05-P01·P02는 SYS-05 절 안에서 함께 다룹니다. 권한 칸은 메뉴(화면) 단위이며, 한 메뉴 안의 하위 화면·팝업은 그 메뉴의 권한을 따릅니다.</p>
+  <p>기획서 5.3절의 50개 화면·팝업입니다. 화면 ID를 누르면 그 그룹 페이지의 화면 위치(<code>#화면ID</code>)로 갑니다. 공통코드 관리의 입력 팝업 SYS-05-P01·P02는 SYS-05 절 안에서 함께 다룹니다. 권한 칸은 메뉴(화면) 단위이며, 한 메뉴 안의 하위 화면·팝업은 그 메뉴의 권한을 따릅니다.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="전체 화면 목록">
   <table class="tbl tbl--list">
     <thead>
@@ -206,9 +206,9 @@
       <tr><td class="mono nowrap"><a href="cmn.html#CMN-02">CMN-02</a></td><td>공통 레이아웃(헤더·상단 메뉴·좌측 메뉴·탭 바·브레드크럼)</td><td>틀</td><td>-</td><td>-</td><td>-</td><td>NWD_ROLE, NWD_ROLE_MENU</td><td>4.2</td><td>T01</td><td><span class="badge badge--done">작성</span></td></tr>
       <tr><td class="mono nowrap"><a href="cmn.html#CMN-03">CMN-03</a></td><td>첫 화면(자리표시)</td><td>화면</td><td>탭 바 '메인' (home)</td><td>-</td><td>-</td><td>-</td><td>4.3</td><td>T01</td><td><span class="badge badge--done">작성</span></td></tr>
       <tr><td class="mono nowrap"><a href="cmn.html#CMN-P01">CMN-P01</a></td><td>비짓제주 콘텐츠 검색 팝업</td><td>팝업</td><td>(MAIN-02, PTN-02)</td><td>-</td><td>띄운 화면을 따름</td><td>MOCK_VJ_CONTENTS</td><td>4.7</td><td>T04</td><td><span class="badge badge--done">작성</span></td></tr>
-      <tr><td class="mono nowrap"><a href="cmn.html#CMN-P02">CMN-P02</a></td><td>제휴처 검색 팝업(1건·여러 건)</td><td>팝업</td><td>(PTN-04, BDG-02)</td><td>-</td><td>띄운 화면을 따름</td><td>VJ_DGT_PARTNERS</td><td>4.7</td><td>T04, T26</td><td><span class="badge badge--done">작성</span></td></tr>
-      <tr><td class="mono nowrap"><a href="cmn.html#CMN-P03">CMN-P03</a></td><td>회원 개인정보 팝업(마스킹)</td><td>팝업</td><td>(MEM-01, MEM-03, MEM-03-P01, PTN-05)</td><td>예</td><td>띄운 화면을 따름</td><td>VJ_DGT_RGD_ID</td><td>4.7</td><td>T03, T22, T34(예정)</td><td><span class="badge badge--done">작성</span></td></tr>
-      <tr><td class="mono nowrap"><a href="cmn.html#CMN-P04">CMN-P04</a></td><td>개인정보 엑셀 다운로드 사유 입력 팝업</td><td>팝업</td><td>(MEM-01, MEM-02, PTN-05, BDG-03)</td><td>예</td><td>다운로드</td><td>NWD_PRIVACY_LOG</td><td>4.7</td><td>T03</td><td><span class="badge badge--done">작성</span></td></tr>
+      <tr><td class="mono nowrap"><a href="cmn.html#CMN-P02">CMN-P02</a></td><td>제휴처 검색 팝업(1건·여러 건)</td><td>팝업</td><td>(PTN-04, BDG-02, MEM-04-P01)</td><td>-</td><td>띄운 화면을 따름</td><td>VJ_DGT_PARTNERS</td><td>4.7</td><td>T04, T26, T38(예정)</td><td><span class="badge badge--done">작성</span></td></tr>
+      <tr><td class="mono nowrap"><a href="cmn.html#CMN-P03">CMN-P03</a></td><td>회원 개인정보 팝업(마스킹)</td><td>팝업</td><td>(MEM-01, MEM-03, MEM-03-P01, MEM-04, PTN-05)</td><td>예</td><td>띄운 화면을 따름</td><td>VJ_DGT_RGD_ID</td><td>4.7</td><td>T03, T22, T34(예정), T38(예정)</td><td><span class="badge badge--done">작성</span></td></tr>
+      <tr><td class="mono nowrap"><a href="cmn.html#CMN-P04">CMN-P04</a></td><td>개인정보 엑셀 다운로드 사유 입력 팝업</td><td>팝업</td><td>(MEM-01, MEM-02, MEM-04, PTN-05, BDG-03)</td><td>예</td><td>다운로드</td><td>NWD_PRIVACY_LOG</td><td>4.7</td><td>T03, T38(예정)</td><td><span class="badge badge--done">작성</span></td></tr>
 
       <tr class="grp"><td colspan="10">메인페이지 관리 (MAIN) · 나우다 이벤트 관리 (EVT) — <a href="main-evt.html">main-evt.html</a></td></tr>
       <tr><td class="mono nowrap"><a href="main-evt.html#MAIN-01">MAIN-01</a></td><td>메인 배너 관리(좌측 목록 + 우측 상세)</td><td>화면</td><td>나우다 관리 › 메인페이지 관리 › 메인 배너 관리 (banner)</td><td>-</td><td>조회·수정</td><td>VJ_DGT_BANNER</td><td>6.1</td><td>T07</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
@@ -221,7 +221,10 @@
       <tr><td class="mono nowrap"><a href="mem.html#MEM-01">MEM-01</a></td><td>발급 회원 관리</td><td>화면</td><td>나우다 관리 › 회원 관리 › 발급 회원 관리 (member)</td><td>예</td><td>조회·다운로드</td><td>VJ_DGT_RGD_ID</td><td>6.4</td><td>T03, T22, T34(예정)</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td class="mono nowrap"><a href="mem.html#MEM-02">MEM-02</a></td><td>회원 인증 관리(디지털 관광증 인증 목록)</td><td>화면</td><td>나우다 관리 › 회원 관리 › 회원 인증 관리 (verification)</td><td>예</td><td>조회·다운로드</td><td>VJ_DGT_RGD_ID_VERIFICATE</td><td>6.5</td><td>T03, T22</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td class="mono nowrap"><a href="mem.html#MEM-03">MEM-03</a></td><td>고향사랑 기부 포인트 신청관리</td><td>화면</td><td>나우다 관리 › 회원 관리 › 고향사랑 기부 포인트 신청관리 (aprvReq)</td><td>예</td><td>조회·수정</td><td>VJ_DGT_RGD_ID_APRV_REQ</td><td>6.6</td><td>T09, T23, T34(예정)</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
-      <tr><td class="mono nowrap"><a href="mem.html#MEM-03-P01">MEM-03-P01</a></td><td>승인/거절 처리 팝업</td><td>팝업</td><td>나우다 관리 › 회원 관리 › 고향사랑 기부 포인트 신청관리 (aprvReq)</td><td>예</td><td>조회(버튼은 수정)</td><td>VJ_DGT_RGD_ID_APRV_REQ, VJ_DGT_RGD_ID</td><td>6.6</td><td>T09, T24</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
+      <tr><td class="mono nowrap"><a href="mem.html#MEM-03-P01">MEM-03-P01</a></td><td>승인/거절 처리 팝업</td><td>팝업</td><td>나우다 관리 › 회원 관리 › 고향사랑 기부 포인트 신청관리 (aprvReq)</td><td>예</td><td>조회(버튼은 수정)</td><td>VJ_DGT_RGD_ID_APRV_REQ, VJ_DGT_RGD_ID, NWD_POINT_GRANT(T38 예정)</td><td>6.6</td><td>T09, T24, T38(예정)</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
+      <tr><td class="mono nowrap"><a href="mem.html#MEM-04">MEM-04</a></td><td>포인트 부여내역</td><td>화면</td><td>나우다 관리 › 회원 관리 › 포인트 부여내역 (pointHistory)</td><td>예</td><td>조회·수정·다운로드</td><td>NWD_POINT_GRANT, NWD_POINT_GRANT_LOG</td><td>6.21</td><td>T38(예정)</td><td><span class="badge badge--q">작성 0.9 · 결정 대기 D-42</span></td></tr>
+      <tr><td class="mono nowrap"><a href="mem.html#MEM-04-P01">MEM-04-P01</a></td><td>포인트 부여 / 부여 내역 팝업(수정·삭제·변경 이력)</td><td>팝업</td><td>나우다 관리 › 회원 관리 › 포인트 부여내역 (pointHistory)</td><td>예</td><td>조회(부여·저장·삭제는 수정)</td><td>NWD_POINT_GRANT, NWD_POINT_GRANT_LOG, VJ_DGT_RGD_ID</td><td>6.21</td><td>T38(예정)</td><td><span class="badge badge--q">작성 0.9 · 결정 대기 D-42</span></td></tr>
+      <tr><td class="mono nowrap"><a href="mem.html#MEM-04-P02">MEM-04-P02</a></td><td>회원 선택 팝업</td><td>팝업</td><td>나우다 관리 › 회원 관리 › 포인트 부여내역 (pointHistory)</td><td>예</td><td>수정(부여 모드에서만)</td><td>VJ_DGT_RGD_ID</td><td>6.21</td><td>T38(예정)</td><td><span class="badge badge--q">작성 0.9 · 결정 대기 D-42</span></td></tr>
 
       <tr class="grp"><td colspan="10">제휴처 관리 (PTN) — <a href="ptn.html">ptn.html</a></td></tr>
       <tr><td class="mono nowrap"><a href="ptn.html#PTN-01">PTN-01</a></td><td>제휴처 목록</td><td>화면</td><td>나우다 관리 › 제휴처 관리 › 제휴처 정보/혜택 관리 (partner)</td><td>-</td><td>조회·수정</td><td>VJ_DGT_PARTNERS</td><td>6.7</td><td>T10, T24</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
@@ -295,6 +298,7 @@
             <li><span class="node">발급 회원 관리</span> <span class="badge badge--privacy">내부망</span> <a class="sid" href="mem.html#MEM-01">MEM-01</a> <span class="mid">member</span></li>
             <li><span class="node">회원 인증 관리</span> <span class="badge badge--privacy">내부망</span> <a class="sid" href="mem.html#MEM-02">MEM-02</a> <span class="mid">verification</span></li>
             <li><span class="node">고향사랑 기부 포인트 신청관리</span> <span class="badge badge--privacy">내부망</span> <a class="sid" href="mem.html#MEM-03">MEM-03</a> <span class="mid">aprvReq</span></li>
+            <li><span class="node">포인트 부여내역</span> <span class="badge badge--privacy">내부망</span> <span class="badge badge--q">D-42 결정 대기</span> <a class="sid" href="mem.html#MEM-04">MEM-04</a> <span class="mid">pointHistory</span></li>
           </ul>
         </li>
         <li><span class="grpnode">제휴처 관리</span>
@@ -371,8 +375,10 @@
       <tr><td>[순서 변경]</td><td><span class="mono">EVT-01-P01</span></td></tr>
       <tr><td>발급 회원 관리 (member)</td><td class="mono">MEM-01</td><td>이름 링크 / [엑셀 다운로드]</td><td><span class="mono">CMN-P03</span> / <span class="mono">CMN-P04</span></td></tr>
       <tr><td>회원 인증 관리 (verification)</td><td class="mono">MEM-02</td><td>[엑셀 다운로드]</td><td><span class="mono">CMN-P04</span></td></tr>
-      <tr><td rowspan="2">고향사랑 기부 포인트 신청관리 (aprvReq)</td><td rowspan="2" class="mono">MEM-03</td><td>행의 [확인]</td><td><span class="mono">MEM-03-P01</span>(그 안의 신청자 링크 → <span class="mono">CMN-P03</span>)</td></tr>
+      <tr><td rowspan="2">고향사랑 기부 포인트 신청관리 (aprvReq)</td><td rowspan="2" class="mono">MEM-03</td><td>행의 [확인]</td><td><span class="mono">MEM-03-P01</span>(그 안의 신청자 링크 → <span class="mono">CMN-P03</span>. [승인]하면 포인트 원장에 '신청 승인' 1건 → <span class="mono">MEM-04</span>에 보임, T38 예정)</td></tr>
       <tr><td>신청자 링크</td><td><span class="mono">CMN-P03</span></td></tr>
+      <tr><td rowspan="2">포인트 부여내역 (pointHistory) — D-42 결정 대기</td><td rowspan="2" class="mono">MEM-04</td><td>[포인트 부여] / 행 클릭</td><td><span class="mono">MEM-04-P01</span> 부여 / 수정 또는 보기(그 안의 [회원 선택] → <span class="mono">MEM-04-P02</span>, [제휴처 검색] → <span class="mono">CMN-P02</span>(1건))</td></tr>
+      <tr><td>회원 링크 / [엑셀 다운로드]</td><td><span class="mono">CMN-P03</span> / <span class="mono">CMN-P04</span></td></tr>
       <tr><td rowspan="2">제휴처 정보/혜택 관리 (partner)</td><td class="mono">PTN-01</td><td>[등록] / 행 클릭</td><td><span class="mono">PTN-02</span> 등록·수정</td></tr>
       <tr><td class="mono">PTN-02</td><td>[장소 검색] / [태그표]</td><td><span class="mono">CMN-P01</span> / <span class="mono">PTN-02-P01</span></td></tr>
       <tr><td rowspan="4">제휴처 쿠폰 관리 (coupon)</td><td rowspan="2" class="mono">PTN-03</td><td>[등록] / 쿠폰명 링크</td><td><span class="mono">PTN-04</span> 등록·수정</td></tr>
@@ -408,9 +414,9 @@
     <thead><tr><th>팝업</th><th>띄우는 화면과 버튼</th><th>권한</th></tr></thead>
     <tbody>
       <tr><td><a href="cmn.html#CMN-P01" class="mono">CMN-P01</a> 비짓제주 콘텐츠 검색</td><td>MAIN-02 [추가], PTN-02 [장소 검색], SYS-08 견본</td><td>띄운 화면을 따름</td></tr>
-      <tr><td><a href="cmn.html#CMN-P02" class="mono">CMN-P02</a> 제휴처 검색</td><td>PTN-04 [제휴처 검색](1건), BDG-02 [제휴처 검색](여러 건), SYS-08 견본</td><td>띄운 화면을 따름</td></tr>
-      <tr><td><a href="cmn.html#CMN-P03" class="mono">CMN-P03</a> 회원 개인정보(마스킹)</td><td>MEM-01 이름, MEM-03 신청자, MEM-03-P01 신청자, PTN-05 발급 사용자명</td><td>띄운 화면을 따름</td></tr>
-      <tr><td><a href="cmn.html#CMN-P04" class="mono">CMN-P04</a> 개인정보 다운로드 사유</td><td>MEM-01, MEM-02, PTN-05, BDG-03의 [엑셀 다운로드]</td><td>다운로드</td></tr>
+      <tr><td><a href="cmn.html#CMN-P02" class="mono">CMN-P02</a> 제휴처 검색</td><td>PTN-04 [제휴처 검색](1건), BDG-02 [제휴처 검색](여러 건), MEM-04-P01 [제휴처 검색](1건, T38 예정), SYS-08 견본</td><td>띄운 화면을 따름</td></tr>
+      <tr><td><a href="cmn.html#CMN-P03" class="mono">CMN-P03</a> 회원 개인정보(마스킹)</td><td>MEM-01 이름, MEM-03 신청자, MEM-03-P01 신청자, MEM-04 회원(T38 예정), PTN-05 발급 사용자명</td><td>띄운 화면을 따름</td></tr>
+      <tr><td><a href="cmn.html#CMN-P04" class="mono">CMN-P04</a> 개인정보 다운로드 사유</td><td>MEM-01, MEM-02, MEM-04(T38 예정), PTN-05, BDG-03의 [엑셀 다운로드]</td><td>다운로드</td></tr>
     </tbody>
   </table>
   </div>
@@ -423,6 +429,12 @@
   <table class="tbl tbl--wide">
     <thead><tr><th>버전</th><th>날짜</th><th>내용</th><th>작성</th></tr></thead>
     <tbody>
+      <tr>
+        <td class="mono">0.9</td>
+        <td class="nowrap">2026-12-07</td>
+        <td>사용자 요청 <b>D-42</b>(기획서 1.12절, 2026-12-07, <b>결정 대기</b>): 새 화면 <b>포인트 부여내역</b>을 회원 관리 맨 아래에 추가 — <a href="mem.html#MEM-04">MEM-04</a>(부여 내역 목록·검색·포인트 합계·엑셀), <a href="mem.html#MEM-04-P01">MEM-04-P01</a>(관리자 부여, 부여 내역 수정·삭제와 변경 이력, 보기 모드), <a href="mem.html#MEM-04-P02">MEM-04-P02</a>(회원 선택). 포인트 종류는 방문인증(제휴처 지정)·탐나는전·배지획득·고향사랑기부제. 회원의 제주사랑포인트는 새 포인트 원장(<code>NWD_POINT_GRANT</code>)의 정상 내역 합이고, <a href="mem.html#MEM-03-P01">MEM-03-P01</a> [승인]은 원장에 '신청 승인' 1건을 남김. 세부 결정 <a href="mem.html#Q-PNT-01">Q-PNT-01~10</a>은 <b>추천안으로 그렸고</b> 사용자 결정 뒤 고칠 수 있음. 공통 팝업 사용처(<a href="cmn.html#CMN-P02">CMN-P02</a>·<a href="cmn.html#CMN-P03">CMN-P03</a>·<a href="cmn.html#CMN-P04">CMN-P04</a>)와 <a href="sys.html#SYS-06">SYS-06</a> 화면 선택지에 MEM-04를 더함. 범위 47 → 50개. 구현은 T38(예정, 결정 확정 뒤).</td>
+        <td class="nowrap">기획 담당</td>
+      </tr>
       <tr>
         <td class="mono">0.8</td>
         <td class="nowrap">2026-12-06</td>
@@ -504,7 +516,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.8 · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.9 · 2026-12-07 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>

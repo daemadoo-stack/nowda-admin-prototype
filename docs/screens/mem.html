@@ -14,6 +14,7 @@
 /* 이 페이지 임시 부품(조율 담당에게 공통 부품으로 요청 예정). 색은 screens.css 토큰만 쓴다. */
 .wf .pg-tag--warn { color: var(--wf-warn-text); background: var(--wf-warn-weak); border-color: var(--wf-warn-line); }   /* 요청상태 '대기'(주황) 태그 */
 .wf .pg-tag--danger { color: var(--wf-danger); background: var(--wf-surface); border-color: var(--wf-danger); }       /* 요청상태 '거절'(빨강) 태그 */
+.wf .pg-strike { color: var(--wf-text-muted); text-decoration: line-through; }   /* [D-42] MEM-04 삭제된 내역의 포인트(회색 가운데 줄) */
 </style>
 </head>
 <body>
@@ -24,7 +25,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">회원 관리 (MEM)</span>
-  <span class="doc-head-meta">v0.7 · 2026-12-06</span>
+  <span class="doc-head-meta">v0.9 · 2026-12-07</span>
 </header>
 
 <div class="doc-layout">
@@ -36,10 +37,14 @@
     <li><a href="#MEM-02"><span class="toc-id">MEM-02</span>회원 인증 관리</a></li>
     <li><a href="#MEM-03"><span class="toc-id">MEM-03</span>고향사랑 신청관리</a></li>
     <li><a href="#MEM-03-P01"><span class="toc-id">MEM-03-P01</span>승인/거절 처리</a></li>
+    <li><a href="#MEM-04"><span class="toc-id">MEM-04</span>포인트 부여내역</a></li>
+    <li><a href="#MEM-04-P01"><span class="toc-id">MEM-04-P01</span>포인트 부여·수정</a></li>
+    <li><a href="#MEM-04-P02"><span class="toc-id">MEM-04-P02</span>회원 선택</a></li>
   </ul>
   <p class="toc-title">기타</p>
   <ul>
     <li><a href="#questions">확인 필요</a></li>
+    <li><a href="#Q-PNT-01">D-42 결정 대기(Q-PNT)</a></li>
   </ul>
   <p class="toc-title">문서</p>
   <ul>
@@ -54,7 +59,7 @@
 <section class="group-intro" id="top">
   <p class="eyebrow">그룹 페이지 · MEM</p>
   <h1>회원 관리 (MEM)</h1>
-  <p class="lead">나우다를 발급받은 회원, 제휴처 QR 인증 이력, 고향사랑 기부 포인트 적립 신청을 보는 화면입니다. 세 화면 모두 개인정보 화면(내부망 전용)이라 이름·연락처는 화면과 엑셀 모두 마스킹합니다. 공통 규칙(CR-xx)과 공통 팝업(CMN-P03 회원 개인정보, CMN-P04 다운로드 사유)은 <a href="cmn.html">cmn.html</a>을 참조하고 여기서 반복하지 않습니다.</p>
+  <p class="lead">나우다를 발급받은 회원, 제휴처 QR 인증 이력, 고향사랑 기부 포인트 적립 신청, 포인트 부여내역(v0.9, D-42 결정 대기)을 보는 화면입니다. 네 화면 모두 개인정보 화면(내부망 전용)이라 이름·연락처는 화면과 엑셀 모두 마스킹합니다. 공통 규칙(CR-xx)과 공통 팝업(CMN-P03 회원 개인정보, CMN-P04 다운로드 사유)은 <a href="cmn.html">cmn.html</a>을 참조하고 여기서 반복하지 않습니다.</p>
   <div class="table-scroll">
   <table class="tbl">
     <thead><tr><th>화면 ID</th><th>화면명</th><th>종류</th><th>개인정보</th><th>구현 작업</th></tr></thead>
@@ -62,14 +67,18 @@
       <tr><td class="mono"><a href="#MEM-01">MEM-01</a></td><td>발급 회원 관리</td><td>화면</td><td>예</td><td>T03, T22, T34(예정)</td></tr>
       <tr><td class="mono"><a href="#MEM-02">MEM-02</a></td><td>회원 인증 관리(디지털 관광증 인증 목록)</td><td>화면</td><td>예</td><td>T03</td></tr>
       <tr><td class="mono"><a href="#MEM-03">MEM-03</a></td><td>고향사랑 기부 포인트 신청관리</td><td>화면</td><td>예</td><td>T09, T23, T34(예정)</td></tr>
-      <tr><td class="mono"><a href="#MEM-03-P01">MEM-03-P01</a></td><td>승인/거절 처리 팝업</td><td>팝업</td><td>예</td><td>T09, T24</td></tr>
+      <tr><td class="mono"><a href="#MEM-03-P01">MEM-03-P01</a></td><td>승인/거절 처리 팝업</td><td>팝업</td><td>예</td><td>T09, T24, T38(예정)</td></tr>
+      <tr><td class="mono"><a href="#MEM-04">MEM-04</a></td><td>포인트 부여내역 <span class="badge badge--q">결정 대기 D-42</span></td><td>화면</td><td>예</td><td>T38(예정)</td></tr>
+      <tr><td class="mono"><a href="#MEM-04-P01">MEM-04-P01</a></td><td>포인트 부여 / 부여 내역 팝업 <span class="badge badge--q">결정 대기 D-42</span></td><td>팝업</td><td>예</td><td>T38(예정)</td></tr>
+      <tr><td class="mono"><a href="#MEM-04-P02">MEM-04-P02</a></td><td>회원 선택 팝업 <span class="badge badge--q">결정 대기 D-42</span></td><td>팝업</td><td>예</td><td>T38(예정)</td></tr>
     </tbody>
   </table>
   </div>
   <ul>
     <li><b>회원 상세 화면 없음</b>: 회원을 고치는 화면은 없습니다. 이름(신청자)이 파란 링크인 곳에서만 마스킹된 개인정보 팝업(<a href="cmn.html#CMN-P03">CMN-P03</a>)을 엽니다. 링크가 있는 곳은 MEM-01 이름, MEM-03·MEM-03-P01 신청자뿐이고 MEM-02 신청자는 링크가 아닙니다 <span class="badge badge--assume">가정 A-10</span>.</li>
-    <li><b>엑셀</b>: MEM-01·MEM-02만 있습니다. 누르면 다운로드 사유 팝업(<a href="cmn.html#CMN-P04">CMN-P04</a>)을 먼저 거치고, 사유와 함께 이력(<code>NWD_PRIVACY_LOG</code>)이 남은 뒤 마스킹된 파일을 내려받습니다(<a href="cmn.html#CR-15">CR-15</a>). MEM-03에는 엑셀이 없습니다(현행).</li>
-    <li><b>권한</b>: 회원 관리 3개 메뉴는 시드 기준 최고관리자·운영자에게만 보입니다(콘텐츠 관리자·조회 전용에는 메뉴 자체가 없음, 기획서 7.6). MEM-01·MEM-02는 조회·다운로드, MEM-03은 조회·수정(승인·거절)입니다.</li>
+    <li><b>엑셀</b>: MEM-01·MEM-02만 있습니다. 누르면 다운로드 사유 팝업(<a href="cmn.html#CMN-P04">CMN-P04</a>)을 먼저 거치고, 사유와 함께 이력(<code>NWD_PRIVACY_LOG</code>)이 남은 뒤 마스킹된 파일을 내려받습니다(<a href="cmn.html#CR-15">CR-15</a>). MEM-03에는 엑셀이 없습니다(현행). [v0.9] MEM-04에도 같은 절차의 엑셀이 있습니다.</li>
+    <li><b>권한</b>: 회원 관리 3개 메뉴(v0.9부터 MEM-04까지 4개)는 시드 기준 최고관리자·운영자에게만 보입니다(콘텐츠 관리자·조회 전용에는 메뉴 자체가 없음, 기획서 7.6). MEM-01·MEM-02는 조회·다운로드, MEM-03은 조회·수정(승인·거절), MEM-04는 조회·수정·다운로드입니다.</li>
+    <li><b>[v0.9] 포인트 부여내역(D-42, 결정 대기)</b>: 사용자 요청(2026-12-07)으로 새 화면 MEM-04와 팝업 MEM-04-P01·P02를 더했습니다. 회원이 받은 제주사랑포인트를 한 건씩 남기는 원장(<code>NWD_POINT_GRANT</code>)을 두고, 회원의 제주사랑포인트는 원장의 정상 내역 합입니다. 세부는 결정 대기 <a href="#Q-PNT-01">Q-PNT-01~10</a>(기획서 1.12절)이며 <b>추천안으로 그렸습니다</b>. 구현은 결정 확정 뒤 T38입니다.</li>
     <li><b>공통 결정 반영</b>: 2026-11-30 공통 결정(Q-CMN-01~25 확정, 공통 규칙 <a href="cmn.html#CR-21">CR-21</a>~<a href="cmn.html#CR-31">CR-31</a>(R-01~R-11))을 따라 그렸습니다. R 규칙은 cmn.html의 실제 규칙 번호로 'CR-2x(R-xx)'처럼 링크합니다.</li>
   </ul>
 </section>
@@ -120,6 +129,7 @@
                 <li class="wf-nav-item is-active">발급 회원 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-item">회원 인증 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-item">고향사랑 기부 포인트 신청관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">포인트 부여내역<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-group">제휴처 관리</li>
                 <li class="wf-nav-group">배지 관리</li>
                 <li class="wf-nav-group is-leaf">나우다 약관 관리</li>
@@ -361,6 +371,7 @@
                 <li class="wf-nav-item">발급 회원 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-item is-active">회원 인증 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-item">고향사랑 기부 포인트 신청관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">포인트 부여내역<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-group">제휴처 관리</li>
                 <li class="wf-nav-group">배지 관리</li>
                 <li class="wf-nav-group is-leaf">나우다 약관 관리</li>
@@ -543,6 +554,7 @@
                 <li class="wf-nav-item">발급 회원 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-item">회원 인증 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-item is-active">고향사랑 기부 포인트 신청관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">포인트 부여내역<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-group">제휴처 관리</li>
                 <li class="wf-nav-group">배지 관리</li>
                 <li class="wf-nav-group is-leaf">나우다 약관 관리</li>
@@ -698,8 +710,8 @@
       <tr><th scope="row">화면 ID</th><td class="mono">MEM-03-P01</td><th scope="row">화면명</th><td>승인/거절 처리 팝업</td></tr>
       <tr><th scope="row">종류</th><td>팝업</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MEM-03 (aprvReq 메뉴 권한을 따름)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="#MEM-03">MEM-03</a> 행의 초록 [확인]</td><th scope="row">개인정보</th><td>예</td></tr>
-      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span> 조회로 열고, [승인]·[거절]과 거절 사유 입력은 수정 권한</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID_APRV_REQ</code>, <code>VJ_DGT_RGD_ID</code>(포인트 적립), <code>NWD_FILE</code>(업로드 첨부 파기 표시), <code>NWD_ADMIN</code></td></tr>
-      <tr><th scope="row">기획서 절</th><td>6.6, D-15④, D-27①, 4.6(StoredImage), 1.3 A-08·A-10, 1.2(<code>APRV_RJCT_CD</code> 제거)</td><th scope="row">구현 작업</th><td>T09, T24(단위 P)</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span> 조회로 열고, [승인]·[거절]과 거절 사유 입력은 수정 권한</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID_APRV_REQ</code>, <code>VJ_DGT_RGD_ID</code>(포인트 적립), <code>NWD_FILE</code>(업로드 첨부 파기 표시), <code>NWD_ADMIN</code>, <code>NWD_POINT_GRANT</code>(v0.9, T38 예정 — 승인 때 원장 1건)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.6, D-15④, D-27①, 4.6(StoredImage), 1.3 A-08·A-10, 1.2(<code>APRV_RJCT_CD</code> 제거), 1.12 Q-PNT-06(v0.9)</td><th scope="row">구현 작업</th><td>T09, T24(단위 P), T38(예정, 원장 1건)</td></tr>
     </tbody>
   </table>
 
@@ -852,7 +864,7 @@
       <tr><td><span class="mk">10</span></td><td>처리일시</td><td><code>YYYY-MM-DD HH:mm</code>. 대기는 <code>-</code>, 취소는 취소 시각</td><td>-</td><td><code>APRV_ACT_DTM</code></td></tr>
       <tr><td><span class="mk">11</span></td><td>[닫기]</td><td>모든 상태에 있음</td><td>팝업 닫힘. 목록은 처리 결과가 반영된 상태</td><td>-</td></tr>
       <tr><td><span class="mk">12</span></td><td>[거절]</td><td>대기 건 + 수정 권한일 때만. 버튼 순서는 주요 동작([승인])이 맨 오른쪽(<a href="cmn.html#Q-CMN-14">Q-CMN-14</a> 확정)</td><td>거절 사유가 비면 ⑰(빨간 테두리 + 문구, 확인 창 없음). 있으면 확인 창 ⑱ → [확인]: <code>APRV_STS</code> 'RJCT', <code>APRV_RJCT_RSN</code> = 입력값, <code>APRV_ACTOR_ID</code> = 로그인 관리자, <code>APRV_ACT_DTM</code> = 지금, <code>FILEPATH</code> null, <code>CHANGED</code> = 지금. <b>포인트 변화 없음</b>. → <span class="msg">거절했습니다.</span>(T09) → 팝업이 ⑲ 모습, 목록 갱신</td><td><code>APRV_STS</code>, <code>APRV_RJCT_RSN</code>, <code>APRV_ACTOR_ID</code>, <code>APRV_ACT_DTM</code>, <code>FILEPATH</code></td></tr>
-      <tr><td><span class="mk">13</span></td><td>[승인]</td><td>주요 버튼. 대기 건 + 수정 권한일 때만</td><td>확인 창 ⑭ → [확인]: 신청 건 <code>APRV_STS</code> 'APRV', <code>APRV_ACTOR_ID</code> = 로그인 관리자, <code>APRV_ACT_DTM</code> = 지금, <code>FILEPATH</code> null, <code>CHANGED</code> = 지금 / 회원 <code>JEJULOVEPOINT</code> += 신청 포인트, <code>CHANGED</code> = 지금(<b>즉시 적립</b>). <code>VERIFICATE_ID</code>는 건드리지 않음 <span class="badge badge--assume">가정 A-08</span>. → ⑮ → 팝업이 ⑯ 모습, 목록 갱신</td><td><code>APRV_STS</code>, <code>APRV_ACTOR_ID</code>, <code>APRV_ACT_DTM</code>, <code>FILEPATH</code>, <code>VJ_DGT_RGD_ID.JEJULOVEPOINT</code></td></tr>
+      <tr><td><span class="mk">13</span></td><td>[승인]</td><td>주요 버튼. 대기 건 + 수정 권한일 때만</td><td>확인 창 ⑭ → [확인]: 신청 건 <code>APRV_STS</code> 'APRV', <code>APRV_ACTOR_ID</code> = 로그인 관리자, <code>APRV_ACT_DTM</code> = 지금, <code>FILEPATH</code> null, <code>CHANGED</code> = 지금 / 회원 <code>JEJULOVEPOINT</code> += 신청 포인트, <code>CHANGED</code> = 지금(<b>즉시 적립</b>). [v0.9, T38(예정)] 더하기 대신 포인트 원장에 '신청 승인' 1건(<code>POINT_TYPE</code> HOMETOWN, <code>POINT</code> = 신청 포인트, <code>GRANT_AT</code> = 조치일시, <code>GRANTED_BY</code> = 처리자, <code>APRV_REQ_ID</code> = 이 신청)을 넣고 회원 <code>JEJULOVEPOINT</code>를 원장 합으로 다시 계산(<a href="#MEM-04">MEM-04</a>에 보임, 한 신청에 1건). <code>VERIFICATE_ID</code>는 건드리지 않음 <span class="badge badge--assume">가정 A-08</span>. → ⑮ → 팝업이 ⑯ 모습, 목록 갱신</td><td><code>APRV_STS</code>, <code>APRV_ACTOR_ID</code>, <code>APRV_ACT_DTM</code>, <code>FILEPATH</code>, <code>VJ_DGT_RGD_ID.JEJULOVEPOINT</code></td></tr>
       <tr><td><span class="mk">14</span></td><td>승인 확인 창</td><td><span class="msg">{마스킹 이름} 님에게 제주사랑포인트 {n}P를 적립합니다. 승인할까요?</span> n은 천 단위 쉼표(예: 2,000P). [취소] [확인](<a href="cmn.html#Q-CMN-14">Q-CMN-14</a> 확정, <a href="cmn.html#CR-11">CR-11</a>)</td><td>[확인] → ⑬의 저장. [취소] → 아무것도 바뀌지 않고 팝업은 대기 그대로</td><td>-</td></tr>
       <tr><td><span class="mk">15</span></td><td>승인 완료 안내</td><td>화면 위 짧은 안내 메시지 <span class="msg">승인했습니다. 제주사랑포인트 {n}P가 적립되었습니다.</span></td><td>잠시 뒤 사라짐</td><td>-</td></tr>
       <tr><td><span class="mk">16</span></td><td>승인 뒤 모습</td><td>첨부 <span class="msg">서류 파기됨(승인·거절 처리 후 자동 삭제)</span>, 거절 사유 <code>-</code>, 처리 상태 '승인', 처리일시 표시. 버튼은 [닫기]만</td><td>-</td><td>-</td></tr>
@@ -888,9 +900,511 @@
   <p class="screen-q">확인 필요: 없음(정리됨: <a href="#Q-MEM-06">Q-MEM-06</a> · <a href="#Q-MEM-07">Q-MEM-07</a>)</p>
 </section>
 
+<!-- =====================================================================
+     MEM-04 포인트 부여내역 (v0.9, D-42 결정 대기 — 추천안 기준, T38(예정))
+     ===================================================================== -->
+<section class="screen" id="MEM-04" aria-labelledby="MEM-04-t">
+  <header class="screen-head">
+    <p class="screen-id">MEM-04</p>
+    <h2 id="MEM-04-t">포인트 부여내역</h2>
+    <span class="badge badge--kind">화면</span>
+    <span class="badge badge--privacy">내부망 전용 · 개인정보</span>
+    <span class="badge badge--q">결정 대기 D-42</span>
+  </header>
+
+  <p class="note">v0.9 새 화면(사용자 요청 2026-12-07). 기획서 1.12절의 결정 대기 <a href="#Q-PNT-01">Q-PNT-01</a>~<a href="#Q-PNT-10">Q-PNT-10</a>을 <b>추천안</b>으로 그렸습니다. 구현은 결정 확정 뒤 <b>T38(예정)</b>입니다.</p>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">MEM-04</td><th scope="row">화면명</th><td>포인트 부여내역</td></tr>
+      <tr><th scope="row">종류</th><td>화면</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 회원 관리 › 포인트 부여내역 (pointHistory)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '포인트 부여내역' · 주소 <code>#/pointHistory</code></td><th scope="row">개인정보</th><td>예</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b class="on">●</b></span></span> 수정 = [포인트 부여]와 <a href="#MEM-04-P01">MEM-04-P01</a>의 [저장]·[삭제]</td><th scope="row">관련 테이블</th><td><code>NWD_POINT_GRANT</code>, <code>NWD_POINT_GRANT_LOG</code>(최종 변경), <code>VJ_DGT_RGD_ID</code>(회원), <code>VJ_DGT_PARTNERS</code>·<code>VJ_DGT_BADGE_POLICY</code>(대상 이름), <code>NWD_ADMIN</code>(부여자), <code>NWD_CODE</code>(pointType), <code>NWD_PRIVACY_LOG</code>(엑셀)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.21, 1.12(D-42·Q-PNT-01~10), 7.2(IR-13~IR-16), 4.5(마스킹·엑셀), 4.7(CMN-P03·P04)</td><th scope="row">구현 작업</th><td>T38(예정, 결정 확정 뒤)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>MEM-04 · 기본 배치</b> — 최고관리자가 처음 연 상태(상태 '정상', 시드 1,496건, 부여일시 내림차순). 13개 열 중 일부는 좁게 그렸습니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-04 포인트 부여내역 와이어프레임">
+      <div class="wf wf--w1120">
+        <div class="wf-app">
+          <div class="wf-header">
+            <span class="wf-iconbtn">≡</span>
+            <span class="wf-logo"><b>NOWDA</b>나우다 관리자</span>
+            <span class="wf-topmenu"><span class="is-active">나우다 관리</span><span>시스템 관리</span></span>
+            <span class="wf-spacer"></span>
+            <span class="wf-tag">내부망 · 프로토타입</span>
+            <span class="wf-user">시스템관리자(최고관리자) ▾</span>
+          </div>
+          <div class="wf-body">
+            <div class="wf-side">
+              <p class="wf-side-title">NAVIGATION</p>
+              <ul class="wf-nav">
+                <li class="wf-nav-group">메인페이지 관리</li>
+                <li class="wf-nav-group is-leaf">나우다 이벤트 관리</li>
+                <li class="wf-nav-group is-open">회원 관리</li>
+                <li class="wf-nav-item">발급 회원 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">회원 인증 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">고향사랑 기부 포인트 신청관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item is-active">포인트 부여내역<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-group">제휴처 관리</li>
+                <li class="wf-nav-group">배지 관리</li>
+                <li class="wf-nav-group is-leaf">나우다 약관 관리</li>
+                <li class="wf-nav-group is-leaf">페이지 관리</li>
+                <li class="wf-nav-group">게시판</li>
+              </ul>
+            </div>
+            <div class="wf-main">
+              <div class="wf-tabs">
+                <span class="wf-tab">메인</span>
+                <span class="wf-tab is-active">포인트 부여내역 <span class="wf-x">×</span></span>
+                <span class="wf-spacer"></span>
+                <span class="wf-tabs-tools"><span class="wf-btn wf-btn--sm">‹</span><span class="wf-btn wf-btn--sm">›</span><span class="wf-btn wf-btn--sm">탭 ▾</span></span>
+              </div>
+              <div class="wf-crumb"><b>⌂ 홈</b> / 나우다 관리 / 회원 관리 / 포인트 부여내역</div>
+              <div class="wf-content">
+                <div class="wf-panel">
+                  <div class="wf-panel-title">포인트 부여내역 <span class="wf-tag wf-tag--on-accent">내부망 전용 · 개인정보</span></div>
+                  <div class="wf-panel-body">
+                    <div class="wf-search">
+                      <div class="wf-search-item"><span class="mk mk--tl">1</span><span class="wf-label">부여일시</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">2</span><span class="wf-label">포인트 종류</span><span class="wf-select w-120">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">3</span><span class="wf-label">부여 방식</span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">4</span><span class="wf-label">상태</span><span class="wf-select w-80">정상</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">5</span><span class="wf-select w-100">회원명</span><span class="wf-input w-160"></span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div>
+                    </div>
+                    <div class="wf-between">
+                      <p class="wf-total"><span class="mk mk--in">6</span>총 <b>1,496</b>건 <span class="wf-help">· 포인트 합계 360,000P (상태 '정상'인 내역만 더함)</span></p>
+                      <span class="wf-h"><span class="wf-btn wf-btn--primary"><span class="mk mk--tl">7</span>포인트 부여</span><span class="wf-btn wf-btn--excel"><span class="mk mk--tl">8</span>엑셀 다운로드</span></span>
+                    </div>
+                    <div><span class="mk mk--tl">9</span>
+                      <table class="wf-table">
+                        <thead><tr><th>번호</th><th>부여일시 ▼</th><th><span class="mk mk--in">10</span>회원</th><th>포인트 종류</th><th><span class="mk mk--in">11</span>포인트</th><th><span class="mk mk--in">12</span>대상</th><th>부여 방식</th><th>부여자</th><th>메모</th><th><span class="mk mk--in">13</span>상태</th><th>최종 변경</th><th>회원키</th><th>부여 내역 ID</th></tr></thead>
+                        <tbody>
+                          <tr><td>1,496</td><td>2026-12-06 04:12</td><td><span class="wf-link">김*수</span></td><td>탐나는전</td><td class="r">100P</td><td>-</td><td>자동</td><td>-</td><td>-</td><td>정상</td><td>-</td><td class="mono">3f9a…c2d1</td><td class="mono">PNT00001372</td></tr>
+                          <tr><td>1,495</td><td>2026-11-30 17:20</td><td><span class="wf-link">이*진</span></td><td>고향사랑기부제</td><td class="r">2,000P</td><td>-</td><td>관리자 부여</td><td>운영담당자</td><td class="l">현장 접수(서류 확인) 고향…</td><td>정상</td><td>-</td><td class="mono">a81e…77b0</td><td class="mono">PNT00001498</td></tr>
+                          <tr><td>1,494</td><td>2026-11-30 10:20</td><td><span class="wf-link">홍*동</span></td><td>방문인증</td><td class="r">200P</td><td class="l">협재 귤빛카페</td><td>자동</td><td>-</td><td>-</td><td>정상</td><td>-</td><td class="mono">7c2e…b3e6</td><td class="mono">PNT00000004</td></tr>
+                          <tr><td>1,493</td><td>2026-11-21 10:05</td><td><span class="wf-link">박*연</span></td><td>고향사랑기부제</td><td class="r">2,000P</td><td class="mono">신청 APR000000017</td><td>신청 승인</td><td>운영담당자</td><td>-</td><td>정상</td><td>-</td><td class="mono">5b0d…e914</td><td class="mono">PNT00001265</td></tr>
+                          <tr><td>1,492</td><td>2026-11-02 13:15</td><td><span class="wf-link">정*</span></td><td>배지획득</td><td class="r">500P</td><td class="l">제주 탐험가 (10회)</td><td>관리자 부여</td><td>시스템관리자</td><td class="l">배지 보상 포인트 지급 누락…</td><td>정상</td><td>-</td><td class="mono">d4c2…0a5f</td><td class="mono">PNT00001497</td></tr>
+                          <tr><td colspan="13"><span class="wf-annot">10행 중 5행만 그림. 부여 내역 ID는 시드 생성 순서(자동 방문인증 → 신청 승인 → 자동 배지 → 탐나는전 → 관리자 부여)라 부여일시 순서와 다름</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="wf-pager">
+                      <span class="wf-h"><span class="mk mk--in">14</span><span class="wf-label">목록개수</span><span class="wf-select w-80">10</span></span>
+                      <span class="wf-pages"><span class="mk mk--tl">15</span><span>‹</span><span class="is-active">1</span><span>2</span><span>3</span><span>…</span><span>150</span><span>›</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wf-footer">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>MEM-04 · 한 회원 검색, 삭제 내역, 결과 없음</b> — 위 그림의 일부를 따로 그렸습니다(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-04 상태별 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid">
+          <div>
+            <p class="wf-mini-cap">키워드 '회원키'로 한 회원만 보일 때</p>
+            <div class="wf-box"><span class="mk mk--tl">16</span>총 <b>13</b>건 <span class="wf-help">· 포인트 합계 4,600P (상태 '정상'인 내역만 더함) · 이 회원의 제주사랑포인트 4,600P</span></div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">상태 '전체'에서 삭제된 내역 행</p>
+            <div><span class="mk mk--tl">17</span>
+              <table class="wf-table">
+                <thead><tr><th>포인트 종류</th><th>포인트</th><th>상태</th><th>최종 변경</th></tr></thead>
+                <tbody><tr><td>방문인증</td><td class="r"><s class="pg-strike">200P</s></td><td><span class="wf-tag wf-tag--n">삭제</span></td><td>2026-12-04 16:30</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">조건에 맞는 내역이 없을 때</p>
+            <div class="wf-v">
+              <p class="wf-total">총 <b>0</b>건 <span class="wf-help">· 포인트 합계 0P (상태 '정상'인 내역만 더함)</span></p>
+              <div><span class="mk mk--tl">18</span>
+                <table class="wf-table"><tbody><tr><td class="wf-empty">표시할 데이터가 없습니다.</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="MEM-04 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>부여일시</td><td>DateRangeFilter + 빠른 선택(<a href="cmn.html#CR-07">CR-07</a>). <b>기본 전체</b></td><td>바꾸면 바로 반영</td><td><code>NWD_POINT_GRANT.GRANT_AT</code></td></tr>
+      <tr><td><span class="mk">2</span></td><td>포인트 종류</td><td>선택: 전체 / 방문인증 / 탐나는전 / 배지획득 / 고향사랑기부제(공통코드 pointType 코드명, 정렬순서 순). <b>기본 전체</b></td><td>바꾸면 바로 반영</td><td><code>POINT_TYPE</code>, <code>NWD_CODE</code>(pointType)</td></tr>
+      <tr><td><span class="mk">3</span></td><td>부여 방식</td><td>선택: 전체 / 자동 / 신청 승인 / 관리자 부여. <b>기본 전체</b></td><td>바꾸면 바로 반영</td><td><code>GRANT_METHOD</code>(auto / approval / manual)</td></tr>
+      <tr><td><span class="mk">4</span></td><td>상태</td><td>선택: 전체 / 정상 / 삭제. <b>기본 정상</b></td><td>바꾸면 바로 반영</td><td><code>USEYN</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>키워드</td><td>KeywordSearch: 회원명 / 연락처 / 회원키 / 제휴처명 / 배지명 / 부여 내역 ID(<b>기본 회원명</b>) + [×] + [검색]</td><td>Enter·[검색]으로 반영. 회원명은 원래 이름 포함 검색(<code>탈퇴회원</code>을 넣으면 탈퇴 회원 내역), 연락처는 숫자만 비교(숫자가 없으면 <span class="msg">연락처는 숫자로 입력하세요.</span>), 회원키는 포함 검색(MEM-01과 같은 예외), 제휴처명은 표시명 포함, 배지명은 국문 명칭 포함, 부여 내역 ID는 일치 검색(<a href="cmn.html#CR-25">CR-25(R-05)</a>)</td><td><code>VJ_DGT_RGD_ID.NAME</code>·<code>MOBILE</code>·<code>ID</code>, 제휴처 표시명, <code>BADGE_NAME_KR</code>, <code>GRANTID</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>총 n건 · 포인트 합계</td><td>표 위 왼쪽 '총 n건'(D-15①) + 회색 안내 <span class="msg">· 포인트 합계 {합}P (상태 '정상'인 내역만 더함)</span>. 상태가 '전체'여도 삭제 내역은 더하지 않음</td><td>검색 조건이 바뀔 때마다 다시 셈. 결과가 모두 한 회원이면 ⑯</td><td><code>POINT</code> 합(<code>USEYN</code> y)</td></tr>
+      <tr><td><span class="mk">7</span></td><td>[포인트 부여]</td><td>파란 주요 버튼, 표 위 오른쪽</td><td>누르면 <a href="#MEM-04-P01">MEM-04-P01</a> 부여 모드. <b>수정 권한이 없으면 숨김</b></td><td>-</td></tr>
+      <tr><td><span class="mk">8</span></td><td>[엑셀 다운로드]</td><td>초록(<a href="cmn.html#CR-15">CR-15</a>). 파일명 <code>포인트부여내역_YYYYMMDD_HHmmss.xlsx</code>, 시트 '포인트 부여내역', 열은 목록과 같은 13개·같은 순서. 회원 이름 마스킹('탈퇴회원'은 그대로), 포인트는 숫자, 메모는 전체 글</td><td>누르면 <a href="cmn.html#CMN-P04">CMN-P04</a> 사유 입력 → 이력(화면 'MEM-04', 검색 조건 요약의 회원명·연락처 값은 마스킹) → 현재 검색 조건의 전체 행. <b>다운로드 권한이 없으면 숨김</b>. 0건이면 <span class="msg">내려받을 데이터가 없습니다.</span></td><td><code>NWD_PRIVACY_LOG</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>목록 표</td><td>열(이 순서): 번호, 부여일시, 회원, 포인트 종류, 포인트, 대상, 부여 방식, 부여자, 메모, 상태, 최종 변경, 회원키, 부여 내역 ID. 부여일시 <code>YYYY-MM-DD HH:mm</code>, <b>부여일시 내림차순 고정</b>(같으면 ID 내림차순). 부여 방식은 자동 / 신청 승인 / 관리자 부여, 부여자는 관리자 이름(자동은 <code>-</code>), 메모는 한 줄 말줄임(마우스를 올리면 전체), 최종 변경은 가장 최근 변경 이력 일시(없으면 <code>-</code>)</td><td>행을 누르면 <a href="#MEM-04-P01">MEM-04-P01</a>(수정 또는 보기 모드). 손가락 커서</td><td><code>GRANT_AT</code>, <code>GRANT_METHOD</code>, <code>GRANTED_BY</code> → <code>NWD_ADMIN.ADMIN_NAME</code>, <code>MEMO</code>, <code>NWD_POINT_GRANT_LOG.CREATED</code>, <code>VJ_DGT_RGD_ID</code>, <code>GRANTID</code></td></tr>
+      <tr><td><span class="mk">10</span></td><td>회원</td><td>MaskedName(<a href="cmn.html#CR-14">CR-14</a>), 파란 링크. 탈퇴 회원은 '탈퇴회원'(마스킹·링크 없음, <a href="cmn.html#CR-36">CR-36</a>)</td><td>누르면 <a href="cmn.html#CMN-P03">CMN-P03</a>(이때 MEM-04-P01은 열리지 않음)</td><td><code>VJ_DGT_RGD_ID</code> → <code>NAME</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>포인트</td><td>천 단위 쉼표 + 'P', 오른쪽 정렬. 삭제 내역은 회색 + 가운데 줄(⑰)</td><td>-</td><td><code>POINT</code></td></tr>
+      <tr><td><span class="mk">12</span></td><td>대상</td><td>방문인증 = 제휴처 표시명(회색 '(콘텐츠명)'을 붙이지 않음 — 개인정보 이력 화면 예외, D-29⑤), 배지획득 = 배지 국문 명칭, 고향사랑기부제 = 신청 승인이면 <code>신청 {APRV_REQ_ID}</code>·관리자 부여면 <code>-</code>, 탐나는전 = <code>-</code></td><td>-</td><td><code>PARTNERID</code>, <code>BADGEID</code>, <code>APRV_REQ_ID</code></td></tr>
+      <tr><td><span class="mk">13</span></td><td>상태</td><td>'정상'(글자) / '삭제'(회색 태그)</td><td>-</td><td><code>USEYN</code></td></tr>
+      <tr><td><span class="mk">14</span></td><td>목록개수</td><td>10·20·30·40·50·100, 기본 10(<a href="cmn.html#CR-08">CR-08</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">15</span></td><td>페이지 이동</td><td>표 아래 오른쪽</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">16</span></td><td>한 회원 결과</td><td>결과 행이 모두 한 회원의 내역이면 합계 뒤에 <span class="msg">· 이 회원의 제주사랑포인트 {n}P</span></td><td>원장 합계와 회원 누적값이 같은지 바로 보임(IR-13). 값은 MEM-01·<a href="cmn.html#CMN-P03">CMN-P03</a>의 제주사랑포인트와 같음</td><td><code>VJ_DGT_RGD_ID.JEJULOVEPOINT</code></td></tr>
+      <tr><td><span class="mk">17</span></td><td>삭제 내역 행</td><td>상태 '전체'·'삭제'에서만 보임. 포인트 회색 가운데 줄, 상태 '삭제' 태그, 최종 변경 = 삭제 일시</td><td>누르면 MEM-04-P01 보기 모드(<span class="msg">삭제된 내역입니다. 수정하거나 되살릴 수 없습니다.</span>)</td><td><code>USEYN</code> n</td></tr>
+      <tr><td><span class="mk">18</span></td><td>결과 없음</td><td>'총 0건' + 합계 0P + <span class="msg">표시할 데이터가 없습니다.</span>(<a href="cmn.html#CR-29">CR-29(R-09)</a>)</td><td>-</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>처음 열기</td><td>상태 '정상'으로 1,496건(시드: 전체 1,499 · 삭제 3), 합계 360,000P(시드 계산값 = 모든 회원 제주사랑포인트 합).</td></tr>
+      <tr><td>부여·수정·삭제 뒤</td><td>팝업이 닫히고 목록·합계가 바로 갱신됩니다. 부여는 1페이지로 가서 새 내역이 맨 위, 수정·삭제는 검색 조건·페이지를 유지합니다. 상태 '정상'에서 삭제한 행은 사라집니다.</td></tr>
+      <tr><td>MEM-03 승인 뒤</td><td>고향사랑 신청을 승인하면 부여 방식 '신청 승인' 내역이 1건 생깁니다(<a href="#MEM-03-P01">MEM-03-P01</a>, T38(예정)).</td></tr>
+      <tr><td>탈퇴 회원 내역</td><td>'탈퇴회원'(링크 없음)으로 남고 누르면 보기 모드입니다(<a href="#Q-PNT-08">Q-PNT-08</a>). 시드: 탈퇴 회원 인증 60건의 자동 방문인증 내역 60건.</td></tr>
+      <tr><td>조회만 있음</td><td>[포인트 부여]가 숨고, 행을 누르면 보기 모드(안내 없음, [닫기]만)입니다.</td></tr>
+      <tr><td>다운로드 권한 없음</td><td>[엑셀 다운로드]가 숨습니다.</td></tr>
+      <tr><td>조회 권한 없음</td><td>메뉴가 보이지 않습니다(시드: 콘텐츠 관리자·조회 전용, <a href="#Q-PNT-07">Q-PNT-07</a>).</td></tr>
+      <tr><td>개인정보</td><td>회원 이름은 마스킹, 엑셀도 마스킹하고 사유 입력·이력을 남깁니다(<a href="cmn.html#CR-15">CR-15</a>). 원장에는 이름·연락처 컬럼이 없어 회원 테이블 값을 보여 줍니다.</td></tr>
+      <tr><td>새로고침</td><td>부여·수정·삭제 결과가 유지됩니다(IndexedDB).</td></tr>
+      <tr><td>2027 개발</td><td>앱 인증·배지 판정·탐나는전 배치·MEM-03 승인이 서버에서 원장에 자동 내역을 넣고 같은 트랜잭션에서 누적값을 갱신합니다(기획서 9장 '포인트 원장 개발 메모').</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: 결정 대기 <a href="#Q-PNT-07">Q-PNT-07</a> · <a href="#Q-PNT-08">Q-PNT-08</a> · <a href="#Q-PNT-09">Q-PNT-09</a></p>
+</section>
+
+<!-- =====================================================================
+     MEM-04-P01 포인트 부여 / 부여 내역 팝업
+     ===================================================================== -->
+<section class="screen" id="MEM-04-P01" aria-labelledby="MEM-04-P01-t">
+  <header class="screen-head">
+    <p class="screen-id">MEM-04-P01</p>
+    <h2 id="MEM-04-P01-t">포인트 부여 / 부여 내역 팝업</h2>
+    <span class="badge badge--kind">팝업</span>
+    <span class="badge badge--privacy">내부망 전용 · 개인정보</span>
+    <span class="badge badge--q">결정 대기 D-42</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">MEM-04-P01</td><th scope="row">화면명</th><td>포인트 부여 / 부여 내역 수정 팝업(삭제·변경 이력 포함)</td></tr>
+      <tr><th scope="row">종류</th><td>팝업</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: <a href="#MEM-04">MEM-04</a></td></tr>
+      <tr><th scope="row">진입 경로</th><td><a href="#MEM-04">MEM-04</a> [포인트 부여](부여 모드) · 행 클릭(수정 또는 보기 모드)</td><th scope="row">개인정보</th><td>예</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span> 조회로 보기 모드, 부여·[저장]·[삭제]는 수정 권한(메뉴 pointHistory)</td><th scope="row">관련 테이블</th><td><code>NWD_POINT_GRANT</code>, <code>NWD_POINT_GRANT_LOG</code>, <code>VJ_DGT_RGD_ID</code>(누적 포인트 다시 계산), <code>VJ_DGT_PARTNERS</code>, <code>VJ_DGT_BADGE_POLICY</code>, <code>VJ_DGT_RGD_ID_APRV_REQ</code>(대기 신청 경고), <code>NWD_CODE</code>(pointType)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.21, 1.12 Q-PNT-01~06·08·10, 4.5(R-01·CR-33·D-41), 4.7(CMN-P02)</td><th scope="row">구현 작업</th><td>T38(예정)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>MEM-04-P01 · 부여 모드</b> — [포인트 부여]를 눌러 회원을 고르고 '방문인증'·제휴처를 고른 상태(포인트에 제휴처 기본값 200이 채워짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-04-P01 부여 모드 와이어프레임">
+      <div class="wf wf--dim">
+        <p class="wf-dim-note">MEM-04 위에 표시</p>
+        <div class="wf-modal wf-modal--md"><span class="mk mk--tl">1</span>
+          <div class="wf-modal-head">포인트 부여<span class="wf-modal-x">×</span></div>
+          <div class="wf-modal-body">
+            <div class="wf-form">
+              <div class="wf-row"><div class="wf-th"><span class="mk mk--in">2</span>ID</div><div class="wf-td"><span class="wf-ph">저장 시 자동 생성</span></div></div>
+              <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">3</span>회원</div><div class="wf-td"><span class="wf-v"><span>홍*동 · 1988 · 010-****-5821 · <span class="mono">7c2e…b3e6</span> <span class="wf-btn wf-btn--sm">변경</span></span><span class="wf-help">현재 제주사랑포인트 4,600P</span></span></div></div>
+              <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">4</span>포인트 종류</div><div class="wf-td"><span class="wf-radio is-on">방문인증</span><span class="wf-radio">탐나는전</span><span class="wf-radio">배지획득</span><span class="wf-radio">고향사랑기부제</span></div></div>
+              <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">5</span>제휴처</div><div class="wf-td"><span class="wf-v"><span>협재 귤빛카페 · <span class="mono">PTN000012</span> · 인증 시 포인트 200P <span class="wf-btn wf-btn--sm">제휴처 검색</span></span></span></div></div>
+              <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">6</span>포인트</div><div class="wf-td"><span class="wf-v"><span><span class="wf-input w-120">200</span> P</span><span class="wf-help">제휴처의 '인증 시 부여 포인트'를 채웠습니다. 고칠 수 있습니다.</span></span></div></div>
+              <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">7</span>부여 사유</div><div class="wf-td"><span class="wf-v w-full"><span class="wf-textarea w-full">QR 인식 오류 민원 — 방문 확인 후 부여</span><span class="wf-counter">52 / 500 byte (한글 166자 / 영문 500자)</span></span></div></div>
+            </div>
+          </div>
+          <div class="wf-modal-foot"><span class="wf-btn"><span class="mk mk--tl">8</span>취소</span><span class="wf-btn wf-btn--primary"><span class="mk mk--tl">9</span>저장</span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>MEM-04-P01 · 종류별 입력과 저장 흐름</b> — 다른 종류를 골랐을 때 바뀌는 행, 검증 실패, 확인 창, 완료 안내(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-04-P01 종류별 입력과 저장 흐름 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid">
+          <div>
+            <p class="wf-mini-cap">'배지획득'을 고른 상태(제휴처 행 대신 배지 행)</p>
+            <div class="wf-box wf-form"><span class="mk mk--tl">10</span>
+              <div class="wf-row"><div class="wf-th wf-req">배지</div><div class="wf-td"><span class="wf-select w-200">제주 탐험가 (10회) (보상 500P)</span></div></div>
+              <div class="wf-row"><div class="wf-th wf-req">포인트</div><div class="wf-td"><span class="wf-input w-80">500</span> P</div></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">'탐나는전' — 올해 20회를 채운 회원</p>
+            <div class="wf-box wf-v"><span class="mk mk--tl">11</span>
+              <span>포인트 <span class="wf-input w-80">100</span> P <span class="wf-help">건당 100P입니다.</span></span>
+              <span>올해 탐나는전 적립 20 / 20회</span>
+              <span class="wf-error">올해 탐나는전 적립이 20회라 더 부여할 수 없습니다.</span>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">아무것도 넣지 않고 [저장]</p>
+            <div class="wf-box wf-v"><span class="mk mk--tl">12</span>
+              <span class="wf-error">회원을 선택하세요.</span>
+              <span class="wf-error">포인트 종류를 선택하세요.</span>
+              <span class="wf-error">포인트를 입력하세요.</span>
+              <span class="wf-error">부여 사유를 입력하세요.</span>
+              <span class="wf-end"><span class="wf-btn is-error">입력 확인 필요</span></span>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">[저장] 확인 창(고향사랑기부제, 대기 신청이 있는 회원)</p>
+            <div class="wf-modal wf-modal--xs" style="width:100%"><span class="mk mk--tl">13</span>
+              <div class="wf-modal-body">홍*동 님에게 고향사랑기부제 2,000P를 부여합니다. 이 회원에게 처리 대기 중인 고향사랑 신청이 1건 있습니다. 신청을 승인하면 포인트가 따로 한 번 더 부여됩니다. 저장할까요?</div>
+              <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">[확인] 뒤 안내 메시지</p>
+            <div class="wf-box"><span class="mk mk--tl">14</span>포인트를 부여했습니다. 홍*동 님의 제주사랑포인트는 6,600P입니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>MEM-04-P01 · 수정 모드</b> — 자동 방문인증 내역을 연 상태(수정 권한, 상태 정상). 회원·종류·제휴처는 읽기 전용이고 포인트·관리자 메모만 고칩니다(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-04-P01 수정 모드 와이어프레임">
+      <div class="wf wf--dim">
+        <p class="wf-dim-note">MEM-04 위에 표시</p>
+        <div class="wf-modal wf-modal--md"><span class="mk mk--tl">15</span>
+          <div class="wf-modal-head">포인트 부여 내역 수정<span class="wf-modal-x">×</span></div>
+          <div class="wf-modal-body">
+            <div class="wf-form">
+              <div class="wf-row"><div class="wf-th">ID</div><div class="wf-td"><span class="mono">PNT00000004</span></div></div>
+              <div class="wf-row"><div class="wf-th">회원</div><div class="wf-td">홍*동 · 1988 · 010-****-5821 · <span class="mono">7c2e…b3e6</span></div></div>
+              <div class="wf-row"><div class="wf-th">포인트 종류</div><div class="wf-td">방문인증</div></div>
+              <div class="wf-row"><div class="wf-th"><span class="mk mk--in">16</span>부여</div><div class="wf-td">자동 · 2026-11-30 10:20 · 부여자 -</div></div>
+              <div class="wf-row"><div class="wf-th"><span class="mk mk--in">17</span>출처</div><div class="wf-td">인증 이력 <span class="mono">9e41…5ac0</span></div></div>
+              <div class="wf-row"><div class="wf-th"><span class="mk mk--in">18</span>제휴처</div><div class="wf-td">협재 귤빛카페 · <span class="mono">PTN000012</span></div></div>
+              <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">19</span>포인트</div><div class="wf-td"><span class="wf-input w-120">250</span> P</div></div>
+              <div class="wf-row"><div class="wf-th"><span class="mk mk--in">20</span>관리자 메모</div><div class="wf-td"><span class="wf-v w-full"><span class="wf-textarea w-full"></span><span class="wf-counter">0 / 500 byte (한글 166자 / 영문 500자)</span></span></div></div>
+              <div class="wf-row"><div class="wf-th wf-req"><span class="mk mk--in">21</span>수정·삭제 사유</div><div class="wf-td"><span class="wf-v w-full"><span class="wf-textarea w-full">제휴처 행사 기간 가산(50P) 반영</span><span class="wf-counter">42 / 300 byte (한글 100자 / 영문 300자)</span></span></div></div>
+            </div>
+            <p class="wf-label"><span class="mk mk--in">22</span>변경 이력</p>
+            <table class="wf-table">
+              <thead><tr><th>일시</th><th>관리자</th><th>구분</th><th>바뀐 내용</th><th>사유</th></tr></thead>
+              <tbody><tr><td class="wf-empty" colspan="5">변경 이력이 없습니다.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="wf-modal-foot"><span class="wf-btn wf-btn--danger"><span class="mk mk--tl">23</span>삭제</span><span class="wf-spacer"></span><span class="wf-btn"><span class="mk mk--tl">24</span>취소</span><span class="wf-btn wf-btn--primary"><span class="mk mk--tl">25</span>저장</span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>MEM-04-P01 · 수정·삭제 흐름과 보기 모드</b> — 확인 창, 삭제된 내역을 연 보기 모드, 배지 중복 오류(번호는 이어짐).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-04-P01 수정·삭제 흐름 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid">
+          <div>
+            <p class="wf-mini-cap">수정 [저장](포인트 200 → 250)</p>
+            <div class="wf-modal wf-modal--xs" style="width:100%"><span class="mk mk--tl">26</span>
+              <div class="wf-modal-body">포인트 부여 내역을 수정합니다. 홍*동 님의 제주사랑포인트가 4,600P에서 4,650P로 바뀝니다. 저장할까요?</div>
+              <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">[삭제](자동 방문인증 내역)</p>
+            <div class="wf-modal wf-modal--xs" style="width:100%"><span class="mk mk--tl">27</span>
+              <div class="wf-modal-body">이 포인트 부여 내역을 삭제합니다. 홍*동 님의 제주사랑포인트가 250P 줄어듭니다. 회원 인증 이력은 그대로 남습니다(인증회차·레벨은 바뀌지 않습니다). 삭제할까요?</div>
+              <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary">확인</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">삭제된 내역을 연 보기 모드</p>
+            <div class="wf-modal wf-modal--xs" style="width:100%"><span class="mk mk--tl">28</span>
+              <div class="wf-modal-head">포인트 부여 내역</div>
+              <div class="wf-modal-body wf-v">
+                <span class="wf-help">삭제된 내역입니다. 수정하거나 되살릴 수 없습니다.</span>
+                <dl class="wf-desc wf-desc--1"><dt>포인트</dt><dd>250P</dd><dt>상태</dt><dd>삭제</dd></dl>
+                <table class="wf-table">
+                  <thead><tr><th>구분</th><th>바뀐 내용</th></tr></thead>
+                  <tbody><tr><td>삭제</td><td>삭제(포인트 250P 회수)</td></tr><tr><td>수정</td><td>포인트 200P → 250P</td></tr></tbody>
+                </table>
+              </div>
+              <div class="wf-modal-foot"><span class="wf-btn">닫기</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">이미 같은 배지 포인트를 받은 회원에게 배지획득</p>
+            <div class="wf-box wf-field"><span class="mk mk--tl">29</span><span class="wf-label wf-req">배지</span><span class="wf-select w-full is-error">제주 탐험가 (10회) (보상 500P)</span><span class="wf-error">이미 이 배지의 포인트를 받은 회원입니다(부여 내역 PNT00001297).</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="MEM-04-P01 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>팝업 제목</td><td>폭 640px. 모드별 제목: 부여 '포인트 부여' / 수정 '포인트 부여 내역 수정' / 보기 '포인트 부여 내역'. 수정 모드 = 수정 권한 + 상태 정상 + 탈퇴 회원 아님, 그 밖은 보기 모드(<a href="#Q-PNT-01">Q-PNT-01</a>·<a href="#Q-PNT-08">Q-PNT-08</a>)</td><td>입력을 바꾼 채 [취소]·[닫기]·×를 누르면 <span class="msg">저장하지 않은 내용이 있습니다. 닫을까요?</span></td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>ID</td><td>RecordIdRow(<a href="cmn.html#CR-23">CR-23(R-03)</a>). 부여 모드 '저장 시 자동 생성'</td><td>-</td><td><code>GRANTID</code>('PNT' + 8자리)</td></tr>
+      <tr><td><span class="mk">3</span></td><td>회원</td><td><b>필수</b>. [회원 선택] → <a href="#MEM-04-P02">MEM-04-P02</a>. 고르면 <code>마스킹 이름 · 생년 · 마스킹 연락처 · 회원키</code> 한 줄 + '현재 제주사랑포인트 nP', 버튼 글자 [변경]</td><td>비면 <span class="msg">회원을 선택하세요.</span> 저장 직전에 탈퇴했으면 <span class="msg">탈퇴한 회원에게는 포인트를 부여할 수 없습니다.</span></td><td><code>VJ_DGT_RGD_ID</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>포인트 종류</td><td><b>필수</b>. 라디오 방문인증 / 탐나는전 / 배지획득 / 고향사랑기부제(pointType 코드명). 기본값 없음. 저장 뒤 바꿀 수 없음</td><td>비면 <span class="msg">포인트 종류를 선택하세요.</span> 고르면 ⑤(방문인증)·⑩(배지획득)·⑪(탐나는전) 행이 바뀌고 ⑥이 기본값으로 다시 채워짐</td><td><code>POINT_TYPE</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>제휴처</td><td>방문인증일 때만, <b>필수</b>. [제휴처 검색] → <a href="cmn.html#CMN-P02">CMN-P02</a>(1건, 사용여부 Y만 고를 수 있음). 표시명(연결 콘텐츠명이면 회색 '(콘텐츠명)') · 제휴처ID · '인증 시 포인트 nP'</td><td>비면 <span class="msg">제휴처를 선택하세요.</span> 고르면 ⑥에 그 제휴처 인증 시 포인트(0이면 빈칸). 관리자 부여는 인증 이력을 만들지 않음(<a href="#Q-PNT-02">Q-PNT-02</a>)</td><td><code>PARTNERID</code> ← <code>VJ_DGT_PARTNERS.REWARDPOINT</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>포인트</td><td><b>필수</b>. 정수 1~100,000, 단위 P. 종류·제휴처·배지를 고르면 기본값(방문인증 = 제휴처 인증 시 포인트, 배지획득 = 배지 보상 포인트, 탐나는전 100, 고향사랑기부제 2,000)으로 다시 채움(<a href="#Q-PNT-03">Q-PNT-03</a>). 아래 종류별 회색 안내</td><td>비면 <span class="msg">포인트를 입력하세요.</span> 붙여 넣은 범위 밖·소수는 <span class="msg">포인트는 1~100,000 정수로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>)</td><td><code>POINT</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>부여 사유</td><td><b>필수</b>. 여러 줄 ByteLimitInput 500(한글 166자 / 영문 500자). 부여일시는 저장 시각으로 정해짐(직접 입력 없음, <a href="#Q-PNT-10">Q-PNT-10</a>)</td><td>비면 <span class="msg">부여 사유를 입력하세요.</span></td><td><code>MEMO</code>, <code>GRANT_AT</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>[취소]</td><td>-</td><td>팝업 닫기(입력이 있으면 ① 경고)</td><td>-</td></tr>
+      <tr><td><span class="mk">9</span></td><td>[저장]</td><td>SaveButton. 검증 실패면 '입력 확인 필요'(⑫, <a href="cmn.html#CR-10">CR-10</a>)</td><td>확인 창(⑬) → [확인] → 원장 1건(부여 방식 관리자 부여, 부여자 = 로그인 관리자) → 회원 제주사랑포인트를 원장 합으로 다시 계산 → 팝업 닫고 목록 1페이지 → ⑭</td><td><code>NWD_POINT_GRANT</code> insert, <code>VJ_DGT_RGD_ID.JEJULOVEPOINT</code></td></tr>
+      <tr><td><span class="mk">10</span></td><td>배지</td><td>배지획득일 때만, <b>필수</b>. 선택 상자(글자로 찾기), 사용여부 Y 배지, 선택지 <code>{국문 명칭} (보상 nP)</code>, 등록 최신순</td><td>비면 <span class="msg">배지를 선택하세요.</span> 같은 배지 정상 내역이 있으면 ㉙(<a href="#Q-PNT-04">Q-PNT-04</a>). 배지 획득 이력은 만들지 않음</td><td><code>BADGEID</code> ← <code>VJ_DGT_BADGE_POLICY.REWARDPOINT</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>탐나는전 적립 횟수</td><td>탐나는전이고 회원을 골랐을 때: <code>올해 탐나는전 적립 {n} / 20회</code>(그 회원의 올해 정상 탐나는전 내역 수, 부여일시 기준)</td><td>n이 20이면 빨간 <span class="msg">올해 탐나는전 적립이 20회라 더 부여할 수 없습니다.</span> 저장하지 않음(<a href="#Q-PNT-05">Q-PNT-05</a>)</td><td><code>POINT_TYPE</code> TAMNA 건수</td></tr>
+      <tr><td><span class="mk">12</span></td><td>검증 실패</td><td>필수 누락 문구는 각 칸 아래(<a href="cmn.html#CR-21">CR-21(R-01)</a>), 첫 오류 칸으로 이동</td><td>입력을 고치면 버튼이 '저장'으로</td><td>-</td></tr>
+      <tr><td><span class="mk">13</span></td><td>부여 확인 창</td><td><span class="msg">{마스킹 이름} 님에게 {종류명} {n}P를 부여합니다. 저장할까요?</span> 고향사랑기부제이고 대기(PEND) 신청이 있으면 가운데에 <span class="msg">이 회원에게 처리 대기 중인 고향사랑 신청이 {k}건 있습니다. 신청을 승인하면 포인트가 따로 한 번 더 부여됩니다.</span>(<a href="#Q-PNT-06">Q-PNT-06</a>, 막지는 않음)</td><td>[취소] → 폼에 머묾 / [확인] → 저장</td><td><code>VJ_DGT_RGD_ID_APRV_REQ.APRV_STS</code> PEND</td></tr>
+      <tr><td><span class="mk">14</span></td><td>완료 안내</td><td><span class="msg">포인트를 부여했습니다. {마스킹 이름} 님의 제주사랑포인트는 {합계}P입니다.</span></td><td>짧은 안내 메시지</td><td>-</td></tr>
+      <tr><td><span class="mk">15</span></td><td>수정 모드</td><td>제목 '포인트 부여 내역 수정'. ID·회원·포인트 종류 읽기 전용</td><td>-</td><td><code>GRANTID</code>, <code>VJ_DGT_RGD_ID</code>, <code>POINT_TYPE</code></td></tr>
+      <tr><td><span class="mk">16</span></td><td>부여</td><td>읽기 전용 한 줄: 부여 방식 · 부여일시 · 부여자(자동이면 <code>-</code>)</td><td>-</td><td><code>GRANT_METHOD</code>, <code>GRANT_AT</code>, <code>GRANTED_BY</code></td></tr>
+      <tr><td><span class="mk">17</span></td><td>출처</td><td>자동·승인 내역만: <code>인증 이력 {ID}</code> / <code>배지 획득 {ACQUIREID}</code> / <code>신청 {APRV_REQ_ID}</code> / <code>탐나는전 적립 배치</code></td><td>-</td><td><code>VERIFICATE_ID</code>, <code>ACQUIREID</code>, <code>APRV_REQ_ID</code></td></tr>
+      <tr><td><span class="mk">18</span></td><td>제휴처 / 배지</td><td>자동 내역은 읽기 전용. <b>관리자 부여 내역</b>은 [제휴처 검색]·배지 선택으로 바꿀 수 있고, 바꾸면 ⑲에 그 기본값을 다시 채움(포인트만 고칠 때는 다시 채우지 않음). 배지 선택지에는 지금 배지가 사용 중지여도 그 배지를 남김</td><td>-</td><td><code>PARTNERID</code>, <code>BADGEID</code></td></tr>
+      <tr><td><span class="mk">19</span></td><td>포인트</td><td><b>필수</b>, 1~100,000 정수. 바꿀 수 있음(<a href="#Q-PNT-01">Q-PNT-01</a>)</td><td>⑥과 같은 문구</td><td><code>POINT</code></td></tr>
+      <tr><td><span class="mk">20</span></td><td>관리자 메모 / 부여 사유</td><td>자동·승인 내역은 '관리자 메모'(선택), 관리자 부여 내역은 '부여 사유'(<b>필수</b>). ByteLimitInput 500</td><td>부여 사유가 비면 <span class="msg">부여 사유를 입력하세요.</span></td><td><code>MEMO</code></td></tr>
+      <tr><td><span class="mk">21</span></td><td>수정·삭제 사유</td><td>[저장]·[삭제] 때 <b>필수</b>. 여러 줄 ByteLimitInput 300(한글 100자 / 영문 300자)</td><td>비면 <span class="msg">수정·삭제 사유를 입력하세요.</span> 저장하면 변경 이력에 남음</td><td><code>NWD_POINT_GRANT_LOG.REASON</code></td></tr>
+      <tr><td><span class="mk">22</span></td><td>변경 이력</td><td>표(최신순): 일시 · 관리자 <code>이름(아이디)</code> · 구분(수정/삭제) · 바뀐 내용 · 사유. 바뀐 내용 예: <code>포인트 200P → 300P</code>, <code>제휴처 협재 귤빛카페 → 성산 오름체험장</code>, <code>메모 변경</code>, 삭제는 <code>삭제(포인트 nP 회수)</code>. 없으면 <span class="msg">변경 이력이 없습니다.</span></td><td>보기 모드에도 보임</td><td><code>NWD_POINT_GRANT_LOG</code></td></tr>
+      <tr><td><span class="mk">23</span></td><td>[삭제]</td><td>수정 모드 버튼 줄 왼쪽 끝(<a href="cmn.html#CR-24">CR-24(R-04)</a>)</td><td>사유가 비면 ㉑ 오류 → 확인 창 ㉗ → [확인] → 사용여부 N + 변경 이력(삭제) → 다시 계산 → 팝업 닫기 → <span class="msg">삭제했습니다.</span></td><td><code>USEYN</code> n, <code>NWD_POINT_GRANT_LOG</code></td></tr>
+      <tr><td><span class="mk">24</span></td><td>[취소]</td><td>-</td><td>팝업 닫기(입력이 있으면 ① 경고)</td><td>-</td></tr>
+      <tr><td><span class="mk">25</span></td><td>[저장]</td><td>SaveButton</td><td>바뀐 항목이 없으면 <span class="msg">바뀐 내용이 없습니다.</span>(저장하지 않음) → 확인 창 ㉖ → [확인] → 원장 갱신 + 변경 이력(수정) → 다시 계산 → 팝업 닫기 → <span class="msg">수정했습니다.</span></td><td><code>NWD_POINT_GRANT</code> update, <code>NWD_POINT_GRANT_LOG</code></td></tr>
+      <tr><td><span class="mk">26</span></td><td>수정 확인 창</td><td><span class="msg">포인트 부여 내역을 수정합니다.</span> + (포인트가 바뀌면) <span class="msg">{마스킹 이름} 님의 제주사랑포인트가 {전}P에서 {후}P로 바뀝니다.</span> + <span class="msg">저장할까요?</span></td><td>[취소] / [확인]</td><td>-</td></tr>
+      <tr><td><span class="mk">27</span></td><td>삭제 확인 창</td><td><span class="msg">이 포인트 부여 내역을 삭제합니다. {마스킹 이름} 님의 제주사랑포인트가 {n}P 줄어듭니다.</span> + 출처 줄(자동 방문인증 <span class="msg">회원 인증 이력은 그대로 남습니다(인증회차·레벨은 바뀌지 않습니다).</span> / 자동 배지 <span class="msg">배지 획득 이력은 그대로 남습니다.</span> / 신청 승인 <span class="msg">고향사랑 신청의 승인 상태는 바뀌지 않습니다.</span> / 자동 탐나는전 <span class="msg">탐나는전 적립 배치 기록은 바뀌지 않습니다.</span>) + <span class="msg">삭제할까요?</span></td><td>[취소] / [확인]</td><td>-</td></tr>
+      <tr><td><span class="mk">28</span></td><td>보기 모드</td><td>모든 칸 읽기 전용, [닫기]만. 맨 위 안내(하나만): 삭제 내역 <span class="msg">삭제된 내역입니다. 수정하거나 되살릴 수 없습니다.</span> / 탈퇴 회원 <span class="msg">탈퇴한 회원의 내역은 수정·삭제할 수 없습니다.</span> / 수정 권한만 없으면 안내 없음</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">29</span></td><td>배지 중복</td><td>같은 회원·같은 배지의 정상 내역이 이미 있으면(이 내역 제외) 배지 칸 아래 <span class="msg">이미 이 배지의 포인트를 받은 회원입니다(부여 내역 {GRANTID}).</span></td><td>저장하지 않음</td><td><code>BADGEID</code>, <code>VJ_DGT_RGD_ID</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>누적 포인트</td><td>부여·수정·삭제 뒤 회원 제주사랑포인트를 더하고 빼지 않고 <b>원장의 정상 내역 합으로 다시 계산</b>합니다. 모든 내역이 1P 이상이라 누적값은 0 밑으로 내려가지 않습니다.</td></tr>
+      <tr><td>출처 데이터</td><td>수정·삭제해도 인증 이력·인증회차·레벨·고향사랑 신청 상태·배지 획득 이력은 바뀌지 않습니다(<a href="#Q-PNT-01">Q-PNT-01</a>·<a href="#Q-PNT-02">Q-PNT-02</a>).</td></tr>
+      <tr><td>그 사이 삭제됨</td><td>저장·삭제 직전에 다시 읽어 이미 삭제되었으면 <span class="msg">이미 삭제된 내역입니다.</span> 후 팝업을 닫습니다.</td></tr>
+      <tr><td>조회만 있음</td><td>행을 누르면 보기 모드(안내 없음). [포인트 부여]는 MEM-04에서 숨습니다.</td></tr>
+      <tr><td>회원·종류 변경</td><td>저장 뒤에는 바꿀 수 없습니다. 잘못 고른 내역은 삭제하고 다시 부여합니다.</td></tr>
+      <tr><td>삭제 내역</td><td>되살릴 수 없습니다(필요하면 다시 부여).</td></tr>
+      <tr><td>2027 개발</td><td>저장·변경 이력·누적값 갱신을 서버가 한 트랜잭션으로 하고 권한(pointHistory 수정)을 서버에서 확인합니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: 결정 대기 <a href="#Q-PNT-01">Q-PNT-01</a> · <a href="#Q-PNT-02">Q-PNT-02</a> · <a href="#Q-PNT-03">Q-PNT-03</a> · <a href="#Q-PNT-04">Q-PNT-04</a> · <a href="#Q-PNT-05">Q-PNT-05</a> · <a href="#Q-PNT-06">Q-PNT-06</a> · <a href="#Q-PNT-08">Q-PNT-08</a> · <a href="#Q-PNT-10">Q-PNT-10</a></p>
+</section>
+
+<!-- =====================================================================
+     MEM-04-P02 회원 선택 팝업
+     ===================================================================== -->
+<section class="screen" id="MEM-04-P02" aria-labelledby="MEM-04-P02-t">
+  <header class="screen-head">
+    <p class="screen-id">MEM-04-P02</p>
+    <h2 id="MEM-04-P02-t">회원 선택 팝업</h2>
+    <span class="badge badge--kind">팝업</span>
+    <span class="badge badge--privacy">내부망 전용 · 개인정보</span>
+    <span class="badge badge--q">결정 대기 D-42</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">MEM-04-P02</td><th scope="row">화면명</th><td>회원 선택 팝업</td></tr>
+      <tr><th scope="row">종류</th><td>팝업</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: <a href="#MEM-04-P01">MEM-04-P01</a></td></tr>
+      <tr><th scope="row">진입 경로</th><td><a href="#MEM-04-P01">MEM-04-P01</a> 부여 모드의 [회원 선택]·[변경]</td><th scope="row">개인정보</th><td>예</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span> 부여 모드(수정 권한)에서만 열림</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID</code></td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.21, 6.4(키워드 규칙), 1.12 Q-PNT-08</td><th scope="row">구현 작업</th><td>T38(예정)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>MEM-04-P02</b> — 키워드 '이름'에 '홍'을 넣고 검색한 상태(보유 회원만, 등록일 최신순).</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="MEM-04-P02 회원 선택 팝업 와이어프레임">
+      <div class="wf wf--dim wf--w1040">
+        <p class="wf-dim-note">MEM-04-P01 위에 표시</p>
+        <div class="wf-modal"><span class="mk mk--tl">1</span>
+          <div class="wf-modal-head">회원 선택 <span class="wf-tag wf-tag--xs">내부망 전용 · 개인정보</span><span class="wf-modal-x">×</span></div>
+          <div class="wf-modal-body wf-v">
+            <p class="wf-help"><span class="mk mk--in">2</span>탈퇴한 회원은 포인트를 받을 수 없어 목록에 나오지 않습니다.</p>
+            <div class="wf-search"><div class="wf-search-item"><span class="mk mk--tl">3</span><span class="wf-select w-80">이름</span><span class="wf-input w-160">홍</span><span class="wf-btn wf-btn--icon">×</span><span class="wf-btn wf-btn--icon">검색</span></div></div>
+            <p class="wf-total">총 <b>14</b>건</p>
+            <div><span class="mk mk--tl">4</span>
+              <table class="wf-table">
+                <thead><tr><th>이름</th><th>회원 구분</th><th>생년</th><th>성별</th><th>연락처</th><th>등록일자</th><th>제주사랑포인트</th><th>회원키</th><th>선택</th></tr></thead>
+                <tbody>
+                  <tr><td>홍*동</td><td>내국인</td><td>1988</td><td>남</td><td>010-****-5821</td><td>2026-11-30</td><td class="r">4,600P</td><td class="mono">7c2e…b3e6</td><td><span class="wf-btn wf-btn--sm"><span class="mk mk--tl">5</span>선택</span></td></tr>
+                  <tr><td>홍*진</td><td>내국인</td><td>1995</td><td>여</td><td>010-****-2764</td><td>2026-08-02</td><td class="r">400P</td><td class="mono">1d8b…4f20</td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
+                  <tr><td>홍*</td><td>내국인</td><td>1979</td><td>남</td><td>010-****-6150</td><td>2026-03-27</td><td class="r">0P</td><td class="mono">c05a…91de</td><td><span class="wf-btn wf-btn--sm">선택</span></td></tr>
+                  <tr><td colspan="9"><span class="wf-annot">10행 중 3행만 그림</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="wf-pager"><span></span><span class="wf-pages"><span class="mk mk--tl">6</span><span>‹</span><span class="is-active">1</span><span>2</span><span>›</span></span></div>
+          </div>
+          <div class="wf-modal-foot"><span class="wf-btn"><span class="mk mk--tl">7</span>닫기</span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="MEM-04-P02 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>팝업 제목</td><td>'회원 선택' + '내부망 전용 · 개인정보' 태그. 폭 760px</td><td>닫았다 다시 열면 검색어·페이지를 처음 값으로(<a href="cmn.html#CMN-P01">CMN-P01</a>·<a href="cmn.html#CMN-P02">CMN-P02</a>와 같음)</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>안내</td><td>회색 <span class="msg">탈퇴한 회원은 포인트를 받을 수 없어 목록에 나오지 않습니다.</span></td><td>(<a href="#Q-PNT-08">Q-PNT-08</a>)</td><td><code>WITHDRAWN_AT</code> null만</td></tr>
+      <tr><td><span class="mk">3</span></td><td>키워드</td><td>KeywordSearch: 이름 / 연락처 / 회원키(<b>기본 이름</b>)</td><td>Enter·[검색]. 규칙은 <a href="#MEM-01">MEM-01</a> 키워드와 같음(이름 포함, 연락처 숫자만·숫자 없으면 <span class="msg">연락처는 숫자로 입력하세요.</span>, 회원키 포함)</td><td><code>NAME</code>, <code>MOBILE</code>, <code>ID</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>목록 표</td><td>10건씩, 등록일 최신순. 열: 이름(마스킹, 링크 없음), 회원 구분, 생년, 성별(남/여), 연락처(마스킹), 등록일자, 제주사랑포인트(<code>nP</code>), 회원키, 선택. 같은 이름이 여럿이면 생년·연락처 뒷자리·회원키로 구분</td><td>결과가 없으면 <span class="msg">표시할 데이터가 없습니다.</span></td><td><code>VJ_DGT_RGD_ID</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>[선택]</td><td>행마다</td><td>그 회원을 <a href="#MEM-04-P01">MEM-04-P01</a> ③에 채우고 팝업 닫기</td><td><code>ID</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>페이지 이동</td><td>표 아래 오른쪽</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">7</span></td><td>[닫기]</td><td>-</td><td>고르지 않고 닫기</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>처음 열기</td><td>보유 회원 300명(시드)이 등록일 최신순으로 보입니다.</td></tr>
+      <tr><td>탈퇴 회원 검색</td><td>이름 <code>탈퇴회원</code>을 넣어도 0건입니다.</td></tr>
+      <tr><td>개인정보</td><td>이름·연락처는 마스킹(<a href="cmn.html#CR-14">CR-14</a>), 이름에 링크가 없습니다(고르는 용도).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: 결정 대기 <a href="#Q-PNT-08">Q-PNT-08</a></p>
+</section>
+
 <section id="questions" class="sec">
   <h2>확인 필요</h2>
   <p>기획서와 공통 결정(<a href="cmn.html#questions">Q-CMN-01~25</a>, cmn.html 공통 규칙 <a href="cmn.html#CR-21">CR-21</a>~<a href="cmn.html#CR-31">CR-31</a>(R-01~R-11))으로 정해지지 않은 부분만 모았습니다. 지어내지 않고 '현재 그림' 열의 임시 표기로 그렸습니다. 결정되면 기획서를 먼저 고친 뒤 이 페이지를 고칩니다.</p>
+  <p>[v0.9] <b>Q-PNT-01~10은 사용자 결정 대기(D-42, 기획서 1.12절)</b>입니다. MEM-04·MEM-04-P01·MEM-04-P02는 추천안으로 그렸고, 다른 안이 선택되면 기획서 6.21절을 먼저 고친 뒤 이 페이지를 고칩니다.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="확인 필요 목록">
   <table class="tbl q">
     <colgroup><col class="c-id"><col class="c-screen"><col><col class="c-ref"><col class="c-now"></colgroup>
@@ -903,6 +1417,16 @@
       <tr id="Q-MEM-05"><td class="mono">Q-MEM-05</td><td class="mono">MEM-03</td><td>승인적립요청타입 다중 선택에서 선택을 모두 지웠을 때 전체로 볼지(요청상태처럼 '비움 = 전체'), 0건으로 볼지. 요청상태만 '비움 = 전체'가 정해져 있다.</td><td>6.6, T09</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 모두 지우면 전체로 봄. MEM-03 ①</td></tr>
       <tr id="Q-MEM-06"><td class="mono">Q-MEM-06</td><td class="mono">MEM-03-P01</td><td>거절 사유 '최대 4000자'의 기준. DB 컬럼은 <code>VARCHAR(4000)</code>이고 공통 규칙 CR-02는 글자 수를 DB 바이트 기준으로 센다(그러면 한글 1,333자). 글자 기준이면 DB에 넘칠 수 있다. 바이트 카운터(ByteLimitInput)를 보일지, 넘으면 입력을 막을지 저장을 막을지도 정해지지 않았다.</td><td>6.6, 4.5, CR-02</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: 1,000자까지, '0/1000' 글자 수 표시(DB 4000바이트 안에 한글이 들어가는 범위). MEM-03-P01 ⑧</td></tr>
       <tr id="Q-MEM-07"><td class="mono">Q-MEM-07</td><td class="mono">MEM-03-P01</td><td>대기 건에서 거절 사유를 입력한 채 ① [승인]하면 그 글을 버릴지(6.6의 승인 저장 항목에 거절 사유가 없음), ② [닫기]·×로 닫으면 경고할지. <a href="cmn.html#CR-30">CR-30(R-10)</a>의 '저장하지 않은 폼을 버리는 동작' 목록에 팝업 닫기는 없다.</td><td>6.6, R-10</td><td><strong>정리됨(2026-12-01, 사용자 확정)</strong>: [승인]이면 사유는 저장하지 않음. 닫을 때 입력이 있으면 저장하지 않은 입력 경고("…닫을까요?"). MEM-03-P01 ⑧</td></tr>
+      <tr id="Q-PNT-01"><td class="mono">Q-PNT-01</td><td class="mono">MEM-04-P01</td><td><b>자동으로 생긴 내역</b>(방문인증·탐나는전·배지획득 자동, 고향사랑 신청 승인)도 수정·삭제할 수 있는지 <span class="badge badge--q">결정 대기 D-42</span><br>다른 안: 가) 관리자 부여 내역만 수정·삭제(자동 내역은 조회만) 나) 자동 내역은 삭제(회수)만, 수정은 안 됨<br>근거: 부정 인증, 제휴처 포인트 설정 오류처럼 자동 내역을 바로잡을 일이 실제로 생긴다. 출처 기록은 두고 포인트만 조정하면 무엇이 있었는지와 무엇을 고쳤는지가 모두 남는다</td><td>1.12, 6.21 MEM-04-P01 수정 가능 항목·삭제 확인 창, T38</td><td><strong>추천안으로 그림</strong>: <b>할 수 있다.</b> 수정은 포인트와 관리자 메모만(회원·종류·출처 연결은 읽기 전용), 삭제는 사용여부 N(포인트 회수). 둘 다 사유 필수, 변경 이력에 남는다. 출처 데이터(인증 이력·신청 상태·배지 획득 이력)는 바꾸지 않는다 — 확인 창에 "회원 인증 이력은 그대로 남습니다." 같은 줄을 보인다</td></tr>
+      <tr id="Q-PNT-02"><td class="mono">Q-PNT-02</td><td class="mono">MEM-04-P01</td><td><b>관리자가 '방문인증'으로 부여하면</b> 인증 이력(MEM-02)·인증회차·레벨·배지 판정에도 반영할지 <span class="badge badge--q">결정 대기 D-42</span><br>다른 안: 가) 인증 이력 1건도 함께 만든다(그 제휴처의 연결 TagID 중 첫 번째, 인증회차 +1, 레벨 다시 계산 — 실제 방문으로 셈) 나) 방문인증은 관리자 부여를 막는다<br>근거: 인증 이력은 앱이 QR·위치 인증을 거쳐 남기는 기록이라 관리자가 만들면 MEM-02·인증 통계·배지 판정이 실제 방문과 달라진다. 연결 TagID가 없는 제휴처도 있다. 운영 레벨은 누적 포인트 기준이라(1.3 A-09) 앱 서버가 포인트로 레벨을 계산하면 포인트 부여로 반영된다</td><td>1.12, 가)면 T38에 인증 이력 생성·VERIFYCNT·LVL 갱신, MEM-02 표시, IR-01 연동이 더해진다</td><td><strong>추천안으로 그림</strong>: <b>포인트만 부여한다.</b> 인증 이력을 만들지 않아 인증회차·레벨·배지 판정은 바뀌지 않는다. 고른 제휴처는 원장 <code>PARTNERID</code>로 남아 제휴처별 포인트 집계에 쓸 수 있다</td></tr>
+      <tr id="Q-PNT-03"><td class="mono">Q-PNT-03</td><td class="mono">MEM-04-P01</td><td><b>기본 포인트</b>를 채울지 <span class="badge badge--q">결정 대기 D-42</span><br>다른 안: 가) 기본값 없이 직접 입력 나) 기본값으로 고정(고칠 수 없음)<br>근거: 대부분 정책값 그대로 주므로 입력 실수가 줄고, 행사 가산 같은 예외는 고칠 수 있다</td><td>1.12, 6.21 MEM-04-P01 ⑥</td><td><strong>추천안으로 그림</strong>: <b>채우고 고칠 수 있게 한다</b>: 방문인증 = 고른 제휴처의 '인증 시 부여 포인트', 배지획득 = 고른 배지의 '획득 보상 포인트', 탐나는전 100P, 고향사랑기부제 2,000P. 종류·제휴처·배지를 바꾸면 그 기본값으로 다시 채운다(기본값이 0이면 빈칸)</td></tr>
+      <tr id="Q-PNT-04"><td class="mono">Q-PNT-04</td><td class="mono">MEM-04-P01</td><td><b>배지획득</b> 부여 때 배지를 고르게 할지, 중복을 막을지 <span class="badge badge--q">결정 대기 D-42</span><br>다른 안: 가) 배지 없이 포인트만 나) 배지 획득 이력도 함께 만들어 BDG-03에 보인다<br>근거: 배지 보상은 배지마다 한 번이라(U-02 배지 1개당 회원 1번 획득) 중복을 막으려면 배지가 있어야 한다. 획득 판정은 앱 서버 몫이라 관리자가 획득 이력을 만들지 않는다</td><td>1.12, 6.21 MEM-04-P01 ⑤</td><td><strong>추천안으로 그림</strong>: <b>배지 선택 필수</b>(사용 중 배지). 같은 회원이 같은 배지로 정상 내역을 이미 가지고 있으면 저장을 막는다("이미 이 배지의 포인트를 받은 회원입니다."). 배지 획득 이력(BDG-03)은 만들지 않는다(포인트만)</td></tr>
+      <tr id="Q-PNT-05"><td class="mono">Q-PNT-05</td><td class="mono">MEM-04-P01</td><td><b>탐나는전 연 20회 한도</b>와 관리자 부여의 관계 <span class="badge badge--q">결정 대기 D-42</span><br>다른 안: 가) 20건이어도 경고 확인 뒤 부여 나) 관리자 부여는 한도와 무관<br>근거: 한도는 정책([확정 D-25])이고 관리자 부여는 배치 누락 보정이라 같은 한도를 지켜야 한다. 1건 = 1회로 두면 한도 계산이 건수 세기로 끝난다</td><td>1.12, 6.21 MEM-04-P01 ⑦, 7.2 IR-15, 9장</td><td><strong>추천안으로 그림</strong>: <b>관리자 부여도 한도에 넣는다.</b> 내역 1건 = 결제 1회(배치도 결제 1건마다 1건). 그 회원의 올해(부여일시 기준 1월 1일~12월 31일) 정상 탐나는전 내역이 20건이면 저장을 막고, 팝업에 '올해 탐나는전 적립 n / 20회'를 보인다</td></tr>
+      <tr id="Q-PNT-06"><td class="mono">Q-PNT-06</td><td class="mono">MEM-04-P01, MEM-03-P01</td><td><b>고향사랑기부제</b> 관리자 부여와 MEM-03 승인의 중복을 어떻게 막을지 <span class="badge badge--q">결정 대기 D-42</span><br>다른 안: 가) 고향사랑기부제는 관리자 부여를 막고 MEM-03 승인으로만 나) 대기 신청을 골라 연결하면 그 신청도 승인 처리<br>근거: 신청 없이 현장 접수처럼 줄 일이 있을 수 있고(운영 확인 필요), 막으면 그 경우를 처리할 길이 없다. 신청과 엮어 승인까지 하면 MEM-03과 같은 일을 두 화면이 하게 된다</td><td>1.12, 6.6, 6.21 MEM-04-P01 저장 확인 창</td><td><strong>추천안으로 그림</strong>: MEM-03 [승인] 때 원장에 '신청 승인' 1건(신청 ID 연결)을 자동으로 남기고 한 신청에 두 건이 생기지 않게 한다(U-12). 관리자 부여는 신청과 연결하지 않고, 그 회원에게 대기 신청이 있으면 저장 확인 창에 "이 회원에게 처리 대기 중인 고향사랑 신청이 n건 있습니다. 신청을 승인하면 포인트가 따로 한 번 더 부여됩니다." 줄을 더한다(막지는 않음). 회원별 횟수 제한은 두지 않는다</td></tr>
+      <tr id="Q-PNT-07"><td class="mono">Q-PNT-07</td><td class="mono">MEM-04</td><td><b>메뉴 위치와 시드 권한</b> <span class="badge badge--q">결정 대기 D-42</span><br>다른 안: 가) 새 그룹 '포인트 관리'를 만들어 둔다 나) 운영자는 조회·다운로드만(부여·수정·삭제는 최고관리자 또는 따로 만든 권한)<br>근거: 회원별 개인정보 이력이라 회원 관리의 다른 화면(인증·고향사랑 신청)과 같은 성격이고, 고향사랑 승인(운영자 수정)을 하는 사람이 보정도 한다. 권한을 더 좁히려면 SYS-04에서 권한을 하나 더 만들면 된다(D-10)</td><td>1.12, 5.1, 7.6 시드 권한</td><td><strong>추천안으로 그림</strong>: 나우다 관리 &gt; 회원 관리 맨 아래 '포인트 부여내역'(MEM-04, <code>pointHistory</code>), 개인정보 화면. 권한 칸 조회·수정·다운로드. 시드: 운영자 조회·수정·다운로드, 콘텐츠 관리자·조회 전용 없음</td></tr>
+      <tr id="Q-PNT-08"><td class="mono">Q-PNT-08</td><td class="mono">MEM-04-P01, MEM-04-P02</td><td><b>탈퇴 회원</b>의 부여·수정·삭제 <span class="badge badge--q">결정 대기 D-42</span><br>다른 안: 가) 탈퇴 회원 내역도 수정·삭제 허용<br>근거: 탈퇴 뒤에는 포인트를 쓸 수 없고 활동 기록으로만 보관한다(Q-SYS-22·D-34). MEM-03도 탈퇴 회원 신청은 승인하지 않는다</td><td>1.12, 6.21 MEM-04-P01 보기 모드, MEM-04-P02</td><td><strong>추천안으로 그림</strong>: 새로 부여할 수 없다(회원 선택 팝업에 나오지 않음). 이미 있는 내역은 목록에 '탈퇴회원'으로 남고 <b>조회만</b>(수정·삭제 불가)</td></tr>
+      <tr id="Q-PNT-09"><td class="mono">Q-PNT-09</td><td class="mono">MEM-04</td><td><b>일괄 부여·마이너스(차감)</b> <span class="badge badge--q">결정 대기 D-42</span><br>다른 안: 가) 엑셀로 여러 회원 일괄 부여 추가 나) 마이너스(차감) 내역 허용<br>근거: 요청 범위가 '사용자를 지정한 부여'다. 마이너스를 허용하면 누적값이 0 밑으로 내려가지 않게 하는 검사가 따로 필요하고, 수정·삭제로 같은 결과를 낼 수 있다</td><td>1.12, 6.21, 9장</td><td><strong>추천안으로 그림</strong>: 이번에는 한 번에 한 회원·한 건씩 부여하고 포인트는 1 이상(마이너스 없음). 잘못 준 것은 수정·삭제로 바로잡는다. 여러 회원 일괄 부여(엑셀 올리기)는 9장 메모로</td></tr>
+      <tr id="Q-PNT-10"><td class="mono">Q-PNT-10</td><td class="mono">MEM-04-P01</td><td><b>관리자 부여의 부여일시</b> <span class="badge badge--q">결정 대기 D-42</span><br>다른 안: 가) 부여일(과거 날짜)을 직접 입력<br>근거: 부여일을 고를 수 있으면 기간 검색·탐나는전 연 한도·집계가 실제 처리일과 달라지고, 감사에는 실제 처리 시각이 필요하다</td><td>1.12, 6.21 MEM-04-P01, 7.4</td><td><strong>추천안으로 그림</strong>: 저장 시각으로 정한다(직접 입력 없음). 실제 사유 날짜(누락된 결제일 등)는 부여 사유에 적는다</td></tr>
     </tbody>
   </table>
   </div>
@@ -912,7 +1436,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.7 · 회원 관리(MEM) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.9 · 회원 관리(MEM) · 2026-12-07 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
