@@ -12,12 +12,12 @@
 | 역할 | 담당 | 실행 방법 |
 | --- | --- | --- |
 | 기획 | Claude Opus, 노력 수준 high | `.claude/agents/nowda-planner.md` 에이전트 |
-| 구현 | Claude(Sonnet, 노력 수준 high) — 2026-12-05부터, 안티그래비티 한도 소진으로 사용자 결정 | `.claude/agents/nowda-implementer.md` 에이전트. 안티그래비티(`scripts/implement.sh`)는 예비 |
+| 구현 | 안티그래비티(Gemini 4 Neon XHigh) — 2026-12-07 한도 초기화로 사용자 결정에 따라 다시 맡음(12-05~12-07은 Claude Sonnet) | `scripts/implement.sh`. Claude `.claude/agents/nowda-implementer.md` 에이전트는 예비 |
 | 검증·동작 테스트 | Claude Opus, 노력 수준 high | `.claude/agents/nowda-verifier.md` 에이전트 |
 | 조율 | 메인 Claude 세션 | 순서 관리, 사용자 보고, git 기록 |
 
 1. 기획 담당이 기획서와 작업 단위를 만든다. 사용자가 결정 사항을 확인한다.
-2. 작업 단위마다 구현 담당(nowda-implementer, 예비로 안티그래비티)이 `prototype/`에 코드를 쓴다.
+2. 작업 단위마다 구현 담당(안티그래비티, 예비로 nowda-implementer)이 `prototype/`에 코드를 쓴다.
 3. 검증 담당이 완료 기준대로 코드와 실제 동작을 확인하고 보고서를 남긴다.
 4. '수정 필요'면 보고서를 붙여 구현 담당에게 다시 넘기고, '통과'할 때까지 반복한다.
 5. 통과한 작업 단위는 조율 세션이 git에 기록한다.
