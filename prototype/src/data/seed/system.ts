@@ -299,7 +299,7 @@ export function buildSystemSeed(
     },
   ];
 
-  // 기획서 7.5절 공통코드 28건 (말레이시아어 제외)
+  // 기획서 7.5절 공통코드 29건 (말레이시아어 제외)
   const rawCodes: Array<[string, string, string, number]> = [
     // langcd (5)
     ['langcd', 'kr', '한국어', 1],
@@ -332,11 +332,12 @@ export function buildSystemSeed(
     ['termsType', 'privacy', '개인정보 처리방침', 2],
     ['termsType', 'location', '위치정보 이용약관', 3],
     ['termsType', 'marketing', '마케팅 정보 수신 동의', 4],
-    // pointType (4)
+    // pointType (5)
     ['pointType', 'VISIT', '방문인증', 1],
     ['pointType', 'TAMNA', '탐나는전', 2],
     ['pointType', 'BADGE', '배지획득', 3],
     ['pointType', 'HOMETOWN', '고향사랑기부제', 4],
+    ['pointType', 'PLEDGE', '가입 서약', 5],
   ];
 
   const NWD_CODE: NwdCode[] = rawCodes.map(([GROUP_ID, CODE, CODE_NAME, SORT_ORDER]) => ({

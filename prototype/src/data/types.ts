@@ -403,7 +403,7 @@ export type NwdPageRevision = {          // 게시 이력. 추가만 하고 고�
 };
 
 // ───────── 포인트 부여내역(신규, D-42, T38) ─────────
-export type PointType = 'VISIT' | 'TAMNA' | 'BADGE' | 'HOMETOWN';  // 방문인증 / 탐나는전 / 배지획득 / 고향사랑기부제 (공통코드 pointType)
+export type PointType = 'VISIT' | 'TAMNA' | 'BADGE' | 'HOMETOWN' | 'PLEDGE';  // 방문인증 / 탐나는전 / 배지획득 / 고향사랑기부제 / 가입 서약 (공통코드 pointType)
 export type GrantMethod = 'auto' | 'approval' | 'manual';          // 자동 / 신청 승인 / 관리자 부여
 
 export type NwdPointGrant = Audit & {
