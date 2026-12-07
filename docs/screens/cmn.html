@@ -19,7 +19,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">공통 (CMN)</span>
-  <span class="doc-head-meta">v0.8 · 2026-12-06</span>
+  <span class="doc-head-meta">v0.9 · 2026-12-07</span>
 </header>
 
 <div class="doc-layout">
@@ -276,6 +276,7 @@
                 <li class="wf-nav-item is-active"><span class="mk mk--tl">8</span>발급 회원 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-item">회원 인증 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-item">고향사랑 기부 포인트 신청관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
+                <li class="wf-nav-item">포인트 부여내역<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
                 <li class="wf-nav-group">제휴처 관리</li>
                 <li class="wf-nav-group">배지 관리</li>
                 <li class="wf-nav-group is-leaf">나우다 약관 관리</li>
@@ -409,7 +410,7 @@
       <tr><td><span class="mk">5</span></td><td>관리자 이름(권한명) ▾</td><td><code>{관리자 이름}({권한명})</code>, 예: 시스템관리자(최고관리자). 관리자 이름은 마스킹하지 않음</td><td>누르면 펼침 메뉴(㉑~㉓)</td><td><code>NWD_ADMIN.ADMIN_NAME</code>, <code>NWD_ROLE.ROLE_NAME</code></td></tr>
       <tr><td><span class="mk">6</span></td><td>좌측 메뉴</td><td>제목 'NAVIGATION'. 고른 상단 메뉴의 그룹을 메뉴 레지스트리 순서로 보여 줌(나우다 관리: 메인페이지 관리 · 나우다 이벤트 관리 · 회원 관리 · 제휴처 관리 · 배지 관리)</td><td>그룹을 누르면 펼침·접힘, 하위 메뉴를 누르면 그 탭을 열거나 이미 있으면 그 탭으로 이동. 조회 권한이 없는 메뉴는 숨기고, 하위가 모두 숨으면 그룹도 숨김. 활성 탭의 메뉴를 강조하고 그 그룹을 자동으로 펼침. 다른 그룹도 직접 펼쳐 둘 수 있고 자동으로 접지 않음(<a href="#Q-CMN-08">Q-CMN-08</a>)</td><td>메뉴 레지스트리, <code>NWD_ROLE_MENU.READ_YN</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>하위 없는 그룹</td><td>그룹 줄 자체가 메뉴(예: 나우다 이벤트 관리, 시스템 관리의 관리자 계정 관리·권한 관리·공통코드 관리·개인정보 다운로드 이력·개인정보 삭제 내역)</td><td>누르면 탭을 엶</td><td><code>MenuGroup.leaf</code></td></tr>
-      <tr><td><span class="mk">8</span></td><td>개인정보 메뉴 표시</td><td>메뉴명 옆 자물쇠 아이콘 + 작은 '내부망' 태그. 대상 5개: 발급 회원 관리, 회원 인증 관리, 고향사랑 기부 포인트 신청관리, 제휴처 쿠폰 관리, 배지 획득 통계</td><td>표시만 함. 접근은 화면별 권한으로 막음(별도 '개인정보 접근' 설정 없음, <a href="#CR-01">CR-01</a>)</td><td><code>MenuItem.privacy</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>개인정보 메뉴 표시</td><td>메뉴명 옆 자물쇠 아이콘 + 작은 '내부망' 태그. 대상 5개: 발급 회원 관리, 회원 인증 관리, 고향사랑 기부 포인트 신청관리, 제휴처 쿠폰 관리, 배지 획득 통계. [v0.9, D-42 확정 — T38 예정] 포인트 부여내역을 더해 6개</td><td>표시만 함. 접근은 화면별 권한으로 막음(별도 '개인정보 접근' 설정 없음, <a href="#CR-01">CR-01</a>)</td><td><code>MenuItem.privacy</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>'메인' 탭</td><td>탭 바 첫 자리 고정, × 없음</td><td>누르면 <a href="#CMN-03">CMN-03</a>. '전체 탭 닫기' 뒤에도 남음. 권한과 관계없이 모두 봄</td><td>(메뉴 ID <code>home</code>, 권한 대상 아님)</td></tr>
       <tr><td><span class="mk">10</span></td><td>화면 탭</td><td>탭 이름 = 메뉴명. 같은 메뉴는 탭 1개. 두 상단 메뉴가 같은 탭 바를 씀(예: '권한 관리' 탭이 함께 있음)</td><td>
         <ul>
@@ -693,7 +694,7 @@
   <table class="info">
     <tbody>
       <tr><th scope="row">화면 ID</th><td class="mono">CMN-P02</td><th scope="row">화면명</th><td>제휴처 검색 팝업(1건·여러 건)</td></tr>
-      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: PTN-04, BDG-02, SYS-08</td></tr>
+      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: PTN-04, BDG-02, SYS-08, MEM-04-P01(1건, v0.9 — T38 예정)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="ptn.html#PTN-04">PTN-04</a> 대상 제휴처 [제휴처 검색](1건) · <a href="bdg.html#BDG-02">BDG-02</a> 인증 대상 '지정'의 [제휴처 검색](여러 건) · <a href="sys.html#SYS-08">SYS-08</a> 견본(1건·여러 건)</td><th scope="row">개인정보</th><td>아니오</td></tr>
       <tr><th scope="row">권한 칸</th><td>띄운 화면을 따름</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_PARTNERS</code>, <code>NWD_CODE</code>(nowdaSpotCategory), <code>MOCK_VJ_CONTENTS</code>(표시명)</td></tr>
       <tr><th scope="row">기획서 절</th><td>4.7, 4.6(PartnerSearchModal), 7.2 저장 규칙, D-29⑤</td><th scope="row">구현 작업</th><td>T04, T26('(콘텐츠명)')</td></tr>
@@ -827,7 +828,7 @@
   <table class="info">
     <tbody>
       <tr><th scope="row">화면 ID</th><td class="mono">CMN-P03</td><th scope="row">화면명</th><td>회원 개인정보 팝업(마스킹)</td></tr>
-      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MEM-01, MEM-03, MEM-03-P01, PTN-05</td></tr>
+      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MEM-01, MEM-03, MEM-03-P01, PTN-05, MEM-04(회원 링크, v0.9 — T38 예정)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="mem.html#MEM-01">MEM-01</a> 이름 링크 · <a href="mem.html#MEM-03">MEM-03</a> 신청자 링크 · <a href="mem.html#MEM-03-P01">MEM-03-P01</a> 신청자 링크 · <a href="ptn.html#PTN-05">PTN-05</a> 발급 사용자명 링크 <span class="badge badge--assume">가정 A-10</span></td><th scope="row">개인정보</th><td>예</td></tr>
       <tr><th scope="row">권한 칸</th><td>띄운 화면을 따름(조회)</td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID</code></td></tr>
       <tr><th scope="row">기획서 절</th><td>4.7, 4.6(MaskedName·MemberInfoModal), 4.5 마스킹, 1.3 A-04·A-10, D-35</td><th scope="row">구현 작업</th><td>T03, T22(탈퇴 회원 표시), T34(예정, 포인트 P)</td></tr>
@@ -945,7 +946,7 @@
   <table class="info">
     <tbody>
       <tr><th scope="row">화면 ID</th><td class="mono">CMN-P04</td><th scope="row">화면명</th><td>개인정보 엑셀 다운로드 사유 입력 팝업</td></tr>
-      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MEM-01, MEM-02, PTN-05, BDG-03</td></tr>
+      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MEM-01, MEM-02, PTN-05, BDG-03, MEM-04(v0.9 — T38 예정)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="mem.html#MEM-01">MEM-01</a> · <a href="mem.html#MEM-02">MEM-02</a> · <a href="ptn.html#PTN-05">PTN-05</a> · <a href="bdg.html#BDG-03">BDG-03</a>의 [엑셀 다운로드]</td><th scope="row">개인정보</th><td>예</td></tr>
       <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b>–</b></span><span>수정 <b>–</b></span><span>다운로드 <b class="on">●</b></span></span> 띄운 화면의 다운로드 권한이 있어야 [엑셀 다운로드]가 보임</td><th scope="row">관련 테이블</th><td><code>NWD_PRIVACY_LOG</code></td></tr>
       <tr><th scope="row">기획서 절</th><td>4.7, 4.5 엑셀, 4.6(ExcelButton·PrivacyReasonModal), 1.1 D-08·D-09, 6.14</td><th scope="row">구현 작업</th><td>T03</td></tr>
@@ -1028,7 +1029,7 @@
       <tr><td>[취소]·×</td><td>이력도 파일도 남지 않습니다.</td></tr>
       <tr><td>다운로드 성공</td><td>팝업이 닫히고 <span class="msg">다운로드했습니다.</span> 이력 1건이 남아 <a href="sys.html#SYS-06">SYS-06</a> 개인정보 다운로드 이력에 보입니다(검색 조건 열은 <code>항목=값; 항목=값</code>).</td></tr>
       <tr><td>상세 사유 200자</td><td>200자에서 더 입력되지 않고 글자 수가 <code>200/200</code>이 됩니다.</td></tr>
-      <tr><td>대상 화면</td><td>지금 엑셀이 있는 화면(MEM-01, MEM-02, PTN-05, BDG-03)은 모두 개인정보 화면이라 엑셀은 항상 이 팝업을 거칩니다.</td></tr>
+      <tr><td>대상 화면</td><td>지금 엑셀이 있는 화면(MEM-01, MEM-02, PTN-05, BDG-03, v0.9부터 MEM-04 — T38 예정)은 모두 개인정보 화면이라 엑셀은 항상 이 팝업을 거칩니다.</td></tr>
       <tr><td>실제 개발(2027)</td><td>다운로드 사유·이력은 서버에 기록합니다(기획서 9장).</td></tr>
     </tbody>
   </table>
@@ -1344,7 +1345,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.8 · 공통(CMN) · 2026-12-06 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v0.9 · 공통(CMN) · 2026-12-07 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
