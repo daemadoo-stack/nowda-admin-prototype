@@ -225,12 +225,12 @@ export function PartnerForm({
     [mode, partnerId, partners]
   );
 
-  const [values, setValues] = useState<PartnerFormValues>(() =>
+  const [initialValues] = useState<PartnerFormValues>(() =>
     buildPartnerInitialValues(targetPartner, { NWD_CODE: codes })
   );
-  const [savedSnapshot, setSavedSnapshot] = useState<PartnerFormValues>(() =>
-    buildPartnerInitialValues(targetPartner, { NWD_CODE: codes })
-  );
+  const [values, setValues] = useState<PartnerFormValues>(initialValues);
+  const [savedSnapshot, setSavedSnapshot] =
+    useState<PartnerFormValues>(initialValues);
   const [qrItems, setQrItems] = useState<QrLinkItem[]>(() =>
     buildPartnerQrItems(
       useDb.getState().tables,
@@ -1294,28 +1294,28 @@ export function PartnerForm({
                 </div>
                 <div className="sys-form-td">
                   <div className="sys-form-field">
-                    <div className="sys-form-inline">
-                      <Input
-                        ref={naverPlaceIdRef}
-                        id={naverPlaceIdInputId}
-                        value={values.naverPlaceId}
-                        maxLength={50}
-                        inputMode="numeric"
-                        status={errors.naverPlaceId ? 'error' : undefined}
-                        disabled={!canEdit}
-                        onKeyDown={handleNonNegIntKeyDown}
-                        onChange={(e) =>
-                          updateField(
-                            'naverPlaceId',
-                            e.target.value.replace(/\D/g, '').slice(0, 50)
-                          )
-                        }
-                        className="partner-input-md"
-                      />
-                      <span className="sys-form-help">
-                        사용자 제휴처 상세의 &apos;네이버지도에서 자세히
-                        보기(길찾기)&apos; 링크에 쓰입니다.
-                      </span>
+                    <Input
+                      ref={naverPlaceIdRef}
+                      id={naverPlaceIdInputId}
+                      value={values.naverPlaceId}
+                      maxLength={50}
+                      inputMode="numeric"
+                      status={errors.naverPlaceId ? 'error' : undefined}
+                      disabled={!canEdit}
+                      onKeyDown={handleNonNegIntKeyDown}
+                      onChange={(e) =>
+                        updateField(
+                          'naverPlaceId',
+                          e.target.value.replace(/\D/g, '').slice(0, 50)
+                        )
+                      }
+                      className="partner-input-md"
+                    />
+                    <div className="sys-form-help">
+                      사용자 제휴처 상세의 &apos;네이버지도에서 자세히 보기(길찾기)&apos; 링크에 쓰입니다.
+                    </div>
+                    <div className="sys-form-help">
+                      네이버 지도에서 장소를 열었을 때 주소 끝의 숫자를 넣습니다(예: map.naver.com/p/entry/place/1234567890 → 1234567890).
                     </div>
                     {errors.naverPlaceId && (
                       <div className="sys-form-error" role="alert">

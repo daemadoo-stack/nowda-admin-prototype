@@ -6,6 +6,7 @@ import {
   buildContentsMap,
   partnerDisplayName,
   partnerQrList,
+  todayYmd,
 } from '../../data/selectors';
 import type {
   DbTables,
@@ -19,6 +20,29 @@ import { LANGS } from '../../lib/langs';
 import { formatMsg, PERIOD_PAIR_MSG, requiredMsg } from '../../lib/messages';
 
 export const SPOT_CATEGORY_GROUP_ID = 'nowdaSpotCategory';
+/** 제휴처 신규 등록 유효기간 종료 기본값(현행 CMS와 동일, P-5·T40) */
+export const PARTNER_DEFAULT_FNSDAY = '20991231';
+
+/** 한국 시간(Asia/Seoul) 기준 오늘 날짜('YYYYMMDD') */
+export function todayKstYmd(now: Date = new Date()): string {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Seoul',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(now);
+    const year = parts.find((p) => p.type === 'year')?.value ?? '';
+    const month = parts.find((p) => p.type === 'month')?.value ?? '';
+    const day = parts.find((p) => p.type === 'day')?.value ?? '';
+    if (year.length === 4 && month.length === 2 && day.length === 2) {
+      return `${year}${month}${day}`;
+    }
+  } catch {
+    // Asia/Seoul 타임존을 지원하지 않는 환경 방어
+  }
+  return todayYmd();
+}
 export const TAG_ID_REGEX = /^[A-Za-z0-9_-]{1,100}$/;
 export const QR_REQUIRED_MSG = 'TagID를 입력하세요.';
 export const QR_FORMAT_MSG = 'TagID는 영문·숫자·-·_ 100자 이내입니다.';
@@ -336,8 +360,8 @@ export function buildPartnerInitialValues(
       rewardPoint: 200,
       rewardPointRaw: '200',
       thumbnail: null,
-      stday: null,
-      fnsday: null,
+      stday: todayKstYmd(),
+      fnsday: PARTNER_DEFAULT_FNSDAY,
       categories: [],
       latitude: null,
       latitudeRaw: '',
