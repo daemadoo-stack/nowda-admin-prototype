@@ -1,3 +1,4 @@
+import { Select, Tag, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useMemo, useState } from 'react';
 import { DataTable } from '../../components/DataTable';
@@ -9,7 +10,7 @@ import { PagePanel } from '../../components/PagePanel';
 import { SearchBar, SearchItem } from '../../components/SearchBar';
 import { useDb } from '../../data/db';
 import { buildContentsMap, partnerDisplayName } from '../../data/selectors';
-import type { VjDgtRgdId, VjDgtRgdIdVerificate } from '../../data/types';
+import type { VerificateRegType, VjDgtRgdId, VjDgtRgdIdVerificate, YNU } from '../../data/types';
 import {
   buildConditions,
   equalsId,
@@ -33,11 +34,28 @@ type VerifKeywordField =
   | 'memberId'
   | 'partnerId';
 
+type RegFilter = 'all' | VerificateRegType;
+type StatusFilter = 'all' | YNU;
+
 type VerificationRow = {
   row: VjDgtRgdIdVerificate;
   partnerName: string;
   member: VjDgtRgdId | null;
+  /** 관리자 등록 인증 이력을 VERIFICATE_ID로 가진 원장 내역 ID (Tooltip용) */
+  grantId: string | null;
 };
+
+const REG_OPTIONS: Array<{ value: RegFilter; label: string }> = [
+  { value: 'all', label: '전체' },
+  { value: 'app', label: '앱 인증' },
+  { value: 'admin', label: '관리자 등록' },
+];
+
+const STATUS_OPTIONS: Array<{ value: StatusFilter; label: string }> = [
+  { value: 'all', label: '전체' },
+  { value: 'Y', label: '정상' },
+  { value: 'N', label: '무효' },
+];
 
 const KEYWORD_FIELDS: KeywordFieldOption[] = [
   { value: 'storecode', label: '가맹점코드' },
@@ -55,7 +73,10 @@ export function VerificationListPage() {
   const members = useDb((s) => s.tables.VJ_DGT_RGD_ID);
   const partners = useDb((s) => s.tables.VJ_DGT_PARTNERS);
   const contents = useDb((s) => s.tables.MOCK_VJ_CONTENTS);
+  const pointGrants = useDb((s) => s.tables.NWD_POINT_GRANT);
 
+  const [regFilter, setRegFilter] = useState<RegFilter>('all');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('Y');
   const [createdRange, setCreatedRange] = useState<DateRange>([null, null]);
   const [changedRange, setChangedRange] = useState<DateRange>([null, null]);
   const [keyword, setKeyword] = useState<{ field: VerifKeywordField; text: string }>({
@@ -76,16 +97,26 @@ export function VerificationListPage() {
     );
   }, [partners, contents]);
 
+  // 인증 이력 ID → 그 인증을 VERIFICATE_ID로 가진 원장 내역 ID
+  const grantByVerifId = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const g of pointGrants) {
+      if (g.VERIFICATE_ID) map.set(g.VERIFICATE_ID, g.GRANTID);
+    }
+    return map;
+  }, [pointGrants]);
+
   const enrichedSorted = useMemo<VerificationRow[]>(() => {
     const list: VerificationRow[] = verifications.map((v) => ({
       row: v,
       partnerName: v.PARTNERID ? (partnerNameMap.get(v.PARTNERID) ?? '-') : '-',
       member: v.VJ_DGT_RGD_ID ? (memberMap.get(v.VJ_DGT_RGD_ID) ?? null) : null,
+      grantId: grantByVerifId.get(v.ID) ?? null,
     }));
     // Q-MEM-04: 등록일자 최신순 고정
     list.sort((a, b) => b.row.CREATED.localeCompare(a.row.CREATED));
     return list;
-  }, [verifications, partnerNameMap, memberMap]);
+  }, [verifications, partnerNameMap, memberMap, grantByVerifId]);
 
   const filteredRows = useMemo(() => {
     const kwText = keyword.text.trim();
@@ -94,6 +125,8 @@ export function VerificationListPage() {
       const { row, partnerName, member } = item;
       if (!inDateRange(row.CREATED, createdRange)) return false;
       if (!inDateRange(row.CHANGED, changedRange)) return false;
+      if (regFilter !== 'all' && row.REG_TYPE !== regFilter) return false;
+      if (statusFilter !== 'all' && row.USEYN !== statusFilter) return false;
 
       if (kwText) {
         if (keyword.field === 'storecode') {
@@ -111,7 +144,7 @@ export function VerificationListPage() {
 
       return true;
     });
-  }, [enrichedSorted, createdRange, changedRange, keyword]);
+  }, [enrichedSorted, createdRange, changedRange, regFilter, statusFilter, keyword]);
 
   const columns: ColumnsType<VerificationRow> = useMemo(
     () => [
@@ -126,9 +159,30 @@ export function VerificationListPage() {
         key: 'STORECODE',
         width: 130,
         align: 'center',
-        render: (_val, item) => (
-          <span className="mono-text">{item.row.STORECODE}</span>
-        ),
+        render: (_val, item) =>
+          item.row.STORECODE ? (
+            <span className="mono-text">{item.row.STORECODE}</span>
+          ) : (
+            '-'
+          ),
+      },
+      {
+        title: '등록 구분',
+        key: 'REG_TYPE',
+        width: 100,
+        align: 'center',
+        render: (_val, item) =>
+          item.row.REG_TYPE === 'admin' ? (
+            <Tooltip
+              title={item.grantId ? `포인트 부여내역 ${item.grantId}에서 등록` : undefined}
+            >
+              <Tag color="blue" style={{ marginInlineEnd: 0 }}>
+                관리자 등록
+              </Tag>
+            </Tooltip>
+          ) : (
+            '앱 인증'
+          ),
       },
       {
         title: '디지털 관광증 신청자',
@@ -157,6 +211,20 @@ export function VerificationListPage() {
         width: 142,
         align: 'center',
         render: (_val, item) => fmtDateTime(item.row.CHANGED),
+      },
+      {
+        title: '상태',
+        key: 'USEYN',
+        width: 72,
+        align: 'center',
+        render: (_val, item) =>
+          item.row.USEYN === 'Y' ? (
+            '정상'
+          ) : (
+            <Tag color="default" style={{ marginInlineEnd: 0 }}>
+              무효
+            </Tag>
+          ),
       },
       {
         title: '회원키',
@@ -189,13 +257,18 @@ export function VerificationListPage() {
     () => [
       { header: '번호', value: (_item, index) => filteredRows.length - index },
       { header: '제휴처', value: (item) => item.partnerName },
-      { header: '가맹점코드', value: (item) => item.row.STORECODE },
+      { header: '가맹점코드', value: (item) => item.row.STORECODE ?? '-' },
+      {
+        header: '등록 구분',
+        value: (item) => (item.row.REG_TYPE === 'admin' ? '관리자 등록' : '앱 인증'),
+      },
       {
         header: '디지털 관광증 신청자',
         value: (item) => displayMemberName(item.member),
       },
       { header: '등록일자', value: (item) => fmtDateTime(item.row.CREATED) },
       { header: '수정일자', value: (item) => fmtDateTime(item.row.CHANGED) },
+      { header: '상태', value: (item) => (item.row.USEYN === 'Y' ? '정상' : '무효') },
       { header: '회원키', value: (item) => item.row.VJ_DGT_RGD_ID ?? '-' },
       { header: '제휴처키', value: (item) => item.row.PARTNERID ?? '-' },
     ],
@@ -206,6 +279,8 @@ export function VerificationListPage() {
     const pairs: Array<[string, string | null]> = [
       ['등록일', formatDateRangeCondition(createdRange)],
       ['수정일', formatDateRangeCondition(changedRange)],
+      ['등록 구분', regFilter === 'all' ? null : regFilter === 'admin' ? '관리자 등록' : '앱 인증'],
+      ['상태', statusFilter === 'all' ? null : statusFilter === 'Y' ? '정상' : '무효'],
     ];
 
     const trimmedKw = keyword.text.trim();
@@ -224,7 +299,7 @@ export function VerificationListPage() {
     }
 
     return buildConditions(pairs);
-  }, [createdRange, changedRange, keyword]);
+  }, [createdRange, changedRange, regFilter, statusFilter, keyword]);
 
   return (
     <PagePanel title="디지털 관광증 인증 목록" privacy>
@@ -234,6 +309,24 @@ export function VerificationListPage() {
         </SearchItem>
         <SearchItem label="수정일">
           <DateRangeFilter value={changedRange} onChange={setChangedRange} />
+        </SearchItem>
+        <SearchItem label="등록 구분">
+          <Select<RegFilter>
+            aria-label="등록 구분"
+            value={regFilter}
+            options={REG_OPTIONS}
+            onChange={setRegFilter}
+            style={{ width: 112 }}
+          />
+        </SearchItem>
+        <SearchItem label="상태">
+          <Select<StatusFilter>
+            aria-label="상태"
+            value={statusFilter}
+            options={STATUS_OPTIONS}
+            onChange={setStatusFilter}
+            style={{ width: 92 }}
+          />
         </SearchItem>
         <SearchItem>
           <KeywordSearch

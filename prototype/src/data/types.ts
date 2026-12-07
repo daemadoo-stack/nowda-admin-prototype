@@ -39,12 +39,17 @@ export type VjDgtRgdId = TimeAudit & {
   WITHDRAWN_AT: DateTime | null;         // [T21, D-23] 탈퇴일시. null = 보유 회원
 };
 
+/** 인증 이력 등록 구분. app = 앱 인증, admin = 관리자 등록(포인트 부여내역 방문인증 부여, D-42 Q-PNT-02) */
+export type VerificateRegType = 'app' | 'admin';
+
 export type VjDgtRgdIdVerificate = TimeAudit & {
   ID: string;
-  STORECODE: string;
+  STORECODE: string | null;              // 앱 인증은 필수, 관리자 등록은 null
   VJ_DGT_RGD_ID: string | null;
   PARTNERID: string | null;              // 인증 시점 스냅샷
-  JEJULOVEPOINT: number;                 // 이 인증으로 받은 포인트
+  JEJULOVEPOINT: number;                 // 이 인증으로 받은 포인트(기록용 사본, 누적 기준은 포인트 부여내역 원장)
+  REG_TYPE: VerificateRegType;           // [D-42] 새 컬럼
+  USEYN: YNU;                            // [D-42] 새 컬럼. 'N' = 무효(관리자 등록분의 원장 내역 삭제 때만)
 };
 
 /** QR 대장(TagID). PARTNERID가 QR 연결의 기준(FK 제약 없음, L-01) */
@@ -397,6 +402,46 @@ export type NwdPageRevision = {          // 게시 이력. 추가만 하고 고�
   RESTORED_FROM_REV: number | null;      // 되돌리기로 만든 게시본이면 원래 번호
 };
 
+// ───────── 포인트 부여내역(신규, D-42, T38) ─────────
+export type PointType = 'VISIT' | 'TAMNA' | 'BADGE' | 'HOMETOWN';  // 방문인증 / 탐나는전 / 배지획득 / 고향사랑기부제 (공통코드 pointType)
+export type GrantMethod = 'auto' | 'approval' | 'manual';          // 자동 / 신청 승인 / 관리자 부여
+
+export type NwdPointGrant = Audit & {
+  GRANTID: string;                       // 'PNT' + 8자리
+  VJ_DGT_RGD_ID: string;                 // → VJ_DGT_RGD_ID
+  POINT_TYPE: PointType;                 // → NWD_CODE(pointType)
+  POINT: number;                         // 1~100,000 정수
+  GRANT_METHOD: GrantMethod;
+  GRANT_AT: DateTime;
+  GRANTED_BY: string | null;             // manual·approval = 관리자 ID, auto = null
+  PARTNERID: string | null;              // VISIT만
+  VERIFICATE_ID: string | null;          // VISIT만 — auto = 앱 인증, manual = 관리자 등록 인증
+  APRV_REQ_ID: string | null;            // approval HOMETOWN만
+  BADGEID: string | null;                // BADGE만
+  ACQUIREID: string | null;              // auto BADGE만
+  MEMO: string | null;                   // 500바이트
+  USEYN: YN;                             // 'n' = 삭제(되살리지 않음)
+};
+
+export type PointGrantSnapshot = {
+  POINT: number;
+  PARTNERID: string | null;
+  BADGEID: string | null;
+  MEMO: string | null;
+  USEYN: YN;
+};
+
+export type NwdPointGrantLog = {         // 수정·삭제마다 1행. insert만 한다
+  LOGID: string;                         // 'PGL' + 8자리
+  GRANTID: string;                       // → NWD_POINT_GRANT
+  ACTION: 'update' | 'delete';
+  BEFORE: PointGrantSnapshot;
+  AFTER: PointGrantSnapshot;
+  REASON: string;                        // 300바이트
+  ADMIN_ID: string;                      // → NWD_ADMIN
+  CREATED: DateTime;
+};
+
 export type DbTables = {
   NWD_ADMIN: NwdAdmin[];
   NWD_ROLE: NwdRole[];
@@ -428,5 +473,7 @@ export type DbTables = {
   NWD_BOARD_ATTACH: NwdBoardAttach[];
   NWD_PAGE: NwdPage[];
   NWD_PAGE_REVISION: NwdPageRevision[];
+  NWD_POINT_GRANT: NwdPointGrant[];
+  NWD_POINT_GRANT_LOG: NwdPointGrantLog[];
 };
 export type TableName = keyof DbTables;

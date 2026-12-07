@@ -23,6 +23,7 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     member: 'RD',
     verification: 'RD',
     aprvReq: 'RU',
+    pointHistory: 'RUD',
     partner: 'RU',
     coupon: 'RUD',
     badge: 'RU',
@@ -46,6 +47,7 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     member: '',
     verification: '',
     aprvReq: '',
+    pointHistory: '',
     partner: 'RU',
     coupon: '',
     badge: 'RU',
@@ -69,6 +71,7 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     member: '',
     verification: '',
     aprvReq: '',
+    pointHistory: '',
     partner: 'R',
     coupon: '',
     badge: 'R',
@@ -207,7 +210,7 @@ export function buildSystemSeed(
     },
   ];
 
-  // 기획서 7.6절 시드 권한별 화면 권한 (OPERATOR·CONTENT·VIEWER × (고정 20 + 시드 게시판 1 = 21개 메뉴) = 63건)
+  // 기획서 7.6절 시드 권한별 화면 권한 (OPERATOR·CONTENT·VIEWER × (고정 21 + 시드 게시판 1 = 22개 메뉴) = 66건)
   const seedMenuIds: string[] = [...FIXED_MENU_IDS, ...boardMenuIds];
   const NWD_ROLE_MENU: NwdRoleMenu[] = [];
   for (const roleId of ['OPERATOR', 'CONTENT', 'VIEWER'] as const) {
@@ -228,7 +231,7 @@ export function buildSystemSeed(
     }
   }
 
-  // 기획서 7.5절 공통코드 그룹 7건
+  // 기획서 7.5절 공통코드 그룹 8건
   const NWD_CODE_GROUP: NwdCodeGroup[] = [
     {
       GROUP_ID: 'langcd',
@@ -286,9 +289,17 @@ export function buildSystemSeed(
       USEYN: 'y',
       ...audit,
     },
+    {
+      GROUP_ID: 'pointType',
+      GROUP_NAME: '포인트 종류',
+      DESCRIPTION: '포인트 부여내역의 포인트 종류(화면 규칙과 연결된 시스템 코드)',
+      SYSTEM_YN: 'y',
+      USEYN: 'y',
+      ...audit,
+    },
   ];
 
-  // 기획서 7.5절 공통코드 24건 (말레이시아어 제외)
+  // 기획서 7.5절 공통코드 28건 (말레이시아어 제외)
   const rawCodes: Array<[string, string, string, number]> = [
     // langcd (5)
     ['langcd', 'kr', '한국어', 1],
@@ -321,6 +332,11 @@ export function buildSystemSeed(
     ['termsType', 'privacy', '개인정보 처리방침', 2],
     ['termsType', 'location', '위치정보 이용약관', 3],
     ['termsType', 'marketing', '마케팅 정보 수신 동의', 4],
+    // pointType (4)
+    ['pointType', 'VISIT', '방문인증', 1],
+    ['pointType', 'TAMNA', '탐나는전', 2],
+    ['pointType', 'BADGE', '배지획득', 3],
+    ['pointType', 'HOMETOWN', '고향사랑기부제', 4],
   ];
 
   const NWD_CODE: NwdCode[] = rawCodes.map(([GROUP_ID, CODE, CODE_NAME, SORT_ORDER]) => ({

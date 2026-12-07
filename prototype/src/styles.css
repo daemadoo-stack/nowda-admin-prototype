@@ -5657,3 +5657,115 @@ body,
   border: 0;
   border-radius: 0;
 }
+
+/* ───────── T38 포인트 부여내역 (MEM-04) ───────── */
+.point-memo-cell {
+  display: inline-block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.point-modal-note {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 13px;
+}
+
+.pg-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.pg-notice {
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 13px;
+}
+
+.pg-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.pg-label {
+  width: 140px;
+  flex-shrink: 0;
+  padding: 5px 12px 0 0;
+  font-weight: 600;
+  color: #374151;
+}
+
+.pg-label.is-required::after {
+  content: ' *';
+  color: #ff4d4f;
+}
+
+.pg-control {
+  flex: 1;
+  min-width: 0;
+  padding-top: 5px;
+  color: #1f2937;
+}
+
+.pg-hint {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.pg-hint-inline {
+  margin-top: 0;
+}
+
+.pg-error {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #ff4d4f;
+  line-height: 1.4;
+}
+
+.pg-member-line {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pg-actions {
+  margin-top: 6px;
+}
+
+.pg-multiline {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pg-log {
+  margin-top: 6px;
+}
+
+.pg-log-title {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.pg-log-empty {
+  padding: 12px;
+  text-align: center;
+  color: #6b7280;
+  background: #f8fafc;
+  border: 1px solid #e5e9f0;
+  border-radius: 4px;
+  font-size: 13px;
+}

@@ -46,6 +46,16 @@ export const TABLE_META: Record<TableName, TableMetaItem> = {
     pk: ['APRV_REQ_ID'],
     audit: 'time',
   },
+  NWD_POINT_GRANT: {
+    label: '포인트 부여내역',
+    pk: ['GRANTID'],
+    audit: 'full',
+  },
+  NWD_POINT_GRANT_LOG: {
+    label: '포인트 부여내역(변경 이력)',
+    pk: ['LOGID'],
+    audit: 'none',
+  },
   VJ_DGT_PARTNERS: {
     label: '제휴처 정보/혜택 관리',
     pk: ['PARTNERID'],

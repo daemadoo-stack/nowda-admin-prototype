@@ -154,7 +154,7 @@ function makeCollector(id: string, desc: string) {
 
 /**
  * 기획서 7.2절 정합성 점검 규칙 실행:
- * F-01~F-31, L-01~L-02, U-01~U-11, IR-01~IR-12
+ * F-01~F-41, L-01~L-02, U-01~U-12, IR-01~IR-18
  */
 export function runIntegrityChecks(
   tables: DbTables,
@@ -164,6 +164,9 @@ export function runIntegrityChecks(
   const partnerIds = new Set(tables.VJ_DGT_PARTNERS.map((r) => r.PARTNERID));
   const storeCodes = new Set(tables.VJ_DGT_RGD_ID_STORE.map((r) => r.STORECODE));
   const verifIds = new Set(tables.VJ_DGT_RGD_ID_VERIFICATE.map((r) => r.ID));
+  const aprvReqIds = new Set(tables.VJ_DGT_RGD_ID_APRV_REQ.map((r) => r.APRV_REQ_ID));
+  const acquireIds = new Set(tables.VJ_DGT_BADGE_ACQUIRE.map((r) => r.ACQUIREID));
+  const grantIds = new Set(tables.NWD_POINT_GRANT.map((r) => r.GRANTID));
   const couponIds = new Set(tables.VJ_DGT_COUPON.map((r) => r.COUPONID));
   const badgeIds = new Set(tables.VJ_DGT_BADGE_POLICY.map((r) => r.BADGEID));
   const contentIds = new Set(tables.MOCK_VJ_CONTENTS.map((r) => r.CONTENTSID));
@@ -191,6 +194,7 @@ export function runIntegrityChecks(
   const aprvReqTypeCodes = codeSet('aprvReqType');
   const aprvReqFromTypeCodes = codeSet('aprvReqFromType');
   const termsTypeCodes = codeSet('termsType');
+  const pointTypeCodes = codeSet('pointType');
 
   const results: IntegrityCheckResult[] = [];
 
@@ -216,11 +220,12 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
-  // F-03: VJ_DGT_RGD_ID_VERIFICATE.STORECODE → VJ_DGT_RGD_ID_STORE.STORECODE (NOT NULL)
+  // F-03: VJ_DGT_RGD_ID_VERIFICATE.STORECODE → VJ_DGT_RGD_ID_STORE.STORECODE
+  // [D-42] 관리자 등록(STORECODE null)은 검사하지 않는다. 앱 인증은 필수(IR-17)
   {
     const c = makeCollector('F-03', '인증 이력의 가맹점코드 → QR 대장');
     for (const row of tables.VJ_DGT_RGD_ID_VERIFICATE) {
-      if (!row.STORECODE || !storeCodes.has(row.STORECODE)) {
+      if (row.STORECODE != null && !storeCodes.has(row.STORECODE)) {
         c.add(pkOf('VJ_DGT_RGD_ID_VERIFICATE', row));
       }
     }
@@ -557,6 +562,49 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
+  // F-32~F-41 [D-42]: 포인트 부여내역(NWD_POINT_GRANT)·변경 이력(NWD_POINT_GRANT_LOG)의 참조 대상이 실제로 있다
+  // (null 허용 컬럼은 값이 있을 때만 확인)
+  {
+    const c32 = makeCollector('F-32', '포인트 부여내역의 회원 ID → 발급 회원');
+    const c33 = makeCollector('F-33', '포인트 부여내역의 포인트 종류 → 공통코드(pointType)');
+    const c34 = makeCollector('F-34', '포인트 부여내역의 제휴처 ID → 제휴처');
+    const c35 = makeCollector('F-35', '포인트 부여내역의 인증 이력 ID → 인증 이력');
+    const c36 = makeCollector('F-36', '포인트 부여내역의 신청 ID → 고향사랑 신청');
+    const c37 = makeCollector('F-37', '포인트 부여내역의 배지 ID → 배지 정책');
+    const c38 = makeCollector('F-38', '포인트 부여내역의 배지 획득 ID → 배지 획득');
+    const c39 = makeCollector('F-39', '포인트 부여내역의 부여 관리자 → 관리자');
+    const c40 = makeCollector('F-40', '변경 이력의 부여 내역 ID → 포인트 부여내역');
+    const c41 = makeCollector('F-41', '변경 이력의 관리자 → 관리자');
+    for (const g of tables.NWD_POINT_GRANT) {
+      const pk = pkOf('NWD_POINT_GRANT', g);
+      if (!g.VJ_DGT_RGD_ID || !memberIds.has(g.VJ_DGT_RGD_ID)) c32.add(pk);
+      if (!g.POINT_TYPE || !pointTypeCodes.has(g.POINT_TYPE)) c33.add(pk);
+      if (g.PARTNERID != null && !partnerIds.has(g.PARTNERID)) c34.add(pk);
+      if (g.VERIFICATE_ID != null && !verifIds.has(g.VERIFICATE_ID)) c35.add(pk);
+      if (g.APRV_REQ_ID != null && !aprvReqIds.has(g.APRV_REQ_ID)) c36.add(pk);
+      if (g.BADGEID != null && !badgeIds.has(g.BADGEID)) c37.add(pk);
+      if (g.ACQUIREID != null && !acquireIds.has(g.ACQUIREID)) c38.add(pk);
+      if (g.GRANTED_BY != null && !adminIds.has(g.GRANTED_BY)) c39.add(pk);
+    }
+    for (const l of tables.NWD_POINT_GRANT_LOG) {
+      const pk = pkOf('NWD_POINT_GRANT_LOG', l);
+      if (!l.GRANTID || !grantIds.has(l.GRANTID)) c40.add(pk);
+      if (!l.ADMIN_ID || !adminIds.has(l.ADMIN_ID)) c41.add(pk);
+    }
+    results.push(
+      c32.result(),
+      c33.result(),
+      c34.result(),
+      c35.result(),
+      c36.result(),
+      c37.result(),
+      c38.result(),
+      c39.result(),
+      c40.result(),
+      c41.result()
+    );
+  }
+
   // L-01: VJ_DGT_RGD_ID_STORE.PARTNERID → VJ_DGT_PARTNERS.PARTNERID (FK 없이 로직 확인, NULL 허용)
   {
     const c = makeCollector('L-01', 'QR 대장의 제휴처 ID → 제휴처(FK 없이 로직 확인)');
@@ -815,12 +863,49 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
-  // IR-01: VJ_DGT_RGD_ID.VERIFYCNT = 그 회원의 인증 이력 수
+  // U-12 [D-42]: NWD_POINT_GRANT GRANTID(PK) / NWD_POINT_GRANT_LOG LOGID(PK) 중복 없음,
+  // VERIFICATE_ID·APRV_REQ_ID·ACQUIREID는 값이 있을 때 각각 테이블 전체에서 중복 없음(삭제된 내역 포함)
   {
-    const c = makeCollector('IR-01', '회원 인증회차 = 그 회원의 인증 이력 수');
+    const c = makeCollector(
+      'U-12',
+      '포인트 부여내역 ID·변경 이력 ID 중복 없음, 인증 이력·신청·배지 획득 연결은 내역 1건씩'
+    );
+    const seenGrant = new Set<string>();
+    const seenVerif = new Set<string>();
+    const seenAprv = new Set<string>();
+    const seenAcq = new Set<string>();
+    for (const g of tables.NWD_POINT_GRANT) {
+      let dup = false;
+      if (seenGrant.has(g.GRANTID)) dup = true;
+      else seenGrant.add(g.GRANTID);
+      if (g.VERIFICATE_ID != null) {
+        if (seenVerif.has(g.VERIFICATE_ID)) dup = true;
+        else seenVerif.add(g.VERIFICATE_ID);
+      }
+      if (g.APRV_REQ_ID != null) {
+        if (seenAprv.has(g.APRV_REQ_ID)) dup = true;
+        else seenAprv.add(g.APRV_REQ_ID);
+      }
+      if (g.ACQUIREID != null) {
+        if (seenAcq.has(g.ACQUIREID)) dup = true;
+        else seenAcq.add(g.ACQUIREID);
+      }
+      if (dup) c.add(g.GRANTID);
+    }
+    const seenLog = new Set<string>();
+    for (const l of tables.NWD_POINT_GRANT_LOG) {
+      if (seenLog.has(l.LOGID)) c.add(l.LOGID);
+      else seenLog.add(l.LOGID);
+    }
+    results.push(c.result());
+  }
+
+  // IR-01: VJ_DGT_RGD_ID.VERIFYCNT = 그 회원의 정상(USEYN 'Y') 인증 이력 수 [D-42]
+  {
+    const c = makeCollector('IR-01', '회원 인증회차 = 그 회원의 정상 인증 이력 수');
     const actualCounts = new Map<string, number>();
     for (const v of tables.VJ_DGT_RGD_ID_VERIFICATE) {
-      if (!v.VJ_DGT_RGD_ID) continue;
+      if (!v.VJ_DGT_RGD_ID || v.USEYN !== 'Y') continue;
       actualCounts.set(v.VJ_DGT_RGD_ID, (actualCounts.get(v.VJ_DGT_RGD_ID) ?? 0) + 1);
     }
     for (const member of tables.VJ_DGT_RGD_ID) {
@@ -1089,6 +1174,198 @@ export function runIntegrityChecks(
       }
     }
 
+    results.push(c.result());
+  }
+
+  // IR-13 [D-42]: 모든 회원(탈퇴 회원 포함)의 JEJULOVEPOINT = 그 회원의 정상(USEYN 'y') 원장 POINT 합
+  {
+    const c = makeCollector('IR-13', '회원 제주사랑포인트 = 정상 포인트 부여내역 POINT 합');
+    const sums = new Map<string, number>();
+    for (const g of tables.NWD_POINT_GRANT) {
+      if (g.USEYN !== 'y') continue;
+      sums.set(g.VJ_DGT_RGD_ID, (sums.get(g.VJ_DGT_RGD_ID) ?? 0) + g.POINT);
+    }
+    for (const member of tables.VJ_DGT_RGD_ID) {
+      if (member.JEJULOVEPOINT !== (sums.get(member.ID) ?? 0)) {
+        c.add(pkOf('VJ_DGT_RGD_ID', member));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-14 [D-42]: 원장 내역의 종류·방식·연결이 맞다
+  {
+    const c = makeCollector('IR-14', '포인트 부여내역의 종류·방식·연결 규칙');
+    const memberMap = new Map(tables.VJ_DGT_RGD_ID.map((m) => [m.ID, m]));
+    const verifMap = new Map(tables.VJ_DGT_RGD_ID_VERIFICATE.map((v) => [v.ID, v]));
+    const acquireMap = new Map(tables.VJ_DGT_BADGE_ACQUIRE.map((a) => [a.ACQUIREID, a]));
+    const aprvMap = new Map(tables.VJ_DGT_RGD_ID_APRV_REQ.map((r) => [r.APRV_REQ_ID, r]));
+    const nowStrIr = dayjs().format('YYYY-MM-DD HH:mm:ss');
+
+    for (const g of tables.NWD_POINT_GRANT) {
+      let ok = true;
+      const member = memberMap.get(g.VJ_DGT_RGD_ID);
+
+      if (!Number.isInteger(g.POINT) || g.POINT < 1 || g.POINT > 100000) ok = false;
+
+      if (g.POINT_TYPE === 'VISIT') {
+        if (g.PARTNERID == null) ok = false;
+      } else if (g.POINT_TYPE === 'BADGE') {
+        if (g.BADGEID == null) ok = false;
+      } else if (g.POINT_TYPE === 'TAMNA' || g.POINT_TYPE === 'HOMETOWN') {
+        if (g.PARTNERID != null || g.BADGEID != null) ok = false;
+      }
+
+      if (g.GRANT_METHOD === 'auto') {
+        if (g.GRANTED_BY != null) ok = false;
+        if (g.POINT_TYPE === 'VISIT') {
+          const v = g.VERIFICATE_ID ? verifMap.get(g.VERIFICATE_ID) : undefined;
+          if (
+            !v ||
+            v.REG_TYPE !== 'app' ||
+            v.VJ_DGT_RGD_ID !== g.VJ_DGT_RGD_ID ||
+            v.PARTNERID !== g.PARTNERID
+          ) {
+            ok = false;
+          }
+        } else if (g.POINT_TYPE === 'BADGE') {
+          const a = g.ACQUIREID ? acquireMap.get(g.ACQUIREID) : undefined;
+          if (!a || a.VJ_DGT_RGD_ID !== g.VJ_DGT_RGD_ID || a.BADGEID !== g.BADGEID) ok = false;
+        }
+      } else if (g.GRANT_METHOD === 'approval') {
+        const r = g.APRV_REQ_ID ? aprvMap.get(g.APRV_REQ_ID) : undefined;
+        if (
+          g.POINT_TYPE !== 'HOMETOWN' ||
+          !r ||
+          r.APRV_STS !== 'APRV' ||
+          r.VJ_DGT_RGD_ID !== g.VJ_DGT_RGD_ID
+        ) {
+          ok = false;
+        }
+      } else if (g.GRANT_METHOD === 'manual') {
+        if (g.APRV_REQ_ID != null || g.ACQUIREID != null) ok = false;
+        if (g.POINT_TYPE === 'VISIT') {
+          const v = g.VERIFICATE_ID ? verifMap.get(g.VERIFICATE_ID) : undefined;
+          if (!v || v.REG_TYPE !== 'admin') ok = false;
+        } else if (g.VERIFICATE_ID != null) {
+          ok = false;
+        }
+        if (!g.GRANTED_BY || !g.MEMO) ok = false;
+      }
+
+      if (!member || g.GRANT_AT < member.CREATED || g.GRANT_AT > nowStrIr) {
+        ok = false;
+      } else if (member.WITHDRAWN_AT && g.GRANT_AT > member.WITHDRAWN_AT) {
+        ok = false;
+      }
+
+      if (!ok) c.add(g.GRANTID);
+    }
+    results.push(c.result());
+  }
+
+  // IR-15 [D-42, Q-PNT-05]: 회원·연도(GRANT_AT의 연도)별 정상 탐나는전 내역은 20건 이하
+  {
+    const c = makeCollector('IR-15', '회원·연도별 정상 탐나는전 적립 20건 이하');
+    const counts = new Map<string, number>();
+    for (const g of tables.NWD_POINT_GRANT) {
+      if (g.POINT_TYPE !== 'TAMNA' || g.USEYN !== 'y') continue;
+      const key = `${g.VJ_DGT_RGD_ID}:${g.GRANT_AT.slice(0, 4)}`;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    for (const [key, n] of counts) {
+      if (n > 20) c.add(key);
+    }
+    results.push(c.result());
+  }
+
+  // IR-16 [D-42]: 삭제 내역(USEYN 'n')마다 delete 이력 정확히 1건, delete 이력이 있으면 USEYN 'n',
+  // 가장 최근 이력의 AFTER = 내역의 지금 값
+  {
+    const c = makeCollector('IR-16', '삭제 내역의 변경 이력과 지금 값의 연결');
+    const logsByGrant = new Map<string, typeof tables.NWD_POINT_GRANT_LOG>();
+    for (const l of tables.NWD_POINT_GRANT_LOG) {
+      const list = logsByGrant.get(l.GRANTID);
+      if (list) list.push(l);
+      else logsByGrant.set(l.GRANTID, [l]);
+    }
+    for (const g of tables.NWD_POINT_GRANT) {
+      const list = logsByGrant.get(g.GRANTID) ?? [];
+      const deleteCount = list.filter((l) => l.ACTION === 'delete').length;
+      let ok = true;
+      if (g.USEYN === 'n' && deleteCount !== 1) ok = false;
+      if (deleteCount > 0 && g.USEYN !== 'n') ok = false;
+      if (list.length > 0) {
+        const latest = [...list].sort((a, b) => {
+          if (a.CREATED !== b.CREATED) return a.CREATED < b.CREATED ? -1 : 1;
+          return a.LOGID < b.LOGID ? -1 : a.LOGID > b.LOGID ? 1 : 0;
+        })[list.length - 1];
+        const after = latest.AFTER;
+        if (
+          after.POINT !== g.POINT ||
+          after.PARTNERID !== g.PARTNERID ||
+          after.BADGEID !== g.BADGEID ||
+          after.MEMO !== g.MEMO ||
+          after.USEYN !== g.USEYN
+        ) {
+          ok = false;
+        }
+      }
+      if (!ok) c.add(g.GRANTID);
+    }
+    results.push(c.result());
+  }
+
+  // IR-17 [D-42, Q-PNT-02]: 인증 이력의 등록 구분과 원장이 짝을 이룬다
+  {
+    const c = makeCollector('IR-17', '인증 이력의 등록 구분(앱 인증·관리자 등록)과 포인트 부여내역의 짝');
+    const grantsByVerif = new Map<string, typeof tables.NWD_POINT_GRANT>();
+    for (const g of tables.NWD_POINT_GRANT) {
+      if (!g.VERIFICATE_ID) continue;
+      const list = grantsByVerif.get(g.VERIFICATE_ID);
+      if (list) list.push(g);
+      else grantsByVerif.set(g.VERIFICATE_ID, [g]);
+    }
+    for (const v of tables.VJ_DGT_RGD_ID_VERIFICATE) {
+      let ok = true;
+      if (v.REG_TYPE === 'app') {
+        if (v.USEYN !== 'Y' || !v.STORECODE) ok = false;
+      } else if (v.REG_TYPE === 'admin') {
+        if (v.STORECODE != null) ok = false;
+        const list = grantsByVerif.get(v.ID) ?? [];
+        if (list.length !== 1) {
+          ok = false;
+        } else {
+          const g = list[0];
+          if (
+            g.POINT_TYPE !== 'VISIT' ||
+            g.GRANT_METHOD !== 'manual' ||
+            g.VJ_DGT_RGD_ID !== v.VJ_DGT_RGD_ID ||
+            g.PARTNERID !== v.PARTNERID ||
+            g.POINT !== v.JEJULOVEPOINT ||
+            g.GRANT_AT !== v.CREATED ||
+            (g.USEYN === 'y' && v.USEYN !== 'Y') ||
+            (g.USEYN === 'n' && v.USEYN !== 'N')
+          ) {
+            ok = false;
+          }
+        }
+      } else {
+        ok = false;
+      }
+      if (!ok) c.add(pkOf('VJ_DGT_RGD_ID_VERIFICATE', v));
+    }
+    results.push(c.result());
+  }
+
+  // IR-18 [D-42, A-09]: 모든 회원의 LVL = min(10, floor(VERIFYCNT / 3))
+  {
+    const c = makeCollector('IR-18', '회원 레벨 = min(10, 인증회차 ÷ 3의 몫)');
+    for (const member of tables.VJ_DGT_RGD_ID) {
+      if (member.LVL !== Math.min(10, Math.floor(member.VERIFYCNT / 3))) {
+        c.add(pkOf('VJ_DGT_RGD_ID', member));
+      }
+    }
     results.push(c.result());
   }
 

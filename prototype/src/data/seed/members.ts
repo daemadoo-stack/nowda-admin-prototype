@@ -185,6 +185,8 @@ export function buildMembersSeed(
         JEJULOVEPOINT: partner.REWARDPOINT,
         CREATED: created,
         CHANGED: changed,
+        REG_TYPE: 'app',
+        USEYN: 'Y',
       });
     }
   }

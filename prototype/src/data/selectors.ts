@@ -877,6 +877,8 @@ export function pageBlockData(
       const verifCount = new Map<string, number>();
       for (const v of tables.VJ_DGT_RGD_ID_VERIFICATE) {
         if (!v.PARTNERID) continue;
+        // [D-42] 무효(USEYN 'N') 인증은 세지 않는다. 관리자 등록 정상분은 센다.
+        if (v.USEYN === 'N') continue;
         if (v.CREATED < sinceStr || v.CREATED > untilStr) continue;
         verifCount.set(v.PARTNERID, (verifCount.get(v.PARTNERID) ?? 0) + 1);
       }

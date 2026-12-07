@@ -11,6 +11,7 @@ export const FIXED_MENU_IDS = [
   'member',
   'verification',
   'aprvReq',
+  'pointHistory',
   'partner',
   'coupon',
   'badge',

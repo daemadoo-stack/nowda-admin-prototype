@@ -154,6 +154,8 @@ export function buildWithdrawnMembers(
         JEJULOVEPOINT: partner.REWARDPOINT,
         CREATED: created,
         CHANGED: created,
+        REG_TYPE: 'app',
+        USEYN: 'Y',
       });
       totalPoints += partner.REWARDPOINT;
     }

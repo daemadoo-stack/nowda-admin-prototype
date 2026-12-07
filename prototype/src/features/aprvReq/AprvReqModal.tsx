@@ -12,6 +12,7 @@ import {
 import { MaskedName } from '../../components/MaskedName';
 import { StoredImage } from '../../components/StoredImage';
 import { useDb } from '../../data/db';
+import { addApprovalGrant } from '../../data/pointLedger';
 import { codeName, memberById } from '../../data/selectors';
 import { extractUploadFileId } from '../../lib/fileStore';
 import { fmtDateTime, fmtNumber, nowStr } from '../../lib/format';
@@ -130,9 +131,8 @@ export function AprvReqModal({ reqId, open, onClose }: AprvReqModalProps) {
           APRV_RJCT_RSN: null,
           FILEPATH: null,
         });
-        db.update('VJ_DGT_RGD_ID', latestMember.ID, {
-          JEJULOVEPOINT: latestMember.JEJULOVEPOINT + latestReq.APRV_REQ_PNT,
-        });
+        // [D-42] 회원 포인트를 더하지 않는다: 원장에 '신청 승인' 1건을 남기고 정상 내역 합으로 다시 계산한다.
+        addApprovalGrant(latestReq, actorId, actDtm);
 
         setRejectReason('');
         setRejectError(null);
