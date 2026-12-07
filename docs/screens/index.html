@@ -61,7 +61,7 @@
   <table class="tbl">
     <tbody>
       <tr><th scope="row" class="nowrap">문서명</th><td>나우다 관리자 화면설계서</td></tr>
-      <tr><th scope="row">버전</th><td>1.1 <span class="badge badge--done">T23~T32 구현 결과 반영</span> <span class="badge badge--fixed">D-35~D-40 확정 반영(T34~T36 예정)</span> <span class="badge badge--fixed">D-41 확정 반영(T37 예정)</span> <span class="badge badge--fixed">D-42 확정 반영(T38 예정)</span> <span class="badge badge--q">D-43 결정 대기(T39 예정)</span></td></tr>
+      <tr><th scope="row">버전</th><td>1.1 <span class="badge badge--done">T23~T32 구현 결과 반영</span> <span class="badge badge--fixed">D-35~D-40 확정 반영(T34~T36 예정)</span> <span class="badge badge--fixed">D-41 확정 반영(T37 예정)</span> <span class="badge badge--fixed">D-42 확정 반영(T38 예정)</span> <span class="badge badge--fixed">D-43 확정 반영(T39 예정)</span></td></tr>
       <tr><th scope="row">작성일</th><td>2026-11-30 (최종 수정 2026-12-07)</td></tr>
       <tr><th scope="row">기준 문서</th><td><code>docs/02_기획서.md</code>(4장 공통 레이아웃, 5장 화면 목록, 6장 화면별 명세, 7장 데이터 구조), <code>docs/01_현행기능정리.md</code></td></tr>
       <tr><th scope="row">함께 보는 문서</th><td><code>docs/tasks/T01~T39</code>(구현 작업 단위, T39는 D-43 결정 확정 뒤 구현할 초안), <code>docs/screens/README.md</code>(이 문서의 작성 가이드)</td></tr>
@@ -88,7 +88,7 @@
     <tbody>
       <tr><td><a href="cmn.html"><code>cmn.html</code></a></td><td>공통 — 로그인, 공통 레이아웃, 첫 화면, 공통 팝업 4개 + 공통 규칙·공통 부품 표기</td><td class="mono nowrap">CMN-01~03, CMN-P01~P04</td><td>7</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td><a href="main-evt.html"><code>main-evt.html</code></a></td><td>메인페이지 관리, 나우다 이벤트 관리</td><td class="mono nowrap">MAIN-01~02, EVT-01~02, EVT-01-P01</td><td>5</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
-      <tr><td><a href="mem.html"><code>mem.html</code></a></td><td>회원 관리</td><td class="mono nowrap">MEM-01~04, MEM-03-P01, MEM-04-P01·P02</td><td>7</td><td><span class="badge badge--done">작성 0.2</span> <span class="badge badge--fixed">MEM-04 계열·MEM-02 1.0 확정 D-42</span> <span class="badge badge--q">MEM-04 계열 1.1 결정 대기 D-43</span></td></tr>
+      <tr><td><a href="mem.html"><code>mem.html</code></a></td><td>회원 관리</td><td class="mono nowrap">MEM-01~04, MEM-03-P01, MEM-04-P01·P02</td><td>7</td><td><span class="badge badge--done">작성 0.2</span> <span class="badge badge--fixed">MEM-04 계열·MEM-02 1.0 확정 D-42</span> <span class="badge badge--fixed">MEM-04 계열 1.1 확정 D-43</span></td></tr>
       <tr><td><a href="ptn.html"><code>ptn.html</code></a></td><td>제휴처 관리</td><td class="mono nowrap">PTN-01~05, PTN-02-P01</td><td>6</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td><a href="bdg.html"><code>bdg.html</code></a></td><td>배지 관리</td><td class="mono nowrap">BDG-01~03</td><td>3</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td><a href="trm.html"><code>trm.html</code></a></td><td>나우다 약관 관리(D-19)</td><td class="mono nowrap">TRM-01~02, TRM-01-P01</td><td>3</td><td><span class="badge badge--done">작성 0.4</span></td></tr>
@@ -298,7 +298,7 @@
             <li><span class="node">발급 회원 관리</span> <span class="badge badge--privacy">내부망</span> <a class="sid" href="mem.html#MEM-01">MEM-01</a> <span class="mid">member</span></li>
             <li><span class="node">회원 인증 관리</span> <span class="badge badge--privacy">내부망</span> <a class="sid" href="mem.html#MEM-02">MEM-02</a> <span class="mid">verification</span></li>
             <li><span class="node">고향사랑 기부 포인트 신청관리</span> <span class="badge badge--privacy">내부망</span> <a class="sid" href="mem.html#MEM-03">MEM-03</a> <span class="mid">aprvReq</span></li>
-            <li><span class="node">포인트 부여내역</span> <span class="badge badge--privacy">내부망</span> <span class="badge badge--q">가입 서약 D-43 결정 대기</span> <a class="sid" href="mem.html#MEM-04">MEM-04</a> <span class="mid">pointHistory</span></li>
+            <li><span class="node">포인트 부여내역</span> <span class="badge badge--privacy">내부망</span> <span class="badge badge--fixed">가입 서약 D-43 확정</span> <a class="sid" href="mem.html#MEM-04">MEM-04</a> <span class="mid">pointHistory</span></li>
           </ul>
         </li>
         <li><span class="grpnode">제휴처 관리</span>
@@ -432,7 +432,7 @@
       <tr>
         <td class="mono">1.1</td>
         <td class="nowrap">2026-12-07</td>
-        <td>T38 검증의 운영 대조(운영 이용안내 포인트 적립 기준)에서 나온 <b>D-43 가입 서약 포인트</b>(기획서 1.13절, <b>결정 대기</b>)를 추천안으로 반영: 포인트 종류 '가입 서약'(공통코드 pointType PLEDGE, 회원당 1회, 기본 100P). <a href="mem.html#MEM-04">MEM-04</a> ②·⑫(검색 선택지·대상 '-'), <a href="mem.html#MEM-04-P01">MEM-04-P01</a> ④·⑥·⑰·㉗과 새 ㉚(이미 받은 회원이면 저장 막기), 확인 필요 <a href="mem.html#Q-PLG-01">Q-PLG-01~04</a>, <a href="sys.html#SYS-05">SYS-05</a> 코드 5개, <a href="sys.html#SYS-07">SYS-07</a> 건수(원장 1,834)·IR-19를 'T39(예정)'으로 표시. 포인트 유효기간은 사용자 지시(2026-12-07)로 백엔드 자동 삭제라 화면에 넣지 않음</td>
+        <td>T38 검증의 운영 대조(운영 이용안내 포인트 적립 기준)에서 나온 <b>D-43 가입 서약 포인트</b>(기획서 1.13절, 2026-12-07 사용자가 추천안대로 <b>확정</b>)을 반영: 포인트 종류 '가입 서약'(공통코드 pointType PLEDGE, 회원당 1회, 기본 100P). <a href="mem.html#MEM-04">MEM-04</a> ②·⑫(검색 선택지·대상 '-'), <a href="mem.html#MEM-04-P01">MEM-04-P01</a> ④·⑥·⑰·㉗과 새 ㉚(이미 받은 회원이면 저장 막기), 확인 필요 <a href="mem.html#Q-PLG-01">Q-PLG-01~04</a>, <a href="sys.html#SYS-05">SYS-05</a> 코드 5개, <a href="sys.html#SYS-07">SYS-07</a> 건수(원장 1,834)·IR-19를 'T39(예정)'으로 표시. 포인트 유효기간은 사용자 지시(2026-12-07)로 백엔드 자동 삭제라 화면에 넣지 않음</td>
         <td class="nowrap">기획 담당</td>
       </tr>
       <tr>

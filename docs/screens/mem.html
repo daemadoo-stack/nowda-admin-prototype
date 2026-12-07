@@ -79,7 +79,7 @@
     <li><b>엑셀</b>: MEM-01·MEM-02만 있습니다. 누르면 다운로드 사유 팝업(<a href="cmn.html#CMN-P04">CMN-P04</a>)을 먼저 거치고, 사유와 함께 이력(<code>NWD_PRIVACY_LOG</code>)이 남은 뒤 마스킹된 파일을 내려받습니다(<a href="cmn.html#CR-15">CR-15</a>). MEM-03에는 엑셀이 없습니다(현행). [v0.9] MEM-04에도 같은 절차의 엑셀이 있습니다.</li>
     <li><b>권한</b>: 회원 관리 3개 메뉴(v0.9부터 MEM-04까지 4개)는 시드 기준 최고관리자·운영자에게만 보입니다(콘텐츠 관리자·조회 전용에는 메뉴 자체가 없음, 기획서 7.6). MEM-01·MEM-02는 조회·다운로드, MEM-03은 조회·수정(승인·거절), MEM-04는 조회·수정·다운로드입니다.</li>
     <li><b>[v0.9·v1.0] 포인트 부여내역(D-42, 확정)</b>: 사용자 요청(2026-12-07)으로 새 화면 MEM-04와 팝업 MEM-04-P01·P02를 더했습니다. 회원이 받은 제주사랑포인트를 한 건씩 남기는 원장(<code>NWD_POINT_GRANT</code>)을 두고, 회원의 제주사랑포인트는 원장의 정상 내역 합입니다. 세부 <a href="#Q-PNT-01">Q-PNT-01~10</a>(기획서 1.12절)은 2026-12-07 사용자가 확정했습니다(v1.0). <b>Q-PNT-02는 다른 안</b> — 관리자가 '방문인증'으로 부여하면 회원 인증 이력 1건('관리자 등록')도 함께 생기고 인증회차·레벨이 다시 계산되며, 그 내역을 삭제하면 인증 이력이 무효가 됩니다(MEM-02 ⑯~⑳). 구현은 T38입니다.</li>
-    <li><b>[v1.1] 가입 서약 포인트(D-43, 결정 대기)</b>: T38 검증의 운영 대조에서 운영 적립 기준의 '제주와의 약속 서약(최초 가입 시) 100P'가 포인트 종류에 없다는 것이 나와, 포인트 종류 <b>'가입 서약'</b>을 추천안으로 그렸습니다(MEM-04 ②·⑫, <a href="#MEM-04-P01">MEM-04-P01</a> ④·⑥·⑰·㉗·㉚). 회원당 1회이고 기본 100P입니다. 결정 항목은 <a href="#Q-PLG-01">Q-PLG-01</a>~<a href="#Q-PLG-04">Q-PLG-04</a>(기획서 1.13절), 구현은 <b>T39(예정)</b>입니다. 포인트 유효기간은 사용자 지시(2026-12-07)로 백엔드가 자동 삭제하므로 화면에 넣지 않습니다.</li>
+    <li><b>[v1.1] 가입 서약 포인트(D-43, 확정 2026-12-07)</b>: T38 검증의 운영 대조에서 운영 적립 기준의 '제주와의 약속 서약(최초 가입 시) 100P'가 포인트 종류에 없다는 것이 나와, 포인트 종류 <b>'가입 서약'</b>을 추천안으로 그렸습니다(MEM-04 ②·⑫, <a href="#MEM-04-P01">MEM-04-P01</a> ④·⑥·⑰·㉗·㉚). 회원당 1회이고 기본 100P입니다. 결정 항목은 <a href="#Q-PLG-01">Q-PLG-01</a>~<a href="#Q-PLG-04">Q-PLG-04</a>(기획서 1.13절), 구현은 <b>T39(예정)</b>입니다. 포인트 유효기간은 사용자 지시(2026-12-07)로 백엔드가 자동 삭제하므로 화면에 넣지 않습니다.</li>
     <li><b>공통 결정 반영</b>: 2026-11-30 공통 결정(Q-CMN-01~25 확정, 공통 규칙 <a href="cmn.html#CR-21">CR-21</a>~<a href="cmn.html#CR-31">CR-31</a>(R-01~R-11))을 따라 그렸습니다. R 규칙은 cmn.html의 실제 규칙 번호로 'CR-2x(R-xx)'처럼 링크합니다.</li>
   </ul>
 </section>
@@ -951,7 +951,7 @@
     <span class="badge badge--fixed">확정 D-42</span>
   </header>
 
-  <p class="note">v0.9 새 화면(사용자 요청 2026-12-07). 기획서 1.12절 <a href="#Q-PNT-01">Q-PNT-01</a>~<a href="#Q-PNT-10">Q-PNT-10</a>은 2026-12-07 사용자가 확정했고(<a href="#Q-PNT-02">Q-PNT-02</a>만 다른 안 — 관리자 방문인증 부여 때 회원 인증 이력도 생성), v1.0에서 확정안으로 고쳤습니다. 구현은 <b>T38(예정)</b>입니다. [v1.1] 포인트 종류 '가입 서약'(D-43, <span class="badge badge--q">결정 대기</span>, <a href="#Q-PLG-01">Q-PLG-01</a>~<a href="#Q-PLG-04">04</a>)을 추천안으로 더했습니다 — 구현 <b>T39(예정)</b>.</p>
+  <p class="note">v0.9 새 화면(사용자 요청 2026-12-07). 기획서 1.12절 <a href="#Q-PNT-01">Q-PNT-01</a>~<a href="#Q-PNT-10">Q-PNT-10</a>은 2026-12-07 사용자가 확정했고(<a href="#Q-PNT-02">Q-PNT-02</a>만 다른 안 — 관리자 방문인증 부여 때 회원 인증 이력도 생성), v1.0에서 확정안으로 고쳤습니다. 구현은 <b>T38(예정)</b>입니다. [v1.1] 포인트 종류 '가입 서약'(D-43, <span class="badge badge--fixed">확정 2026-12-07</span>, <a href="#Q-PLG-01">Q-PLG-01</a>~<a href="#Q-PLG-04">04</a>)을 추천안으로 더했습니다 — 구현 <b>T39(예정)</b>.</p>
 
   <h3>화면 정보</h3>
   <table class="info">
@@ -1086,7 +1086,7 @@
     <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
     <tbody>
       <tr><td><span class="mk">1</span></td><td>부여일시</td><td>DateRangeFilter + 빠른 선택(<a href="cmn.html#CR-07">CR-07</a>). <b>기본 전체</b></td><td>바꾸면 바로 반영</td><td><code>NWD_POINT_GRANT.GRANT_AT</code></td></tr>
-      <tr><td><span class="mk">2</span></td><td>포인트 종류</td><td>선택: 전체 / 방문인증 / 탐나는전 / 배지획득 / 고향사랑기부제 / 가입 서약([v1.1] D-43 결정 대기, T39 예정)(공통코드 pointType 코드명, 정렬순서 순). <b>기본 전체</b></td><td>바꾸면 바로 반영</td><td><code>POINT_TYPE</code>, <code>NWD_CODE</code>(pointType)</td></tr>
+      <tr><td><span class="mk">2</span></td><td>포인트 종류</td><td>선택: 전체 / 방문인증 / 탐나는전 / 배지획득 / 고향사랑기부제 / 가입 서약([v1.1] D-43 확정, T39 예정)(공통코드 pointType 코드명, 정렬순서 순). <b>기본 전체</b></td><td>바꾸면 바로 반영</td><td><code>POINT_TYPE</code>, <code>NWD_CODE</code>(pointType)</td></tr>
       <tr><td><span class="mk">3</span></td><td>부여 방식</td><td>선택: 전체 / 자동 / 신청 승인 / 관리자 부여. <b>기본 전체</b></td><td>바꾸면 바로 반영</td><td><code>GRANT_METHOD</code>(auto / approval / manual)</td></tr>
       <tr><td><span class="mk">4</span></td><td>상태</td><td>선택: 전체 / 정상 / 삭제. <b>기본 정상</b></td><td>바꾸면 바로 반영</td><td><code>USEYN</code></td></tr>
       <tr><td><span class="mk">5</span></td><td>키워드</td><td>KeywordSearch: 회원명 / 연락처 / 회원키 / 제휴처명 / 배지명 / 부여 내역 ID(<b>기본 회원명</b>) + [×] + [검색]</td><td>Enter·[검색]으로 반영. 회원명은 원래 이름 포함 검색(<code>탈퇴회원</code>을 넣으면 탈퇴 회원 내역), 연락처는 숫자만 비교(숫자가 없으면 <span class="msg">연락처는 숫자로 입력하세요.</span>), 회원키는 포함 검색(MEM-01과 같은 예외), 제휴처명은 표시명 포함, 배지명은 국문 명칭 포함, 부여 내역 ID는 일치 검색(<a href="cmn.html#CR-25">CR-25(R-05)</a>)</td><td><code>VJ_DGT_RGD_ID.NAME</code>·<code>MOBILE</code>·<code>ID</code>, 제휴처 표시명, <code>BADGE_NAME_KR</code>, <code>GRANTID</code></td></tr>
@@ -1126,7 +1126,7 @@
     </tbody>
   </table>
   </div>
-  <p class="screen-q">확정(2026-12-07): <a href="#Q-PNT-07">Q-PNT-07</a> · <a href="#Q-PNT-08">Q-PNT-08</a> · <a href="#Q-PNT-09">Q-PNT-09</a> / 결정 대기(D-43): <a href="#Q-PLG-01">Q-PLG-01</a> · <a href="#Q-PLG-03">Q-PLG-03</a></p>
+  <p class="screen-q">확정(2026-12-07): <a href="#Q-PNT-07">Q-PNT-07</a> · <a href="#Q-PNT-08">Q-PNT-08</a> · <a href="#Q-PNT-09">Q-PNT-09</a> / 확정(D-43): <a href="#Q-PLG-01">Q-PLG-01</a> · <a href="#Q-PLG-03">Q-PLG-03</a></p>
 </section>
 
 <!-- =====================================================================
@@ -1197,7 +1197,7 @@
             </div>
           </div>
           <div>
-            <p class="wf-mini-cap">[v1.1] '가입 서약' — 이미 받은 회원(D-43 결정 대기)</p>
+            <p class="wf-mini-cap">[v1.1] '가입 서약' — 이미 받은 회원(D-43 확정)</p>
             <div class="wf-box wf-v"><span class="mk mk--tl">30</span>
               <span>포인트 <span class="wf-input w-80">100</span> P <span class="wf-help">가입 서약 포인트 100P입니다(회원당 1회).</span></span>
               <span class="wf-error">이미 가입 서약 포인트를 받은 회원입니다(부여 내역 PNT00001502).</span>
@@ -1312,7 +1312,7 @@
       <tr><td><span class="mk">1</span></td><td>팝업 제목</td><td>폭 640px. 모드별 제목: 부여 '포인트 부여' / 수정 '포인트 부여 내역 수정' / 보기 '포인트 부여 내역'. 수정 모드 = 수정 권한 + 상태 정상 + 탈퇴 회원 아님, 그 밖은 보기 모드(<a href="#Q-PNT-01">Q-PNT-01</a>·<a href="#Q-PNT-08">Q-PNT-08</a>)</td><td>입력을 바꾼 채 [취소]·[닫기]·×를 누르면 <span class="msg">저장하지 않은 내용이 있습니다. 닫을까요?</span></td><td>-</td></tr>
       <tr><td><span class="mk">2</span></td><td>ID</td><td>RecordIdRow(<a href="cmn.html#CR-23">CR-23(R-03)</a>). 부여 모드 '저장 시 자동 생성'</td><td>-</td><td><code>GRANTID</code>('PNT' + 8자리)</td></tr>
       <tr><td><span class="mk">3</span></td><td>회원</td><td><b>필수</b>. [회원 선택] → <a href="#MEM-04-P02">MEM-04-P02</a>. 고르면 <code>마스킹 이름 · 생년 · 마스킹 연락처 · 회원키</code> 한 줄 + '현재 제주사랑포인트 nP', 버튼 글자 [변경]</td><td>비면 <span class="msg">회원을 선택하세요.</span> 저장 직전에 탈퇴했으면 <span class="msg">탈퇴한 회원에게는 포인트를 부여할 수 없습니다.</span></td><td><code>VJ_DGT_RGD_ID</code></td></tr>
-      <tr><td><span class="mk">4</span></td><td>포인트 종류</td><td><b>필수</b>. 라디오 방문인증 / 탐나는전 / 배지획득 / 고향사랑기부제 / 가입 서약([v1.1] D-43 결정 대기)(pointType 코드명). 기본값 없음. 저장 뒤 바꿀 수 없음</td><td>비면 <span class="msg">포인트 종류를 선택하세요.</span> 고르면 ⑤(방문인증)·⑩(배지획득)·⑪(탐나는전)·㉚(가입 서약) 행이 바뀌고 ⑥이 기본값으로 다시 채워짐</td><td><code>POINT_TYPE</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>포인트 종류</td><td><b>필수</b>. 라디오 방문인증 / 탐나는전 / 배지획득 / 고향사랑기부제 / 가입 서약([v1.1] D-43 확정)(pointType 코드명). 기본값 없음. 저장 뒤 바꿀 수 없음</td><td>비면 <span class="msg">포인트 종류를 선택하세요.</span> 고르면 ⑤(방문인증)·⑩(배지획득)·⑪(탐나는전)·㉚(가입 서약) 행이 바뀌고 ⑥이 기본값으로 다시 채워짐</td><td><code>POINT_TYPE</code></td></tr>
       <tr><td><span class="mk">5</span></td><td>제휴처</td><td>방문인증일 때만, <b>필수</b>. [제휴처 검색] → <a href="cmn.html#CMN-P02">CMN-P02</a>(1건, 사용여부 Y만 고를 수 있음). 표시명(연결 콘텐츠명이면 회색 '(콘텐츠명)') · 제휴처ID · '인증 시 포인트 nP'</td><td>비면 <span class="msg">제휴처를 선택하세요.</span> 고르면 ⑥에 그 제휴처 인증 시 포인트(0이면 빈칸). [v1.0 확정 <a href="#Q-PNT-02">Q-PNT-02</a>] 저장하면 회원 인증 이력 1건(등록 구분 '관리자 등록', 가맹점코드 없음, 등록일시 = 저장 시각)을 함께 만들고 인증회차 +1·레벨 다시 계산 — 칸 아래 회색 안내 <span class="msg">저장하면 회원 인증 이력 1건이 '관리자 등록'으로 함께 남고 인증회차가 1회 늘어납니다.</span></td><td><code>PARTNERID</code> ← <code>VJ_DGT_PARTNERS.REWARDPOINT</code>, <code>VJ_DGT_RGD_ID_VERIFICATE</code>(REG_TYPE 'admin')</td></tr>
       <tr><td><span class="mk">6</span></td><td>포인트</td><td><b>필수</b>. 정수 1~100,000, 단위 P. 종류·제휴처·배지를 고르면 기본값(방문인증 = 제휴처 인증 시 포인트, 배지획득 = 배지 보상 포인트, 탐나는전 100, 고향사랑기부제 2,000, [v1.1] 가입 서약 100 — <a href="#Q-PLG-02">Q-PLG-02</a>)으로 다시 채움(<a href="#Q-PNT-03">Q-PNT-03</a>). 아래 종류별 회색 안내(가입 서약 <span class="msg">가입 서약 포인트 100P입니다(회원당 1회).</span>)</td><td>비면 <span class="msg">포인트를 입력하세요.</span> 붙여 넣은 범위 밖·소수는 <span class="msg">포인트는 1~100,000 정수로 입력하세요.</span>(<a href="cmn.html#CR-33">CR-33</a>)</td><td><code>POINT</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>부여 사유</td><td><b>필수</b>. 여러 줄 ByteLimitInput 500(한글 166자 / 영문 500자). 부여일시는 저장 시각으로 정해짐(직접 입력 없음, <a href="#Q-PNT-10">Q-PNT-10</a>)</td><td>비면 <span class="msg">부여 사유를 입력하세요.</span></td><td><code>MEMO</code>, <code>GRANT_AT</code></td></tr>
@@ -1338,7 +1338,7 @@
       <tr><td><span class="mk">27</span></td><td>삭제 확인 창</td><td><span class="msg">이 포인트 부여 내역을 삭제합니다. {마스킹 이름} 님의 제주사랑포인트가 {n}P 줄어듭니다.</span> + 출처 줄(자동 방문인증 <span class="msg">회원 인증 이력은 그대로 남습니다(인증회차·레벨은 바뀌지 않습니다).</span> / [v1.0] 관리자 부여 방문인증 <span class="msg">관리자 등록으로 남긴 회원 인증 이력도 무효가 되어 인증회차가 1회 줄어듭니다.</span>(<a href="#Q-PNT-02">Q-PNT-02</a>) / 자동 배지 <span class="msg">배지 획득 이력은 그대로 남습니다.</span> / 신청 승인 <span class="msg">고향사랑 신청의 승인 상태는 바뀌지 않습니다.</span> / 자동 탐나는전 <span class="msg">탐나는전 적립 배치 기록은 바뀌지 않습니다.</span> / [v1.1] 자동 가입 서약 <span class="msg">회원 가입 정보는 바뀌지 않습니다. 삭제한 뒤에는 이 회원에게 가입 서약 포인트를 다시 부여할 수 있습니다.</span>) + <span class="msg">삭제할까요?</span></td><td>[취소] / [확인]</td><td>-</td></tr>
       <tr><td><span class="mk">28</span></td><td>보기 모드</td><td>모든 칸 읽기 전용, [닫기]만. 맨 위 안내(하나만): 삭제 내역 <span class="msg">삭제된 내역입니다. 수정하거나 되살릴 수 없습니다.</span> / 탈퇴 회원 <span class="msg">탈퇴한 회원의 내역은 수정·삭제할 수 없습니다.</span> / 수정 권한만 없으면 안내 없음</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">29</span></td><td>배지 중복</td><td>같은 회원·같은 배지의 정상 내역이 이미 있으면(이 내역 제외) 배지 칸 아래 <span class="msg">이미 이 배지의 포인트를 받은 회원입니다(부여 내역 {GRANTID}).</span></td><td>저장하지 않음</td><td><code>BADGEID</code>, <code>VJ_DGT_RGD_ID</code></td></tr>
-      <tr><td><span class="mk">30</span></td><td>가입 서약 포인트 [v1.1]</td><td>D-43 결정 대기(<a href="#Q-PLG-02">Q-PLG-02</a>), T39(예정). 부여 모드에서 '가입 서약'이고 회원을 골랐을 때만: 정상 가입 서약 내역이 없으면 회색 <span class="msg">가입 서약 포인트를 아직 받지 않은 회원입니다.</span>, 있으면 빨간 글자 <span class="msg">이미 가입 서약 포인트를 받은 회원입니다(부여 내역 {GRANTID}).</span> 대상(제휴처·배지) 행은 없음. 회원·종류를 바꾸면 다시 확인</td><td>정상 내역이 있으면 저장하지 않음(저장 버튼 '입력 확인 필요', 이 줄로 이동). 삭제된 내역만 있으면 막지 않음</td><td><code>POINT_TYPE</code> 'PLEDGE', <code>VJ_DGT_RGD_ID</code>, <code>USEYN</code></td></tr>
+      <tr><td><span class="mk">30</span></td><td>가입 서약 포인트 [v1.1]</td><td>D-43 확정(<a href="#Q-PLG-02">Q-PLG-02</a>), T39(예정). 부여 모드에서 '가입 서약'이고 회원을 골랐을 때만: 정상 가입 서약 내역이 없으면 회색 <span class="msg">가입 서약 포인트를 아직 받지 않은 회원입니다.</span>, 있으면 빨간 글자 <span class="msg">이미 가입 서약 포인트를 받은 회원입니다(부여 내역 {GRANTID}).</span> 대상(제휴처·배지) 행은 없음. 회원·종류를 바꾸면 다시 확인</td><td>정상 내역이 있으면 저장하지 않음(저장 버튼 '입력 확인 필요', 이 줄로 이동). 삭제된 내역만 있으면 막지 않음</td><td><code>POINT_TYPE</code> 'PLEDGE', <code>VJ_DGT_RGD_ID</code>, <code>USEYN</code></td></tr>
     </tbody>
   </table>
   </div>
@@ -1356,12 +1356,12 @@
       <tr><td>조회만 있음</td><td>행을 누르면 보기 모드(안내 없음). [포인트 부여]는 MEM-04에서 숨습니다.</td></tr>
       <tr><td>회원·종류 변경</td><td>저장 뒤에는 바꿀 수 없습니다. 잘못 고른 내역은 삭제하고 다시 부여합니다.</td></tr>
       <tr><td>삭제 내역</td><td>되살릴 수 없습니다(필요하면 다시 부여).</td></tr>
-      <tr><td>가입 서약(v1.1, 결정 대기)</td><td>회원당 1회입니다(정상 내역 1건, 자동 내역은 삭제분 포함 1건 — 기획서 IR-19). 자동 내역은 가입일시에 생기고(2027 앱 서버), 수정·삭제는 다른 종류와 같습니다. 시드: 누락 예시 회원 3명 중 2명은 가입 서약 내역이 없어 바로 부여해 볼 수 있습니다(1명은 관리자 보정 내역). 회원 서약 여부는 검사하지 않습니다(<a href="#Q-PLG-04">Q-PLG-04</a>).</td></tr>
+      <tr><td>가입 서약(v1.1, 확정)</td><td>회원당 1회입니다(정상 내역 1건, 자동 내역은 삭제분 포함 1건 — 기획서 IR-19). 자동 내역은 가입일시에 생기고(2027 앱 서버), 수정·삭제는 다른 종류와 같습니다. 시드: 누락 예시 회원 3명 중 2명은 가입 서약 내역이 없어 바로 부여해 볼 수 있습니다(1명은 관리자 보정 내역). 회원 서약 여부는 검사하지 않습니다(<a href="#Q-PLG-04">Q-PLG-04</a>).</td></tr>
       <tr><td>2027 개발</td><td>저장·변경 이력·누적값 갱신을 서버가 한 트랜잭션으로 하고 권한(pointHistory 수정)을 서버에서 확인합니다.</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="screen-q">확정(2026-12-07): <a href="#Q-PNT-01">Q-PNT-01</a> · <a href="#Q-PNT-02">Q-PNT-02</a> · <a href="#Q-PNT-03">Q-PNT-03</a> · <a href="#Q-PNT-04">Q-PNT-04</a> · <a href="#Q-PNT-05">Q-PNT-05</a> · <a href="#Q-PNT-06">Q-PNT-06</a> · <a href="#Q-PNT-08">Q-PNT-08</a> · <a href="#Q-PNT-10">Q-PNT-10</a> / 결정 대기(D-43): <a href="#Q-PLG-01">Q-PLG-01</a> · <a href="#Q-PLG-02">Q-PLG-02</a> · <a href="#Q-PLG-04">Q-PLG-04</a></p>
+  <p class="screen-q">확정(2026-12-07): <a href="#Q-PNT-01">Q-PNT-01</a> · <a href="#Q-PNT-02">Q-PNT-02</a> · <a href="#Q-PNT-03">Q-PNT-03</a> · <a href="#Q-PNT-04">Q-PNT-04</a> · <a href="#Q-PNT-05">Q-PNT-05</a> · <a href="#Q-PNT-06">Q-PNT-06</a> · <a href="#Q-PNT-08">Q-PNT-08</a> · <a href="#Q-PNT-10">Q-PNT-10</a> / 확정(D-43): <a href="#Q-PLG-01">Q-PLG-01</a> · <a href="#Q-PLG-02">Q-PLG-02</a> · <a href="#Q-PLG-04">Q-PLG-04</a></p>
 </section>
 
 <!-- =====================================================================
@@ -1454,7 +1454,7 @@
   <h2>확인 필요</h2>
   <p>기획서와 공통 결정(<a href="cmn.html#questions">Q-CMN-01~25</a>, cmn.html 공통 규칙 <a href="cmn.html#CR-21">CR-21</a>~<a href="cmn.html#CR-31">CR-31</a>(R-01~R-11))으로 정해지지 않은 부분만 모았습니다. 지어내지 않고 '현재 그림' 열의 임시 표기로 그렸습니다. 결정되면 기획서를 먼저 고친 뒤 이 페이지를 고칩니다.</p>
   <p>[v1.0] <b>Q-PNT-01~10은 2026-12-07 사용자가 확정</b>했습니다(D-42, 기획서 1.12절). Q-PNT-02만 다른 안(관리자 방문인증 부여 때 회원 인증 이력 생성)이고 나머지는 추천안대로입니다. MEM-02·MEM-04·MEM-04-P01·MEM-04-P02를 확정안으로 고쳤습니다.</p>
-  <p>[v1.1] <b>Q-PLG-01~04는 결정 대기</b>입니다(D-43 가입 서약 포인트, 기획서 1.13절). 결정 전까지 추천안으로 그렸습니다. 포인트 유효기간은 사용자 지시(2026-12-07)로 백엔드 자동 삭제라 확인 항목이 없습니다.</p>
+  <p>[v1.1] <b>Q-PLG-01~04는 2026-12-07 사용자가 모두 추천안대로 확정</b>했습니다(D-43 가입 서약 포인트, 기획서 1.13절). 포인트 유효기간은 사용자 지시(2026-12-07)로 백엔드 자동 삭제라 확인 항목이 없습니다.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="확인 필요 목록">
   <table class="tbl q">
     <colgroup><col class="c-id"><col class="c-screen"><col><col class="c-ref"><col class="c-now"></colgroup>
@@ -1477,10 +1477,10 @@
       <tr id="Q-PNT-08"><td class="mono">Q-PNT-08</td><td class="mono">MEM-04-P01, MEM-04-P02</td><td><b>탈퇴 회원</b>의 부여·수정·삭제 <span class="badge badge--fixed">확정 2026-12-07</span><br>다른 안: 가) 탈퇴 회원 내역도 수정·삭제 허용<br>근거: 탈퇴 뒤에는 포인트를 쓸 수 없고 활동 기록으로만 보관한다(Q-SYS-22·D-34). MEM-03도 탈퇴 회원 신청은 승인하지 않는다</td><td>1.12, 6.21 MEM-04-P01 보기 모드, MEM-04-P02</td><td><strong>확정: 추천안대로</strong>(사용자, 2026-12-07): 새로 부여할 수 없다(회원 선택 팝업에 나오지 않음). 이미 있는 내역은 목록에 '탈퇴회원'으로 남고 <b>조회만</b>(수정·삭제 불가)</td></tr>
       <tr id="Q-PNT-09"><td class="mono">Q-PNT-09</td><td class="mono">MEM-04</td><td><b>일괄 부여·마이너스(차감)</b> <span class="badge badge--fixed">확정 2026-12-07</span><br>다른 안: 가) 엑셀로 여러 회원 일괄 부여 추가 나) 마이너스(차감) 내역 허용<br>근거: 요청 범위가 '사용자를 지정한 부여'다. 마이너스를 허용하면 누적값이 0 밑으로 내려가지 않게 하는 검사가 따로 필요하고, 수정·삭제로 같은 결과를 낼 수 있다</td><td>1.12, 6.21, 9장</td><td><strong>확정: 추천안대로</strong>(사용자, 2026-12-07): 이번에는 한 번에 한 회원·한 건씩 부여하고 포인트는 1 이상(마이너스 없음). 잘못 준 것은 수정·삭제로 바로잡는다. 여러 회원 일괄 부여(엑셀 올리기)는 9장 메모로</td></tr>
       <tr id="Q-PNT-10"><td class="mono">Q-PNT-10</td><td class="mono">MEM-04-P01</td><td><b>관리자 부여의 부여일시</b> <span class="badge badge--fixed">확정 2026-12-07</span><br>다른 안: 가) 부여일(과거 날짜)을 직접 입력<br>근거: 부여일을 고를 수 있으면 기간 검색·탐나는전 연 한도·집계가 실제 처리일과 달라지고, 감사에는 실제 처리 시각이 필요하다</td><td>1.12, 6.21 MEM-04-P01, 7.4</td><td><strong>확정: 추천안대로</strong>(사용자, 2026-12-07): 저장 시각으로 정한다(직접 입력 없음). 실제 사유 날짜(누락된 결제일 등)는 부여 사유에 적는다</td></tr>
-      <tr id="Q-PLG-01"><td class="mono">Q-PLG-01</td><td class="mono">MEM-04, MEM-04-P01</td><td>가입 서약 포인트를 원장 <b>포인트 종류로 추가</b>할지 <span class="badge badge--q">결정 대기 D-43</span><br>다른 안: 가) 종류를 더하지 않고 기획서 9장 개발 메모로만 남긴다(화면 변경 없음) 나) 일반 종류 '기타'를 만들어 가입 서약·행사 지급 등을 함께 담는다<br>근거: 운영 적립 기준(가입 서약 100P, 최초 1회)에 있는 포인트라 원장에 종류가 없으면 2027에 원장 합과 회원 포인트가 어긋난다. '기타'로 묶으면 회원당 1회 규칙을 걸 수 없다</td><td>1.13, 6.21, 7.4·7.5</td><td><strong>추천안으로 그림</strong>: <b>추가한다.</b> pointType PLEDGE '가입 서약'(시스템 코드, 정렬순서 5). 2027 앱 서버가 가입 완료 때 100P 자동 1건(회원당 1회, 부여일시 = 가입일시). MEM-04 ②·⑫, MEM-04-P01 ④·⑰</td></tr>
-      <tr id="Q-PLG-02"><td class="mono">Q-PLG-02</td><td class="mono">MEM-04-P01</td><td><b>관리자 부여</b>를 허용할지, 기본값 <span class="badge badge--q">결정 대기 D-43</span><br>다른 안: 가) 관리자 부여를 막는다(자동만) 나) 허용하되 100P 고정<br>근거: 앱 오류·이관 누락으로 빠진 회원을 운영자가 바로 보정할 길이 필요하다. 1회 막기는 배지 중복 막기(<a href="#Q-PNT-04">Q-PNT-04</a>)와 같은 방식</td><td>1.13, 6.21 ⑥·⑦-1, 7.2 IR-19</td><td><strong>추천안으로 그림</strong>: <b>허용한다.</b> 기본 100P(고칠 수 있음). 정상 가입 서약 내역이 있는 회원이면 저장을 막는다(㉚). 삭제된 내역만 있으면 다시 부여할 수 있다</td></tr>
-      <tr id="Q-PLG-03"><td class="mono">Q-PLG-03</td><td class="mono">MEM-04</td><td><b>시드</b>에 기존 회원의 가입 서약 내역을 넣을지 <span class="badge badge--q">결정 대기 D-43</span><br>다른 안: 가) 넣지 않는다(원장 1,500건·회원 포인트 그대로) 나) 336명 전원(누락 예시 없음)<br>근거: 운영처럼 모든 회원이 서약 포인트를 가진 모습을 보이고, 누락 회원으로 관리자 부여를, 나머지로 중복 막기를 바로 시연한다. 기존 부여 내역 ID는 그대로 두고 뒤에 붙인다</td><td>1.13, 7.6</td><td><strong>추천안으로 그림</strong>: <b>넣는다.</b> 회원 336명 중 333명 자동 내역, 보유 회원 3명은 누락 예시(1명은 관리자 보정). 원장 1,834건, 334명 포인트 +100P, 합계 393,400P</td></tr>
-      <tr id="Q-PLG-04"><td class="mono">Q-PLG-04</td><td class="mono">MEM-04-P01, MEM-01</td><td>회원의 <b>서약 여부</b>(현행 회원 테이블 <code>PLEDGE_AGREE</code> 서약동의·<code>PROMISEYN</code> 제주와의 약속 서약 인증)를 프로토타입에 넣을지 <span class="badge badge--q">결정 대기 D-43</span><br>다른 안: 가) PROMISEYN을 회원 데이터·MEM-01·회원 개인정보 팝업에 보이고 'Y'인 회원만 부여 대상으로 한다<br>근거: 두 컬럼은 현행 관리자 화면에 없고 PROMISEYN의 뜻이 확인되지 않아 지금 넣으면 지어낸 규칙이 된다</td><td>1.3 A-14, 1.13, 9장</td><td><strong>추천안으로 그림</strong>: <b>넣지 않는다.</b> 모든 회원이 가입 때 서약했다고 본다(A-14). 지급 기준(가입 동의 / PROMISEYN 'Y' 전환)은 2027 개발 전 확인. MEM-01 화면 변경 없음</td></tr>
+      <tr id="Q-PLG-01"><td class="mono">Q-PLG-01</td><td class="mono">MEM-04, MEM-04-P01</td><td>가입 서약 포인트를 원장 <b>포인트 종류로 추가</b>할지 <span class="badge badge--fixed">확정 D-43</span><br>다른 안: 가) 종류를 더하지 않고 기획서 9장 개발 메모로만 남긴다(화면 변경 없음) 나) 일반 종류 '기타'를 만들어 가입 서약·행사 지급 등을 함께 담는다<br>근거: 운영 적립 기준(가입 서약 100P, 최초 1회)에 있는 포인트라 원장에 종류가 없으면 2027에 원장 합과 회원 포인트가 어긋난다. '기타'로 묶으면 회원당 1회 규칙을 걸 수 없다</td><td>1.13, 6.21, 7.4·7.5</td><td><strong>확정(추천안, 2026-12-07)</strong>: <b>추가한다.</b> pointType PLEDGE '가입 서약'(시스템 코드, 정렬순서 5). 2027 앱 서버가 가입 완료 때 100P 자동 1건(회원당 1회, 부여일시 = 가입일시). MEM-04 ②·⑫, MEM-04-P01 ④·⑰</td></tr>
+      <tr id="Q-PLG-02"><td class="mono">Q-PLG-02</td><td class="mono">MEM-04-P01</td><td><b>관리자 부여</b>를 허용할지, 기본값 <span class="badge badge--fixed">확정 D-43</span><br>다른 안: 가) 관리자 부여를 막는다(자동만) 나) 허용하되 100P 고정<br>근거: 앱 오류·이관 누락으로 빠진 회원을 운영자가 바로 보정할 길이 필요하다. 1회 막기는 배지 중복 막기(<a href="#Q-PNT-04">Q-PNT-04</a>)와 같은 방식</td><td>1.13, 6.21 ⑥·⑦-1, 7.2 IR-19</td><td><strong>확정(추천안, 2026-12-07)</strong>: <b>허용한다.</b> 기본 100P(고칠 수 있음). 정상 가입 서약 내역이 있는 회원이면 저장을 막는다(㉚). 삭제된 내역만 있으면 다시 부여할 수 있다</td></tr>
+      <tr id="Q-PLG-03"><td class="mono">Q-PLG-03</td><td class="mono">MEM-04</td><td><b>시드</b>에 기존 회원의 가입 서약 내역을 넣을지 <span class="badge badge--fixed">확정 D-43</span><br>다른 안: 가) 넣지 않는다(원장 1,500건·회원 포인트 그대로) 나) 336명 전원(누락 예시 없음)<br>근거: 운영처럼 모든 회원이 서약 포인트를 가진 모습을 보이고, 누락 회원으로 관리자 부여를, 나머지로 중복 막기를 바로 시연한다. 기존 부여 내역 ID는 그대로 두고 뒤에 붙인다</td><td>1.13, 7.6</td><td><strong>확정(추천안, 2026-12-07)</strong>: <b>넣는다.</b> 회원 336명 중 333명 자동 내역, 보유 회원 3명은 누락 예시(1명은 관리자 보정). 원장 1,834건, 334명 포인트 +100P, 합계 393,400P</td></tr>
+      <tr id="Q-PLG-04"><td class="mono">Q-PLG-04</td><td class="mono">MEM-04-P01, MEM-01</td><td>회원의 <b>서약 여부</b>(현행 회원 테이블 <code>PLEDGE_AGREE</code> 서약동의·<code>PROMISEYN</code> 제주와의 약속 서약 인증)를 프로토타입에 넣을지 <span class="badge badge--fixed">확정 D-43</span><br>다른 안: 가) PROMISEYN을 회원 데이터·MEM-01·회원 개인정보 팝업에 보이고 'Y'인 회원만 부여 대상으로 한다<br>근거: 두 컬럼은 현행 관리자 화면에 없고 PROMISEYN의 뜻이 확인되지 않아 지금 넣으면 지어낸 규칙이 된다</td><td>1.3 A-14, 1.13, 9장</td><td><strong>확정(추천안, 2026-12-07)</strong>: <b>넣지 않는다.</b> 모든 회원이 가입 때 서약했다고 본다(A-14). 지급 기준(가입 동의 / PROMISEYN 'Y' 전환)은 2027 개발 전 확인. MEM-01 화면 변경 없음</td></tr>
     </tbody>
   </table>
   </div>
