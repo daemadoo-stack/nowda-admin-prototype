@@ -32,7 +32,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">시스템 관리 (SYS)</span>
-  <span class="doc-head-meta">v0.9 · 2026-12-07</span>
+  <span class="doc-head-meta">v1.0 · 2026-12-07</span>
 </header>
 
 <div class="doc-layout">
@@ -944,7 +944,7 @@
       <tr><td><span class="mk">8</span></td><td>상단 메뉴 행 '전체'</td><td>'나우다 관리'·'시스템 관리' 구분 행의 '전체' 체크 상자. 그 상단 메뉴에 속한 모든 화면의 가능한 칸(조회·수정·다운로드)을 한꺼번에 켜고 끔. 그림: 운영자는 나우다 관리의 가능한 칸이 모두 켜져 체크됨</td><td>일부만 켜지면 일부 선택 표시(가로줄). 그림의 '시스템 관리'는 모두 꺼져 빈 상자(<a href="#Q-SYS-07">Q-SYS-07</a>)</td><td>-</td></tr>
       <tr><td><span class="mk">9</span></td><td>그룹 행</td><td>그룹 이름만 보이는 구분 행(체크 상자 없음). 하위 없는 그룹(나우다 이벤트 관리, 관리자 계정 관리 등)은 그룹 행 없이 화면 행이 바로 옴</td><td>-</td><td>메뉴 레지스트리 <code>MenuGroup.leaf</code></td></tr>
       <tr><td><span class="mk">10</span></td><td>'–' 칸</td><td>그 화면에 없는 기능(<code>MenuItem.caps</code>)은 체크 상자 대신 '–'. 수정 없음: 발급 회원 관리·회원 인증 관리·개인정보 다운로드 이력·공통 컴포넌트 견본. 다운로드 있음: 발급 회원 관리·회원 인증 관리·제휴처 쿠폰 관리·배지 획득 통계, 그리고 v0.5의 개인정보 삭제 내역(수정은 '–')</td><td>저장할 때 'n'으로 저장</td><td><code>MenuItem.caps</code></td></tr>
-      <tr><td><span class="mk">11</span></td><td>개인정보 화면 표시</td><td>화면명 옆 자물쇠 + '개인정보' 태그. 대상: 발급 회원 관리, 회원 인증 관리, 고향사랑 기부 포인트 신청관리, 포인트 부여내역(v0.9, D-42 결정 대기 — T38 예정, 시드 운영자 조회·수정·다운로드), 제휴처 쿠폰 관리, 배지 획득 통계</td><td>표시만. 개인정보 화면 접근도 이 표의 조회 칸으로 막음(별도 설정 없음, <a href="cmn.html#CR-01">CR-01</a>)</td><td><code>MenuItem.privacy</code></td></tr>
+      <tr><td><span class="mk">11</span></td><td>개인정보 화면 표시</td><td>화면명 옆 자물쇠 + '개인정보' 태그. 대상: 발급 회원 관리, 회원 인증 관리, 고향사랑 기부 포인트 신청관리, 포인트 부여내역(v0.9 추가, D-42 확정 — T38 예정, 시드 운영자 조회·수정·다운로드), 제휴처 쿠폰 관리, 배지 획득 통계</td><td>표시만. 개인정보 화면 접근도 이 표의 조회 칸으로 막음(별도 설정 없음, <a href="cmn.html#CR-01">CR-01</a>)</td><td><code>MenuItem.privacy</code></td></tr>
       <tr><td><span class="mk">12</span></td><td>[삭제]</td><td>폼 아래 왼쪽 끝(<a href="cmn.html#CR-24">CR-24</a>). 수정 모드에서만, 최고관리자 제외. 수정 권한이 없으면 숨김</td><td>이 권한의 사용여부 Y 관리자가 있으면 ⑳, 없으면 확인 창 ㉑ → [확인] → 사용여부 N(소프트 삭제) → SYS-03으로 + <span class="msg">권한을 삭제했습니다.</span></td><td><code>USEYN</code> → 'n', <code>NWD_ADMIN.ROLE_ID</code>·<code>USEYN</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>[취소]</td><td>폼 아래 오른쪽, [저장] 왼쪽</td><td>SYS-03으로(검색 조건·페이지 유지). 저장하지 않은 입력·체크가 있으면 <span class="msg">저장하지 않은 내용이 있습니다. 이동할까요?</span>(<a href="cmn.html#CR-30">CR-30</a>). 수정 권한이 없어도 보임</td><td>-</td></tr>
       <tr><td><span class="mk">14</span></td><td>[저장]</td><td>SaveButton(<a href="cmn.html#CR-10">CR-10</a>), 맨 오른쪽. 최고관리자는 없음</td><td>검증 → 권한 저장 + 메뉴 레지스트리의 <b>모든</b> 메뉴 16개에 대해 화면 권한 행을 만들거나 갱신(없는 칸은 'n'). 저장 즉시 반영(D-12④): 로그인한 관리자의 메뉴도 바로 바뀌고, 조회 권한이 없어진 열린 탭은 '권한 없음' 안내로 바뀜(<a href="cmn.html#CMN-02">CMN-02</a> ㉖). 메시지 ㉔ + '설정 저장 완료' 2초, 폼에 머묾. 신규는 수정 모드로. 수정 권한이 없으면 숨김</td><td><code>NWD_ROLE</code>, <code>NWD_ROLE_MENU</code> 16행, 감사 컬럼</td></tr>
@@ -1156,7 +1156,7 @@
     <tbody>
       <tr><td><span class="mk">1</span></td><td>코드 그룹 · 총 n건</td><td>왼쪽 영역(약 40%) 위 왼쪽. 그룹 수(D-15①). 그룹 ID 오름차순, 페이지 나눔 없음. 새 그룹을 저장하면 그 그룹이 선택됨(<a href="#Q-SYS-10">Q-SYS-10</a>)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">2</span></td><td>[그룹 추가]</td><td>왼쪽 영역 위 오른쪽</td><td><a href="#SYS-05-P01">SYS-05-P01</a>을 신규로 엶. 수정 권한이 없으면 숨김</td><td>-</td></tr>
-      <tr><td><span class="mk">3</span></td><td>그룹 표</td><td>열: 그룹 ID, 그룹명, 시스템('시스템' 태그), 사용여부, 관리([수정]). 시드 6개를 그룹 ID 오름차순으로: <code>aprvReqFromType</code> 승인적립요청 신청구분, <code>aprvReqType</code> 승인적립요청타입, <code>aprvSts</code> 승인적립 요청상태(시스템), <code>hasRouteParam</code> 유입경로, <code>langcd</code> 언어(시스템), <code>nowdaSpotCategory</code> 나우다 스팟 분류. [v0.9, D-42 결정 대기 — T38 예정] <code>pointType</code> 포인트 종류(시스템, 코드 VISIT·TAMNA·BADGE·HOMETOWN)가 더해짐. 페이지 나눔 없음(<a href="#Q-SYS-10">Q-SYS-10</a>)</td><td>행을 누르면 그 행을 선택(강조)하고 오른쪽을 그 그룹의 코드로 바꿈</td><td><code>NWD_CODE_GROUP.GROUP_ID</code>·<code>GROUP_NAME</code>·<code>SYSTEM_YN</code>·<code>USEYN</code></td></tr>
+      <tr><td><span class="mk">3</span></td><td>그룹 표</td><td>열: 그룹 ID, 그룹명, 시스템('시스템' 태그), 사용여부, 관리([수정]). 시드 6개를 그룹 ID 오름차순으로: <code>aprvReqFromType</code> 승인적립요청 신청구분, <code>aprvReqType</code> 승인적립요청타입, <code>aprvSts</code> 승인적립 요청상태(시스템), <code>hasRouteParam</code> 유입경로, <code>langcd</code> 언어(시스템), <code>nowdaSpotCategory</code> 나우다 스팟 분류. [v0.9, D-42 확정 — T38 예정] <code>pointType</code> 포인트 종류(시스템, 코드 VISIT·TAMNA·BADGE·HOMETOWN)가 더해짐. 페이지 나눔 없음(<a href="#Q-SYS-10">Q-SYS-10</a>)</td><td>행을 누르면 그 행을 선택(강조)하고 오른쪽을 그 그룹의 코드로 바꿈</td><td><code>NWD_CODE_GROUP.GROUP_ID</code>·<code>GROUP_NAME</code>·<code>SYSTEM_YN</code>·<code>USEYN</code></td></tr>
       <tr><td><span class="mk">4</span></td><td>선택된 그룹 행</td><td>파란 바탕으로 강조. 처음 열면 첫 그룹(aprvReqFromType) 선택, 새 그룹을 저장하면 그 그룹 선택</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">5</span></td><td>그룹 [수정]</td><td>행마다</td><td><a href="#SYS-05-P01">SYS-05-P01</a>을 수정으로 엶(그 행도 선택됨). 수정 권한이 없으면 숨김</td><td>-</td></tr>
       <tr><td><span class="mk">6</span></td><td>선택 그룹 머리</td><td>오른쪽 영역(약 60%) 위에 그룹명과 그룹 ID, 그 아래 그룹 설명(없으면 비움)</td><td>-</td><td><code>GROUP_NAME</code>, <code>DESCRIPTION</code></td></tr>
@@ -1597,10 +1597,10 @@
                           <tr><td class="l mono">VJ_DGT_THEME_TRAVEL</td><td class="l">테마여행 관리</td><td class="r">21</td></tr>
                           <tr><td class="l mono">VJ_DGT_EVENT</td><td class="l">나우다 이벤트 관리</td><td class="r">10</td></tr>
                           <tr><td class="l mono">VJ_DGT_RGD_ID</td><td class="l">발급 회원 관리</td><td class="r">300</td></tr>
-                          <tr><td class="l mono">VJ_DGT_RGD_ID_VERIFICATE</td><td class="l">회원 인증 관리</td><td class="r">1,200</td></tr>
+                          <tr><td class="l mono">VJ_DGT_RGD_ID_VERIFICATE</td><td class="l">회원 인증 관리</td><td class="r">1,200</td></tr><!-- T21 뒤 1,260, T38(예정) 뒤 1,264(관리자 등록 4건 포함, D-42 Q-PNT-02). 이 그림은 v0.2 시드 값 -->
                           <tr><td class="l mono">VJ_DGT_RGD_ID_APRV_REQ</td><td class="l">고향사랑 기부 포인트 신청관리</td><td class="r">40</td></tr>
-                          <tr><td class="l mono">NWD_POINT_GRANT</td><td class="l">포인트 부여내역(v0.9, T38 예정)</td><td class="r">1,499</td></tr>
-                          <tr><td class="l mono">NWD_POINT_GRANT_LOG</td><td class="l">포인트 부여내역(변경 이력)</td><td class="r">5</td></tr>
+                          <tr><td class="l mono">NWD_POINT_GRANT</td><td class="l">포인트 부여내역(T38 예정)</td><td class="r">1,500</td></tr>
+                          <tr><td class="l mono">NWD_POINT_GRANT_LOG</td><td class="l">포인트 부여내역(변경 이력)</td><td class="r">6</td></tr>
                           <tr><td class="l mono">VJ_DGT_PARTNERS</td><td class="l">제휴처 정보/혜택 관리</td><td class="r">120</td></tr>
                           <tr><td class="l mono">VJ_DGT_RGD_ID_STORE</td><td class="l">제휴처 정보/혜택 관리(QR 대장)</td><td class="r">140</td></tr>
                           <tr><td class="l mono">VJ_DGT_COUPON</td><td class="l">제휴처 쿠폰 관리</td><td class="r">12</td></tr>
@@ -2244,7 +2244,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.9 · 시스템 관리(SYS) · 2026-12-07 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md, 공통 결정(2026-11-30) · 화면의 모든 이름·이메일·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v1.0 · 시스템 관리(SYS) · 2026-12-07 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md, 공통 결정(2026-11-30) · 화면의 모든 이름·이메일·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
