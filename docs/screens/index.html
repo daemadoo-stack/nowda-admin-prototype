@@ -67,7 +67,7 @@
       <tr><th scope="row">기준 문서</th><td><code>docs/02_기획서.md</code>(4장 공통 레이아웃, 5장 화면 목록, 6장 화면별 명세, 7장 데이터 구조), <code>docs/01_현행기능정리.md</code></td></tr>
       <tr><th scope="row">함께 보는 문서</th><td><code>docs/tasks/T01~T48</code>(구현 작업 단위. T41~T48은 D-44 나우다 통계 결정 확정 뒤 구현할 초안), <code>docs/screens/README.md</code>(이 문서의 작성 가이드)</td></tr>
       <tr><th scope="row">독자</th><td>2027 고도화 개발사, 프로토타입 구현 담당, 검증 담당</td></tr>
-      <tr><th scope="row">범위</th><td>화면·팝업 53개(기획서 5.3절). 53개를 모두 작성했습니다(v1.2에서 통계 3개(STA-01·STA-02·STA-02-P01, D-44 결정 대기 — 추천안으로 그림) 추가. v0.4에서 약관 관리 3개·페이지 관리 6개·게시판 4개, v0.5에서 개인정보 삭제 내역 1개, v0.9에서 포인트 부여내역 3개(MEM-04·MEM-04-P01·MEM-04-P02, D-42 — v1.0에서 확정안으로 고침) 추가). 로그인 2단계(이메일 인증, CMN-01-S2)는 CMN-01 안의, 분류 입력 팝업 BRD-02-P01은 BRD-02 안의 하위 블록입니다.
+      <tr><th scope="row">범위</th><td>화면·팝업 53개(기획서 5.3절). 53개를 모두 작성했습니다(v1.2에서 통계 3개(STA-01·STA-02·STA-02-P01, D-44 확정 — 확정(추천안, 2026-12-08)) 추가. v0.4에서 약관 관리 3개·페이지 관리 6개·게시판 4개, v0.5에서 개인정보 삭제 내역 1개, v0.9에서 포인트 부여내역 3개(MEM-04·MEM-04-P01·MEM-04-P02, D-42 — v1.0에서 확정안으로 고침) 추가). 로그인 2단계(이메일 인증, CMN-01-S2)는 CMN-01 안의, 분류 입력 팝업 BRD-02-P01은 BRD-02 안의 하위 블록입니다.
         <div class="progress mt-6"><span class="progress-bar" aria-hidden="true"><i style="width: 100%"></i></span>작성 53 / 53</div></td></tr>
       <tr><th scope="row">기준 환경</th><td>내부망 기준. 개인정보 화면까지 모두 포함하며, 화면의 개인정보는 가상의 더미 값을 마스킹해 보여 줍니다.</td></tr>
       <tr><th scope="row">화면 ID</th><td>기획서 5.2절 체계(<code>{그룹}-{두 자리}</code>, 팝업 <code>-P{두 자리}</code>). 작업 단위·검증 보고서와 같은 값을 씁니다.</td></tr>
@@ -94,7 +94,7 @@
       <tr><td><a href="bdg.html"><code>bdg.html</code></a></td><td>배지 관리</td><td class="mono nowrap">BDG-01~03</td><td>3</td><td><span class="badge badge--done">작성 0.2</span></td></tr>
       <tr><td><a href="trm.html"><code>trm.html</code></a></td><td>나우다 약관 관리(D-19)</td><td class="mono nowrap">TRM-01~02, TRM-01-P01</td><td>3</td><td><span class="badge badge--done">작성 0.4</span></td></tr>
       <tr><td><a href="pge.html"><code>pge.html</code></a></td><td>페이지 관리 — 블록형 페이지 편집(D-21)</td><td class="mono nowrap">PGE-01~02, PGE-02-P01~P04</td><td>6</td><td><span class="badge badge--done">작성 0.4</span></td></tr>
-      <tr><td><a href="sta.html"><code>sta.html</code></a></td><td>통계(D-44) — 나우다 통계, 통계 기준 설정</td><td class="mono nowrap">STA-01~02, STA-02-P01</td><td>3</td><td><span class="badge badge--done">작성 1.2</span> <span class="badge badge--q">결정 대기 D-44</span></td></tr>
+      <tr><td><a href="sta.html"><code>sta.html</code></a></td><td>통계(D-44) — 나우다 통계, 통계 기준 설정</td><td class="mono nowrap">STA-01~02, STA-02-P01</td><td>3</td><td><span class="badge badge--done">작성 1.2</span> <span class="badge badge--fixed">확정 D-44</span></td></tr>
       <tr><td><a href="brd.html"><code>brd.html</code></a></td><td>게시판(D-20) — 시스템 관리의 게시판 관리 + 나우다 관리의 게시판(공지사항)</td><td class="mono nowrap">BRD-01~04 (BRD-02-P01)</td><td>4</td><td><span class="badge badge--done">작성 0.4</span></td></tr>
       <tr><td><a href="sys.html"><code>sys.html</code></a></td><td>시스템 관리(프로토타입 전용 화면 포함)</td><td class="mono nowrap">SYS-01~09</td><td>9</td><td><span class="badge badge--done">작성 0.5</span></td></tr>
     </tbody>
@@ -253,7 +253,7 @@
       <tr><td class="mono nowrap"><a href="pge.html#PGE-02-P02">PGE-02-P02</a></td><td>미리보기 팝업(PC·모바일)</td><td>팝업</td><td>나우다 관리 › 페이지 관리 (page)</td><td>-</td><td>조회</td><td>NWD_PAGE, NWD_PAGE_REVISION</td><td>6.19</td><td>T20, T29~T32, T33·T35·T36(예정)</td><td><span class="badge badge--done">작성 0.4</span></td></tr>
       <tr><td class="mono nowrap"><a href="pge.html#PGE-02-P03">PGE-02-P03</a></td><td>게시 이력 팝업(되돌리기)</td><td>팝업</td><td>나우다 관리 › 페이지 관리 (page)</td><td>-</td><td>조회(되돌리기는 수정)</td><td>NWD_PAGE_REVISION</td><td>6.19</td><td>T20, T32</td><td><span class="badge badge--done">작성 0.4</span></td></tr>
       <tr><td class="mono nowrap"><a href="pge.html#PGE-02-P04">PGE-02-P04</a></td><td>게시 확인 팝업(게시 메모)</td><td>팝업</td><td>나우다 관리 › 페이지 관리 (page)</td><td>-</td><td>수정</td><td>NWD_PAGE, NWD_PAGE_REVISION</td><td>6.19</td><td>T20, T29, T30, T35(예정)</td><td><span class="badge badge--done">작성 0.4</span></td></tr>
-      <tr class="grp"><td colspan="10">통계 (STA, D-44 결정 대기) — <a href="sta.html">sta.html</a></td></tr>
+      <tr class="grp"><td colspan="10">통계 (STA, D-44 확정) — <a href="sta.html">sta.html</a></td></tr>
       <tr><td class="mono nowrap"><a href="sta.html#STA-01">STA-01</a></td><td>나우다 통계</td><td>화면</td><td>나우다 관리 › 통계 › 나우다 통계 (statistics)</td><td>-</td><td>조회·다운로드</td><td>VJ_DGT_RGD_ID, VJ_DGT_RGD_ID_VERIFICATE, VJ_DGT_PARTNERS, VJ_DGT_RGD_ID_STORE, NWD_STAT_*</td><td>6.22</td><td>T43~T48(예정)</td><td><span class="badge badge--done">작성 1.2</span></td></tr>
       <tr><td class="mono nowrap"><a href="sta.html#STA-02">STA-02</a></td><td>통계 기준 설정(제휴처 통계 속성·특화프로그램·2단계 기준)</td><td>화면</td><td>나우다 관리 › 통계 › 통계 기준 설정 (statSetting)</td><td>-</td><td>조회·수정</td><td>NWD_STAT_PARTNER, NWD_STAT_PROGRAM, NWD_STAT_PROGRAM_PARTNER, NWD_STAT_SETTING</td><td>6.22</td><td>T42(예정)</td><td><span class="badge badge--done">작성 1.2</span></td></tr>
       <tr><td class="mono nowrap"><a href="sta.html#STA-02-P01">STA-02-P01</a></td><td>제휴처 통계 속성 팝업</td><td>팝업</td><td>나우다 관리 › 통계 › 통계 기준 설정 (statSetting)</td><td>-</td><td>조회(저장은 수정)</td><td>NWD_STAT_PARTNER</td><td>6.22</td><td>T42(예정)</td><td><span class="badge badge--done">작성 1.2</span></td></tr>
@@ -321,7 +321,7 @@
         </li>
         <li><span class="grpnode">나우다 약관 관리</span> <span class="faint small">(하위 없음)</span> <a class="sid" href="trm.html#TRM-01">TRM-01</a><span class="sid">/</span><a class="sid" href="trm.html#TRM-02">TRM-02</a> <span class="mid">terms</span></li>
         <li><span class="grpnode">페이지 관리</span> <span class="faint small">(하위 없음)</span> <a class="sid" href="pge.html#PGE-01">PGE-01</a><span class="sid">/</span><a class="sid" href="pge.html#PGE-02">PGE-02</a> <span class="mid">page</span></li>
-        <li><span class="grpnode">통계</span> <span class="badge badge--q">D-44 결정 대기</span>
+        <li><span class="grpnode">통계</span> <span class="badge badge--fixed">D-44 확정</span>
           <ul>
             <li><span class="node">나우다 통계</span> <a class="sid" href="sta.html#STA-01">STA-01</a> <span class="mid">statistics</span></li>
             <li><span class="node">통계 기준 설정</span> <a class="sid" href="sta.html#STA-02">STA-02</a> <span class="mid">statSetting</span></li>
@@ -446,7 +446,7 @@
       <tr>
         <td class="mono">1.2</td>
         <td class="nowrap">2026-12-08</td>
-        <td>사용자 요청 <b>D-44 나우다 통계</b>(기획서 1.14절, <b>결정 대기</b> — Q-STA-01~08 추천안으로 그림): 사용자가 따로 쓰는 통계 대시보드의 화면 구성(필터·지표 7개·섹션 ①~⑦ 카드 31개·집계 기준·PDF 저장)을 새 그룹 페이지 <a href="sta.html">sta.html</a>에 옮김 — <a href="sta.html#STA-01">STA-01</a> 나우다 통계, <a href="sta.html#STA-02">STA-02</a> 통계 기준 설정(제휴처 통계 속성·특화프로그램·2단계 기준), <a href="sta.html#STA-02-P01">STA-02-P01</a>. 나우다 관리에 새 그룹 '통계'(페이지 관리 다음)를 정보구조·화면 목록·화면 흐름에 더하고, <a href="cmn.html#CMN-02">CMN-02</a> 좌측 메뉴와 <a href="sys.html#SYS-04">SYS-04</a> 권한 표·<a href="sys.html#SYS-07">SYS-07</a> 건수에 반영. 원본의 실제 운영 값은 옮기지 않음. 구현 T41~T48(예정)</td>
+        <td>사용자 요청 <b>D-44 나우다 통계</b>(기획서 1.14절, <b>확정</b> — Q-STA-01~08 확정(추천안, 2026-12-08)): 사용자가 따로 쓰는 통계 대시보드의 화면 구성(필터·지표 7개·섹션 ①~⑦ 카드 31개·집계 기준·PDF 저장)을 새 그룹 페이지 <a href="sta.html">sta.html</a>에 옮김 — <a href="sta.html#STA-01">STA-01</a> 나우다 통계, <a href="sta.html#STA-02">STA-02</a> 통계 기준 설정(제휴처 통계 속성·특화프로그램·2단계 기준), <a href="sta.html#STA-02-P01">STA-02-P01</a>. 나우다 관리에 새 그룹 '통계'(페이지 관리 다음)를 정보구조·화면 목록·화면 흐름에 더하고, <a href="cmn.html#CMN-02">CMN-02</a> 좌측 메뉴와 <a href="sys.html#SYS-04">SYS-04</a> 권한 표·<a href="sys.html#SYS-07">SYS-07</a> 건수에 반영. 원본의 실제 운영 값은 옮기지 않음. 구현 T41~T48(예정)</td>
         <td class="nowrap">기획 담당</td>
       </tr>
       <tr>
