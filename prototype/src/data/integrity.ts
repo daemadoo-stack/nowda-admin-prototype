@@ -8,6 +8,20 @@ import { ERASED, WITHDRAWN_NAME, type Audit, type DbTables } from './types';
 const VALID_BLOCK_TYPE_SET = new Set<string>(BLOCK_TYPES);
 const VALID_BACKGROUND_SET = new Set<string>(SECTION_BACKGROUNDS);
 const VALID_LANG_SET = new Set<string>(['kr', 'en', 'jp', 'cn', 'zh']);
+const VALID_STAT_OWNER_TYPE_SET = new Set<string>(['public', 'private', 'event']);
+
+function isValidYmdDate(val: string | null | undefined): boolean {
+  if (typeof val !== 'string' || !/^\d{8}$/.test(val)) return false;
+  const d = dayjs(val);
+  return d.isValid() && d.format('YYYYMMDD') === val;
+}
+
+function isValidStatAmount(val: number | null): boolean {
+  return (
+    val === null ||
+    (typeof val === 'number' && Number.isInteger(val) && val >= 0 && val <= 10_000_000)
+  );
+}
 
 function collectPageImagePaths(data: PageData | null | undefined): string[] {
   if (!data || !Array.isArray(data.sections)) return [];
@@ -154,7 +168,7 @@ function makeCollector(id: string, desc: string) {
 
 /**
  * 기획서 7.2절 정합성 점검 규칙 실행:
- * F-01~F-41, L-01~L-02, U-01~U-12, IR-01~IR-19
+ * F-01~F-44, L-01~L-02, U-01~U-13, IR-01~IR-21
  */
 export function runIntegrityChecks(
   tables: DbTables,
@@ -185,6 +199,7 @@ export function runIntegrityChecks(
     ...tables.NWD_BOARD.map((b) => `brd_${b.BOARD_ID}`),
   ]);
   const termsIds = new Set(tables.NWD_TERMS_VERSION.map((r) => r.TMVID));
+  const statProgramIds = new Set(tables.NWD_STAT_PROGRAM.map((r) => r.PROGRAM_ID));
 
   const codeSet = (groupId: string): Set<string> =>
     new Set(tables.NWD_CODE.filter((c) => c.GROUP_ID === groupId).map((c) => c.CODE));
@@ -605,6 +620,39 @@ export function runIntegrityChecks(
     );
   }
 
+  // F-42 [D-44]: NWD_STAT_PARTNER.PARTNERID → VJ_DGT_PARTNERS.PARTNERID (NOT NULL)
+  {
+    const c = makeCollector('F-42', '제휴처 통계 속성의 제휴처 ID → 제휴처');
+    for (const row of tables.NWD_STAT_PARTNER) {
+      if (!row.PARTNERID || !partnerIds.has(row.PARTNERID)) {
+        c.add(pkOf('NWD_STAT_PARTNER', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-43 [D-44]: NWD_STAT_PROGRAM_PARTNER.PROGRAM_ID → NWD_STAT_PROGRAM.PROGRAM_ID (NOT NULL)
+  {
+    const c = makeCollector('F-43', '특화프로그램 참여업체의 프로그램 ID → 특화프로그램');
+    for (const row of tables.NWD_STAT_PROGRAM_PARTNER) {
+      if (!row.PROGRAM_ID || !statProgramIds.has(row.PROGRAM_ID)) {
+        c.add(pkOf('NWD_STAT_PROGRAM_PARTNER', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // F-44 [D-44]: NWD_STAT_PROGRAM_PARTNER.PARTNERID → VJ_DGT_PARTNERS.PARTNERID (NOT NULL)
+  {
+    const c = makeCollector('F-44', '특화프로그램 참여업체의 제휴처 ID → 제휴처');
+    for (const row of tables.NWD_STAT_PROGRAM_PARTNER) {
+      if (!row.PARTNERID || !partnerIds.has(row.PARTNERID)) {
+        c.add(pkOf('NWD_STAT_PROGRAM_PARTNER', row));
+      }
+    }
+    results.push(c.result());
+  }
+
   // L-01: VJ_DGT_RGD_ID_STORE.PARTNERID → VJ_DGT_PARTNERS.PARTNERID (FK 없이 로직 확인, NULL 허용)
   {
     const c = makeCollector('L-01', 'QR 대장의 제휴처 ID → 제휴처(FK 없이 로직 확인)');
@@ -896,6 +944,48 @@ export function runIntegrityChecks(
     for (const l of tables.NWD_POINT_GRANT_LOG) {
       if (seenLog.has(l.LOGID)) c.add(l.LOGID);
       else seenLog.add(l.LOGID);
+    }
+    results.push(c.result());
+  }
+
+  // U-13 [D-44]: NWD_STAT_PARTNER(PARTNERID) / NWD_STAT_PROGRAM(PROGRAM_ID, 사용여부 y끼리 PROGRAM_NAME) /
+  // NWD_STAT_PROGRAM_PARTNER(PROGRAM_ID, PARTNERID) / NWD_STAT_SETTING(SETTING_ID) 중복 없음
+  {
+    const c = makeCollector('U-13', '통계 설정 기본키 및 사용 중 특화프로그램명 중복 없음');
+    const seenStatPartner = new Set<string>();
+    for (const row of tables.NWD_STAT_PARTNER) {
+      if (seenStatPartner.has(row.PARTNERID)) c.add(pkOf('NWD_STAT_PARTNER', row));
+      else seenStatPartner.add(row.PARTNERID);
+    }
+    const seenProgramId = new Set<string>();
+    const seenActiveProgramName = new Set<string>();
+    for (const row of tables.NWD_STAT_PROGRAM) {
+      let dup = false;
+      if (seenProgramId.has(row.PROGRAM_ID)) {
+        dup = true;
+      } else {
+        seenProgramId.add(row.PROGRAM_ID);
+      }
+      if (row.USEYN === 'y') {
+        const nameKey = row.PROGRAM_NAME.trim();
+        if (seenActiveProgramName.has(nameKey)) {
+          dup = true;
+        } else {
+          seenActiveProgramName.add(nameKey);
+        }
+      }
+      if (dup) c.add(pkOf('NWD_STAT_PROGRAM', row));
+    }
+    const seenProgPartner = new Set<string>();
+    for (const row of tables.NWD_STAT_PROGRAM_PARTNER) {
+      const key = `${row.PROGRAM_ID}|${row.PARTNERID}`;
+      if (seenProgPartner.has(key)) c.add(pkOf('NWD_STAT_PROGRAM_PARTNER', row));
+      else seenProgPartner.add(key);
+    }
+    const seenSetting = new Set<string>();
+    for (const row of tables.NWD_STAT_SETTING) {
+      if (seenSetting.has(row.SETTING_ID)) c.add(pkOf('NWD_STAT_SETTING', row));
+      else seenSetting.add(row.SETTING_ID);
     }
     results.push(c.result());
   }
@@ -1398,6 +1488,71 @@ export function runIntegrityChecks(
     for (const [id, n] of activeCnt) if (n > 1) bad.add(id);
     for (const [id, n] of autoCnt) if (n > 1) bad.add(id);
     for (const id of bad) c.add(id);
+    results.push(c.result());
+  }
+
+  // IR-20 [D-44]: NWD_STAT_PARTNER 운영 구분·단가 3칸 범위, NWD_STAT_PROGRAM_PARTNER 참여 시작일 형식 유효
+  {
+    const c = makeCollector(
+      'IR-20',
+      '제휴처 통계 속성(운영 구분·단가) 및 특화프로그램 참여 시작일 형식 유효'
+    );
+    for (const row of tables.NWD_STAT_PARTNER) {
+      const ownerOk =
+        row.OWNER_TYPE === null || VALID_STAT_OWNER_TYPE_SET.has(row.OWNER_TYPE);
+      const amtOk =
+        isValidStatAmount(row.BENEFIT_AMT) &&
+        isValidStatAmount(row.SPEND_AMT) &&
+        isValidStatAmount(row.EXPECTED_AMT);
+      if (!ownerOk || !amtOk) {
+        c.add(pkOf('NWD_STAT_PARTNER', row));
+      }
+    }
+    for (const row of tables.NWD_STAT_PROGRAM_PARTNER) {
+      if (row.START_DATE !== null && !isValidYmdDate(row.START_DATE)) {
+        c.add(pkOf('NWD_STAT_PROGRAM_PARTNER', row));
+      }
+    }
+    results.push(c.result());
+  }
+
+  // IR-21 [D-44]: NWD_STAT_SETTING에 STEP2 행 정확히 1개 및 기준값 유효
+  {
+    const c = makeCollector(
+      'IR-21',
+      '통계 기준값(STEP2) 1행 존재 및 횟수·시작일·운영 구분·스팟 분류 유효'
+    );
+    const step2Rows = tables.NWD_STAT_SETTING.filter((r) => r.SETTING_ID === 'STEP2');
+    if (step2Rows.length !== 1) {
+      c.add('STEP2');
+    }
+    for (const row of step2Rows) {
+      const minCntOk =
+        typeof row.STEP2_MIN_COUNT === 'number' &&
+        Number.isInteger(row.STEP2_MIN_COUNT) &&
+        row.STEP2_MIN_COUNT >= 1 &&
+        row.STEP2_MIN_COUNT <= 100;
+      const startOk = isValidYmdDate(row.STEP2_START);
+
+      const ownerRaw =
+        typeof row.STEP2_OWNER_TYPES === 'string' ? row.STEP2_OWNER_TYPES.trim() : '';
+      const ownerTokens = ownerRaw === '' ? [] : ownerRaw.split(',').map((s) => s.trim());
+      const ownersOk =
+        ownerTokens.length >= 1 &&
+        ownerTokens.every((t) => VALID_STAT_OWNER_TYPE_SET.has(t));
+
+      const catRaw =
+        typeof row.STEP2_CATEGORIES === 'string' ? row.STEP2_CATEGORIES.trim() : '';
+      let catsOk = true;
+      if (catRaw !== '') {
+        const catTokens = catRaw.split(',').map((s) => s.trim());
+        catsOk = catTokens.every((t) => t !== '' && t !== 'etc' && spotCatCodes.has(t));
+      }
+
+      if (!minCntOk || !startOk || !ownersOk || !catsOk) {
+        c.add(pkOf('NWD_STAT_SETTING', row));
+      }
+    }
     results.push(c.result());
   }
 

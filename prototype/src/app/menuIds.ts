@@ -18,6 +18,8 @@ export const FIXED_MENU_IDS = [
   'badgeAcquire',
   'terms',
   'page',
+  'statistics',
+  'statSetting',
   'admin',
   'role',
   'code',

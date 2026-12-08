@@ -146,6 +146,28 @@ export const FIXED_MENU_TREE: TopMenu[] = [
           { id: 'page', screenId: 'PGE-01', label: '페이지 관리', component: PagePage, caps: { update: true, download: false }, taskId: 'T18' },
         ],
       },
+      {
+        id: 'statGroup',
+        label: '통계',
+        items: [
+          {
+            id: 'statistics',
+            screenId: 'STA-01',
+            label: '나우다 통계',
+            component: makeNotReady('STA-01', '나우다 통계', 'T43~T48'),
+            caps: { update: false, download: true },
+            taskId: 'T43~T48',
+          },
+          {
+            id: 'statSetting',
+            screenId: 'STA-02',
+            label: '통계 기준 설정',
+            component: makeNotReady('STA-02', '통계 기준 설정', 'T42'),
+            caps: { update: true, download: false },
+            taskId: 'T42',
+          },
+        ],
+      },
     ],
   },
   {

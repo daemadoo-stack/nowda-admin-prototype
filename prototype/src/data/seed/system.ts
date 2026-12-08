@@ -30,6 +30,8 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     badgeAcquire: 'RUD',
     terms: 'RU',
     page: 'RU',
+    statistics: 'RD',
+    statSetting: 'RU',
     brd_notice: 'RU',
     admin: '',
     role: '',
@@ -54,6 +56,8 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     badgeAcquire: '',
     terms: 'R',
     page: 'RU',
+    statistics: 'R',
+    statSetting: '',
     brd_notice: 'RU',
     admin: '',
     role: '',
@@ -78,6 +82,8 @@ const ROLE_MENU_MATRIX: Record<'OPERATOR' | 'CONTENT' | 'VIEWER', Record<string,
     badgeAcquire: '',
     terms: 'R',
     page: 'R',
+    statistics: 'R',
+    statSetting: '',
     brd_notice: 'R',
     admin: '',
     role: '',
@@ -210,7 +216,7 @@ export function buildSystemSeed(
     },
   ];
 
-  // 기획서 7.6절 시드 권한별 화면 권한 (OPERATOR·CONTENT·VIEWER × (고정 21 + 시드 게시판 1 = 22개 메뉴) = 66건)
+  // 기획서 7.6절 시드 권한별 화면 권한 (OPERATOR·CONTENT·VIEWER × (고정 23 + 시드 게시판 1 = 24개 메뉴) = 72건)
   const seedMenuIds: string[] = [...FIXED_MENU_IDS, ...boardMenuIds];
   const NWD_ROLE_MENU: NwdRoleMenu[] = [];
   for (const roleId of ['OPERATOR', 'CONTENT', 'VIEWER'] as const) {

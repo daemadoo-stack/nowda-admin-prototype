@@ -101,6 +101,26 @@ export const TABLE_META: Record<TableName, TableMetaItem> = {
     pk: ['REVID'],
     audit: 'none',
   },
+  NWD_STAT_PARTNER: {
+    label: '제휴처 통계 속성',
+    pk: ['PARTNERID'],
+    audit: 'full',
+  },
+  NWD_STAT_PROGRAM: {
+    label: '특화프로그램',
+    pk: ['PROGRAM_ID'],
+    audit: 'full',
+  },
+  NWD_STAT_PROGRAM_PARTNER: {
+    label: '특화프로그램 참여업체',
+    pk: ['PROGRAM_ID', 'PARTNERID'],
+    audit: 'full',
+  },
+  NWD_STAT_SETTING: {
+    label: '통계 기준값',
+    pk: ['SETTING_ID'],
+    audit: 'full',
+  },
   NWD_BOARD_POST: {
     label: '게시판(게시글)',
     pk: ['POSTID'],
