@@ -32,7 +32,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">시스템 관리 (SYS)</span>
-  <span class="doc-head-meta">v1.1 · 2026-12-07</span>
+  <span class="doc-head-meta">v1.2 · 2026-12-08</span>
 </header>
 
 <div class="doc-layout">
@@ -981,6 +981,7 @@
       <tr><td>실제 개발(2027)</td><td>메뉴 레지스트리 대신 메뉴 테이블과 권한 테이블을 두고, 화면 숨김과 별도로 서버에서 권한을 검사해야 합니다(기획서 9장).</td></tr>
       <tr><td>새 메뉴(v0.4)</td><td>권한 표는 메뉴 레지스트리로 만들어 새 메뉴가 자동으로 들어갑니다: 나우다 관리 끝에 TRM-01 나우다 약관 관리·PGE-01 페이지 관리, 게시판 그룹 아래 게시판마다 BRD-03 행(사용여부 Y 게시판만, 시드 공지사항), 시스템 관리에 BRD-01 게시판 관리. 저장은 그때 보이는 메뉴의 행만 만들거나 고치고, 삭제된 게시판의 행은 건드리지 않습니다(기획서 4.4, <a href="brd.html#BRD-02">BRD-02</a>).</td></tr>
       <tr><td>새 메뉴(v0.5)</td><td>시스템 관리의 개인정보 다운로드 이력 다음에 <a href="#SYS-09">SYS-09</a> 개인정보 삭제 내역 행이 생깁니다. 조회·다운로드는 체크 상자, 수정은 '–'이고 개인정보 표시(자물쇠)는 없습니다. 시드 권한(운영자·콘텐츠 관리자·조회 전용)은 모두 꺼져 있습니다(T21).</td></tr>
+      <tr><td>새 메뉴(v1.2)</td><td>D-44(확정)가 확정되면 나우다 관리의 페이지 관리 다음에 그룹 '통계'와 2행이 생깁니다: <a href="sta.html#STA-01">STA-01</a> 나우다 통계(조회·다운로드 체크 상자, 수정 '–'), <a href="sta.html#STA-02">STA-02</a> 통계 기준 설정(조회·수정 체크 상자, 다운로드 '–'). 둘 다 개인정보 표시(자물쇠)가 없습니다. 시드 권한: 운영자 나우다 통계 조회·다운로드·통계 기준 설정 조회·수정, 콘텐츠 관리자·조회 전용은 나우다 통계 조회만(T41 예정).</td></tr>
     </tbody>
   </table>
   </div>
@@ -1600,7 +1601,11 @@
                           <tr><td class="l mono">VJ_DGT_RGD_ID_VERIFICATE</td><td class="l">회원 인증 관리</td><td class="r">1,200</td></tr><!-- T21 뒤 1,260, T38(예정) 뒤 1,264(관리자 등록 4건 포함, D-42 Q-PNT-02). 이 그림은 v0.2 시드 값 -->
                           <tr><td class="l mono">VJ_DGT_RGD_ID_APRV_REQ</td><td class="l">고향사랑 기부 포인트 신청관리</td><td class="r">40</td></tr>
                           <tr><td class="l mono">NWD_POINT_GRANT</td><td class="l">포인트 부여내역(T38 예정)</td><td class="r">1,500</td></tr><!-- v1.1: T39(예정, D-43 확정) 뒤 1,834(가입 서약 334건 추가) -->
-                          <tr><td class="l mono">NWD_POINT_GRANT_LOG</td><td class="l">포인트 부여내역(변경 이력)</td><td class="r">6</td></tr>
+                          <tr><td class="l mono">NWD_POINT_GRANT_LOG</td><td class="l">포인트 부여내역(변경 이력)</td><td class="r">6</td></tr><!-- v1.2: T41(예정, D-44 확정) 뒤 아래 4개 테이블이 더해지고 NWD_ROLE_MENU 72 -->
+                          <tr><td class="l mono">NWD_STAT_PARTNER</td><td class="l">제휴처 통계 속성(T41 예정)</td><td class="r">105</td></tr>
+                          <tr><td class="l mono">NWD_STAT_PROGRAM</td><td class="l">특화프로그램(T41 예정)</td><td class="r">1</td></tr>
+                          <tr><td class="l mono">NWD_STAT_PROGRAM_PARTNER</td><td class="l">특화프로그램 참여업체(T41 예정)</td><td class="r">9</td></tr>
+                          <tr><td class="l mono">NWD_STAT_SETTING</td><td class="l">통계 기준값(T41 예정)</td><td class="r">1</td></tr>
                           <tr><td class="l mono">VJ_DGT_PARTNERS</td><td class="l">제휴처 정보/혜택 관리</td><td class="r">120</td></tr>
                           <tr><td class="l mono">VJ_DGT_RGD_ID_STORE</td><td class="l">제휴처 정보/혜택 관리(QR 대장)</td><td class="r">140</td></tr>
                           <tr><td class="l mono">VJ_DGT_COUPON</td><td class="l">제휴처 쿠폰 관리</td><td class="r">12</td></tr>
@@ -1770,6 +1775,7 @@
       <tr><td>접근</td><td>시드 권한 중 최고관리자만 봅니다. viewer로 로그인하면 시스템 관리 상단 메뉴가 없습니다(T02).</td></tr>
       <tr><td>실제 개발(2027)</td><td>이 화면은 만들지 않습니다. 데이터는 서버·DB에 두고(기획서 9장), 정합성 규칙은 DB 제약과 서버 검증으로 지킵니다.</td></tr>
       <tr><td>가입 서약 포인트(v1.1)</td><td>D-43(2026-12-07 확정, 기획서 1.13절)에 따라 T39가 NWD_POINT_GRANT를 1,834(가입 서약 334건이 끝에 붙음 — 기존 1,500건과 부여 내역 ID는 그대로), NWD_CODE를 29로 늘리고 <code>SEED_VERSION</code>을 12로 올립니다. 정합성 규칙 IR-19(가입 서약 내역은 회원마다 정상 1건 이하, 자동은 삭제분 포함 1건 이하, 자동 내역의 부여일시 = 가입일시)를 더하고 IR-14(종류별 연결)에 가입 서약을 넣습니다(기획서 7.2·7.6).</td></tr>
+      <tr><td>나우다 통계(v1.2)</td><td>D-44(2026-12-08 사용자 요청, <b>확정</b>, 기획서 1.14절)가 확정되면 T41이 통계 설정 테이블 4개(NWD_STAT_PARTNER 105, NWD_STAT_PROGRAM 1, NWD_STAT_PROGRAM_PARTNER 9, NWD_STAT_SETTING 1)를 더하고 NWD_ROLE_MENU를 72로, <code>SEED_VERSION</code>을 13으로 올립니다. 정합성 점검에 F-42~F-44·U-13·IR-20·IR-21이 더해집니다(시드 위반 0건). 인증·회원 등 기존 테이블 건수는 그대로입니다(<a href="sta.html#Q-STA-07">Q-STA-07</a>).</td></tr>
       <tr><td>새 테이블·규칙(v0.5)</td><td>T21이 건수 표에 NWD_MEMBER_DAILY_STAT 90('개인정보 삭제 내역', NWD_PRIVACY_LOG 바로 다음)을 더하고, VJ_DGT_RGD_ID는 탈퇴 회원 36명이 끝에 붙어 336(미리보기에 WITHDRAWN_AT 열, 앞 20행은 빈 값, 끝쪽 탈퇴 회원은 NAME '탈퇴회원', GENDER·BIRTHYEAR·MOBILE·REGION·NATION <code>*</code>), VJ_DGT_RGD_ID_VERIFICATE는 탈퇴 회원의 인증 60건이 붙어 1,260, NWD_ROLE_MENU는 +3. 정합성 규칙 U-11(대상일자 중복 없음)·IR-09(집계 = 회원 테이블로 다시 센 값)·IR-10(빠진 날 없음·총 보유수 연속성)·IR-11(탈퇴일시 ≥ 가입일시)·IR-12(탈퇴 회원 개인 식별 저장값 '탈퇴회원'·<code>*</code>, 쿠폰 코드·배지 획득 스냅샷 포함)를 더합니다(기획서 7.2·7.6). 버튼 ⑮.</td></tr>
       <tr><td>새 테이블(v0.4)</td><td>T16~T19가 건수 표·미리보기·정합성 점검에 테이블과 규칙을 더합니다: NWD_TERMS_VERSION, NWD_PAGE, NWD_PAGE_REVISION, NWD_BOARD_POST, NWD_BOARD_ATTACH(나우다 관리 메뉴 순서), NWD_BOARD, NWD_BOARD_CATEGORY(공통코드 관리 다음). 규칙 F-23~F-31, L-02, U-08~U-10, IR-02~IR-08(기획서 7.2). 건수는 각 작업 단위의 완료 기준을 따릅니다.</td></tr>
     </tbody>
@@ -2245,7 +2251,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v1.1 · 시스템 관리(SYS) · 2026-12-07 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md, 공통 결정(2026-11-30) · 화면의 모든 이름·이메일·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v1.2 · 시스템 관리(SYS) · 2026-12-08 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md, 공통 결정(2026-11-30) · 화면의 모든 이름·이메일·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>

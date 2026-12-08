@@ -19,7 +19,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">공통 (CMN)</span>
-  <span class="doc-head-meta">v0.9 · 2026-12-07</span>
+  <span class="doc-head-meta">v1.2 · 2026-12-08</span>
 </header>
 
 <div class="doc-layout">
@@ -281,6 +281,7 @@
                 <li class="wf-nav-group">배지 관리</li>
                 <li class="wf-nav-group is-leaf">나우다 약관 관리</li>
                 <li class="wf-nav-group is-leaf">페이지 관리</li>
+                <li class="wf-nav-group">통계</li>
                 <li class="wf-nav-group">게시판</li>
               </ul>
             </div>
@@ -408,7 +409,7 @@
       <tr><td><span class="mk">3</span></td><td>상단 메뉴</td><td>'나우다 관리' '시스템 관리' 두 개, 가로 메뉴. 고른 메뉴를 강조. 로그인 직후 기본 '나우다 관리'</td><td>누르면 좌측 메뉴만 그 상단 메뉴의 그룹으로 바뀝니다(탭은 열리지 않음). 조회 권한이 있는 화면이 하나도 없는 상단 메뉴는 보이지 않습니다(예: 운영자 권한 → '시스템 관리' 없음). 탭을 고르면 그 화면의 상단 메뉴가 강조됩니다</td><td><code>NWD_ROLE_MENU.READ_YN</code>, <code>NWD_ROLE.SYSTEM_YN</code>, sessionStorage <code>nowda-admin-tabs</code></td></tr>
       <tr><td><span class="mk">4</span></td><td>'내부망 · 프로토타입' 태그</td><td>고정 표시. 프로토타입은 내부망으로 간주해 개인정보 화면까지 모두 동작합니다</td><td>동작 없음. 외부망 모드 전환은 범위 밖(기획서 2.2)</td><td>-</td></tr>
       <tr><td><span class="mk">5</span></td><td>관리자 이름(권한명) ▾</td><td><code>{관리자 이름}({권한명})</code>, 예: 시스템관리자(최고관리자). 관리자 이름은 마스킹하지 않음</td><td>누르면 펼침 메뉴(㉑~㉓)</td><td><code>NWD_ADMIN.ADMIN_NAME</code>, <code>NWD_ROLE.ROLE_NAME</code></td></tr>
-      <tr><td><span class="mk">6</span></td><td>좌측 메뉴</td><td>제목 'NAVIGATION'. 고른 상단 메뉴의 그룹을 메뉴 레지스트리 순서로 보여 줌(나우다 관리: 메인페이지 관리 · 나우다 이벤트 관리 · 회원 관리 · 제휴처 관리 · 배지 관리)</td><td>그룹을 누르면 펼침·접힘, 하위 메뉴를 누르면 그 탭을 열거나 이미 있으면 그 탭으로 이동. 조회 권한이 없는 메뉴는 숨기고, 하위가 모두 숨으면 그룹도 숨김. 활성 탭의 메뉴를 강조하고 그 그룹을 자동으로 펼침. 다른 그룹도 직접 펼쳐 둘 수 있고 자동으로 접지 않음(<a href="#Q-CMN-08">Q-CMN-08</a>)</td><td>메뉴 레지스트리, <code>NWD_ROLE_MENU.READ_YN</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>좌측 메뉴</td><td>제목 'NAVIGATION'. 고른 상단 메뉴의 그룹을 메뉴 레지스트리 순서로 보여 줌(나우다 관리: 메인페이지 관리 · 나우다 이벤트 관리 · 회원 관리 · 제휴처 관리 · 배지 관리 · 나우다 약관 관리 · 페이지 관리 · 통계(v1.2, D-44 확정 — 나우다 통계·통계 기준 설정, <a href="sta.html">sta.html</a>) · 게시판)</td><td>그룹을 누르면 펼침·접힘, 하위 메뉴를 누르면 그 탭을 열거나 이미 있으면 그 탭으로 이동. 조회 권한이 없는 메뉴는 숨기고, 하위가 모두 숨으면 그룹도 숨김. 활성 탭의 메뉴를 강조하고 그 그룹을 자동으로 펼침. 다른 그룹도 직접 펼쳐 둘 수 있고 자동으로 접지 않음(<a href="#Q-CMN-08">Q-CMN-08</a>)</td><td>메뉴 레지스트리, <code>NWD_ROLE_MENU.READ_YN</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>하위 없는 그룹</td><td>그룹 줄 자체가 메뉴(예: 나우다 이벤트 관리, 시스템 관리의 관리자 계정 관리·권한 관리·공통코드 관리·개인정보 다운로드 이력·개인정보 삭제 내역)</td><td>누르면 탭을 엶</td><td><code>MenuGroup.leaf</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>개인정보 메뉴 표시</td><td>메뉴명 옆 자물쇠 아이콘 + 작은 '내부망' 태그. 대상 5개: 발급 회원 관리, 회원 인증 관리, 고향사랑 기부 포인트 신청관리, 제휴처 쿠폰 관리, 배지 획득 통계. [v0.9, D-42 확정 — T38 예정] 포인트 부여내역을 더해 6개</td><td>표시만 함. 접근은 화면별 권한으로 막음(별도 '개인정보 접근' 설정 없음, <a href="#CR-01">CR-01</a>)</td><td><code>MenuItem.privacy</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>'메인' 탭</td><td>탭 바 첫 자리 고정, × 없음</td><td>누르면 <a href="#CMN-03">CMN-03</a>. '전체 탭 닫기' 뒤에도 남음. 권한과 관계없이 모두 봄</td><td>(메뉴 ID <code>home</code>, 권한 대상 아님)</td></tr>
@@ -517,6 +518,7 @@
                 <li class="wf-nav-group">배지 관리</li>
                 <li class="wf-nav-group is-leaf">나우다 약관 관리</li>
                 <li class="wf-nav-group is-leaf">페이지 관리</li>
+                <li class="wf-nav-group">통계</li>
                 <li class="wf-nav-group">게시판</li>
               </ul>
             </div>
@@ -560,7 +562,7 @@
       <tr><td><span class="mk">1</span></td><td>'메인' 탭</td><td>탭 바 첫 자리, × 없음</td><td>누르면 이 화면</td><td>-</td></tr>
       <tr><td><span class="mk">2</span></td><td>브레드크럼</td><td>'메인' 탭이면 '홈'만(<a href="#Q-CMN-15">Q-CMN-15</a> 정리됨)</td><td>홈 아이콘 = 이 화면</td><td>-</td></tr>
       <tr><td><span class="mk">3</span></td><td>제목</td><td>'나우다 관리자'</td><td>-</td><td>-</td></tr>
-      <tr><td><span class="mk">4</span></td><td>안내 3줄</td><td><span class="msg">위쪽 메뉴에서 업무 영역을, 왼쪽 메뉴에서 화면을 고르세요.</span><br><span class="msg">대시보드·통계는 이후 추가될 예정입니다.</span><br><span class="msg">데이터는 이 브라우저에 저장된 더미 데이터입니다.</span> <span class="badge badge--proto">프로토타입 전용</span>(셋째 줄)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">4</span></td><td>안내 3줄</td><td><span class="msg">위쪽 메뉴에서 업무 영역을, 왼쪽 메뉴에서 화면을 고르세요.</span><br><span class="msg">대시보드·통계는 이후 추가될 예정입니다.</span>(v1.2 D-44 확정 뒤 T43(예정)에서 <span class="msg">통계는 '나우다 관리 &gt; 통계'에서 볼 수 있습니다. 대시보드는 이후 추가될 예정입니다.</span>로 바뀜)<br><span class="msg">데이터는 이 브라우저에 저장된 더미 데이터입니다.</span> <span class="badge badge--proto">프로토타입 전용</span>(셋째 줄)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">5</span></td><td>로그인 관리자 정보</td><td>관리자 이름, 권한명, 직전 로그인 시각(항목명 '직전 로그인', <code>YYYY-MM-DD HH:mm</code>, 이전 기록이 없으면 <code>-</code>). 관리자 이름은 마스킹하지 않음. 배치는 정해지지 않아 세 줄 표로 그림</td><td>표시만. 헤더 ㉑과 같은 값(<a href="#Q-CMN-05">Q-CMN-05</a>)</td><td><code>NWD_ADMIN.ADMIN_NAME</code>, <code>NWD_ROLE.ROLE_NAME</code>, 세션 <code>PREV_LOGIN_AT</code></td></tr>
       <tr><td><span class="mk">6</span></td><td>[더미 데이터 관리 열기] <span class="badge badge--proto">프로토타입 전용</span></td><td>SYS-07 더미 데이터 관리(<code>dummyData</code>)의 조회 권한이 있을 때만 보임</td><td>누르면 '더미 데이터 관리' 탭을 열고(있으면 이동) 상단 메뉴 강조·좌측 메뉴가 '시스템 관리'로 바뀜</td><td><code>NWD_ROLE_MENU.READ_YN</code>(dummyData)</td></tr>
     </tbody>
@@ -1345,7 +1347,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v0.9 · 공통(CMN) · 2026-12-07 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v1.2 · 공통(CMN) · 2026-12-08 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
