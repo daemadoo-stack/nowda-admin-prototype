@@ -22,6 +22,7 @@ export type DataTableProps<T extends object> = {
   rowSelection?: TableProps<T>['rowSelection'];
   rowClassName?: (record: T, index: number) => string;
   onSortChange?: (sort: DataTableSort | null) => void;
+  defaultPageSize?: number;
 };
 
 const PAGE_SIZE_OPTIONS = [10, 20, 30, 40, 50, 100].map((n) => ({
@@ -120,10 +121,11 @@ export function DataTable<T extends object>({
   rowSelection,
   rowClassName,
   onSortChange,
+  defaultPageSize = 10,
 }: DataTableProps<T>) {
   const sizeSelectId = useId();
   const [page, setPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(10);
+  const [pageSize, setPageSize] = useState<number>(defaultPageSize);
   const [sortState, setSortState] = useState<DataTableSort | null>(defaultSort ?? null);
 
   // 검색 조건 변경 등으로 행 집합(키 목록)이 바뀌면 1페이지로 이동
@@ -264,7 +266,11 @@ export function DataTable<T extends object>({
         onRow={
           onRowClick
             ? (record) => ({
-                onClick: () => onRowClick(record),
+                onClick: (e) => {
+                  const target = e.target as HTMLElement | null;
+                  if (target?.closest('.ant-table-selection-column')) return;
+                  onRowClick(record);
+                },
               })
             : undefined
         }

@@ -13,6 +13,7 @@ import { MemberListPage } from '../features/member/MemberListPage';
 import { PagePage } from '../features/page/PagePage';
 import { PartnerPage } from '../features/partner/PartnerPage';
 import { PointHistoryPage } from '../features/pointHistory/PointHistoryPage';
+import { StatSettingPage } from '../features/statistics/setting/StatSettingPage';
 import { AdminPage } from '../features/system/admin/AdminPage';
 import { BoardAdminPage } from '../features/system/boardAdmin/BoardAdminPage';
 import { CodePage } from '../features/system/code/CodePage';
@@ -162,7 +163,7 @@ export const FIXED_MENU_TREE: TopMenu[] = [
             id: 'statSetting',
             screenId: 'STA-02',
             label: '통계 기준 설정',
-            component: makeNotReady('STA-02', '통계 기준 설정', 'T42'),
+            component: StatSettingPage,
             caps: { update: true, download: false },
             taskId: 'T42',
           },
