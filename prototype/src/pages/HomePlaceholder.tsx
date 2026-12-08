@@ -29,7 +29,7 @@ export function HomePlaceholder() {
 
       <ul className="home-guides">
         <li>위쪽 메뉴에서 업무 영역을, 왼쪽 메뉴에서 화면을 고르세요.</li>
-        <li>대시보드·통계는 이후 추가될 예정입니다.</li>
+        <li>통계는 &apos;나우다 관리 &gt; 통계&apos;에서 볼 수 있습니다. 대시보드는 이후 추가될 예정입니다.</li>
         <li>데이터는 이 브라우저에 저장된 더미 데이터입니다.</li>
       </ul>
 

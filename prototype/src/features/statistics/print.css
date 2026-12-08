@@ -1,0 +1,101 @@
+/*
+ * STA-01 나우다 통계 인쇄(PDF 저장) 스타일 (기획서 6.22.2절 'PDF 저장', T43)
+ * - body.sta-print-active 클래스로 범위를 묶어 나우다 통계 탭이 활성일 때만 적용한다.
+ * - @page { size: A4 landscape; margin: 10mm; }는 StatisticsPage 활성 시 동적 스타일로 적용한다.
+ */
+@media print {
+  body.sta-print-active {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.sta-print-active .app-shell,
+  body.sta-print-active .app-body,
+  body.sta-print-active .app-main,
+  body.sta-print-active .app-tabs-wrap,
+  body.sta-print-active .app-tabs,
+  body.sta-print-active .ant-tabs-content-holder,
+  body.sta-print-active .ant-tabs-content,
+  body.sta-print-active .app-content {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    display: block !important;
+  }
+
+  /* 숨길 공통 레이아웃 및 화면 조작 요소 */
+  body.sta-print-active .app-header,
+  body.sta-print-active .app-side,
+  body.sta-print-active .app-tabs-nav,
+  body.sta-print-active .app-breadcrumb,
+  body.sta-print-active .app-footer,
+  body.sta-print-active .ant-tabs-tabpane-hidden,
+  body.sta-print-active .sta-no-print {
+    display: none !important;
+  }
+
+  body.sta-print-active .page-panel {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.sta-print-active .page-panel-head {
+    background: #2d8fd5 !important;
+    color: #ffffff !important;
+    padding: 8px 12px !important;
+    border-radius: 4px !important;
+  }
+
+  body.sta-print-active .page-panel-body {
+    padding: 10px 0 0 !important;
+  }
+
+  body.sta-print-active .sta-condition-bar {
+    margin-bottom: 10px !important;
+  }
+
+  /* 지표 줄·카드·집계 기준은 페이지 사이에서 잘리지 않도록 */
+  body.sta-print-active .sta-kpi-bar {
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body.sta-print-active .sta-section-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  body.sta-print-active .sta-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* ⑤ 집계 기준 안내는 인쇄 시 항상 펼친 상태로 출력 */
+  body.sta-print-active .sta-notes-wrap {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body.sta-print-active .sta-notes-collapse .ant-collapse-content,
+  body.sta-print-active .sta-notes-collapse .ant-collapse-content-hidden {
+    display: block !important;
+    height: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  body.sta-print-active .sta-notes-collapse .ant-collapse-expand-icon {
+    display: none !important;
+  }
+}

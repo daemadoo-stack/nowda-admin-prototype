@@ -8,7 +8,7 @@ export async function exportXlsx(
   fileName: string,
   sheetName: string,
   headers: string[],
-  rows: Array<Array<string | number>>
+  rows: Array<Array<string | number | null>>
 ): Promise<void> {
   const workbook = new ExcelJS.Workbook();
   workbook.created = new Date();
@@ -27,10 +27,12 @@ export async function exportXlsx(
   headerRow.height = 24;
 
   for (const row of rows) {
-    const addedRow = worksheet.addRow(row);
+    const addedRow = worksheet.addRow(row.map((cell) => (cell === null ? '' : cell)));
     row.forEach((cellVal, colIdx) => {
       if (typeof cellVal === 'number') {
-        addedRow.getCell(colIdx + 1).numFmt = '#,##0';
+        addedRow.getCell(colIdx + 1).numFmt = Number.isInteger(cellVal)
+          ? '#,##0'
+          : '#,##0.0#';
       }
     });
   }

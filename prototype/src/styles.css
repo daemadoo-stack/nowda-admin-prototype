@@ -5913,3 +5913,291 @@ body,
   font-size: 13px;
   line-height: 1.55;
 }
+
+/* ───────── T43 나우다 통계 (STA-01) ───────── */
+.sta-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sta-filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sta-filter-card {
+  border: 1px solid #d9e2ec;
+  background: #f8fafc;
+}
+
+.sta-filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+}
+
+.sta-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sta-filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.sta-filter-step2-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sta-filter-step2-hint {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.sta-step2-active .ant-select-selector {
+  border-color: #fa8c16 !important;
+  background-color: #fffbe6 !important;
+  box-shadow: 0 0 0 1px rgba(250, 140, 22, 0.25) !important;
+}
+
+.sta-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.sta-condition-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 2px 0;
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.sta-condition-line {
+  word-break: keep-all;
+}
+
+/* ② 지표 줄 */
+.sta-kpi-bar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 6px;
+}
+
+@media (max-width: 1199px) {
+  .sta-kpi-bar {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+.sta-kpi-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-right: 10px;
+  border-right: 1px solid #eef2f6;
+}
+
+.sta-kpi-item:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.sta-kpi-item .ant-statistic-title {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sta-kpi-item .ant-statistic-content {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.sta-kpi-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #6b7280;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+/* ③ 바로가기 줄 */
+.sta-shortcut-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e5e9f0;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.sta-shortcut-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sta-shortcut-sep {
+  color: #9ca3af;
+}
+
+.sta-shortcut-btn {
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  color: #1b6ca8;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.sta-shortcut-btn:hover {
+  color: #2d8fd5;
+  background: #e8f4fc;
+  text-decoration: underline;
+}
+
+/* ④ 섹션 제목 및 빈 자리 */
+.sta-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-margin-top: 64px;
+}
+
+.sta-section-title {
+  margin: 4px 0 0;
+  padding: 0 0 6px 8px;
+  border-left: 3px solid #2d8fd5;
+  border-bottom: 1px solid #e5e9f0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.35;
+}
+
+.sta-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* StatCard 공통 */
+.sta-card {
+  border: 1px solid #d9e2ec;
+  border-radius: 6px;
+  height: 100%;
+}
+
+.sta-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.sta-card-title-wrap {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sta-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.35;
+}
+
+.sta-card-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.sta-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sta-excel-btn:not(:disabled) {
+  color: #1d6f42;
+  border-color: #a7d7bc;
+}
+
+.sta-excel-btn:not(:disabled):hover {
+  color: #155733 !important;
+  border-color: #1d6f42 !important;
+  background-color: #f0faf4 !important;
+}
+
+.sta-card-body {
+  min-width: 0;
+}
+
+.sta-card-empty {
+  margin: 16px 0;
+}
+
+/* ⑤ 집계 기준 안내 */
+.sta-notes-wrap {
+  margin-top: 6px;
+}
+
+.sta-notes-collapse {
+  background: #f8fafc;
+  border-color: #d9e2ec;
+}
+
+.sta-notes-collapse .ant-collapse-header {
+  font-weight: 600;
+  color: #374151;
+}
+
+.sta-notes-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: #4b5563;
+  line-height: 1.6;
+}

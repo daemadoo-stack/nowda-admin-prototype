@@ -14,6 +14,7 @@ import { PagePage } from '../features/page/PagePage';
 import { PartnerPage } from '../features/partner/PartnerPage';
 import { PointHistoryPage } from '../features/pointHistory/PointHistoryPage';
 import { StatSettingPage } from '../features/statistics/setting/StatSettingPage';
+import { StatisticsPage } from '../features/statistics/StatisticsPage';
 import { AdminPage } from '../features/system/admin/AdminPage';
 import { BoardAdminPage } from '../features/system/boardAdmin/BoardAdminPage';
 import { CodePage } from '../features/system/code/CodePage';
@@ -155,7 +156,7 @@ export const FIXED_MENU_TREE: TopMenu[] = [
             id: 'statistics',
             screenId: 'STA-01',
             label: '나우다 통계',
-            component: makeNotReady('STA-01', '나우다 통계', 'T43~T48'),
+            component: StatisticsPage,
             caps: { update: false, download: true },
             taskId: 'T43~T48',
           },
