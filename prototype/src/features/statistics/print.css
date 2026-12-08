@@ -81,6 +81,22 @@
     page-break-inside: avoid;
   }
 
+  body.sta-print-active .sta-mini-stats--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  body.sta-print-active .sta-chart-wrap,
+  body.sta-print-active .sta-donut-canvas,
+  body.sta-print-active .recharts-responsive-container {
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  body.sta-print-active .sta-bar-list {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
   /* ⑤ 집계 기준 안내는 인쇄 시 항상 펼친 상태로 출력 */
   body.sta-print-active .sta-notes-wrap {
     break-inside: avoid;

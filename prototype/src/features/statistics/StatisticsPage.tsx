@@ -18,6 +18,7 @@ import {
 } from '../../data/queries/statistics/types';
 import { FilterBar } from './FilterBar';
 import { KpiBar } from './KpiBar';
+import { UseSection } from './sections/UseSection';
 import { StatNotes } from './StatNotes';
 import './print.css';
 
@@ -245,7 +246,13 @@ export function StatisticsPage() {
 
         <section id="sta-sec-use" className="sta-section">
           <h3 className="sta-section-title">① 나우다 사용(인증)</h3>
-          <div className="sta-section-body" />
+          <UseSection
+            base={base}
+            filter={filter}
+            filtered={filtered}
+            metrics={metrics}
+            onChangeFilter={setFilter}
+          />
         </section>
 
         <section id="sta-sec-foreign" className="sta-section">
