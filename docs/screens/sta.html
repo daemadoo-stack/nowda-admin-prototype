@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>화면설계서 · 통계</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/screens.css">
+<script src="assets/screens.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="page">
+
+<header class="doc-head">
+  <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
+  <span class="doc-head-sep">/</span>
+  <span class="doc-head-group">통계 (STA)</span>
+  <span class="doc-head-meta">v1.2 · 2026-12-08 · 결정 대기(D-44)</span>
+</header>
+
+<div class="doc-layout">
+
+<nav class="toc" aria-label="이 페이지 목차" data-toc>
+  <p class="toc-title">화면</p>
+  <ul>
+    <li><a href="#STA-01"><span class="toc-id">STA-01</span>나우다 통계</a></li>
+    <li><a href="#STA-02"><span class="toc-id">STA-02</span>통계 기준 설정</a></li>
+    <li><a href="#STA-02-P01"><span class="toc-id">STA-02-P01</span>제휴처 통계 속성</a></li>
+  </ul>
+  <p class="toc-title">기타</p>
+  <ul>
+    <li><a href="#questions">확인 필요</a></li>
+  </ul>
+  <p class="toc-title">문서</p>
+  <ul>
+    <li><a href="index.html">목차로</a></li>
+    <li><a href="cmn.html#rules">공통 규칙</a></li>
+    <li><a href="cmn.html#parts">공통 부품 표기</a></li>
+  </ul>
+</nav>
+
+<main id="main" class="doc-main">
+
+<section class="group-intro" id="top">
+  <p class="eyebrow">그룹 페이지 · STA</p>
+  <h1>통계 (STA)</h1>
+  <p class="lead">사용자가 따로 쓰는 '나우다 통계 대시보드'의 화면 구성을 전용 관리자 안으로 옮긴 그룹입니다(D-44, 2026-12-08 사용자 요청, <b>결정 대기</b> — 그림과 설명은 추천안 기준). 원본은 실제 운영 값을 지운 구조본만 참고했고, 그림의 숫자·제휴처 이름은 모두 더미 값입니다. 공통 규칙은 <a href="cmn.html#rules">cmn.html</a>을 따릅니다.</p>
+  <div class="table-scroll">
+  <table class="tbl">
+    <thead><tr><th>화면 ID</th><th>화면명</th><th>종류</th><th>개인정보</th><th>구현 작업</th></tr></thead>
+    <tbody>
+      <tr><td class="mono"><a href="#STA-01">STA-01</a></td><td>나우다 통계</td><td>화면</td><td>-</td><td>T43~T48(예정)</td></tr>
+      <tr><td class="mono"><a href="#STA-02">STA-02</a></td><td>통계 기준 설정(제휴처 통계 속성 · 특화프로그램 · 2단계 기준)</td><td>화면</td><td>-</td><td>T42(예정)</td></tr>
+      <tr><td class="mono"><a href="#STA-02-P01">STA-02-P01</a></td><td>제휴처 통계 속성 팝업</td><td>팝업</td><td>-</td><td>T42(예정)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul>
+    <li><b>메뉴</b>: 나우다 관리 › 통계(새 그룹, 페이지 관리 다음 · 게시판 앞) › 나우다 통계(<code>statistics</code>) / 통계 기준 설정(<code>statSetting</code>). 메뉴·권한 행·설정 테이블은 T41(예정).</li>
+    <li><b>개인정보</b>: 두 화면 모두 집계값만 있어 개인정보 화면이 아닙니다. [엑셀]은 사유 입력·다운로드 이력 없이 다운로드 권한으로만 막습니다(<a href="#Q-STA-08">Q-STA-08</a>).</li>
+    <li><b>지표 정의</b>: 기획서 6.22.1 S-01~S-20. 이 페이지의 설명은 그 번호를 가리킵니다.</li>
+  </ul>
+</section>
+
+<!-- =====================================================================
+     STA-01 나우다 통계 — v1.2, D-44(결정 대기)
+     ===================================================================== -->
+<section class="screen" id="STA-01" aria-labelledby="STA-01-t">
+  <header class="screen-head">
+    <p class="screen-id">STA-01</p>
+    <h2 id="STA-01-t">나우다 통계</h2>
+    <span class="badge badge--kind">화면</span>
+    <span class="badge badge--q">결정 대기 D-44</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">STA-01</td><th scope="row">화면명</th><td>나우다 통계</td></tr>
+      <tr><th scope="row">종류</th><td>화면(조회·엑셀 전용)</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 통계 › 나우다 통계 (statistics)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '나우다 통계' · 주소 <code>#/statistics</code></td><th scope="row">개인정보</th><td>아니오(집계값만)</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b>–</b></span><span>다운로드 <b class="on">●</b></span></span></td><th scope="row">관련 테이블</th><td><code>VJ_DGT_RGD_ID</code>, <code>VJ_DGT_RGD_ID_VERIFICATE</code>, <code>VJ_DGT_PARTNERS</code>, <code>VJ_DGT_RGD_ID_STORE</code>, <code>NWD_STAT_PARTNER</code>, <code>NWD_STAT_PROGRAM</code>, <code>NWD_STAT_PROGRAM_PARTNER</code>, <code>NWD_STAT_SETTING</code>, <code>NWD_CODE</code>(nowdaSpotCategory)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>1.14, 6.22.1, 6.22.2, 9장 '통계 개발 메모'</td><th scope="row">구현 작업</th><td>T43(뼈대) · T44·T45(섹션 ①②) · T46(③④⑤) · T47(⑥) · T48(⑦) — 예정</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>STA-01 · 처음 열기(필터 없음)</b> — 위에서 아래로 필터 → 지표 → 바로가기 → 섹션 ①~⑦ → 집계 기준. 카드 안 그래프는 자리만 그렸고, 숫자는 시드 규모(회원 336명, 인증 약 1,260건)에 맞춘 예시입니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="STA-01 나우다 통계 와이어프레임">
+      <div class="wf wf--w1120">
+          <div class="wf-app">
+            <div class="wf-header">
+              <span class="wf-iconbtn">≡</span>
+              <span class="wf-logo"><b>NOWDA</b>나우다 관리자</span>
+              <span class="wf-topmenu"><span class="is-active">나우다 관리</span><span>시스템 관리</span></span>
+              <span class="wf-spacer"></span>
+              <span class="wf-tag">내부망 · 프로토타입</span>
+              <span class="wf-user">시스템관리자(최고관리자) ▾</span>
+            </div>
+            <div class="wf-body">
+              <div class="wf-side">
+                <p class="wf-side-title">NAVIGATION</p>
+                <ul class="wf-nav">
+                  <li class="wf-nav-group">메인페이지 관리</li>
+                  <li class="wf-nav-group is-leaf">나우다 이벤트 관리</li>
+                  <li class="wf-nav-group">회원 관리</li>
+                  <li class="wf-nav-group">제휴처 관리</li>
+                  <li class="wf-nav-group">배지 관리</li>
+                  <li class="wf-nav-group is-leaf">나우다 약관 관리</li>
+                  <li class="wf-nav-group is-leaf">페이지 관리</li>
+                  <li class="wf-nav-group is-open">통계</li>
+                  <li class="wf-nav-item is-active">나우다 통계</li>
+                  <li class="wf-nav-item">통계 기준 설정</li>
+                  <li class="wf-nav-group">게시판</li>
+                </ul>
+              </div>
+              <div class="wf-main">
+                <div class="wf-tabs">
+                  <span class="wf-tab">메인</span>
+                  <span class="wf-tab is-active">나우다 통계 <span class="wf-x">×</span></span>
+                  <span class="wf-spacer"></span>
+                  <span class="wf-tabs-tools"><span class="wf-btn wf-btn--sm">‹</span><span class="wf-btn wf-btn--sm">›</span><span class="wf-btn wf-btn--sm">탭 ▾</span></span>
+                </div>
+                <div class="wf-crumb"><b>⌂ 홈</b> / 나우다 관리 / 통계 / 나우다 통계</div>
+                <div class="wf-content">
+                <div class="wf-panel">
+                  <div class="wf-panel-title">나우다 통계</div>
+                  <div class="wf-panel-body">
+                    <div class="wf-search"><span class="mk mk--tl">1</span>
+                      <div class="wf-search-item"><span class="wf-label">기간 선택</span><span class="wf-input w-200"><span class="wf-ph">시작일 ~ 종료일</span></span></div>
+                      <div class="wf-search-item"><span class="wf-label">연도</span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="wf-label">연월</span><span class="wf-select w-120">전체</span></div>
+                      <div class="wf-search-item"><span class="wf-label">공영/민영</span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="wf-label">카테고리</span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="wf-label">내/외국인</span><span class="wf-select w-100">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">2</span><span class="wf-label">2단계 기준(인증 당시 누적 10회)</span><span class="wf-select w-120">미적용</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">3</span><span class="wf-label">특화프로그램</span><span class="wf-select w-200">전체</span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">4</span><span class="wf-label">제휴처명</span><span class="wf-input w-200"><span class="wf-ph">이름 일부 입력</span></span></div>
+                      <div class="wf-search-item"><span class="mk mk--tl">5</span><span class="wf-label">제외할 제휴처</span><span class="wf-input w-200"><span class="wf-ph">이름 입력 후 선택</span></span></div>
+                      <div class="wf-search-item"><span class="wf-btn"><span class="mk mk--tl">6</span>초기화</span><span class="wf-btn wf-btn--primary"><span class="mk mk--tl">7</span>PDF 저장</span></div>
+                    </div>
+                    <p class="wf-help"><span class="mk mk--in">8</span>자료 범위: 인증 2026-06-04 ~ 2026-12-01 · 가입 2025-12-01 ~ 2026-12-01<br>적용: 전체 기간</p>
+                    <div class="wf-box"><span class="mk mk--tl">9</span>
+                      <div class="wf-h">
+                        <span class="wf-v" style="min-width:120px"><span class="wf-help">가입자수</span><b>336</b><span class="wf-help">기간·내외국인 조건만 적용</span></span>
+                        <span class="wf-v" style="min-width:120px"><span class="wf-help">사용수</span><b>1,183</b><span class="wf-help">가입자 대비 352.1%</span></span>
+                        <span class="wf-v" style="min-width:120px"><span class="wf-help">이용자수(중복제거)</span><b>298</b><span class="wf-help">가입자 대비 88.7%</span></span>
+                        <span class="wf-v" style="min-width:110px"><span class="wf-help">인증 제휴처</span><b>101</b><span class="wf-help">사용 1건 이상</span></span>
+                        <span class="wf-v" style="min-width:120px"><span class="wf-help">고객혜택금액(추정)</span><b>254만</b><span class="wf-help">2,540,000원</span></span>
+                        <span class="wf-v" style="min-width:120px"><span class="wf-help">제휴처 소비금액(추정)</span><b>1,512만</b><span class="wf-help">15,120,000원</span></span>
+                        <span class="wf-v" style="min-width:120px"><span class="wf-help">예상추정소비금액</span><b>3,488만</b><span class="wf-help">34,880,000원 · 동행자 포함</span></span>
+                      </div>
+                    </div>
+                    <p class="wf-h"><span class="mk mk--in">10</span><span class="wf-link">나우다 사용(인증)</span> · <span class="wf-link">내/외국인 비율</span> · <span class="wf-link">제휴처별</span> · <span class="wf-link">제휴처 인증 현황</span> · <span class="wf-link">월별·일자별 표</span> · <span class="wf-link">제주 스팟 특화프로그램(예시)</span> · <span class="wf-link">나우다 가입</span></p>
+
+                    <p class="wf-title"><span class="mk mk--in">11</span>① 나우다 사용(인증)</p>
+                    <div class="wf-box"><div class="wf-h wf-between"><b>C01 재사용 지표</b><span class="wf-btn wf-btn--sm wf-btn--excel"><span class="mk mk--tl">12</span>엑셀</span></div>
+                      <p class="wf-help">같은 날·같은 제휴처는 1회 · 재사용 = 직전 사용일과 30일 이상 간격(기간 이전 기록 포함)</p>
+                      <p class="wf-h"><span class="wf-tag">전체 인증건수 1,183</span><span class="wf-tag">이용자수 298</span><span class="wf-tag">2회 이상 사용자 241</span><span class="wf-tag">재사용자(30일 이상) 132</span></p>
+                      <table class="wf-table"><thead><tr><th>연월</th><th>사용수</th><th>순사용자</th><th>2회 이상</th><th>비율</th><th>재사용자(30일+)</th><th>비율</th></tr></thead>
+                        <tbody><tr><td>2026-12 (일부)</td><td class="r">6</td><td class="r">6</td><td class="r">0</td><td class="r">0.0%</td><td class="r">2</td><td class="r">33.3%</td></tr>
+                        <tr><td>2026-11</td><td class="r">201</td><td class="r">152</td><td class="r">38</td><td class="r">25.0%</td><td class="r">41</td><td class="r">27.0%</td></tr>
+                        <tr><td colspan="7"><span class="wf-annot">6행씩, 최근 월 위</span></td></tr></tbody></table>
+                    </div>
+                    <div class="wf-box"><div class="wf-h wf-between"><b>C02 월별 가입자 대비 사용수·이용자수</b><span class="wf-btn wf-btn--sm wf-btn--excel">엑셀</span></div>
+                      <table class="wf-table"><thead><tr><th>연월</th><th>신규 가입자</th><th>누적 가입자(월말)</th><th>사용수</th><th>가입자 대비</th><th>이용자수(중복제거)</th><th>가입자 대비</th></tr></thead>
+                        <tbody><tr><td>2026-11</td><td class="r">27</td><td class="r">334</td><td class="r">201</td><td class="r">60.2%</td><td class="r">152</td><td class="r">45.5%</td></tr></tbody></table>
+                    </div>
+                    <div class="wf-mini-grid wf-mini-grid--2">
+                      <div class="wf-box"><b>C03 기간 사용수</b> <span class="wf-help">월별 인증 건수</span><span class="wf-img wf-img--wide">세로 막대(월)</span></div>
+                      <div class="wf-box"><b>C04 일자별 사용 추이</b><span class="wf-img wf-img--wide">선 그래프(일자)</span></div>
+                    </div>
+                    <div class="wf-mini-grid">
+                      <div class="wf-box"><b>C05 공영/민영 사용수(인증수)</b> <span class="wf-help">항목을 누르면 필터</span><span class="wf-img wf-img--wide">도넛</span></div>
+                      <div class="wf-box"><b>C06 카테고리 사용수</b> <span class="wf-help">항목을 누르면 필터</span><span class="wf-img wf-img--wide">가로 막대</span></div>
+                      <div class="wf-box"><b>C07 성별 사용수</b><span class="wf-img wf-img--wide">도넛</span></div>
+                      <div class="wf-box"><b>C08 지역 사용수</b><span class="wf-img wf-img--wide">가로 막대</span></div>
+                      <div class="wf-box"><b>C09 연령대 사용수</b><span class="wf-img wf-img--wide">가로 막대</span></div>
+                      <div class="wf-box"><div class="wf-h wf-between"><b>C10 요일별 사용수</b><span class="wf-h"><span class="mk mk--tl">13</span><span class="wf-tag wf-tag--y">요일</span><span class="wf-tag">시간</span></span></div><span class="wf-img wf-img--wide">세로 막대(월~일)</span></div>
+                    </div>
+                    <div class="wf-box"><b>C11 카테고리별 금액(추정)</b> <span class="wf-help">… · 단가 미입력 제휴처의 사용 98건(0원으로 계산)</span>
+                      <table class="wf-table"><thead><tr><th>구분</th><th>사용수</th><th>고객혜택금액(추정)</th><th>제휴처(고객)소비금액(추정)</th><th>예상추정소비금액</th></tr></thead>
+                        <tbody><tr><td>관광지</td><td class="r">412</td><td class="r">…</td><td class="r">…</td><td class="r">…</td></tr><tr><td><b>총 합계</b></td><td class="r">1,183</td><td class="r">2,540,000</td><td class="r">15,120,000</td><td class="r">34,880,000</td></tr></tbody></table>
+                    </div>
+
+                    <p class="wf-title"><span class="mk mk--in">14</span>② 내/외국인 비율</p>
+                    <div class="wf-box"><b>C12 내/외국인 사용 비율</b> — 숫자 6개 + 비율 막대 2줄(사용 · 가입)</div>
+                    <div class="wf-box"><b>C13 제휴처별 내/외국인</b> — 표(외국인 사용수 순)</div>
+
+                    <p class="wf-title"><span class="mk mk--in">15</span>③ 제휴처별 사용수</p>
+                    <div class="wf-box"><b>C14 제휴처별 사용수</b>
+                      <table class="wf-table"><thead><tr><th>제휴처명</th><th>공영/민영</th><th>카테고리</th><th>사용수</th><th>비중</th><th>이용자수(1인)</th><th>2회 이상</th><th>재사용자(30일+)</th><th>고객혜택금액(추정)</th><th>소비금액(추정)</th><th>예상추정소비금액</th></tr></thead>
+                        <tbody><tr><td><span class="wf-link">협재 귤빛카페</span> <span class="wf-btn wf-btn--sm">빼기</span></td><td>민영</td><td>식음료</td><td class="r">24</td><td class="r">2.0%</td><td class="r">21</td><td class="r">3</td><td class="r">2</td><td class="r">72,000</td><td class="r">480,000</td><td class="r">1,080,000</td></tr>
+                        <tr><td><b>총 합계 (101곳)</b></td><td></td><td></td><td class="r">1,183</td><td class="r">100%</td><td class="r">298</td><td class="r">241</td><td class="r">132</td><td class="r">2,540,000</td><td class="r">15,120,000</td><td class="r">34,880,000</td></tr></tbody></table>
+                    </div>
+
+                    <p class="wf-title"><span class="mk mk--in">16</span>④ 제휴처 인증 현황</p>
+                    <div class="wf-box"><div class="wf-h wf-between"><b>C15 제휴처 인증 현황</b><span class="wf-h"><span class="wf-tag wf-tag--y">인증 없는 곳</span><span class="wf-tag">전체</span><span class="wf-btn wf-btn--sm wf-btn--excel">엑셀</span></span></div>
+                      <p class="wf-h"><span class="wf-tag">노출 중 제휴처 96곳</span><span class="wf-tag">기간 중 인증 있음 90곳</span><span class="wf-tag">기간 중 인증 없음 6곳</span><span class="wf-tag">한 번도 인증 없음 2곳</span></p>
+                    </div>
+
+                    <p class="wf-title"><span class="mk mk--in">17</span>⑤ 월별·일자별 표</p>
+                    <div class="wf-box"><b>C16 제휴처 - 월별 사용수</b> — 색 칸 표(최근 월 왼쪽)</div>
+                    <div class="wf-box"><div class="wf-h wf-between"><b>C17 제휴처 - 일자별 사용수</b><span class="wf-h"><span class="wf-tag">7일</span><span class="wf-tag wf-tag--y">14일</span><span class="wf-tag">31일</span></span></div></div>
+                    <div class="wf-mini-grid wf-mini-grid--2"><div class="wf-box"><b>C18 공영/민영 - 월별</b></div><div class="wf-box"><b>C19 카테고리 - 월별</b></div></div>
+
+                    <p class="wf-title"><span class="mk mk--in">18</span>⑥ 제주 스팟 특화프로그램(예시) 참여업체</p>
+                    <div class="wf-box"><div class="wf-h wf-between"><b>C20 참여업체 실적</b><span class="wf-btn wf-btn--sm">통계 전체를 참여업체로 보기</span></div><p class="wf-help">C21 월별 사용수 · C22 내/외국인 사용수 · C23 업체별 실적 · C24 업체 - 월별 사용수</p></div>
+
+                    <p class="wf-title"><span class="mk mk--in">19</span>⑦ 나우다 가입</p>
+                    <div class="wf-box"><p class="wf-help">C25 기간별 가입자 수 · C26 일자별 가입 추이 · C27 가입자 성별 · C28 가입자 연령대 · C29 지역별 가입자 수 · C30 일자별 가입·사용 · C31 가입자 국적</p></div>
+
+                    <div class="wf-box"><span class="mk mk--tl">20</span><b>▸ 집계 기준</b> <span class="wf-help">(기본 접힘, 12개 문장)</span></div>
+                  </div>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer">나우다 관리자 프로토타입 · 더미 데이터로 동작합니다</div>
+          </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="STA-01 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>필터 막대(기간·연도·연월·공영/민영·카테고리·내/외국인)</td><td>기간은 시작~종료(한쪽만 가능, 기본 비움 = 자료 전체). 연도·연월·공영/민영·카테고리·내/외국인은 여러 개 선택(비우면 전체). 연월 선택지는 고른 연도의 달, 'YYYY년 M월'. 카테고리 선택지는 '기타'를 뺀 스팟 분류</td><td>바꾸면 바로 다시 계산. 가입 카드에는 기간·연도·연월·내/외국인만 적용(S-07). 필터는 탭 안 상태(탭을 닫으면 초기화)</td><td>6.22.2 ①-1~①-6, S-13·S-14</td></tr>
+      <tr><td><span class="mk">2</span></td><td>2단계 기준</td><td>'미적용'(기본) / '적용 ({시작일}~ {운영 구분}·{분류})'. 글자는 STA-02 2단계 기준 값</td><td>적용하면 테두리 주황, 대상 인증 중 인증 당시 누적 횟수 미만을 모든 사용 집계에서 뺌. 지표 ⑨ 사용수 아래 ' · 2단계 제외 n건'. 설정이 없으면 비활성 + "통계 기준 설정에서 2단계 기준을 저장하면 쓸 수 있습니다."</td><td>S-16, <code>NWD_STAT_SETTING</code> (<a href="#Q-STA-05">Q-STA-05</a>)</td></tr>
+      <tr><td><span class="mk">3</span></td><td>특화프로그램</td><td>사용 중 프로그램이 있을 때만. '전체' / '{프로그램명} 참여업체만' / '{프로그램명} 참여업체 제외'</td><td>시작일이 있는 업체는 그날부터의 인증만 참여업체 실적</td><td>S-17 (<a href="#Q-STA-04">Q-STA-04</a>)</td></tr>
+      <tr><td><span class="mk">4</span></td><td>제휴처명</td><td>글자 입력 + 제휴처 표시명 자동 완성. 대소문자·공백 무시 포함 검색</td><td>걸린 제휴처의 인증만. 적용 조건 줄 ⑧에 '"{입력}" (n곳)'. 표의 제휴처명 링크를 누르면 여기에 그 이름이 들어가고 맨 위로 스크롤</td><td>제휴처 표시명(selectors)</td></tr>
+      <tr><td><span class="mk">5</span></td><td>제외할 제휴처</td><td>여러 개 선택(검색), 칩으로 보임</td><td>고른 제휴처의 인증을 모든 사용 집계에서 뺌. 표의 [빼기]도 여기에 더함</td><td>PARTNERID 목록</td></tr>
+      <tr><td><span class="mk">6</span></td><td>[초기화]</td><td>모든 필터 기본값</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">7</span></td><td>[PDF 저장]</td><td>브라우저 인쇄 창(‘PDF로 저장’). 밝기 전환 버튼은 두지 않음(<a href="#Q-STA-01">Q-STA-01</a>)</td><td>A4 가로. 메뉴·탭·필터 입력·버튼·바로가기를 숨기고 제목·⑧·⑨·카드·⑳(펼침)만. 카드는 페이지 사이에서 잘리지 않음. 인쇄 중 문서 제목 <code>나우다_통계_YYYY-MM-DD</code></td><td>6.22.2 'PDF 저장'</td></tr>
+      <tr><td><span class="mk">8</span></td><td>적용 조건 줄</td><td>자료 범위(인증·가입 첫날~마지막 날)와 적용 조건 요약</td><td>조건이 없으면 '적용: 전체 기간'</td><td>S-20</td></tr>
+      <tr><td><span class="mk">9</span></td><td>지표 7개</td><td>가입자수 · 사용수 · 이용자수(중복제거) · 인증 제휴처 · 고객혜택금액(추정) · 제휴처 소비금액(추정) · 예상추정소비금액. 금액은 짧은 표시(만·억) + 아래 전체 숫자</td><td>필터에 따라 바로 바뀜</td><td>S-03·S-04·S-07·S-15</td></tr>
+      <tr><td><span class="mk">10</span></td><td>바로가기 줄</td><td>섹션 7개(특화프로그램은 있을 때만)</td><td>누르면 그 섹션으로 스크롤. 주소 해시는 그대로</td><td>-</td></tr>
+      <tr><td><span class="mk">11</span></td><td>섹션 ① 나우다 사용(인증)</td><td>C01 재사용 지표, C02 월별 가입자 대비, C03 기간 사용수, C04 일자별 추이, C05 공영/민영, C06 카테고리, C07 성별, C08 지역, C09 연령대, C10 요일/시간, C11 카테고리별 금액</td><td>C05·C06 항목을 누르면 필터 ① 토글. 월 칸이 기간 일부면 '(일부)'</td><td>6.22.2 섹션 ①, S-05·S-06·S-09~S-11·S-19</td></tr>
+      <tr><td><span class="mk">12</span></td><td>[엑셀](카드마다)</td><td>다운로드 권한이 있을 때만. 카드 값이 없으면 비활성</td><td>사유 입력 없이 xlsx 1개(시트 = 카드 제목). 파일명 <code>나우다통계_{제목}_{YYYYMMDD_HHmmss}.xlsx</code>. 다운로드 이력 없음</td><td>6.22.2 각 카드 '엑셀 열' (<a href="#Q-STA-08">Q-STA-08</a>)</td></tr>
+      <tr><td><span class="mk">13</span></td><td>C10 [요일 / 시간] 전환</td><td>기본 요일</td><td>제목·부제·막대(월~일 / 0~23시)·엑셀 값이 바뀜</td><td>인증 CREATED</td></tr>
+      <tr><td><span class="mk">14</span></td><td>섹션 ② 내/외국인 비율</td><td>C12 숫자 6개 + 비율 막대(사용·가입), C13 제휴처별 내/외국인 표</td><td>외국인 비중 = 외국인 ÷ (내국인 + 외국인)</td><td>S-08</td></tr>
+      <tr><td><span class="mk">15</span></td><td>섹션 ③ 제휴처별 사용수</td><td>C14 표(사용수 순, 20행씩). 이용자수·2회 이상·재사용자는 그 제휴처 기준</td><td>제휴처명 링크 → ④에 이름, [빼기] → ⑤에 더함</td><td>S-05·S-06(제휴처별)</td></tr>
+      <tr><td><span class="mk">16</span></td><td>섹션 ④ 제휴처 인증 현황</td><td>사용자 화면 노출 중 제휴처(오늘 기준) 중 기간 인증이 있는 곳·없는 곳. [인증 없는 곳 / 전체] 전환(기본 인증 없는 곳)</td><td>상태 '인증 있음' / '기간 중 없음' / '한 번도 없음', 마지막 인증일은 전체 자료 기준</td><td>S-18</td></tr>
+      <tr><td><span class="mk">17</span></td><td>섹션 ⑤ 월별·일자별 표</td><td>C16 제휴처-월별, C17 제휴처-일자별([7일 / 14일 / 31일], 기본 14일), C18 공영/민영-월별, C19 카테고리-월별. 색이 진할수록 많음</td><td>최근 월·날짜가 왼쪽</td><td>6.22.2 '색 칸 표'</td></tr>
+      <tr><td><span class="mk">18</span></td><td>섹션 ⑥ 특화프로그램 참여업체</td><td>사용 중 프로그램이 있을 때만. C20 실적 숫자 6개, C21 월별, C22 내/외국인, C23 업체별 실적, C24 업체-월별. 프로그램이 2개 이상이면 제목 옆 선택</td><td>필터 ③을 뺀 나머지 필터를 따름. [통계 전체를 참여업체로 보기] ↔ [전체 업체로 돌아가기]가 ③을 바꿈</td><td>S-17</td></tr>
+      <tr><td><span class="mk">19</span></td><td>섹션 ⑦ 나우다 가입</td><td>C25 월별, C26 일자별, C27 성별, C28 연령대, C29 지역, C30 일자별 가입·사용 표, C31 국적 표</td><td>기간·연도·연월·내/외국인만 적용. C30의 사용수 열만 모든 필터</td><td>S-07·S-09~S-12</td></tr>
+      <tr><td><span class="mk">20</span></td><td>집계 기준</td><td>12개 문장(기획서 6.22.2 ⑤), 기본 접힘</td><td>설정값·뺀 건수는 계산값으로 채움</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>다운로드 권한 없음(조회만)</td><td>[엑셀]이 모두 숨음. 나머지 그대로. 시드에서는 콘텐츠 관리자·조회 전용</td></tr>
+      <tr><td>필터 결과 사용 0건</td><td>사용 카드는 "조건에 맞는 자료가 없습니다."·[엑셀] 비활성, 지표 0·비율 '—'. 가입 카드는 따로 계산</td></tr>
+      <tr><td>사용 중 특화프로그램 없음</td><td>필터 ③·섹션 ⑥·바로가기 항목이 없음</td></tr>
+      <tr><td>STA-02에서 값을 바꾼 뒤 돌아옴</td><td>필터는 그대로, 숫자·필터 글자·집계 기준 문장을 새 값으로 다시 계산</td></tr>
+      <tr><td>개인정보</td><td>회원 이름·회원키·연락처를 보이지 않음. 탈퇴 회원은 성별·연령·지역·국적이 '탈퇴회원' 묶음</td></tr>
+      <tr><td>실제 개발(2027)</td><td>일별 집계 테이블 + 회원 단위 지표는 원천 조회(기획서 9장 '통계 개발 메모')</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-STA-01">Q-STA-01</a> · <a href="#Q-STA-02">Q-STA-02</a> · <a href="#Q-STA-05">Q-STA-05</a> · <a href="#Q-STA-06">Q-STA-06</a> · <a href="#Q-STA-07">Q-STA-07</a> · <a href="#Q-STA-08">Q-STA-08</a></p>
+</section>
+
+<!-- =====================================================================
+     STA-02 통계 기준 설정 — v1.2, D-44(결정 대기)
+     ===================================================================== -->
+<section class="screen" id="STA-02" aria-labelledby="STA-02-t">
+  <header class="screen-head">
+    <p class="screen-id">STA-02</p>
+    <h2 id="STA-02-t">통계 기준 설정</h2>
+    <span class="badge badge--kind">화면</span>
+    <span class="badge badge--q">결정 대기 D-44</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">STA-02</td><th scope="row">화면명</th><td>통계 기준 설정</td></tr>
+      <tr><th scope="row">종류</th><td>화면(탭 3개)</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 통계 › 통계 기준 설정 (statSetting)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>좌측 메뉴 '통계 기준 설정' · 주소 <code>#/statSetting</code></td><th scope="row">개인정보</th><td>아니오</td></tr>
+      <tr><th scope="row">권한 칸</th><td><span class="perm"><span>조회 <b class="on">●</b></span><span>수정 <b class="on">●</b></span><span>다운로드 <b>–</b></span></span></td><th scope="row">관련 테이블</th><td><code>NWD_STAT_PARTNER</code>, <code>NWD_STAT_PROGRAM</code>, <code>NWD_STAT_PROGRAM_PARTNER</code>, <code>NWD_STAT_SETTING</code>(모두 새 테이블), <code>VJ_DGT_PARTNERS</code>(읽기)</td></tr>
+      <tr><th scope="row">기획서 절</th><td>1.14, 6.22.3, 7.2(F-42~F-44, U-13, IR-20·IR-21), 7.6</td><th scope="row">구현 작업</th><td>T42(예정)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>STA-02 · 제휴처 통계 속성 탭(처음 열기)</b> — 시드 일반 제휴처 110곳(본문 그림은 몇 행만). 제휴처 이름은 가상 값입니다.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="STA-02 통계 기준 설정 와이어프레임">
+      <div class="wf wf--w1040">
+        <div class="wf-panel">
+          <div class="wf-panel-title">통계 기준 설정</div>
+          <div class="wf-panel-body">
+            <p class="wf-help"><span class="mk mk--in">1</span>나우다 통계(STA-01)가 쓰는 기준값입니다. 저장하면 통계에 바로 반영됩니다.</p>
+            <div class="wf-tabs"><span class="mk mk--tl">2</span><span class="wf-tab is-active">제휴처 통계 속성</span><span class="wf-tab">특화프로그램</span><span class="wf-tab">2단계 기준</span></div>
+            <div class="wf-search"><span class="mk mk--tl">3</span>
+              <div class="wf-search-item"><span class="wf-label">제휴처명</span><span class="wf-input w-200"><span class="wf-ph">포함 검색</span></span></div>
+              <div class="wf-search-item"><span class="wf-label">스팟 분류</span><span class="wf-select w-100">전체</span></div>
+              <div class="wf-search-item"><span class="wf-label">운영 구분</span><span class="wf-select w-100">전체</span></div>
+              <div class="wf-search-item"><span class="wf-label">단가 입력</span><span class="wf-select w-100">전체</span></div>
+              <div class="wf-search-item"><span class="wf-label">사용여부</span><span class="wf-select w-80">전체</span></div>
+              <div class="wf-search-item"><span class="wf-btn wf-btn--primary">검색</span><span class="wf-btn">초기화</span></div>
+            </div>
+            <div class="wf-h wf-between"><p class="wf-total">총 <b>110</b>건</p><span class="wf-btn"><span class="mk mk--tl">4</span>운영 구분 일괄 지정 ▾</span></div>
+            <div><span class="mk mk--tl">5</span>
+              <table class="wf-table">
+                <thead><tr><th><span class="wf-check"></span></th><th>번호</th><th>제휴처명</th><th>스팟 분류</th><th>사용여부</th><th>운영 구분</th><th>고객혜택 단가</th><th>제휴처 소비 단가</th><th>예상추정소비 단가</th><th>수정일</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="wf-check"></span></td><td class="r">110</td><td class="l">가파도 올레체험장</td><td>체험·레포츠</td><td>Y</td><td>공영</td><td class="r">1,000</td><td class="r">3,000</td><td class="r">8,000</td><td>2026-12-01</td></tr>
+                  <tr><td><span class="wf-check"></span></td><td class="r">109</td><td class="l">곽지 바다식당</td><td>식음료</td><td>Y</td><td>민영</td><td class="r">-</td><td class="r">-</td><td class="r">-</td><td>2026-12-01</td></tr>
+                  <tr><td><span class="wf-check"></span></td><td class="r">108</td><td class="l">구좌 당근마켓</td><td>쇼핑·소품샵</td><td>N</td><td><span class="wf-help">미지정</span></td><td class="r">-</td><td class="r">-</td><td class="r">-</td><td>-</td></tr>
+                  <tr><td colspan="10"><span class="wf-annot">제휴처명 가나다순, 20행씩. 행을 누르면 STA-02-P01</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="wf-frame">
+    <figcaption><b>STA-02 · 특화프로그램 탭 / 2단계 기준 탭</b> — 번호는 이어짐.</figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="STA-02 다른 탭 와이어프레임">
+      <div class="wf">
+        <div class="wf-mini-grid wf-mini-grid--2">
+          <div>
+            <p class="wf-mini-cap">특화프로그램 탭</p>
+            <div class="wf-box">
+              <div class="wf-h wf-between"><b><span class="mk mk--tl">6</span>프로그램 목록</b><span class="wf-btn wf-btn--sm">프로그램 추가</span></div>
+              <table class="wf-table"><thead><tr><th>프로그램명</th><th>참여업체</th><th>사용여부</th></tr></thead><tbody><tr><td class="l">제주 스팟 특화프로그램(예시)</td><td class="r">9</td><td>Y</td></tr></tbody></table>
+              <div class="wf-form">
+                <div class="wf-row"><div class="wf-th"><span class="mk mk--in">7</span>프로그램명 <span class="wf-req">*</span></div><div class="wf-td"><span class="wf-input w-280">제주 스팟 특화프로그램(예시)</span></div></div>
+                <div class="wf-row"><div class="wf-th">사용여부</div><div class="wf-td"><span class="wf-radio is-on">Y</span> <span class="wf-radio">N</span></div></div>
+              </div>
+              <div class="wf-h wf-between"><b><span class="mk mk--tl">8</span>참여업체 9곳</b><span class="wf-btn wf-btn--sm">제휴처 추가</span></div>
+              <table class="wf-table"><thead><tr><th>제휴처명</th><th>스팟 분류</th><th>참여 시작일</th><th></th></tr></thead>
+                <tbody><tr><td class="l">애월 노을카페</td><td>식음료</td><td><span class="wf-input w-120"><span class="wf-ph">처음부터</span></span></td><td><span class="wf-btn wf-btn--sm">빼기</span></td></tr>
+                <tr><td class="l">성산 오름체험장</td><td>체험·레포츠</td><td><span class="wf-input w-120">2026-11-01</span></td><td><span class="wf-btn wf-btn--sm">빼기</span></td></tr></tbody></table>
+              <div class="wf-h wf-between"><span class="wf-btn wf-btn--danger"><span class="mk mk--tl">9</span>삭제</span><span class="wf-btn wf-btn--primary">저장</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wf-mini-cap">2단계 기준 탭</p>
+            <div class="wf-box wf-form">
+              <div class="wf-row"><div class="wf-th"><span class="mk mk--in">10</span>누적 인증 횟수 기준 <span class="wf-req">*</span></div><div class="wf-td"><span class="wf-input w-80">10</span> 회 이상</div></div>
+              <div class="wf-row"><div class="wf-th">적용 시작일 <span class="wf-req">*</span></div><div class="wf-td"><span class="wf-input w-120">2026-09-02</span></div></div>
+              <div class="wf-row"><div class="wf-th">대상 운영 구분 <span class="wf-req">*</span></div><div class="wf-td"><span class="wf-check is-on">공영</span> <span class="wf-check">민영</span> <span class="wf-check">행사</span></div></div>
+              <div class="wf-row"><div class="wf-th">대상 스팟 분류</div><div class="wf-td"><span class="wf-check is-on">관광지</span> <span class="wf-check">체험·레포츠</span> <span class="wf-check">식음료</span> <span class="wf-check">쇼핑·소품샵</span></div></div>
+              <p class="wf-help"><span class="mk mk--in">11</span>통계에서 '적용'을 고르면 2026-09-02부터 공영·관광지 제휴처 인증 중 그 인증까지 누적 10회 미만인 인증을 집계에서 뺍니다.</p>
+              <div class="wf-h wf-end"><span class="wf-btn wf-btn--primary">저장</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="STA-02 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>안내 줄</td><td>문구 그대로</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">2</span></td><td>탭</td><td>제휴처 통계 속성(기본) / 특화프로그램 / 2단계 기준</td><td>저장하지 않은 입력이 있으면 탭을 옮길 때 미저장 확인 창(<a href="cmn.html#rules">공통 규칙</a>)</td><td>-</td></tr>
+      <tr><td><span class="mk">3</span></td><td>검색</td><td>제휴처명(포함), 스팟 분류, 운영 구분(전체·공영·민영·행사·미지정), 단가 입력(전체·입력·미입력), 사용여부</td><td>[검색]·[초기화] 공통 규칙</td><td><code>VJ_DGT_PARTNERS</code>, <code>NWD_STAT_PARTNER</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>[운영 구분 일괄 지정 ▾]</td><td>선택한 행이 있을 때 활성. 수정 권한이 있을 때만 보임</td><td>확인 창 <span class="msg">선택한 {n}곳의 운영 구분을 '{값}'으로 바꿉니다.</span> → <span class="msg">{n}곳의 운영 구분을 바꿨습니다.</span> 단가는 그대로</td><td><code>OWNER_TYPE</code></td></tr>
+      <tr><td><span class="mk">5</span></td><td>목록</td><td>일반 제휴처('기타'뿐인 곳 제외, 사용여부 N 포함). 운영 구분 '미지정'은 회색, 단가가 비면 '-'. 20행씩</td><td>행 클릭 → <a href="#STA-02-P01">STA-02-P01</a></td><td><code>NWD_STAT_PARTNER</code>(행 없으면 미지정)</td></tr>
+      <tr><td><span class="mk">6</span></td><td>프로그램 목록</td><td>사용여부 N 포함, 참여업체 수 = 사용 중 참여 행</td><td>[프로그램 추가] → 빈 폼</td><td><code>NWD_STAT_PROGRAM</code></td></tr>
+      <tr><td><span class="mk">7</span></td><td>프로그램명·사용여부</td><td>프로그램명 필수 50자, 사용 중 프로그램끼리 중복 불가</td><td><span class="msg">같은 이름의 프로그램이 있습니다.</span></td><td><code>PROGRAM_NAME</code>, <code>USEYN</code></td></tr>
+      <tr><td><span class="mk">8</span></td><td>참여업체</td><td>제휴처명·스팟 분류·참여 시작일(비우면 '처음부터')·[빼기]. [제휴처 추가] = <a href="cmn.html#CMN-P02">CMN-P02</a> 여러 건</td><td>이미 있는 곳은 건너뜀. '기타'뿐인 곳은 <span class="msg">'기타' 제휴처는 통계에 들어가지 않아 추가할 수 없습니다: {이름}</span>. [빼기]는 저장 때 USEYN n, 다시 추가하면 같은 행을 되살림</td><td><code>NWD_STAT_PROGRAM_PARTNER</code></td></tr>
+      <tr><td><span class="mk">9</span></td><td>[삭제]·[저장]</td><td>[삭제]는 저장된 프로그램에만</td><td>삭제 확인 <span class="msg">이 프로그램을 삭제합니다. 통계의 특화프로그램 필터와 섹션에서 빠집니다.</span> → 사용여부 N. 저장 <span class="msg">저장했습니다.</span></td><td>-</td></tr>
+      <tr><td><span class="mk">10</span></td><td>2단계 기준 입력</td><td>누적 횟수 1~100 정수(필수), 적용 시작일(필수), 대상 운영 구분(1개 이상), 대상 스팟 분류(비우면 모든 분류)</td><td>숫자 범위 위반은 공통 문구. 저장 <span class="msg">저장했습니다.</span></td><td><code>NWD_STAT_SETTING</code>('STEP2')</td></tr>
+      <tr><td><span class="mk">11</span></td><td>미리 보기 줄</td><td>입력에 따라 바로 바뀜</td><td>-</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>상태·예외</h3>
+  <div class="table-scroll">
+  <table class="tbl states">
+    <colgroup><col class="c-case"><col></colgroup>
+    <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
+    <tbody>
+      <tr><td>조회만 있음</td><td>[운영 구분 일괄 지정]·선택 상자·[프로그램 추가]·[제휴처 추가]·[빼기]·[저장]·[삭제]가 숨고 폼은 읽기 전용. 팝업은 [닫기]만</td></tr>
+      <tr><td>시드 권한</td><td>운영자만 조회·수정. 콘텐츠 관리자·조회 전용은 메뉴가 보이지 않음</td></tr>
+      <tr><td>삭제</td><td>제휴처 통계 속성 행은 지우지 않음('미지정' + 단가 비움으로 저장). 프로그램·참여 행은 사용여부 N</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-STA-03">Q-STA-03</a> · <a href="#Q-STA-04">Q-STA-04</a> · <a href="#Q-STA-05">Q-STA-05</a></p>
+</section>
+
+<!-- =====================================================================
+     STA-02-P01 제휴처 통계 속성 팝업
+     ===================================================================== -->
+<section class="screen" id="STA-02-P01" aria-labelledby="STA-02-P01-t">
+  <header class="screen-head">
+    <p class="screen-id">STA-02-P01</p>
+    <h2 id="STA-02-P01-t">제휴처 통계 속성</h2>
+    <span class="badge badge--kind">팝업</span>
+  </header>
+
+  <h3>화면 정보</h3>
+  <table class="info">
+    <tbody>
+      <tr><th scope="row">화면 ID</th><td class="mono">STA-02-P01</td><th scope="row">화면명</th><td>제휴처 통계 속성</td></tr>
+      <tr><th scope="row">종류</th><td>팝업</td><th scope="row">메뉴 경로</th><td>나우다 관리 › 통계 › 통계 기준 설정 (statSetting)</td></tr>
+      <tr><th scope="row">진입 경로</th><td>STA-02 제휴처 통계 속성 탭의 행 클릭</td><th scope="row">개인정보</th><td>아니오</td></tr>
+      <tr><th scope="row">권한 칸</th><td>조회(저장은 수정)</td><th scope="row">관련 테이블</th><td><code>NWD_STAT_PARTNER</code></td></tr>
+      <tr><th scope="row">기획서 절</th><td>6.22.3</td><th scope="row">구현 작업</th><td>T42(예정)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>와이어프레임</h3>
+  <figure class="wf-frame">
+    <figcaption><b>STA-02-P01 · 단가 미입력 제휴처 열기</b></figcaption>
+    <div class="wf-scroll" tabindex="0" role="region" aria-label="STA-02-P01 와이어프레임">
+      <div class="wf wf--dim wf--center">
+        <div class="wf-modal wf-modal--sm">
+          <div class="wf-modal-head">제휴처 통계 속성 <span class="wf-modal-x">×</span></div>
+          <div class="wf-modal-body wf-form">
+            <div class="wf-row"><div class="wf-th"><span class="mk mk--in">1</span>제휴처</div><div class="wf-td">곽지 바다식당 <span class="wf-help">식음료</span></div></div>
+            <div class="wf-row"><div class="wf-th"><span class="mk mk--in">2</span>운영 구분</div><div class="wf-td"><span class="wf-radio">미지정</span> <span class="wf-radio">공영</span> <span class="wf-radio is-on">민영</span> <span class="wf-radio">행사</span></div></div>
+            <div class="wf-row"><div class="wf-th"><span class="mk mk--in">3</span>고객혜택 단가</div><div class="wf-td"><span class="wf-input w-120"><span class="wf-ph">비움</span></span> 원</div></div>
+            <div class="wf-row"><div class="wf-th">제휴처 소비 단가</div><div class="wf-td"><span class="wf-input w-120"><span class="wf-ph">비움</span></span> 원</div></div>
+            <div class="wf-row"><div class="wf-th">예상추정소비 단가</div><div class="wf-td"><span class="wf-input w-120"><span class="wf-ph">비움</span></span> 원</div></div>
+            <p class="wf-help"><span class="mk mk--in">4</span>단가 × 사용수로 금액을 추정합니다. 비우면 0원으로 계산합니다.</p>
+          </div>
+          <div class="wf-modal-foot"><span class="wf-btn">취소</span><span class="wf-btn wf-btn--primary"><span class="mk mk--tl">5</span>저장</span></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <h3>번호별 설명</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="STA-02-P01 번호별 설명">
+  <table class="tbl desc">
+    <colgroup><col class="c-no"><col class="c-item"><col><col><col class="c-data"></colgroup>
+    <thead><tr><th>번호</th><th>영역·항목</th><th>설명</th><th>동작·메시지</th><th>데이터</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk">1</span></td><td>제휴처</td><td>표시명 + 스팟 분류(읽기 전용)</td><td>-</td><td><code>VJ_DGT_PARTNERS</code></td></tr>
+      <tr><td><span class="mk">2</span></td><td>운영 구분</td><td>미지정·공영·민영·행사(기본 미지정)</td><td>-</td><td><code>OWNER_TYPE</code>(미지정 = null)</td></tr>
+      <tr><td><span class="mk">3</span></td><td>단가 3개</td><td>0~10,000,000 정수, 쉼표, 비워도 됨</td><td>범위·정수 위반은 공통 숫자 범위 문구, 저장 버튼 '입력 확인 필요'</td><td><code>BENEFIT_AMT</code>, <code>SPEND_AMT</code>, <code>EXPECTED_AMT</code></td></tr>
+      <tr><td><span class="mk">4</span></td><td>안내</td><td>문구 그대로</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">5</span></td><td>[저장]</td><td>수정 권한이 있을 때만</td><td>행이 있으면 갱신, 없으면 새 행. <span class="msg">저장했습니다.</span> 목록 갱신</td><td>-</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="screen-q">확인 필요: <a href="#Q-STA-03">Q-STA-03</a></p>
+</section>
+
+<section id="questions" class="sec">
+  <h2>확인 필요</h2>
+  <p>D-44 나우다 통계의 결정 대기 항목입니다(기획서 1.14절과 번호·내용이 같음). 그림과 설명은 '현재 그림' 열의 추천안으로 그렸습니다.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="확인 필요 목록">
+  <table class="tbl q">
+    <colgroup><col class="c-id"><col class="c-screen"><col><col class="c-ref"><col class="c-now"></colgroup>
+    <thead><tr><th>번호</th><th>화면</th><th>확인할 내용</th><th>기획서</th><th>현재 그림·임시 처리</th></tr></thead>
+    <tbody>
+      <tr id="Q-STA-01"><td class="mono">Q-STA-01</td><td class="mono">STA-01</td><td>화면 구성과 메뉴 위치. 다른 안: 섹션을 탭으로 나눔 / 메뉴를 사용·제휴처·가입으로 나눔.</td><td>1.14, 5.1</td><td><strong>추천안</strong>: 한 화면 세로 배치 + 바로가기, 나우다 관리 › 통계 그룹. PDF는 브라우저 인쇄, 밝기 전환은 뺌</td></tr>
+      <tr id="Q-STA-02"><td class="mono">Q-STA-02</td><td class="mono">STA-01</td><td>사용수로 셀 대상. 다른 안: '기타' 제휴처 인증도 셈 / 탈퇴 회원을 모두 뺌.</td><td>1.14, 6.22.1 S-01·S-07</td><td><strong>추천안</strong>: 정상 인증 전부(관리자 등록 포함), 탈퇴 회원 포함, '기타'뿐인 제휴처 제외, 같은 회원·제휴처·일시 중복 1건</td></tr>
+      <tr id="Q-STA-03"><td class="mono">Q-STA-03</td><td class="mono">STA-02, STA-02-P01</td><td>공영/민영·금액 단가를 둘 곳. 다른 안: 제휴처 등록·수정(PTN-02)에 항목 추가 / 공영/민영·금액 카드를 뺌.</td><td>1.14, 6.22.3, 7.4</td><td><strong>추천안</strong>: 통계 전용 테이블 NWD_STAT_PARTNER + STA-02 제휴처 통계 속성 탭</td></tr>
+      <tr id="Q-STA-04"><td class="mono">Q-STA-04</td><td class="mono">STA-02, STA-01</td><td>특화프로그램 참여업체 관리. 다른 안: 공통코드로 / 제휴처 속성 한 칸(Y/N).</td><td>1.14, 6.22.3</td><td><strong>추천안</strong>: STA-02 특화프로그램 탭(프로그램 여러 개, 참여 시작일)</td></tr>
+      <tr id="Q-STA-05"><td class="mono">Q-STA-05</td><td class="mono">STA-01, STA-02</td><td>2단계 기준 판정 방식. 다른 안: 인증 당시 누적 포인트(원장)로 / 필터를 뺌.</td><td>1.14, 6.22.1 S-16</td><td><strong>추천안</strong>: 원본처럼 인증 당시 누적 인증 횟수, 기준값은 STA-02 2단계 기준 탭</td></tr>
+      <tr id="Q-STA-06"><td class="mono">Q-STA-06</td><td class="mono">STA-01</td><td>집계 방식과 차트 라이브러리. 다른 안: 프로토타입에도 일별 집계 테이블·모의 배치 / SVG 직접 그리기 또는 @ant-design/charts.</td><td>1.14, 3.1, 9장</td><td><strong>추천안</strong>: 원천 테이블에서 바로 계산 + recharts. 2027 일별 집계는 개발 메모</td></tr>
+      <tr id="Q-STA-07"><td class="mono">Q-STA-07</td><td class="mono">STA-01</td><td>더미 데이터를 늘릴지. 다른 안: 인증 시드 확대(다른 화면 수치가 함께 바뀜) / 통계 전용 더미 집계.</td><td>1.14, 7.6</td><td><strong>추천안</strong>: 늘리지 않음(회원 336·인증 1,264). 새 설정 테이블 시드만</td></tr>
+      <tr id="Q-STA-08"><td class="mono">Q-STA-08</td><td class="mono">STA-01</td><td>내려받기와 개인정보 처리. 다른 안: CSV / 개인정보 화면처럼 사유 입력·이력.</td><td>1.14, 4.4</td><td><strong>추천안</strong>: 카드마다 엑셀, 개인정보 화면 아님(사유·이력 없음, 다운로드 권한으로만)</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="doc-foot">
+  나우다 관리자 화면설계서 v1.2 · 통계(STA) · 2026-12-08 · 결정 대기(D-44) · 기준 문서: docs/02_기획서.md(1.14, 6.22), docs/01_현행기능정리.md · 화면의 모든 이름·숫자·ID는 가상의 더미 값이며, 사용자 통계 대시보드의 실제 값은 옮기지 않았습니다.
+</footer>
+
+</div>
+</body>
+</html>
