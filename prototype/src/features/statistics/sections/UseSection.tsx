@@ -1,16 +1,21 @@
-import { Col, Row, Table, type TableColumnsType } from 'antd';
-import { useCallback, useMemo } from 'react';
+import { Col, Row, Segmented, Table, type TableColumnsType } from 'antd';
+import { useCallback, useMemo, useState } from 'react';
 import {
+  AGE_GROUP_ORDER,
   countBy,
   countByMulti,
   dayList,
+  GENDER_ORDER,
+  HOUR_LABELS,
   monthList,
   OWNER_TYPE_LABELS,
   OWNER_TYPE_ORDER,
   resolveEffectiveSpan,
   userMetrics,
+  WEEKDAY_LABELS,
 } from '../../../data/queries/statistics/metrics';
 import type {
+  AmountMetrics,
   FilteredStatResult,
   StatBase,
   StatFilter,
@@ -22,7 +27,11 @@ import { BarList, type BarListItem } from '../charts/BarList';
 import { ColumnChart, type ColumnChartItem } from '../charts/ColumnChart';
 import { DonutChart, type DonutChartItem } from '../charts/DonutChart';
 import { LineChart, type LineChartItem } from '../charts/LineChart';
-import { OWNER_TYPE_COLORS, STAT_PRIMARY } from '../charts/palette';
+import {
+  GENDER_COLORS,
+  OWNER_TYPE_COLORS,
+  STAT_PRIMARY,
+} from '../charts/palette';
 import { StatCard } from '../StatCard';
 import {
   fmtRate,
@@ -36,6 +45,7 @@ export type UseSectionProps = {
   filter: StatFilter;
   filtered: FilteredStatResult;
   metrics: UserMetrics;
+  amounts: AmountMetrics;
   onChangeFilter: (next: StatFilter) => void;
 };
 
@@ -61,17 +71,36 @@ type C02Row = {
   userRate: number;
 };
 
+type C11Row = {
+  code: string;
+  name: string;
+  uses: number;
+  benefit: number;
+  spend: number;
+  expected: number;
+};
+
+type C10Mode = 'weekday' | 'hour';
+
+const TRAILING_REGIONS = ['해외', '탈퇴회원', '미상'] as const;
+const TRAILING_REGION_SET = new Set<string>(TRAILING_REGIONS);
+const MUTED_AGE_SET = new Set<string>(['탈퇴회원', '미상']);
+
+const C11_BASE_SUB =
+  '고객혜택금액 = 제휴처별 고객혜택 단가 × 사용수 · 제휴처(고객)소비금액 = 소비 단가 × 사용수 · 예상추정소비금액 = 예상 소비 단가 × 사용수(동행자 소비 포함)';
+
 /**
- * STA-01 섹션 ① 나우다 사용(인증) — 카드 C01~C06 (기획서 6.22.2절, T44)
- * - C07~C11은 T45에서 이 파일에 추가한다.
+ * STA-01 섹션 ① 나우다 사용(인증) — 카드 C01~C11 (기획서 6.22.2절, T44·T45)
  */
 export function UseSection({
   base,
   filter,
   filtered,
   metrics,
+  amounts,
   onChangeFilter,
 }: UseSectionProps) {
+  const [c10Mode, setC10Mode] = useState<C10Mode>('weekday');
   const hasUses = filtered.useRows.length > 0;
   const joinCount = filtered.joinRows.length;
 
@@ -486,6 +515,285 @@ export function UseSection({
     [filter, onChangeFilter]
   );
 
+  // C07: 성별 사용수 — 도넛 (여성·남성·탈퇴회원, 탈퇴회원 회색, S-09)
+  const c07Data = useMemo<DonutChartItem[]>(() => {
+    if (!hasUses) return [];
+    const genderCounts = countBy(filtered.useRows, (r) => r.gender);
+    const items: DonutChartItem[] = GENDER_ORDER.map((g) => ({
+      key: g,
+      label: g,
+      value: genderCounts.get(g) ?? 0,
+      color: GENDER_COLORS[g],
+      muted: g === '탈퇴회원',
+    }));
+    const unknownCount = genderCounts.get('미상') ?? 0;
+    if (unknownCount > 0) {
+      items.push({
+        key: '미상',
+        label: '미상',
+        value: unknownCount,
+        color: GENDER_COLORS['미상'],
+        muted: true,
+      });
+    }
+    return items;
+  }, [hasUses, filtered.useRows]);
+
+  const c07Total = useMemo(
+    () => c07Data.reduce((acc, d) => acc + d.value, 0),
+    [c07Data]
+  );
+
+  const c07Excel = useMemo<StatCardExcel>(
+    () => ({
+      sheet: '성별 사용수',
+      header: ['성별', '사용수'],
+      rows: c07Data.map((d) => [d.label, d.value]),
+    }),
+    [c07Data]
+  );
+
+  // C08: 지역 사용수 — 가로 막대 (많은 순, '해외'·'탈퇴회원'·'미상'은 회색으로 맨 뒤, S-11)
+  const c08Data = useMemo<BarListItem[]>(() => {
+    if (!hasUses) return [];
+    const regionCounts = countBy(filtered.useRows, (r) => r.region);
+    const normalItems: BarListItem[] = [];
+    for (const [region, value] of regionCounts) {
+      if (value <= 0 || TRAILING_REGION_SET.has(region)) continue;
+      normalItems.push({
+        key: region,
+        label: region,
+        value,
+        muted: false,
+      });
+    }
+    normalItems.sort((a, b) => {
+      if (b.value !== a.value) return b.value - a.value;
+      return a.label.localeCompare(b.label, 'ko');
+    });
+
+    const trailingItems: BarListItem[] = [];
+    for (const region of TRAILING_REGIONS) {
+      const value = regionCounts.get(region) ?? 0;
+      if (value > 0) {
+        trailingItems.push({
+          key: region,
+          label: region,
+          value,
+          muted: true,
+        });
+      }
+    }
+
+    return [...normalItems, ...trailingItems];
+  }, [hasUses, filtered.useRows]);
+
+  const c08Total = useMemo(
+    () => c08Data.reduce((acc, d) => acc + d.value, 0),
+    [c08Data]
+  );
+
+  const c08Excel = useMemo<StatCardExcel>(
+    () => ({
+      sheet: '지역 사용수',
+      header: ['지역', '사용수'],
+      rows: c08Data.map((d) => [d.label, d.value]),
+    }),
+    [c08Data]
+  );
+
+  // C09: 연령대 사용수 — 가로 막대 (연령 순, 탈퇴회원·미상 회색으로 맨 뒤, S-10)
+  const c09Data = useMemo<BarListItem[]>(() => {
+    if (!hasUses) return [];
+    const ageCounts = countBy(filtered.useRows, (r) => r.ageGroup);
+    const items: BarListItem[] = [];
+    for (const ageGroup of AGE_GROUP_ORDER) {
+      const value = ageCounts.get(ageGroup) ?? 0;
+      const isMuted = MUTED_AGE_SET.has(ageGroup);
+      if (isMuted && value === 0) continue;
+      items.push({
+        key: ageGroup,
+        label: ageGroup,
+        value,
+        muted: isMuted,
+      });
+    }
+    return items;
+  }, [hasUses, filtered.useRows]);
+
+  const c09Total = useMemo(
+    () => c09Data.reduce((acc, d) => acc + d.value, 0),
+    [c09Data]
+  );
+
+  const c09Excel = useMemo<StatCardExcel>(
+    () => ({
+      sheet: '연령대 사용수',
+      header: ['연령대', '사용수'],
+      rows: c09Data.map((d) => [d.label, d.value]),
+    }),
+    [c09Data]
+  );
+
+  // C10: 요일별 / 시간대별 사용수 — 세로 막대 (Segmented 전환)
+  const c10Title = c10Mode === 'weekday' ? '요일별 사용수' : '시간대별 사용수';
+  const c10Sub =
+    c10Mode === 'weekday' ? '인증 일자 기준' : '인증 시각 기준(0~23시)';
+
+  const c10Data = useMemo<ColumnChartItem[]>(() => {
+    if (!hasUses) return [];
+    if (c10Mode === 'weekday') {
+      const counts = new Array<number>(7).fill(0);
+      for (const row of filtered.useRows) {
+        if (row.weekday >= 0 && row.weekday < 7) {
+          counts[row.weekday] += 1;
+        }
+      }
+      return WEEKDAY_LABELS.map((label, idx) => ({
+        key: String(idx),
+        label,
+        tooltipLabel: label,
+        value: counts[idx],
+      }));
+    }
+
+    const counts = new Array<number>(24).fill(0);
+    for (const row of filtered.useRows) {
+      if (row.hour >= 0 && row.hour < 24) {
+        counts[row.hour] += 1;
+      }
+    }
+    return HOUR_LABELS.map((label, hour) => ({
+      key: String(hour),
+      label,
+      tooltipLabel: label,
+      value: counts[hour],
+    }));
+  }, [hasUses, c10Mode, filtered.useRows]);
+
+  const c10Total = useMemo(
+    () => c10Data.reduce((acc, d) => acc + d.value, 0),
+    [c10Data]
+  );
+
+  const c10Excel = useMemo<StatCardExcel>(
+    () => ({
+      sheet: c10Title,
+      header: ['구분', '사용수'],
+      rows: c10Data.map((d) => [d.label, d.value]),
+    }),
+    [c10Title, c10Data]
+  );
+
+  // C11: 카테고리별 금액(추정) — 표 (사용 0인 분류 제외, 합계 행 '총 합계')
+  const c11Rows = useMemo<C11Row[]>(() => {
+    if (!hasUses) return [];
+    const orderIdx = new Map<string, number>();
+    base.categoryOptions.forEach((opt, idx) => orderIdx.set(opt.code, idx));
+
+    const map = new Map<string, C11Row>();
+    for (const row of filtered.useRows) {
+      for (const code of row.categories) {
+        let entry = map.get(code);
+        if (!entry) {
+          entry = {
+            code,
+            name: base.categoryNameMap.get(code) ?? code,
+            uses: 0,
+            benefit: 0,
+            spend: 0,
+            expected: 0,
+          };
+          map.set(code, entry);
+        }
+        entry.uses += 1;
+        entry.benefit += row.benefitAmt;
+        entry.spend += row.spendAmt;
+        entry.expected += row.expectedAmt;
+      }
+    }
+
+    return Array.from(map.values())
+      .filter((r) => r.uses > 0)
+      .sort((a, b) => {
+        if (b.uses !== a.uses) return b.uses - a.uses;
+        const ia = orderIdx.get(a.code) ?? 999;
+        const ib = orderIdx.get(b.code) ?? 999;
+        if (ia !== ib) return ia - ib;
+        return a.name.localeCompare(b.name, 'ko');
+      });
+  }, [hasUses, filtered.useRows, base.categoryOptions, base.categoryNameMap]);
+
+  const c11Sub =
+    amounts.missingPriceUses > 0
+      ? `${C11_BASE_SUB} · 단가 미입력 제휴처의 사용 ${fmtStatNumber(amounts.missingPriceUses)}건(0원으로 계산)`
+      : C11_BASE_SUB;
+
+  const c11Columns = useMemo<TableColumnsType<C11Row>>(
+    () => [
+      {
+        title: '구분',
+        dataIndex: 'name',
+        key: 'name',
+        sorter: (a, b) => a.name.localeCompare(b.name, 'ko'),
+      },
+      {
+        title: '사용수',
+        dataIndex: 'uses',
+        key: 'uses',
+        align: 'right',
+        sorter: (a, b) => a.uses - b.uses,
+        render: (v: number) => fmtStatNumber(v),
+      },
+      {
+        title: '고객혜택금액(추정)',
+        dataIndex: 'benefit',
+        key: 'benefit',
+        align: 'right',
+        sorter: (a, b) => a.benefit - b.benefit,
+        render: (v: number) => fmtStatNumber(v),
+      },
+      {
+        title: '제휴처(고객)소비금액(추정)',
+        dataIndex: 'spend',
+        key: 'spend',
+        align: 'right',
+        sorter: (a, b) => a.spend - b.spend,
+        render: (v: number) => fmtStatNumber(v),
+      },
+      {
+        title: '예상추정소비금액',
+        dataIndex: 'expected',
+        key: 'expected',
+        align: 'right',
+        sorter: (a, b) => a.expected - b.expected,
+        render: (v: number) => fmtStatNumber(v),
+      },
+    ],
+    []
+  );
+
+  const c11Excel = useMemo<StatCardExcel>(() => {
+    const header = [
+      '카테고리',
+      '사용수',
+      '고객혜택금액',
+      '제휴처소비금액',
+      '예상추정소비금액',
+    ];
+    if (!hasUses || c11Rows.length === 0) {
+      return { sheet: '카테고리별 금액(추정)', header, rows: [] };
+    }
+    return {
+      sheet: '카테고리별 금액(추정)',
+      header,
+      rows: [
+        ...c11Rows.map((r) => [r.name, r.uses, r.benefit, r.spend, r.expected]),
+        ['총 합계', metrics.uses, amounts.benefit, amounts.spend, amounts.expected],
+      ],
+    };
+  }, [hasUses, c11Rows, metrics.uses, amounts]);
+
   return (
     <div className="sta-section-body">
       {/* C01 한 줄 */}
@@ -605,7 +913,7 @@ export function UseSection({
         </Col>
       </Row>
 
-      {/* C05 · C06 · (C07 자리는 T45) 3열 */}
+      {/* C05 · C06 · C07 3열 */}
       <Row gutter={[12, 12]}>
         <Col xs={24} lg={8}>
           <StatCard
@@ -631,6 +939,108 @@ export function UseSection({
               data={c06Data}
               color={STAT_PRIMARY}
               onItemClick={handleToggleCategory}
+            />
+          </StatCard>
+        </Col>
+        <Col xs={24} lg={8}>
+          <StatCard
+            title="성별 사용수"
+            sub="가입정보와 연결한 성별"
+            excel={c07Excel}
+            empty={!hasUses || c07Total === 0}
+          >
+            <DonutChart data={c07Data} />
+          </StatCard>
+        </Col>
+      </Row>
+
+      {/* C08 · C09 · C10 3열 */}
+      <Row gutter={[12, 12]}>
+        <Col xs={24} lg={8}>
+          <StatCard
+            title="지역 사용수"
+            sub="가입자 거주 지역"
+            excel={c08Excel}
+            empty={!hasUses || c08Total === 0}
+          >
+            <BarList
+              data={c08Data}
+              color={STAT_PRIMARY}
+              maxHeight={296}
+            />
+          </StatCard>
+        </Col>
+        <Col xs={24} lg={8}>
+          <StatCard
+            title="연령대 사용수"
+            sub="가입 시 연령대"
+            excel={c09Excel}
+            empty={!hasUses || c09Total === 0}
+          >
+            <BarList data={c09Data} color={STAT_PRIMARY} />
+          </StatCard>
+        </Col>
+        <Col xs={24} lg={8}>
+          <StatCard
+            title={c10Title}
+            sub={c10Sub}
+            extra={
+              <Segmented<C10Mode>
+                size="small"
+                aria-label="요일 또는 시간대 전환"
+                value={c10Mode}
+                onChange={setC10Mode}
+                options={[
+                  { label: '요일', value: 'weekday' },
+                  { label: '시간', value: 'hour' },
+                ]}
+              />
+            }
+            excel={c10Excel}
+            empty={!hasUses || c10Total === 0}
+          >
+            <ColumnChart data={c10Data} color={STAT_PRIMARY} />
+          </StatCard>
+        </Col>
+      </Row>
+
+      {/* C11 한 줄 */}
+      <Row gutter={[12, 12]}>
+        <Col span={24}>
+          <StatCard
+            title="카테고리별 금액(추정)"
+            sub={c11Sub}
+            excel={c11Excel}
+            empty={!hasUses || c11Rows.length === 0}
+          >
+            <Table<C11Row>
+              size="small"
+              bordered
+              className="sta-table"
+              rowKey="code"
+              columns={c11Columns}
+              dataSource={c11Rows}
+              pagination={false}
+              scroll={{ x: 'max-content' }}
+              summary={() => (
+                <Table.Summary fixed>
+                  <Table.Summary.Row>
+                    <Table.Summary.Cell index={0}>총 합계</Table.Summary.Cell>
+                    <Table.Summary.Cell index={1} align="right">
+                      {fmtStatNumber(metrics.uses)}
+                    </Table.Summary.Cell>
+                    <Table.Summary.Cell index={2} align="right">
+                      {fmtStatNumber(amounts.benefit)}
+                    </Table.Summary.Cell>
+                    <Table.Summary.Cell index={3} align="right">
+                      {fmtStatNumber(amounts.spend)}
+                    </Table.Summary.Cell>
+                    <Table.Summary.Cell index={4} align="right">
+                      {fmtStatNumber(amounts.expected)}
+                    </Table.Summary.Cell>
+                  </Table.Summary.Row>
+                </Table.Summary>
+              )}
             />
           </StatCard>
         </Col>

@@ -18,6 +18,7 @@ import {
 } from '../../data/queries/statistics/types';
 import { FilterBar } from './FilterBar';
 import { KpiBar } from './KpiBar';
+import { ForeignSection } from './sections/ForeignSection';
 import { UseSection } from './sections/UseSection';
 import { StatNotes } from './StatNotes';
 import './print.css';
@@ -158,6 +159,10 @@ export function StatisticsPage() {
     setFilter(DEFAULT_STAT_FILTER);
   }, []);
 
+  const handleSelectPartner = useCallback((partnerName: string) => {
+    setFilter((prev) => ({ ...prev, q: partnerName }));
+  }, []);
+
   // 인쇄(PDF 저장) 범위 제어: STA-01 탭이 활성일 때만 body 클래스·beforeprint/afterprint 적용
   useEffect(() => {
     if (!isActiveTab) return;
@@ -251,13 +256,17 @@ export function StatisticsPage() {
             filter={filter}
             filtered={filtered}
             metrics={metrics}
+            amounts={amounts}
             onChangeFilter={setFilter}
           />
         </section>
 
         <section id="sta-sec-foreign" className="sta-section">
           <h3 className="sta-section-title">② 내/외국인 비율</h3>
-          <div className="sta-section-body" />
+          <ForeignSection
+            filtered={filtered}
+            onSelectPartner={handleSelectPartner}
+          />
         </section>
 
         <section id="sta-sec-partner" className="sta-section">

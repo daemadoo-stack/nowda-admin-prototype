@@ -85,6 +85,15 @@
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 
+  body.sta-print-active .sta-mini-stats--6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+
+  body.sta-print-active .sta-partner-link {
+    color: #111827 !important;
+    text-decoration: none !important;
+  }
+
   body.sta-print-active .sta-chart-wrap,
   body.sta-print-active .sta-donut-canvas,
   body.sta-print-active .recharts-responsive-container {
