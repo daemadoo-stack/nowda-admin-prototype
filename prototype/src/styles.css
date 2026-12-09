@@ -6691,3 +6691,41 @@ body,
   padding: 6px 5px !important;
 }
 
+/* 섹션 ⑥ 머리: 제목 + 프로그램 선택(2개 이상일 때) */
+.sta-section-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e5e9f0;
+}
+
+.sta-section-head .sta-section-title {
+  margin: 0;
+  padding: 0 0 0 8px;
+  border-bottom: none;
+}
+
+.sta-section-program-select {
+  min-width: 210px;
+}
+
+/* 카드 본문이 숫자 묶음뿐일 때(C20) 하단 여백 제거 */
+.sta-mini-stats--flush {
+  margin-bottom: 0;
+}
+
+/* C23 기간 인증 없는 참여업체 표시 */
+.sta-partner-no-use {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.sta-muted-note {
+  font-size: 11px;
+  color: #9ca3af;
+}
+

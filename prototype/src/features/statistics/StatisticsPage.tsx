@@ -22,6 +22,7 @@ import { CoverageSection } from './sections/CoverageSection';
 import { ForeignSection } from './sections/ForeignSection';
 import { PartnerSection } from './sections/PartnerSection';
 import { PivotSection } from './sections/PivotSection';
+import { ProgramSection } from './sections/ProgramSection';
 import { UseSection } from './sections/UseSection';
 import { StatNotes } from './StatNotes';
 import './print.css';
@@ -55,6 +56,7 @@ export function StatisticsPage() {
   const statSettings = useDb((s) => s.tables.NWD_STAT_SETTING);
 
   const [filter, setFilter] = useState<StatFilter>(DEFAULT_STAT_FILTER);
+  const [localProgramId, setLocalProgramId] = useState<string | null>(null);
   const prevTitleRef = useRef<string | null>(null);
 
   // 1) 원천 테이블이 바뀔 때만 prepareStatBase 실행
@@ -107,6 +109,9 @@ export function StatisticsPage() {
       }
       return next;
     });
+    setLocalProgramId((prev) =>
+      prev && activePrograms.some((p) => p.programId === prev) ? prev : null
+    );
   }, [activePrograms, step2Setting]);
 
   // 2) 필터·설정 변경 시 applyStatFilter부터 재계산
@@ -125,9 +130,14 @@ export function StatisticsPage() {
     [filtered.useRows]
   );
 
-  // 현재 섹션 ⑥에서 볼 특화프로그램: ①-8에서 고른 프로그램, '전체'면 첫 프로그램(PROGRAM_ID 순)
+  // 현재 섹션 ⑥에서 볼 특화프로그램:
+  // 섹션 제목 옆 선택 상자(localProgramId) > ①-8에서 고른 프로그램 > 첫 프로그램(PROGRAM_ID 순)
   const viewedProgram = useMemo(() => {
     if (activePrograms.length === 0) return null;
+    if (localProgramId) {
+      const local = activePrograms.find((p) => p.programId === localProgramId);
+      if (local) return local;
+    }
     if (filter.program) {
       const selected = activePrograms.find(
         (p) => p.programId === filter.program!.programId
@@ -135,7 +145,7 @@ export function StatisticsPage() {
       if (selected) return selected;
     }
     return activePrograms[0];
-  }, [activePrograms, filter.program]);
+  }, [activePrograms, localProgramId, filter.program]);
 
   // ③ 바로가기 줄 항목
   const shortcuts = useMemo<ShortcutItem[]>(() => {
@@ -158,9 +168,41 @@ export function StatisticsPage() {
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
+  const handleFilterChange = useCallback(
+    (next: StatFilter) => {
+      const programChanged =
+        filter.program?.programId !== next.program?.programId ||
+        filter.program?.mode !== next.program?.mode;
+      if (programChanged) {
+        setLocalProgramId(null);
+      }
+      setFilter(next);
+    },
+    [filter.program]
+  );
+
   const handleReset = useCallback(() => {
     setFilter(DEFAULT_STAT_FILTER);
+    setLocalProgramId(null);
   }, []);
+
+  const handleToggleProgramFilter = useCallback(
+    (programId: string, onlyThisProgram: boolean) => {
+      if (onlyThisProgram) {
+        setLocalProgramId(null);
+        setFilter((prev) => ({
+          ...prev,
+          program: { programId, mode: 'in' },
+        }));
+      } else {
+        setLocalProgramId(
+          activePrograms[0]?.programId === programId ? null : programId
+        );
+        setFilter((prev) => ({ ...prev, program: null }));
+      }
+    },
+    [activePrograms]
+  );
 
   const handleSelectPartner = useCallback((partnerName: string) => {
     setFilter((prev) => ({ ...prev, q: partnerName }));
@@ -232,7 +274,7 @@ export function StatisticsPage() {
           setting={step2Setting}
           activePrograms={activePrograms}
           matchedPartnerCount={filtered.matchedPartnerCount}
-          onChange={setFilter}
+          onChange={handleFilterChange}
           onReset={handleReset}
           onPrint={handlePrint}
         />
@@ -314,10 +356,16 @@ export function StatisticsPage() {
 
         {viewedProgram && (
           <section id="sta-sec-program" className="sta-section">
-            <h3 className="sta-section-title">
-              ⑥ {viewedProgram.programName} 참여업체
-            </h3>
-            <div className="sta-section-body" />
+            <ProgramSection
+              base={base}
+              filter={filter}
+              setting={step2Setting}
+              activePrograms={activePrograms}
+              program={viewedProgram}
+              onChangeSectionProgram={setLocalProgramId}
+              onToggleProgramFilter={handleToggleProgramFilter}
+              onSelectPartner={handleSelectPartner}
+            />
           </section>
         )}
 

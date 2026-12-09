@@ -71,6 +71,7 @@
     page-break-inside: avoid;
   }
 
+  body.sta-print-active .sta-section-head,
   body.sta-print-active .sta-section-title {
     break-after: avoid;
     page-break-after: avoid;
