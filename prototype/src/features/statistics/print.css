@@ -4,7 +4,9 @@
  * - @page { size: A4 landscape; margin: 10mm; }는 StatisticsPage 활성 시 동적 스타일로 적용한다.
  */
 @media print {
-  body.sta-print-active {
+  html:has(body.sta-print-active),
+  body.sta-print-active,
+  body.sta-print-active #root {
     background: #ffffff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -36,7 +38,12 @@
   body.sta-print-active .app-breadcrumb,
   body.sta-print-active .app-footer,
   body.sta-print-active .ant-tabs-tabpane-hidden,
-  body.sta-print-active .sta-no-print {
+  body.sta-print-active .sta-no-print,
+  body.sta-print-active .ant-select-dropdown,
+  body.sta-print-active .ant-picker-dropdown,
+  body.sta-print-active .ant-tooltip,
+  body.sta-print-active .ant-popover,
+  body.sta-print-active .ant-message {
     display: none !important;
   }
 
@@ -78,8 +85,37 @@
   }
 
   body.sta-print-active .sta-card {
+    height: auto !important;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  body.sta-print-active .sta-card > .ant-card-body {
+    padding: 10px 12px !important;
+  }
+
+  body.sta-print-active .sta-card-head {
+    margin-bottom: 6px !important;
+  }
+
+  /* 20행 표(C13·C14·C16·C17·C23)와 15행 표(C30)가 A4 가로 한 페이지 안에 온전히 들어가도록 행 높이 압축 */
+  body.sta-print-active .sta-table .ant-table-thead > tr > th,
+  body.sta-print-active .sta-table .ant-table-tbody > tr > td,
+  body.sta-print-active .sta-table .ant-table-summary > tr > td {
+    padding: 3px 6px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+
+  body.sta-print-active .sta-heat-table .ant-table-thead > tr > th,
+  body.sta-print-active .sta-heat-table .ant-table-tbody > tr > td.sta-heat-cell {
+    padding: 3px 4px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+  }
+
+  body.sta-print-active .sta-table .ant-pagination {
+    display: none !important;
   }
 
   body.sta-print-active .sta-mini-stats--4 {
@@ -102,9 +138,33 @@
     overflow: visible !important;
   }
 
+  /* 인쇄 폭 변화 시 Recharts SVG가 왼쪽에 치우치지 않고 카드 가운데·도넛 중앙 합계와 정확히 맞도록 보정 */
+  body.sta-print-active .sta-chart-wrap .recharts-wrapper,
+  body.sta-print-active .sta-donut-canvas .recharts-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  body.sta-print-active .sta-chart-wrap svg.recharts-surface,
+  body.sta-print-active .sta-donut-canvas svg.recharts-surface {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    margin: 0 auto !important;
+  }
+
   body.sta-print-active .sta-bar-list {
     max-height: none !important;
     overflow: visible !important;
+    gap: 3px !important;
+  }
+
+  body.sta-print-active .sta-bar-row {
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
   }
 
   /* ⑤ 집계 기준 안내는 인쇄 시 항상 펼친 상태로 출력 */

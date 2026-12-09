@@ -20,6 +20,7 @@ import { FilterBar } from './FilterBar';
 import { KpiBar } from './KpiBar';
 import { CoverageSection } from './sections/CoverageSection';
 import { ForeignSection } from './sections/ForeignSection';
+import { JoinSection } from './sections/JoinSection';
 import { PartnerSection } from './sections/PartnerSection';
 import { PivotSection } from './sections/PivotSection';
 import { ProgramSection } from './sections/ProgramSection';
@@ -371,7 +372,7 @@ export function StatisticsPage() {
 
         <section id="sta-sec-join" className="sta-section">
           <h3 className="sta-section-title">⑦ 나우다 가입</h3>
-          <div className="sta-section-body" />
+          <JoinSection base={base} filter={filter} filtered={filtered} />
         </section>
 
         <StatNotes
