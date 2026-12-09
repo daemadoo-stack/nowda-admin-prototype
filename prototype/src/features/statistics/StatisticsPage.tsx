@@ -18,7 +18,10 @@ import {
 } from '../../data/queries/statistics/types';
 import { FilterBar } from './FilterBar';
 import { KpiBar } from './KpiBar';
+import { CoverageSection } from './sections/CoverageSection';
 import { ForeignSection } from './sections/ForeignSection';
+import { PartnerSection } from './sections/PartnerSection';
+import { PivotSection } from './sections/PivotSection';
 import { UseSection } from './sections/UseSection';
 import { StatNotes } from './StatNotes';
 import './print.css';
@@ -163,6 +166,14 @@ export function StatisticsPage() {
     setFilter((prev) => ({ ...prev, q: partnerName }));
   }, []);
 
+  const handleExcludePartner = useCallback((partnerId: string) => {
+    setFilter((prev) =>
+      prev.excludes.includes(partnerId)
+        ? prev
+        : { ...prev, excludes: [...prev.excludes, partnerId] }
+    );
+  }, []);
+
   // 인쇄(PDF 저장) 범위 제어: STA-01 탭이 활성일 때만 body 클래스·beforeprint/afterprint 적용
   useEffect(() => {
     if (!isActiveTab) return;
@@ -271,17 +282,34 @@ export function StatisticsPage() {
 
         <section id="sta-sec-partner" className="sta-section">
           <h3 className="sta-section-title">③ 제휴처별 사용수</h3>
-          <div className="sta-section-body" />
+          <PartnerSection
+            filtered={filtered}
+            metrics={metrics}
+            amounts={amounts}
+            onSelectPartner={handleSelectPartner}
+            onExcludePartner={handleExcludePartner}
+          />
         </section>
 
         <section id="sta-sec-coverage" className="sta-section">
           <h3 className="sta-section-title">④ 제휴처 인증 현황</h3>
-          <div className="sta-section-body" />
+          <CoverageSection
+            base={base}
+            filter={filter}
+            filtered={filtered}
+            activePrograms={activePrograms}
+            onSelectPartner={handleSelectPartner}
+          />
         </section>
 
         <section id="sta-sec-pivot" className="sta-section">
           <h3 className="sta-section-title">⑤ 월별·일자별 표</h3>
-          <div className="sta-section-body" />
+          <PivotSection
+            base={base}
+            filter={filter}
+            filtered={filtered}
+            onSelectPartner={handleSelectPartner}
+          />
         </section>
 
         {viewedProgram && (
