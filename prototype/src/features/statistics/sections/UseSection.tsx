@@ -172,7 +172,7 @@ export function UseSection({
       rateNumber(metrics.reusers, metrics.uniqueUsers),
     ];
     const monthlyRows = c01Rows.map((r) => [
-      r.ymDisplay,
+      r.ym,
       r.uses,
       r.uniqueUsers,
       r.repeatUsers,
@@ -293,7 +293,7 @@ export function UseSection({
       sheet: '월별 가입자 대비 사용수·이용자수',
       header,
       rows: c02Rows.map((r) => [
-        r.ymDisplay,
+        r.ym,
         r.newJoins,
         r.cumJoins,
         r.uses,

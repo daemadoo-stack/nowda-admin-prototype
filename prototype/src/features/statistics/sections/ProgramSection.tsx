@@ -494,7 +494,7 @@ export function ProgramSection({
           '',
           '',
           progMetrics.uses,
-          progMetrics.uses > 0 ? 100 : null,
+          rateNumber(progMetrics.uses, progMetrics.uses),
           progMetrics.uniqueUsers,
           progMetrics.repeatUsers,
           progMetrics.reusers,
@@ -761,7 +761,7 @@ export function ProgramSection({
                         {fmtStatNumber(progMetrics.uses)}
                       </Table.Summary.Cell>
                       <Table.Summary.Cell index={5} align="right">
-                        {progMetrics.uses > 0 ? '100%' : '—'}
+                        {fmtRate(progMetrics.uses, progMetrics.uses)}
                       </Table.Summary.Cell>
                       <Table.Summary.Cell index={6} align="right">
                         {fmtStatNumber(progMetrics.uniqueUsers)}
