@@ -442,6 +442,41 @@ export type NwdPointGrantLog = {         // 수정·삭제마다 1행. insert만
   CREATED: DateTime;
 };
 
+// ───────── 통계 설정 (D-44, 확정) ─────────
+/** 제휴처 통계 속성. 제휴처당 0~1행. 행이 없으면 운영 구분 '미지정', 단가 0으로 계산(6.22 S-14·S-15) */
+export type StatOwnerType = 'public' | 'private' | 'event';          // 공영 / 민영 / 행사
+export type NwdStatPartner = Audit & {
+  PARTNERID: string;                     // PK, FK → VJ_DGT_PARTNERS (F-42)
+  OWNER_TYPE: StatOwnerType | null;      // null = 미지정
+  BENEFIT_AMT: number | null;            // 고객혜택 단가(원, 0~10,000,000)
+  SPEND_AMT: number | null;              // 제휴처(고객) 소비 단가(원)
+  EXPECTED_AMT: number | null;           // 예상추정소비 단가(원, 동행자 소비 포함)
+};
+
+/** 특화프로그램. 삭제 = USEYN 'n' */
+export type NwdStatProgram = Audit & {
+  PROGRAM_ID: string;                    // 'SPG' + 6자리
+  PROGRAM_NAME: string;                  // 50자 이내
+  USEYN: YN;
+};
+
+/** 특화프로그램 참여 제휴처. 빼기 = USEYN 'n'(다시 추가하면 되살림) */
+export type NwdStatProgramPartner = Audit & {
+  PROGRAM_ID: string;                    // FK → NWD_STAT_PROGRAM (F-43)
+  PARTNERID: string;                     // FK → VJ_DGT_PARTNERS (F-44)
+  START_DATE: YMD | null;                // 참여 시작일. null = 처음부터
+  USEYN: YN;
+};
+
+/** 통계 기준값. 지금은 SETTING_ID 'STEP2' 한 행(2단계 기준, 6.22 S-16) */
+export type NwdStatSetting = Audit & {
+  SETTING_ID: 'STEP2';
+  STEP2_MIN_COUNT: number;               // 누적 인증 횟수 기준(1~100)
+  STEP2_START: YMD;                      // 적용 시작일
+  STEP2_OWNER_TYPES: string;             // 쉼표 구분 StatOwnerType, 1개 이상(예 'public')
+  STEP2_CATEGORIES: string;              // 쉼표 구분 nowdaSpotCategory 코드(etc 제외). '' = 모든 분류
+};
+
 export type DbTables = {
   NWD_ADMIN: NwdAdmin[];
   NWD_ROLE: NwdRole[];
@@ -475,5 +510,9 @@ export type DbTables = {
   NWD_PAGE_REVISION: NwdPageRevision[];
   NWD_POINT_GRANT: NwdPointGrant[];
   NWD_POINT_GRANT_LOG: NwdPointGrantLog[];
+  NWD_STAT_PARTNER: NwdStatPartner[];
+  NWD_STAT_PROGRAM: NwdStatProgram[];
+  NWD_STAT_PROGRAM_PARTNER: NwdStatProgramPartner[];
+  NWD_STAT_SETTING: NwdStatSetting[];
 };
 export type TableName = keyof DbTables;

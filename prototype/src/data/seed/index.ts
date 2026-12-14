@@ -16,10 +16,11 @@ import { buildPartnersAndStoresSeed } from './partners';
 import { buildPointGrantsSeed } from './pointGrants';
 import { buildPagesSeed } from './pages';
 import { createSeq, mulberry32 } from './random';
+import { buildStatisticsSeed } from './statistics';
 import { buildPrivacyLogSeed, buildSystemSeed } from './system';
 import { buildTermsSeed } from './terms';
 
-export const SEED_VERSION = 12;
+export const SEED_VERSION = 13;
 const SEED_NUMBER = 20261130;
 
 export type DbMeta = {
@@ -192,6 +193,14 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
   // 17) 페이지 (2) · 게시 이력 (3)
   const { NWD_PAGE, NWD_PAGE_REVISION } = buildPagesSeed(d0, seq);
 
+  // 18) 통계 설정 (D-44): 제휴처 속성 (105) · 특화프로그램 (1) · 참여업체 (9) · 2단계 기준 (1)
+  const {
+    NWD_STAT_PARTNER,
+    NWD_STAT_PROGRAM,
+    NWD_STAT_PROGRAM_PARTNER,
+    NWD_STAT_SETTING,
+  } = buildStatisticsSeed(d0, seq, VJ_DGT_PARTNERS);
+
   const tables: DbTables = {
     NWD_ADMIN: system.NWD_ADMIN,
     NWD_ROLE: system.NWD_ROLE,
@@ -225,6 +234,10 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
     NWD_PAGE_REVISION,
     NWD_POINT_GRANT,
     NWD_POINT_GRANT_LOG,
+    NWD_STAT_PARTNER,
+    NWD_STAT_PROGRAM,
+    NWD_STAT_PROGRAM_PARTNER,
+    NWD_STAT_SETTING,
   };
 
   const meta: DbMeta = {

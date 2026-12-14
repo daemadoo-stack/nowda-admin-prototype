@@ -13,6 +13,8 @@ import { MemberListPage } from '../features/member/MemberListPage';
 import { PagePage } from '../features/page/PagePage';
 import { PartnerPage } from '../features/partner/PartnerPage';
 import { PointHistoryPage } from '../features/pointHistory/PointHistoryPage';
+import { StatSettingPage } from '../features/statistics/setting/StatSettingPage';
+import { StatisticsPage } from '../features/statistics/StatisticsPage';
 import { AdminPage } from '../features/system/admin/AdminPage';
 import { BoardAdminPage } from '../features/system/boardAdmin/BoardAdminPage';
 import { CodePage } from '../features/system/code/CodePage';
@@ -144,6 +146,28 @@ export const FIXED_MENU_TREE: TopMenu[] = [
         leaf: true,
         items: [
           { id: 'page', screenId: 'PGE-01', label: '페이지 관리', component: PagePage, caps: { update: true, download: false }, taskId: 'T18' },
+        ],
+      },
+      {
+        id: 'statGroup',
+        label: '통계',
+        items: [
+          {
+            id: 'statistics',
+            screenId: 'STA-01',
+            label: '나우다 통계',
+            component: StatisticsPage,
+            caps: { update: false, download: true },
+            taskId: 'T43~T48',
+          },
+          {
+            id: 'statSetting',
+            screenId: 'STA-02',
+            label: '통계 기준 설정',
+            component: StatSettingPage,
+            caps: { update: true, download: false },
+            taskId: 'T42',
+          },
         ],
       },
     ],
