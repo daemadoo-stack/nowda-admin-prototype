@@ -253,7 +253,7 @@ export function PartnerSection({
           '',
           '',
           metrics.uses,
-          metrics.uses > 0 ? 100 : null,
+          rateNumber(metrics.uses, metrics.uses),
           metrics.uniqueUsers,
           metrics.repeatUsers,
           metrics.reusers,
@@ -306,7 +306,7 @@ export function PartnerSection({
                       {fmtStatNumber(metrics.uses)}
                     </Table.Summary.Cell>
                     <Table.Summary.Cell index={4} align="right">
-                      {metrics.uses > 0 ? '100%' : '—'}
+                      {fmtRate(metrics.uses, metrics.uses)}
                     </Table.Summary.Cell>
                     <Table.Summary.Cell index={5} align="right">
                       {fmtStatNumber(metrics.uniqueUsers)}
