@@ -1,9 +1,15 @@
+import dayjs from 'dayjs';
 import { byteLength, bytesHint } from '../../../components/ByteLimitInput';
+import {
+  isYmdRangeReversed,
+  YMD_ORDER_ERROR_MSG,
+} from '../../../components/YmdRangeInput';
 import {
   BLOCK_TYPES,
   emptyL10n,
   emptyLangItems,
   normalizeLangItems,
+  type BannerItem,
   type BannerSlideSection,
   type BlockType,
   type ButtonSection,
@@ -28,7 +34,7 @@ import {
   type TableSection,
   type ThemeListSection,
 } from '../../../data/pageSchema';
-import type { LangCd } from '../../../data/types';
+import type { LangCd, YMD } from '../../../data/types';
 import { LANGS } from '../../../lib/langs';
 import { formatMsg } from '../../../lib/messages';
 import { mockTranslate } from '../../../lib/translateMock';
@@ -324,11 +330,149 @@ export function createGroupCard(id: string): GroupCard {
 
 export const TABLE_COLUMN_RANGE = { min: 2, max: 4 } as const;
 
+/** [D-45] 언어별 항목 목록 한도 (배너 20, 테마여행 30) */
+export const BANNER_ITEM_MAX = 20;
+export const THEME_ITEM_MAX = 30;
+
 export function createTableRow(id: string, columnCount: number): TableRow {
   return {
     id,
     cells: Array.from({ length: columnCount }, () => emptyL10n()),
   };
+}
+
+/** [D-45] 배너 항목 새 기본값 (R-06: 현재 탭, 숨김 아님) */
+export function createBannerItem(id: string): BannerItem {
+  return {
+    id,
+    name: '',
+    subtitle: null,
+    image: null,
+    startDate: null,
+    endDate: null,
+    linkUrl: null,
+    linkTarget: 'current',
+    hidden: false,
+  };
+}
+
+// ───────── [D-45] 언어별 항목(배너·테마 공통) 상태 계산 · 기간 표시 ─────────
+
+export type LangItemBase = {
+  id: string;
+  startDate: YMD | null;
+  endDate: YMD | null;
+  hidden: boolean;
+};
+
+export type LangItemStatus =
+  | 'hidden'
+  | 'noPeriod'
+  | 'scheduled'
+  | 'ended'
+  | 'active'
+  | 'always';
+
+export const LANG_ITEM_STATUS_META: Record<
+  LangItemStatus,
+  { label: string; color: 'default' | 'red' | 'blue' | 'green' }
+> = {
+  hidden: { label: '숨김', color: 'default' },
+  noPeriod: { label: '기간 없음', color: 'red' },
+  scheduled: { label: '예정', color: 'blue' },
+  ended: { label: '종료', color: 'default' },
+  active: { label: '노출 중', color: 'green' },
+  always: { label: '상시', color: 'green' },
+};
+
+export type LangItemSummaryCounts = {
+  total: number;
+  active: number;
+  scheduled: number;
+  ended: number;
+  hidden: number;
+  noPeriod: number;
+};
+
+/** 8자리 YYYYMMDD 유효 날짜 문자열 여부 검사 */
+export function isValidYmdString(val: string | null | undefined): boolean {
+  if (typeof val !== 'string' || !/^\d{8}$/.test(val)) return false;
+  const d = dayjs(val);
+  return d.isValid() && d.format('YYYYMMDD') === val;
+}
+
+/**
+ * [D-45] 언어별 항목 상태 계산 (배너·테마 공용, 기획서 6.19 ③-1):
+ * 오늘 = 브라우저 날짜 YYYYMMDD, 우선순위:
+ * 숨김(회색) → 기간 없음(빨강, 배너만) → 예정(파랑) → 종료(회색) → 노출 중(초록) / 상시(초록, 테마만)
+ */
+export function getLangItemStatus(
+  item: Pick<LangItemBase, 'hidden' | 'startDate' | 'endDate'>,
+  options: { requirePeriod: boolean; today?: YMD }
+): LangItemStatus {
+  if (item.hidden) return 'hidden';
+  const today = options.today ?? dayjs().format('YYYYMMDD');
+
+  if (options.requirePeriod) {
+    if (!item.startDate || !item.endDate) return 'noPeriod';
+    if (today < item.startDate) return 'scheduled';
+    if (today > item.endDate) return 'ended';
+    return 'active';
+  }
+
+  if (!item.startDate && !item.endDate) return 'always';
+  if (item.startDate && today < item.startDate) return 'scheduled';
+  if (item.endDate && today > item.endDate) return 'ended';
+  return 'active';
+}
+
+/** 언어별 항목 목록 상태 요약 건수 계산 (상시는 노출 중에 포함) */
+export function summarizeLangItems(
+  items: readonly Pick<LangItemBase, 'hidden' | 'startDate' | 'endDate'>[],
+  options: { requirePeriod: boolean; today?: YMD }
+): LangItemSummaryCounts {
+  const today = options.today ?? dayjs().format('YYYYMMDD');
+  const counts: LangItemSummaryCounts = {
+    total: items.length,
+    active: 0,
+    scheduled: 0,
+    ended: 0,
+    hidden: 0,
+    noPeriod: 0,
+  };
+  for (const item of items) {
+    const st = getLangItemStatus(item, {
+      requirePeriod: options.requirePeriod,
+      today,
+    });
+    if (st === 'hidden') counts.hidden += 1;
+    else if (st === 'noPeriod') counts.noPeriod += 1;
+    else if (st === 'scheduled') counts.scheduled += 1;
+    else if (st === 'ended') counts.ended += 1;
+    else counts.active += 1; // 'active' | 'always'
+  }
+  return counts;
+}
+
+function formatYmdDots(ymd: YMD | null | undefined): string | null {
+  if (!ymd) return null;
+  const cleaned = ymd.replace(/\D/g, '');
+  if (cleaned.length !== 8) return null;
+  return `${cleaned.slice(0, 4)}.${cleaned.slice(4, 6)}.${cleaned.slice(6, 8)}`;
+}
+
+/** 항목 상자 머리 노출 기간 문자열 ('YYYY.MM.DD ~ YYYY.MM.DD', 비면 emptyLabel) */
+export function formatLangItemPeriod(
+  startDate: YMD | null | undefined,
+  endDate: YMD | null | undefined,
+  emptyLabel: string
+): string {
+  const s = formatYmdDots(startDate);
+  const e = formatYmdDots(endDate);
+  if (s && e) return `${s} ~ ${e}`;
+  if (!s && !e) return emptyLabel;
+  if (s) return `${s} ~`;
+  return `~ ${e}`;
 }
 
 /**
@@ -811,10 +955,89 @@ export function validateSectionForSave(section: PageSection): SectionFieldError[
         checkLinkField(errors, sid, `cards.${card.id}.buttonUrl`, card.buttonUrl, card.id);
       }
       break;
-    case 'bannerSlide':
+    case 'bannerSlide': {
       checkIntRange(errors, sid, 'maxCount', '최대 개수', section.maxCount, 1, 10, true);
       checkIntRange(errors, sid, 'intervalSec', '넘김 간격', section.intervalSec, 3, 10, false);
+      const li = normalizeLangItems(section.langItems);
+      for (const langInfo of LANGS) {
+        const lang = langInfo.code;
+        for (const item of li[lang]) {
+          if (item.name && byteLength(item.name) > 200) {
+            errors.push({
+              sectionId: sid,
+              fieldKey: `langItems.${item.id}.name`,
+              lang,
+              itemId: item.id,
+              message: byteLimitErrorMsg(200),
+            });
+          }
+          if (item.subtitle && byteLength(item.subtitle) > 200) {
+            errors.push({
+              sectionId: sid,
+              fieldKey: `langItems.${item.id}.subtitle`,
+              lang,
+              itemId: item.id,
+              message: byteLimitErrorMsg(200),
+            });
+          }
+          const startValid = !item.startDate || isValidYmdString(item.startDate);
+          const endValid = !item.endDate || isValidYmdString(item.endDate);
+          if (!startValid) {
+            errors.push({
+              sectionId: sid,
+              fieldKey: `langItems.${item.id}.startDate`,
+              lang,
+              itemId: item.id,
+              message: formatMsg('노출 시작일', '올바른 날짜 형식'),
+            });
+          }
+          if (!endValid) {
+            errors.push({
+              sectionId: sid,
+              fieldKey: `langItems.${item.id}.endDate`,
+              lang,
+              itemId: item.id,
+              message: formatMsg('노출 종료일', '올바른 날짜 형식'),
+            });
+          }
+          if (
+            item.startDate &&
+            item.endDate &&
+            startValid &&
+            endValid &&
+            isYmdRangeReversed(item.startDate, item.endDate)
+          ) {
+            errors.push({
+              sectionId: sid,
+              fieldKey: `langItems.${item.id}.period`,
+              lang,
+              itemId: item.id,
+              message: YMD_ORDER_ERROR_MSG,
+            });
+          }
+          if (item.linkUrl) {
+            if (byteLength(item.linkUrl) > 500) {
+              errors.push({
+                sectionId: sid,
+                fieldKey: `langItems.${item.id}.linkUrl`,
+                lang,
+                itemId: item.id,
+                message: byteLimitErrorMsg(500),
+              });
+            } else if (!isValidPageLink(item.linkUrl)) {
+              errors.push({
+                sectionId: sid,
+                fieldKey: `langItems.${item.id}.linkUrl`,
+                lang,
+                itemId: item.id,
+                message: PAGE_LINK_FORMAT_MSG,
+              });
+            }
+          }
+        }
+      }
       break;
+    }
     case 'partnerList':
       checkL10nBytes(errors, sid, 'title', section.title, 200);
       checkIntRange(errors, sid, 'count', '표시 개수', section.count, 4, 20, false);

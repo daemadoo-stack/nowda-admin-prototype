@@ -28,6 +28,7 @@ export type SectionEditorProps = {
   section: PageSection | null;
   sectionIndex: number;
   allSections: readonly PageSection[];
+  publishLangs: readonly LangCd[];
   activeLang: LangCd;
   onActiveLangChange: (lang: LangCd) => void;
   disabled: boolean;
@@ -62,6 +63,7 @@ export function SectionEditor({
   section,
   sectionIndex,
   allSections,
+  publishLangs,
   activeLang,
   onActiveLangChange,
   disabled,
@@ -94,11 +96,9 @@ export function SectionEditor({
     return pageBlockData(tables, section, activeLang).length;
   }, [tables, section, activeLang]);
 
+  // 테마여행 목록은 T52에서 LangItemList로 교체할 때까지 건수 요약 줄 유지 (배너 슬라이드는 T51에서 항목 편집 적용)
   const langItemSummary = useMemo(() => {
-    if (
-      !section ||
-      (section.type !== 'bannerSlide' && section.type !== 'themeList')
-    ) {
+    if (!section || section.type !== 'themeList') {
       return null;
     }
     const li = normalizeLangItems<unknown>(section.langItems);
@@ -245,18 +245,22 @@ export function SectionEditor({
         </div>
       )}
 
-      {/* 블록별 편집 폼 (bannerSlide는 언어 공통 옵션만 있어 공통 언어 탭 생략 — D-45) */}
+      {/* 블록별 편집 폼 (bannerSlide는 섹션 공통 언어 탭·자동 번역 없이 부품 안 언어 탭만 사용 — D-45) */}
       {section.type === 'bannerSlide' ? (
         <SectionTabActiveContext.Provider value={true}>
           <div className="pge-lang-pane-body">
             <BlockEditorDispatcher
               key={section.id}
               section={section}
-              lang="kr"
+              lang={activeLang}
+              onLangChange={onActiveLangChange}
+              publishLangs={publishLangs}
               disabled={disabled}
               onChange={onChangeSection}
               allocItemId={allocItemId}
               getError={getError}
+              errorLangs={errorLangs}
+              sectionErrors={sectionErrors}
               errorItemIds={new Set<string>()}
               forceExpand={forceExpand}
             />

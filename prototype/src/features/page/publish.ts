@@ -1,6 +1,11 @@
 import { useAuthStore } from '../../app/authStore';
 import { useDb } from '../../data/db';
-import type { L10n, PageData, PageSection } from '../../data/pageSchema';
+import {
+  normalizeLangItems,
+  type L10n,
+  type PageData,
+  type PageSection,
+} from '../../data/pageSchema';
 import type { LangCd, NwdPage, NwdPageRevision } from '../../data/types';
 import { nowStr } from '../../lib/format';
 import { getLangInfo, LANGS } from '../../lib/langs';
@@ -315,8 +320,56 @@ export function validatePublish(data: PageData): PublishValidationResult {
             }
           });
           break;
-        case 'bannerSlide':
+        case 'bannerSlide': {
+          const items = normalizeLangItems(sec.langItems)[lang];
+          const langLabel = getLangInfo(lang).tab;
+          items.forEach((item, idx) => {
+            if (item.hidden) return;
+            const n = idx + 1;
+            const pushBannerMissing = (
+              fieldKey: string,
+              fieldName: string,
+              kind: 'input' | 'file'
+            ) => {
+              errors.push({
+                sectionId: sec.id,
+                sectionOrder,
+                blockName,
+                fieldKey,
+                lang,
+                langLabel,
+                fieldLabel: `배너 ${n} ${fieldName}`,
+                itemId: item.id,
+                message: requiredMsg(fieldName, kind),
+              });
+            };
+            if (isBlank(item.name)) {
+              pushBannerMissing(`langItems.${item.id}.name`, '배너명', 'input');
+            }
+            if (isBlank(item.image)) {
+              pushBannerMissing(
+                `langItems.${item.id}.image`,
+                '배너 이미지',
+                'file'
+              );
+            }
+            if (isBlank(item.startDate)) {
+              pushBannerMissing(
+                `langItems.${item.id}.startDate`,
+                '노출 시작일',
+                'input'
+              );
+            }
+            if (isBlank(item.endDate)) {
+              pushBannerMissing(
+                `langItems.${item.id}.endDate`,
+                '노출 종료일',
+                'input'
+              );
+            }
+          });
           break;
+        }
         case 'partnerList':
         case 'eventList':
         case 'themeList':
