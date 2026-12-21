@@ -1,15 +1,22 @@
 import type dayjs from 'dayjs';
+import {
+  emptyLangItems,
+  type BannerItem,
+  type LangItems,
+  type ThemeItem,
+} from '../pageSchema';
 import type {
   DetailType,
   LangCd,
   LinkTarget,
   MockVjContent,
-  VjDgtBanner,
   VjDgtEvent,
-  VjDgtThemeTravel,
   YN,
 } from '../types';
 import { chance, dtAtOffset, type SeedSeq, ymdOffset } from './random';
+
+export type BannerSeedDraft = Omit<BannerItem, 'id'>;
+export type ThemeSeedDraft = Omit<ThemeItem, 'id'>;
 
 const LANG_PREFIX: Record<Exclude<LangCd, 'kr'>, string> = {
   en: 'EN',
@@ -163,16 +170,16 @@ export function buildMainAndEventSeed(
   seq: SeedSeq,
   contents: MockVjContent[]
 ): {
-  VJ_DGT_BANNER: VjDgtBanner[];
-  VJ_DGT_THEME_TRAVEL: VjDgtThemeTravel[];
+  bannerSeeds: LangItems<BannerSeedDraft>;
+  themeSeeds: LangItems<ThemeSeedDraft>;
   VJ_DGT_EVENT: VjDgtEvent[];
 } {
-  // 1) 메인 배너 14건: KR 5, EN 3, JP 2, CN 2, ZH 2
-  const banners: VjDgtBanner[] = [];
+  // 1) 메인 배너 14건: KR 5, EN 3, JP 2, CN 2, ZH 2 (난수 흐름 유지를 위해 기존 생성 순서·호출을 그대로 유지)
+  const bannerSeeds: LangItems<BannerSeedDraft> = emptyLangItems<BannerSeedDraft>();
   let bannerImgIdx = 0;
 
   // KR 5건
-  KR_BANNERS.forEach((spec, idx) => {
+  KR_BANNERS.forEach((spec) => {
     const id = seq.next('BNR', 6);
     let stday: string;
     let fnsday: string;
@@ -186,23 +193,17 @@ export function buildMainAndEventSeed(
       stday = ymdOffset(d0, -40);
       fnsday = ymdOffset(d0, 90);
     }
-    const created = dtAtOffset(rng, d0, -60, -2);
-    banners.push({
-      BANNERID: id,
-      LANGCD: 'kr',
-      BANNER_NAME: spec.name,
-      BANNER_SUBTITLE: spec.subtitle,
-      BANNER_IMAGE: `/dummy/banner-${(bannerImgIdx++ % 3) + 1}.svg`,
-      STDAY: stday,
-      FNSDAY: fnsday,
-      LINK_VALUE: `https://example.com/nowda/banner/${id.toLowerCase()}`,
-      LINK_TARGET: spec.target,
-      SORT_ORDER: idx + 1,
-      USEYN: spec.useYn,
-      OWNER: 'admin',
-      CREATED: created,
-      MODIFIER: 'admin',
-      CHANGED: created,
+    // 이벤트 시드와 같은 난수 흐름을 유지하기 위해 기존 생성일 난수 호출을 그대로 수행한다
+    dtAtOffset(rng, d0, -60, -2);
+    bannerSeeds.kr.push({
+      name: spec.name,
+      subtitle: spec.subtitle,
+      image: `/dummy/banner-${(bannerImgIdx++ % 3) + 1}.svg`,
+      startDate: stday,
+      endDate: fnsday,
+      linkUrl: `https://example.com/nowda/banner/${id.toLowerCase()}`,
+      linkTarget: spec.target,
+      hidden: spec.useYn === 'n',
     });
   });
 
@@ -218,29 +219,22 @@ export function buildMainAndEventSeed(
     for (let i = 0; i < count; i++) {
       const base = KR_BANNERS[i % KR_BANNERS.length];
       const id = seq.next('BNR', 6);
-      const created = dtAtOffset(rng, d0, -50, -3);
-      banners.push({
-        BANNERID: id,
-        LANGCD: langCd,
-        BANNER_NAME: `[${tag}] ${base.name}`,
-        BANNER_SUBTITLE: `[${tag}] ${base.subtitle}`,
-        BANNER_IMAGE: `/dummy/banner-${(bannerImgIdx++ % 3) + 1}.svg`,
-        STDAY: ymdOffset(d0, -30),
-        FNSDAY: ymdOffset(d0, 120),
-        LINK_VALUE: `https://example.com/nowda/${langCd}/banner/${id.toLowerCase()}`,
-        LINK_TARGET: i % 2 === 0 ? 'current' : 'new',
-        SORT_ORDER: i + 1,
-        USEYN: 'y',
-        OWNER: 'admin',
-        CREATED: created,
-        MODIFIER: 'admin',
-        CHANGED: created,
+      dtAtOffset(rng, d0, -50, -3);
+      bannerSeeds[langCd].push({
+        name: `[${tag}] ${base.name}`,
+        subtitle: `[${tag}] ${base.subtitle}`,
+        image: `/dummy/banner-${(bannerImgIdx++ % 3) + 1}.svg`,
+        startDate: ymdOffset(d0, -30),
+        endDate: ymdOffset(d0, 120),
+        linkUrl: `https://example.com/nowda/${langCd}/banner/${id.toLowerCase()}`,
+        linkTarget: i % 2 === 0 ? 'current' : 'new',
+        hidden: false,
       });
     }
   }
 
   // 2) 테마여행 21건: KR 8, EN 4, JP 3, CN 3, ZH 3
-  const themes: VjDgtThemeTravel[] = [];
+  const themeSeeds: LangItems<ThemeSeedDraft> = emptyLangItems<ThemeSeedDraft>();
   const themePool = [
     ...contents.filter((c) => c.CONTENTS_TYPE === '테마여행'),
     ...contents.filter((c) => c.CONTENTS_TYPE === '관광지'),
@@ -257,7 +251,7 @@ export function buildMainAndEventSeed(
 
   for (const [langCd, count] of themeLangCounts) {
     for (let i = 0; i < count; i++) {
-      const id = seq.next('THM', 6);
+      seq.next('THM', 6);
       const content = themePool[contentCursor % themePool.length];
       contentCursor += 1;
 
@@ -265,22 +259,15 @@ export function buildMainAndEventSeed(
       const title =
         langCd === 'kr' ? baseTitle : `[${LANG_PREFIX[langCd]}] ${baseTitle}`;
       const hasPeriod = chance(rng, 0.6);
-      const created = dtAtOffset(rng, d0, -80, -3);
+      dtAtOffset(rng, d0, -80, -3);
 
-      themes.push({
-        THEMEID: id,
-        LANGCD: langCd,
-        TITLE: title,
-        CONTENTSID: content.CONTENTSID,
-        STDAY: hasPeriod ? ymdOffset(d0, -45) : null,
-        FNSDAY: hasPeriod ? ymdOffset(d0, 150) : null,
-        LINK_TARGET: i % 3 === 0 ? 'new' : 'current',
-        SORT_ORDER: i + 1,
-        USEYN: langCd === 'kr' && i === 7 ? 'n' : 'y',
-        OWNER: 'admin',
-        CREATED: created,
-        MODIFIER: 'admin',
-        CHANGED: created,
+      themeSeeds[langCd].push({
+        title,
+        contentsId: content.CONTENTSID,
+        startDate: hasPeriod ? ymdOffset(d0, -45) : null,
+        endDate: hasPeriod ? ymdOffset(d0, 150) : null,
+        linkTarget: i % 3 === 0 ? 'new' : 'current',
+        hidden: langCd === 'kr' && i === 7,
       });
     }
   }
@@ -338,8 +325,8 @@ export function buildMainAndEventSeed(
   });
 
   return {
-    VJ_DGT_BANNER: banners,
-    VJ_DGT_THEME_TRAVEL: themes,
+    bannerSeeds,
+    themeSeeds,
     VJ_DGT_EVENT: events,
   };
 }

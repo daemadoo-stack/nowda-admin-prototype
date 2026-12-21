@@ -5,8 +5,6 @@
  * menu.tsx ↔ integrity.ts 등 순환 참조를 방지한다.
  */
 export const FIXED_MENU_IDS = [
-  'banner',
-  'theme',
   'event',
   'member',
   'verification',

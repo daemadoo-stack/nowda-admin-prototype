@@ -20,7 +20,7 @@ import { buildStatisticsSeed } from './statistics';
 import { buildPrivacyLogSeed, buildSystemSeed } from './system';
 import { buildTermsSeed } from './terms';
 
-export const SEED_VERSION = 13;
+export const SEED_VERSION = 14;
 const SEED_NUMBER = 20261130;
 
 export type DbMeta = {
@@ -121,8 +121,8 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
       (badgePtsMap.get(member.ID) ?? 0);
   }
 
-  // 12) 배너 (14) · 테마여행 (21) · 이벤트 (10)
-  const { VJ_DGT_BANNER, VJ_DGT_THEME_TRAVEL, VJ_DGT_EVENT } = buildMainAndEventSeed(
+  // 12) 배너 항목 시드 (14) · 테마여행 항목 시드 (21) · 이벤트 (10)
+  const { bannerSeeds, themeSeeds, VJ_DGT_EVENT } = buildMainAndEventSeed(
     rng,
     d0,
     seq,
@@ -190,8 +190,13 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
   const { NWD_BOARD, NWD_BOARD_CATEGORY, NWD_BOARD_POST, NWD_BOARD_ATTACH } =
     buildBoardsSeed(d0, seq);
 
-  // 17) 페이지 (2) · 게시 이력 (3)
-  const { NWD_PAGE, NWD_PAGE_REVISION } = buildPagesSeed(d0, seq);
+  // 17) 페이지 (2) · 게시 이력 (3) — 배너·테마여행 항목을 블록 langItems에 채움(D-45)
+  const { NWD_PAGE, NWD_PAGE_REVISION } = buildPagesSeed(
+    d0,
+    seq,
+    bannerSeeds,
+    themeSeeds
+  );
 
   // 18) 통계 설정 (D-44): 제휴처 속성 (105) · 특화프로그램 (1) · 참여업체 (9) · 2단계 기준 (1)
   const {
@@ -222,8 +227,6 @@ export function buildSeed(): { tables: DbTables; meta: DbMeta } {
     VJ_DGT_COUPON_CODE,
     VJ_DGT_BADGE_POLICY,
     VJ_DGT_BADGE_ACQUIRE,
-    VJ_DGT_BANNER,
-    VJ_DGT_THEME_TRAVEL,
     VJ_DGT_EVENT,
     NWD_TERMS_VERSION,
     NWD_BOARD,

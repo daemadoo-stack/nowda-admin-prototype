@@ -1,7 +1,10 @@
-import type { FilePath, LangCd, LinkTarget } from './types';
+import type { FilePath, LangCd, LinkTarget, YMD } from './types';
 
 /** 언어별 문구. 섹션 구성은 언어 공통, 문구만 언어별. 빈 값은 null */
 export type L10n = Record<LangCd, string | null>; // { kr, en, jp, cn, zh }
+
+/** [D-45] 언어별 항목 목록. 다섯 언어 키가 늘 있다(빈 배열 허용). 화면 순서 = 배열 순서 */
+export type LangItems<T> = Record<LangCd, T[]>;
 
 export type SectionBackground = 'white' | 'tint' | 'dark' | 'yellow' | 'green';
 
@@ -30,13 +33,13 @@ export const GENERAL_BLOCK_TYPES = [
   'quickLinks',
   'table',
   'cardGroup',
+  'bannerSlide',
+  'themeList',
 ] as const;
 
 export const DATA_BLOCK_TYPES = [
-  'bannerSlide',
   'partnerList',
   'eventList',
-  'themeList',
 ] as const;
 
 export const BLOCK_TYPES = [
@@ -53,7 +56,7 @@ type SectionBase = {
   background: SectionBackground; // 섹션 배경(bannerSlide는 'white' 고정)
 };
 
-/** 데이터 연결 블록 공통: '전체보기' 링크 */
+/** 데이터 연결 블록·테마여행 목록 공통: '전체보기' 링크 */
 export type MoreLink = { show: boolean; url: string | null };
 
 export type IntroSection      = SectionBase & { type: 'intro'; eyebrow: L10n; title: L10n; body: L10n; align: 'center' | 'left'; backgroundImage: FilePath | null; backgroundTextTone: 'light' | 'dark' };
@@ -74,10 +77,34 @@ export type TableSection      = SectionBase & { type: 'table'; title: L10n; desc
 export type GroupCard         = { id: string; image: FilePath | null; imageAlt: L10n; title: L10n; body: L10n; buttonLabel: L10n; buttonUrl: string | null; buttonTarget: LinkTarget };
 export type CardGroupSection  = SectionBase & { type: 'cardGroup'; title: L10n; description: L10n; columns: 2 | 3; cards: GroupCard[] };
 
-export type BannerSlideSection = SectionBase & { type: 'bannerSlide'; maxCount: number | null; autoplay: boolean; intervalSec: number };
+/** [D-45] 배너 항목. 문구는 그 언어 목록의 언어로 쓴 한 값(L10n 아님) */
+export type BannerItem = {
+  id: string;                  // 'itm_' + 일련번호(페이지 안에서 유일)
+  name: string;                // 배너명, 200바이트, 게시 필수. 빈 값은 ''
+  subtitle: string | null;     // 서브타이틀, 200바이트
+  image: FilePath | null;      // 배너 이미지, 게시 필수
+  startDate: YMD | null;       // 노출 시작일, 게시 필수
+  endDate: YMD | null;         // 노출 종료일, 게시 필수
+  linkUrl: string | null;      // 링크, 500바이트, http(s):// 또는 /
+  linkTarget: LinkTarget;      // 열기 방식
+  hidden: boolean;             // true = 숨김
+};
+
+/** [D-45] 테마여행 항목 */
+export type ThemeItem = {
+  id: string;                  // 'itm_' + 일련번호(페이지 안에서 유일)
+  title: string;               // 테마 타이틀, 200바이트, 게시 필수. 빈 값은 ''
+  contentsId: string | null;   // 연결 콘텐츠 ID, 게시 필수(있는 콘텐츠). 사진·이름은 볼 때 콘텐츠에서 읽는다
+  startDate: YMD | null;       // 노출 시작일(선택, 종료일과 함께)
+  endDate: YMD | null;
+  linkTarget: LinkTarget;
+  hidden: boolean;
+};
+
+export type BannerSlideSection = SectionBase & { type: 'bannerSlide'; maxCount: number | null; autoplay: boolean; intervalSec: number; langItems: LangItems<BannerItem> };
 export type PartnerListSection = SectionBase & { type: 'partnerList'; title: L10n; categories: string[]; sort: 'popular' | 'latest'; showSortTabs: boolean; count: number; more: MoreLink };
 export type EventListSection   = SectionBase & { type: 'eventList'; title: L10n; count: number; autoplay: boolean; more: MoreLink };
-export type ThemeListSection   = SectionBase & { type: 'themeList'; title: L10n; count: number; more: MoreLink };
+export type ThemeListSection   = SectionBase & { type: 'themeList'; title: L10n; count: number; more: MoreLink; langItems: LangItems<ThemeItem> };
 
 export type PageSection =
   | IntroSection | ImageTextSection | LevelCardsSection | StepCardsSection | IconGridSection
@@ -86,4 +113,21 @@ export type PageSection =
 
 export function emptyL10n(): L10n {
   return { kr: null, en: null, jp: null, cn: null, zh: null };
+}
+
+export function emptyLangItems<T>(): LangItems<T> {
+  return { kr: [], en: [], jp: [], cn: [], zh: [] };
+}
+
+/** langItems가 없거나 일부 언어 키가 빠진 옛 섹션을 다섯 언어 배열로 안전하게 정규화 */
+export function normalizeLangItems<T>(
+  langItems: Partial<Record<LangCd, readonly T[]>> | null | undefined
+): LangItems<T> {
+  return {
+    kr: Array.isArray(langItems?.kr) ? [...langItems.kr] : [],
+    en: Array.isArray(langItems?.en) ? [...langItems.en] : [],
+    jp: Array.isArray(langItems?.jp) ? [...langItems.jp] : [],
+    cn: Array.isArray(langItems?.cn) ? [...langItems.cn] : [],
+    zh: Array.isArray(langItems?.zh) ? [...langItems.zh] : [],
+  };
 }

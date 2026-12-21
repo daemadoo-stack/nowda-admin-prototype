@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { StoredImage } from '../../../../components/StoredImage';
-import type { ThemeListSection } from '../../../../data/pageSchema';
+import type { ThemeItem, ThemeListSection } from '../../../../data/pageSchema';
 import { buildContentsMap } from '../../../../data/selectors';
-import type { VjDgtThemeTravel } from '../../../../data/types';
 import {
   EmptyDataNotice,
   pickText,
@@ -33,7 +32,7 @@ export function ThemeListBlock({
   isPublishLang = true,
   data,
   tables,
-}: BlockRenderProps<ThemeListSection, VjDgtThemeTravel>) {
+}: BlockRenderProps<ThemeListSection, ThemeItem>) {
   const items = data ?? [];
   const [pageIdx, setPageIdx] = useState(0);
 
@@ -118,29 +117,29 @@ export function ThemeListBlock({
                   }}
                 >
                   {pageItems.map((theme) => {
-                    const linked = theme.CONTENTSID
-                      ? contentsMap.get(theme.CONTENTSID)
+                    const linked = theme.contentsId
+                      ? contentsMap.get(theme.contentsId)
                       : undefined;
                     const thumb = linked?.THUMBNAIL ?? null;
 
                     return (
                       <article
-                        key={theme.THEMEID}
+                        key={theme.id}
                         className="pge-pv-theme-card"
-                        data-theme-id={theme.THEMEID}
+                        data-theme-id={theme.id}
                       >
                         <div className="pge-pv-card-thumb">
                           <StoredImage
                             src={thumb}
-                            alt={theme.TITLE}
+                            alt={theme.title}
                             width="100%"
                             height={device === 'pc' ? 168 : 112}
                             className="pge-pv-card-img"
                           />
                         </div>
                         <div className="pge-pv-card-body">
-                          <h3 className="pge-pv-card-title" title={theme.TITLE}>
-                            {theme.TITLE}
+                          <h3 className="pge-pv-card-title" title={theme.title}>
+                            {theme.title}
                           </h3>
                         </div>
                       </article>

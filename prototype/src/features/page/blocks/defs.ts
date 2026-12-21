@@ -2,6 +2,8 @@ import { byteLength, bytesHint } from '../../../components/ByteLimitInput';
 import {
   BLOCK_TYPES,
   emptyL10n,
+  emptyLangItems,
+  normalizeLangItems,
   type BannerSlideSection,
   type BlockType,
   type ButtonSection,
@@ -37,7 +39,7 @@ export const PAGE_IMAGE_FORMATS = ['jpg', 'png', 'webp', 'svg'] as const;
 export type BlockGroup = 'general' | 'data';
 
 export type DataSourceInfo = {
-  menuId: 'banner' | 'partner' | 'event' | 'theme';
+  menuId: 'partner' | 'event';
   menuLabel: string;
 };
 
@@ -150,12 +152,12 @@ export const BLOCK_DEFS: Record<BlockType, BlockDef> = {
   },
   bannerSlide: {
     type: 'bannerSlide',
-    group: 'data',
+    group: 'general',
     name: '배너 슬라이드',
-    summary: '메인 배너 관리 데이터',
-    description: '메인 배너 관리의 배너를 슬라이드로 보여 줍니다.',
+    summary: '언어별 배너(이미지·문구·노출 기간)',
+    description:
+      '메인 상단 배너를 슬라이드로 보여 줍니다. 언어마다 배너 목록을 따로 둡니다.',
     hasBackground: false,
-    dataSource: { menuId: 'banner', menuLabel: '메인 배너 관리' },
   },
   partnerList: {
     type: 'partnerList',
@@ -177,12 +179,12 @@ export const BLOCK_DEFS: Record<BlockType, BlockDef> = {
   },
   themeList: {
     type: 'themeList',
-    group: 'data',
+    group: 'general',
     name: '테마여행 목록',
-    summary: '테마여행 관리 데이터',
-    description: '테마여행 관리의 테마여행을 카드로 보여 줍니다.',
+    summary: '언어별 테마여행 카드(비짓제주 콘텐츠 연결)',
+    description:
+      '비짓제주 콘텐츠를 테마여행 카드로 보여 줍니다. 언어마다 목록을 따로 둡니다.',
     hasBackground: true,
-    dataSource: { menuId: 'theme', menuLabel: '테마여행 관리' },
   },
 };
 
@@ -246,6 +248,13 @@ export function maxItemNumber(
       for (const item of sec.items) check(item.id);
     } else if (sec.type === 'table') {
       for (const row of sec.rows) check(row.id);
+    } else if (sec.type === 'bannerSlide' || sec.type === 'themeList') {
+      const li = normalizeLangItems<{ id: string }>(sec.langItems);
+      for (const langInfo of LANGS) {
+        for (const item of li[langInfo.code]) {
+          check(item.id);
+        }
+      }
     }
   }
   for (const id of extraIds) check(id);
@@ -322,19 +331,37 @@ export function createTableRow(id: string, columnCount: number): TableRow {
   };
 }
 
-/** 저장 전 정리: 각 행의 칸 수를 열 머리 수에 맞춘다(모자라면 빈 칸 추가, 남으면 자름) */
+/**
+ * 저장 전 정리:
+ * - table: 각 행의 칸 수를 열 머리 수에 맞춘다(모자라면 빈 칸 추가, 남으면 자름)
+ * - bannerSlide·themeList: langItems 5개 언어 키를 보장(잃지 않음)
+ */
 export function normalizeSectionForSave(section: PageSection): PageSection {
-  if (section.type !== 'table') return section;
-  const n = section.headers.length;
-  return {
-    ...section,
-    rows: section.rows.map((row) => {
-      if (row.cells.length === n) return row;
-      const cells = row.cells.slice(0, n);
-      while (cells.length < n) cells.push(emptyL10n());
-      return { ...row, cells };
-    }),
-  };
+  if (section.type === 'table') {
+    const n = section.headers.length;
+    return {
+      ...section,
+      rows: section.rows.map((row) => {
+        if (row.cells.length === n) return row;
+        const cells = row.cells.slice(0, n);
+        while (cells.length < n) cells.push(emptyL10n());
+        return { ...row, cells };
+      }),
+    };
+  }
+  if (section.type === 'bannerSlide') {
+    return {
+      ...section,
+      langItems: normalizeLangItems(section.langItems),
+    };
+  }
+  if (section.type === 'themeList') {
+    return {
+      ...section,
+      langItems: normalizeLangItems(section.langItems),
+    };
+  }
+  return section;
 }
 
 /** 기획서 7.8절 '새 섹션 기본값'대로 새 섹션 객체 생성 */
@@ -517,6 +544,7 @@ export function createDefaultSection(
         maxCount: null,
         autoplay: true,
         intervalSec: 5,
+        langItems: emptyLangItems(),
       };
       return sec;
     }
@@ -557,6 +585,7 @@ export function createDefaultSection(
         title: emptyL10n(),
         count: 8,
         more: { show: false, url: null },
+        langItems: emptyLangItems(),
       };
       return sec;
     }
@@ -564,16 +593,16 @@ export function createDefaultSection(
 }
 
 /**
- * 섹션 목록에 표시할 섹션 제목 추출 (기획서 6.19절, T18):
+ * 섹션 목록에 표시할 섹션 제목 추출 (기획서 6.19절, T18 · D-45):
  * - 국문 title, 없으면 '(제목 없음)'
  * - button: 버튼 글자(label.kr)
  * - quickLinks: 첫 항목 글자 + ' 외 n' (항목 2개 이상)
- * - bannerSlide: '메인 배너'
+ * - bannerSlide: '배너 {n}건' (국문 목록 건수, 숨김 포함)
  */
 export function getSectionDisplayTitle(section: PageSection): string {
   switch (section.type) {
     case 'bannerSlide':
-      return '메인 배너';
+      return `배너 ${normalizeLangItems(section.langItems).kr.length}건`;
     case 'button':
       return section.label.kr?.trim() || '(제목 없음)';
     case 'quickLinks': {

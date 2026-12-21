@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StoredImage } from '../../../../components/StoredImage';
-import type { BannerSlideSection } from '../../../../data/pageSchema';
-import type { VjDgtBanner } from '../../../../data/types';
+import type { BannerItem, BannerSlideSection } from '../../../../data/pageSchema';
 import {
   EmptyDataNotice,
   SectionShell,
@@ -18,7 +17,7 @@ export function BannerSlideBlock({
   section,
   device,
   data,
-}: BlockRenderProps<BannerSlideSection, VjDgtBanner>) {
+}: BlockRenderProps<BannerSlideSection, BannerItem>) {
   const items = data ?? [];
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(section.autoplay);
@@ -67,8 +66,8 @@ export function BannerSlideBlock({
       <div className={`pge-pv-banner is-${device}`}>
         <div className="pge-pv-banner-stage">
           <StoredImage
-            src={current.BANNER_IMAGE}
-            alt={current.BANNER_NAME}
+            src={current.image}
+            alt={current.name}
             width="100%"
             height="100%"
             className="pge-pv-banner-img"
@@ -76,10 +75,10 @@ export function BannerSlideBlock({
           <div className="pge-pv-banner-scrim" />
 
           <div className={`pge-pv-banner-caption is-${device}`}>
-            <h2 className="pge-pv-banner-title">{current.BANNER_NAME}</h2>
-            {current.BANNER_SUBTITLE && (
+            <h2 className="pge-pv-banner-title">{current.name}</h2>
+            {current.subtitle && (
               <p className="pge-pv-banner-subtitle">
-                {current.BANNER_SUBTITLE}
+                {current.subtitle}
               </p>
             )}
           </div>

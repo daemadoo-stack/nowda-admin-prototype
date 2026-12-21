@@ -162,7 +162,7 @@ function BlockThumb({ type }: { type: BlockType }) {
 
 /**
  * PGE-02-P01 섹션 추가 팝업 (기획서 6.19절, pge.html PGE-02-P01)
- * - 일반 블록 8종 + 데이터 연결 블록 4종 카드
+ * - 일반 블록 12종 + 데이터 연결 블록 2종 카드
  * - 다시 열면 선택 초기화
  */
 export function AddSectionModal({ open, onClose, onAdd }: AddSectionModalProps) {

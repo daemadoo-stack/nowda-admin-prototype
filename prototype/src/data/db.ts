@@ -67,7 +67,6 @@ type DbState = {
     patch: Partial<DbTables[T][number]>
   ) => DbTables[T][number] | null;
   replaceRows: <T extends TableName>(table: T, rows: DbTables[T]) => void;
-  hardDelete: <T extends TableName>(table: T, key: string) => void;
   nextId: (prefix: string, width: number) => string;
   resetAll: () => Promise<void>;
   consumeVersionResetNotice: () => void;
@@ -156,18 +155,6 @@ export const useDb = create<DbState>()(
           tables: {
             ...state.tables,
             [table]: rows,
-          },
-        }));
-      },
-
-      hardDelete: <T extends TableName>(table: T, key: string): void => {
-        if (!TABLE_META[table].hardDelete) {
-          throw new Error(`${table} 테이블은 물리 삭제할 수 없습니다.`);
-        }
-        set((state) => ({
-          tables: {
-            ...state.tables,
-            [table]: state.tables[table].filter((row) => pkOf(table, row) !== key),
           },
         }));
       },

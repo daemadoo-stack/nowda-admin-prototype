@@ -1,13 +1,19 @@
 import dayjs from 'dayjs';
 import { FIXED_MENU_IDS } from '../app/menuIds';
-import { BLOCK_TYPES, SECTION_BACKGROUNDS, type PageData } from './pageSchema';
+import {
+  BLOCK_TYPES,
+  normalizeLangItems,
+  SECTION_BACKGROUNDS,
+  type PageData,
+} from './pageSchema';
 import { computeMemberDailyStat } from './queries/computeMemberDailyStat';
 import { pkOf, TABLE_META, TABLE_ORDER } from './tableMeta';
-import { ERASED, WITHDRAWN_NAME, type Audit, type DbTables } from './types';
+import { ERASED, WITHDRAWN_NAME, type Audit, type DbTables, type LangCd } from './types';
 
 const VALID_BLOCK_TYPE_SET = new Set<string>(BLOCK_TYPES);
 const VALID_BACKGROUND_SET = new Set<string>(SECTION_BACKGROUNDS);
-const VALID_LANG_SET = new Set<string>(['kr', 'en', 'jp', 'cn', 'zh']);
+const LANG_CODES: readonly LangCd[] = ['kr', 'en', 'jp', 'cn', 'zh'];
+const VALID_LANG_SET = new Set<string>(LANG_CODES);
 const VALID_STAT_OWNER_TYPE_SET = new Set<string>(['public', 'private', 'event']);
 
 function isValidYmdDate(val: string | null | undefined): boolean {
@@ -47,6 +53,13 @@ function collectPageImagePaths(data: PageData | null | undefined): string[] {
     } else if (sec.type === 'cardGroup' && Array.isArray(sec.cards)) {
       for (const card of sec.cards) {
         if (card?.image) paths.push(card.image);
+      }
+    } else if (sec.type === 'bannerSlide') {
+      const li = normalizeLangItems(sec.langItems);
+      for (const lang of LANG_CODES) {
+        for (const item of li[lang]) {
+          if (item?.image) paths.push(item.image);
+        }
       }
     }
   }
@@ -136,6 +149,43 @@ function isValidPageDataStructure(data: PageData | null | undefined): boolean {
           return false;
         }
       }
+    } else if (sec.type === 'bannerSlide' || sec.type === 'themeList') {
+      const li = (sec as { langItems?: unknown }).langItems;
+      if (!li || typeof li !== 'object' || Array.isArray(li)) return false;
+      const liObj = li as Record<string, unknown>;
+      const keys = Object.keys(liObj);
+      if (keys.length !== LANG_CODES.length) return false;
+      const maxPerLang = sec.type === 'bannerSlide' ? 20 : 30;
+      for (const lang of LANG_CODES) {
+        const arr = liObj[lang];
+        if (!Array.isArray(arr) || arr.length > maxPerLang) return false;
+        for (const rawItem of arr) {
+          if (!rawItem || typeof rawItem !== 'object') return false;
+          const item = rawItem as {
+            id?: unknown;
+            startDate?: unknown;
+            endDate?: unknown;
+          };
+          if (
+            typeof item.id !== 'string' ||
+            !item.id.trim() ||
+            seenItemIds.has(item.id)
+          ) {
+            return false;
+          }
+          seenItemIds.add(item.id);
+          const sd = item.startDate;
+          const ed = item.endDate;
+          if (sd !== null && !isValidYmdDate(sd as string)) return false;
+          if (ed !== null && !isValidYmdDate(ed as string)) return false;
+          if (sd !== null && ed !== null && (sd as string) > (ed as string)) {
+            return false;
+          }
+          if (sec.type === 'themeList' && (sd === null) !== (ed === null)) {
+            return false;
+          }
+        }
+      }
     }
   }
   return true;
@@ -168,7 +218,7 @@ function makeCollector(id: string, desc: string) {
 
 /**
  * 기획서 7.2절 정합성 점검 규칙 실행:
- * F-01~F-44, L-01~L-02, U-01~U-13, IR-01~IR-21
+ * F-01~F-44 (F-14 폐지), L-01~L-02, U-01~U-13, IR-01~IR-22
  */
 export function runIntegrityChecks(
   tables: DbTables,
@@ -205,7 +255,6 @@ export function runIntegrityChecks(
     new Set(tables.NWD_CODE.filter((c) => c.GROUP_ID === groupId).map((c) => c.CODE));
 
   const spotCatCodes = codeSet('nowdaSpotCategory');
-  const langCodes = codeSet('langcd');
   const aprvReqTypeCodes = codeSet('aprvReqType');
   const aprvReqFromTypeCodes = codeSet('aprvReqFromType');
   const termsTypeCodes = codeSet('termsType');
@@ -362,22 +411,6 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
-  // F-14: VJ_DGT_BANNER.LANGCD, VJ_DGT_THEME_TRAVEL.LANGCD → NWD_CODE(langcd) (NOT NULL)
-  {
-    const c = makeCollector('F-14', '배너·테마여행의 언어 코드 → 공통코드(langcd)');
-    for (const row of tables.VJ_DGT_BANNER) {
-      if (!row.LANGCD || !langCodes.has(row.LANGCD)) {
-        c.add(pkOf('VJ_DGT_BANNER', row));
-      }
-    }
-    for (const row of tables.VJ_DGT_THEME_TRAVEL) {
-      if (!row.LANGCD || !langCodes.has(row.LANGCD)) {
-        c.add(pkOf('VJ_DGT_THEME_TRAVEL', row));
-      }
-    }
-    results.push(c.result());
-  }
-
   // F-15: VJ_DGT_RGD_ID_APRV_REQ.APRV_REQ_TYPE / APRV_REQ_FROM_TYPE → NWD_CODE
   {
     const c = makeCollector('F-15', '승인적립 요청의 타입·신청구분 → 공통코드');
@@ -392,17 +425,12 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
-  // F-16: VJ_DGT_PARTNERS.CONTENTSID, VJ_DGT_THEME_TRAVEL.CONTENTSID → MOCK_VJ_CONTENTS (NULL 허용)
+  // F-16: VJ_DGT_PARTNERS.CONTENTSID → MOCK_VJ_CONTENTS (NULL 허용, D-45로 테마 항목은 IR-22로 이관)
   {
-    const c = makeCollector('F-16', '제휴처·테마여행의 콘텐츠 ID → 비짓제주 콘텐츠');
+    const c = makeCollector('F-16', '제휴처의 콘텐츠 ID → 비짓제주 콘텐츠');
     for (const row of tables.VJ_DGT_PARTNERS) {
       if (row.CONTENTSID != null && !contentIds.has(row.CONTENTSID)) {
         c.add(pkOf('VJ_DGT_PARTNERS', row));
-      }
-    }
-    for (const row of tables.VJ_DGT_THEME_TRAVEL) {
-      if (row.CONTENTSID != null && !contentIds.has(row.CONTENTSID)) {
-        c.add(pkOf('VJ_DGT_THEME_TRAVEL', row));
       }
     }
     results.push(c.result());
@@ -1092,9 +1120,12 @@ export function runIntegrityChecks(
     results.push(c.result());
   }
 
-  // IR-07: 페이지 블록 데이터(DRAFT_DATA · DATA) 구조 검증 (7.8절)
+  // IR-07: 페이지 블록 데이터(DRAFT_DATA · DATA) 구조 검증 (7.8절 · D-45)
   {
-    const c = makeCollector('IR-07', '페이지 블록 데이터 구조·유일 ID·카드 수 범위 유효');
+    const c = makeCollector(
+      'IR-07',
+      '페이지 블록 데이터 구조·유일 ID·카드/항목 수·기간 유효'
+    );
     for (const row of tables.NWD_PAGE) {
       if (!isValidPageDataStructure(row.DRAFT_DATA)) {
         c.add(pkOf('NWD_PAGE', row));
@@ -1552,6 +1583,39 @@ export function runIntegrityChecks(
       if (!minCntOk || !startOk || !ownersOk || !catsOk) {
         c.add(pkOf('NWD_STAT_SETTING', row));
       }
+    }
+    results.push(c.result());
+  }
+
+  // IR-22 [D-45]: 페이지 블록 데이터(작성 중·모든 게시본)의 테마여행 항목 contentsId가 값이 있으면 MOCK_VJ_CONTENTS에 존재
+  {
+    const c = makeCollector('IR-22', '테마여행 블록 항목의 콘텐츠 ID → 비짓제주 콘텐츠');
+    const checkPageThemes = (
+      pageId: string,
+      data: PageData | null | undefined
+    ) => {
+      if (!data || !Array.isArray(data.sections)) return;
+      for (const sec of data.sections) {
+        if (!sec || sec.type !== 'themeList') continue;
+        const li = normalizeLangItems(sec.langItems);
+        for (const lang of LANG_CODES) {
+          for (const item of li[lang]) {
+            if (
+              item?.contentsId != null &&
+              item.contentsId !== '' &&
+              !contentIds.has(item.contentsId)
+            ) {
+              c.add(`${pageId}:${sec.id}:${item.id}`);
+            }
+          }
+        }
+      }
+    };
+    for (const row of tables.NWD_PAGE) {
+      checkPageThemes(row.PAGEID, row.DRAFT_DATA);
+    }
+    for (const row of tables.NWD_PAGE_REVISION) {
+      checkPageThemes(row.PAGEID, row.DATA);
     }
     results.push(c.result());
   }
