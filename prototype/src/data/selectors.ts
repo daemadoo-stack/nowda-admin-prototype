@@ -4,10 +4,13 @@ import { isEditorEmpty } from '../lib/html';
 import { getLangInfo, LANGS } from '../lib/langs';
 import {
   emptyL10n,
+  normalizeLangItems,
+  type BannerItem,
   type BannerSlideSection,
   type EventListSection,
   type PageSection,
   type PartnerListSection,
+  type ThemeItem,
   type ThemeListSection,
 } from './pageSchema';
 import type {
@@ -27,12 +30,10 @@ import type {
   PostStatus,
   TermsStatus,
   VjDgtBadgePolicy,
-  VjDgtBanner,
   VjDgtEvent,
   VjDgtPartner,
   VjDgtRgdId,
   VjDgtRgdIdStore,
-  VjDgtThemeTravel,
   YMD,
 } from './types';
 
@@ -763,18 +764,16 @@ export function pageLangsDisplay(
 
 export type PageBlockDataTables = Pick<
   DbTables,
-  | 'VJ_DGT_BANNER'
   | 'VJ_DGT_PARTNERS'
   | 'VJ_DGT_EVENT'
-  | 'VJ_DGT_THEME_TRAVEL'
   | 'VJ_DGT_RGD_ID_VERIFICATE'
 >;
 
 export type PageBlockDataItem =
-  | VjDgtBanner
+  | BannerItem
   | VjDgtPartner
   | VjDgtEvent
-  | VjDgtThemeTravel;
+  | ThemeItem;
 
 function isWithinOptionalPeriod(
   stday: YMD | null | undefined,
@@ -787,19 +786,18 @@ function isWithinOptionalPeriod(
 }
 
 /**
- * 데이터 연결 블록이 가져오는 데이터 (기획서 6.19절 '데이터 연결 블록이 가져오는 데이터' 표, T18·T20)
- * - bannerSlide → VJ_DGT_BANNER
+ * 블록이 표시할 항목·데이터를 가져온다 (기획서 6.19절 표, D-45)
+ * - bannerSlide → 섹션 langItems[lang] (숨김 제외, 오늘이 startDate~endDate 안, 배열 순서, maxCount 적용)
  * - partnerList → VJ_DGT_PARTNERS (인기: 최근 30일 인증 건수 내림차순 → CREATED 내림차순, 최신: CREATED 내림차순)
  * - eventList → VJ_DGT_EVENT (진행중 이벤트)
- * - themeList → VJ_DGT_THEME_TRAVEL
- * - 개수 제한(maxCount · count) 적용
+ * - themeList → 섹션 langItems[lang] (숨김 제외, 기간 없거나 오늘이 그 안, 배열 순서, count 적용)
  */
 export function pageBlockData(
   tables: PageBlockDataTables,
   section: BannerSlideSection,
   lang: LangCd,
   now?: Date | dayjs.Dayjs | string
-): VjDgtBanner[];
+): BannerItem[];
 export function pageBlockData(
   tables: PageBlockDataTables,
   section: PartnerListSection,
@@ -817,7 +815,7 @@ export function pageBlockData(
   section: ThemeListSection,
   lang: LangCd,
   now?: Date | dayjs.Dayjs | string
-): VjDgtThemeTravel[];
+): ThemeItem[];
 export function pageBlockData(
   tables: PageBlockDataTables,
   section: PageSection,
@@ -835,15 +833,14 @@ export function pageBlockData(
   const suffix = getLangInfo(lang).suffix;
 
   if (section.type === 'bannerSlide') {
-    const filtered = tables.VJ_DGT_BANNER.filter(
+    const list = normalizeLangItems(section.langItems)[lang];
+    const filtered = list.filter(
       (b) =>
-        b.LANGCD === lang &&
-        b.USEYN === 'y' &&
-        isWithinOptionalPeriod(b.STDAY, b.FNSDAY, today)
-    ).sort((a, b) => {
-      if (a.SORT_ORDER !== b.SORT_ORDER) return a.SORT_ORDER - b.SORT_ORDER;
-      return a.BANNERID.localeCompare(b.BANNERID);
-    });
+        !b.hidden &&
+        Boolean(b.startDate && b.endDate) &&
+        today >= b.startDate! &&
+        today <= b.endDate!
+    );
     if (section.maxCount != null) {
       return filtered.slice(0, Math.max(0, section.maxCount));
     }
@@ -916,15 +913,10 @@ export function pageBlockData(
   }
 
   if (section.type === 'themeList') {
-    const filtered = tables.VJ_DGT_THEME_TRAVEL.filter(
-      (t) =>
-        t.LANGCD === lang &&
-        t.USEYN === 'y' &&
-        isWithinOptionalPeriod(t.STDAY, t.FNSDAY, today)
-    ).sort((a, b) => {
-      if (a.SORT_ORDER !== b.SORT_ORDER) return a.SORT_ORDER - b.SORT_ORDER;
-      return a.THEMEID.localeCompare(b.THEMEID);
-    });
+    const list = normalizeLangItems(section.langItems)[lang];
+    const filtered = list.filter(
+      (t) => !t.hidden && isWithinOptionalPeriod(t.startDate, t.endDate, today)
+    );
     return filtered.slice(0, Math.max(0, section.count));
   }
 

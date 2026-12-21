@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 나우다 관리자 프로토타입 구현 담당 호출 스크립트
-# 안티그래비티(Gemini 4 Neon XHigh)에 작업 단위를 넘겨 prototype/ 폴더에 코드를 쓰게 한다.
+# 안티그래비티(Gemini Neon XHigh)에 작업 단위를 넘겨 prototype/ 폴더에 코드를 쓰게 한다.
 #
 # 사용법:
 #   scripts/implement.sh docs/tasks/T01_xxx.md                      # 작업 단위 구현
@@ -13,7 +13,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TASK="${1:-}"
 REVIEW="${2:-}"
-MODEL="${NOWDA_IMPL_MODEL:-Gemini 4 Neon (XHigh)}"
+MODEL="${NOWDA_IMPL_MODEL:-Gemini Neon (XHigh)}"
 RESUME="${NOWDA_IMPL_RESUME:-}"
 
 if [ -z "$TASK" ] || [ ! -f "$ROOT/$TASK" ]; then

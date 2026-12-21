@@ -161,33 +161,7 @@ export type VjDgtBadgeAcquire = Audit & {
   USEYN: YN;
 };
 
-// ───────── 메인페이지·이벤트 ─────────
-export type VjDgtBanner = Audit & {      // 물리 삭제 허용
-  BANNERID: string;
-  LANGCD: LangCd;
-  BANNER_NAME: string;
-  BANNER_SUBTITLE: string | null;
-  BANNER_IMAGE: FilePath | null;
-  STDAY: YMD | null;
-  FNSDAY: YMD | null;
-  LINK_VALUE: string | null;
-  LINK_TARGET: LinkTarget;
-  SORT_ORDER: number;
-  USEYN: YN;
-};
-
-export type VjDgtThemeTravel = Audit & { // 물리 삭제 허용
-  THEMEID: string;
-  LANGCD: LangCd;
-  TITLE: string;
-  CONTENTSID: string | null;
-  STDAY: YMD | null;
-  FNSDAY: YMD | null;
-  LINK_TARGET: LinkTarget;
-  SORT_ORDER: number;
-  USEYN: YN;
-};
-
+// ───────── 이벤트 ─────────
 export type DetailType = 'content' | 'external';
 export type VjDgtEvent = Audit & {
   EVENTID: string;
@@ -498,8 +472,6 @@ export type DbTables = {
   VJ_DGT_COUPON_CODE: VjDgtCouponCode[];
   VJ_DGT_BADGE_POLICY: VjDgtBadgePolicy[];
   VJ_DGT_BADGE_ACQUIRE: VjDgtBadgeAcquire[];
-  VJ_DGT_BANNER: VjDgtBanner[];
-  VJ_DGT_THEME_TRAVEL: VjDgtThemeTravel[];
   VJ_DGT_EVENT: VjDgtEvent[];
   NWD_TERMS_VERSION: NwdTermsVersion[];
   NWD_BOARD: NwdBoard[];

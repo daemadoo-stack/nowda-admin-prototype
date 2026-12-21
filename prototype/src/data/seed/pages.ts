@@ -1,19 +1,41 @@
 import type dayjs from 'dayjs';
 import {
   emptyL10n,
+  emptyLangItems,
+  type BannerItem,
   type IconItem,
   type ImageTextSection,
   type L10n,
+  type LangItems,
   type LevelCardsSection,
   type PageData,
   type PageSection,
   type StepCardsSection,
+  type ThemeItem,
 } from '../pageSchema';
 import type { LangCd, NwdPage, NwdPageRevision } from '../types';
+import type { BannerSeedDraft, ThemeSeedDraft } from './main';
 import type { SeedSeq } from './random';
 
 const GUIDE_LANGS: LangCd[] = ['kr', 'en'];
 const MAIN_LANGS: LangCd[] = ['kr', 'en', 'jp', 'cn', 'zh'];
+
+function materializeLangItems<D extends Record<string, unknown>>(
+  drafts: LangItems<D>,
+  startNum: number,
+  langsToCopy: readonly LangCd[]
+): LangItems<D & { id: string }> {
+  const result = emptyLangItems<D & { id: string }>();
+  let num = startNum;
+  for (const lang of MAIN_LANGS) {
+    if (!langsToCopy.includes(lang)) continue;
+    result[lang] = drafts[lang].map((draft) => ({
+      id: `itm_${num++}`,
+      ...draft,
+    }));
+  }
+  return result;
+}
 
 function makeL10n(kr: string | null, langs: readonly LangCd[]): L10n {
   if (kr === null) return emptyL10n();
@@ -194,6 +216,7 @@ function buildGuideSections(opts: {
 function buildGuideSectionsV2(opts: {
   levelTitleKr: string;
   step2TitleKr: string;
+  bannerSeeds: LangItems<BannerSeedDraft>;
 }): PageSection[] {
   const langs = GUIDE_LANGS;
   const old = buildGuideSections({ ...opts, includeNotice: false });
@@ -224,6 +247,11 @@ function buildGuideSectionsV2(opts: {
       maxCount: null,
       autoplay: true,
       intervalSec: 5,
+      langItems: materializeLangItems<BannerSeedDraft>(
+        opts.bannerSeeds,
+        38,
+        GUIDE_LANGS
+      ) as LangItems<BannerItem>,
     },
     {
       id: 'sec_8',
@@ -433,7 +461,10 @@ function buildGuideSectionsV2(opts: {
   ];
 }
 
-function buildMainData(): PageData {
+function buildMainData(
+  bannerSeeds: LangItems<BannerSeedDraft>,
+  themeSeeds: LangItems<ThemeSeedDraft>
+): PageData {
   const langs = MAIN_LANGS;
   const sections: PageSection[] = [
     {
@@ -444,6 +475,11 @@ function buildMainData(): PageData {
       maxCount: null,
       autoplay: true,
       intervalSec: 5,
+      langItems: materializeLangItems<BannerSeedDraft>(
+        bannerSeeds,
+        5,
+        MAIN_LANGS
+      ) as LangItems<BannerItem>,
     },
     {
       id: 'sec_2',
@@ -507,6 +543,11 @@ function buildMainData(): PageData {
       title: makeL10n('나우다 테마여행', langs),
       count: 8,
       more: { show: true, url: '/kr/nowda/theme' },
+      langItems: materializeLangItems<ThemeSeedDraft>(
+        themeSeeds,
+        19,
+        MAIN_LANGS
+      ) as LangItems<ThemeItem>,
     },
     {
       id: 'sec_6',
@@ -540,7 +581,9 @@ function dtAt(d0: dayjs.Dayjs, offsetDays: number, time: string): string {
  */
 export function buildPagesSeed(
   d0: dayjs.Dayjs,
-  seq: SeedSeq
+  seq: SeedSeq,
+  bannerSeeds: LangItems<BannerSeedDraft>,
+  themeSeeds: LangItems<ThemeSeedDraft>
 ): {
   NWD_PAGE: NwdPage[];
   NWD_PAGE_REVISION: NwdPageRevision[];
@@ -561,6 +604,7 @@ export function buildPagesSeed(
     sections: buildGuideSectionsV2({
       levelTitleKr: '레벨별 혜택',
       step2TitleKr: '제휴처에서 QR 인증',
+      bannerSeeds,
     }),
   };
 
@@ -570,10 +614,11 @@ export function buildPagesSeed(
     sections: buildGuideSectionsV2({
       levelTitleKr: '레벨이 오를수록 커지는 혜택',
       step2TitleKr: '제휴처에서 QR 인증',
+      bannerSeeds,
     }),
   };
 
-  const mainRev1Data = buildMainData();
+  const mainRev1Data = buildMainData(bannerSeeds, themeSeeds);
   const mainDraftData = clonePageData(mainRev1Data);
 
   const revGuide1Id = seq.next('PRV', 8); // PRV00000001

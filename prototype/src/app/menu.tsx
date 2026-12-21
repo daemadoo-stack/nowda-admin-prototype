@@ -5,7 +5,6 @@ import type { NwdBoard } from '../data/types';
 import { AprvReqPage } from '../features/aprvReq/AprvReqPage';
 import { BadgePage } from '../features/badge/BadgePage';
 import { BadgeAcquirePage } from '../features/badgeAcquire/BadgeAcquirePage';
-import { BannerPage } from '../features/banner/BannerPage';
 import { BoardPostPage } from '../features/board/BoardPostPage';
 import { CouponPage } from '../features/coupon/CouponPage';
 import { EventPage } from '../features/event/EventPage';
@@ -24,7 +23,6 @@ import { PrivacyLogPage } from '../features/system/privacyLog/PrivacyLogPage';
 import { RolePage } from '../features/system/role/RolePage';
 import { ShowcasePage } from '../features/system/showcase/ShowcasePage';
 import { TermsPage } from '../features/terms/TermsPage';
-import { ThemePage } from '../features/theme/ThemePage';
 import { VerificationListPage } from '../features/verification/VerificationListPage';
 import { NotReady } from '../pages/NotReady';
 import type { MenuId } from './menuIds';
@@ -90,14 +88,6 @@ export const FIXED_MENU_TREE: TopMenu[] = [
     id: 'nowda',
     label: '나우다 관리',
     groups: [
-      {
-        id: 'mainPage',
-        label: '메인페이지 관리',
-        items: [
-          { id: 'banner', screenId: 'MAIN-01', label: '메인 배너 관리', component: BannerPage, caps: { update: true, download: false }, taskId: 'T07' },
-          { id: 'theme', screenId: 'MAIN-02', label: '테마여행 관리', component: ThemePage, caps: { update: true, download: false }, taskId: 'T07' },
-        ],
-      },
       {
         id: 'eventGroup',
         label: '나우다 이벤트 관리',

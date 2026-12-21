@@ -18,12 +18,14 @@ import {
   type SectionFieldError,
 } from './blocks/defs';
 import { BlockEditorDispatcher } from './blocks/editors';
+import { ThemeListItemsEditor } from './blocks/editors/ThemeListEditor';
 import { SectionTabActiveContext } from './blocks/fields';
 
 export type SectionEditorProps = {
   section: PageSection | null;
   sectionIndex: number;
   allSections: readonly PageSection[];
+  publishLangs: readonly LangCd[];
   activeLang: LangCd;
   onActiveLangChange: (lang: LangCd) => void;
   disabled: boolean;
@@ -58,6 +60,7 @@ export function SectionEditor({
   section,
   sectionIndex,
   allSections,
+  publishLangs,
   activeLang,
   onActiveLangChange,
   disabled,
@@ -73,35 +76,48 @@ export function SectionEditor({
   const openTab = useTabsStore((s) => s.openTab);
 
   // 데이터 연결 블록 원본 메뉴 조회 권한 (훅 규칙 준수를 위해 최상위에서 고정 호출)
-  const bannerPerm = useMenuPerm('banner');
   const partnerPerm = useMenuPerm('partner');
   const eventPerm = useMenuPerm('event');
-  const themePerm = useMenuPerm('theme');
 
   const [translatingAllLang, setTranslatingAllLang] = useState<LangCd | null>(
     null
   );
 
-  const dataMenuReadable: Record<'banner' | 'partner' | 'event' | 'theme', boolean> =
-    {
-      banner: bannerPerm.read,
-      partner: partnerPerm.read,
-      event: eventPerm.read,
-      theme: themePerm.read,
-    };
+  const dataMenuReadable: Record<'partner' | 'event', boolean> = {
+    partner: partnerPerm.read,
+    event: eventPerm.read,
+  };
 
   const matchedDataCount = useMemo(() => {
     if (!section || !isDataBlock(section.type)) return null;
     return pageBlockData(tables, section, activeLang).length;
   }, [tables, section, activeLang]);
 
+  const optionErrors = useMemo(() => {
+    if (!section || section.type !== 'themeList') return sectionErrors;
+    return sectionErrors.filter((e) => !e.fieldKey.startsWith('langItems.'));
+  }, [section, sectionErrors]);
+
+  const itemSectionErrors = useMemo(() => {
+    if (!section || section.type !== 'themeList') return [];
+    return sectionErrors.filter((e) => e.fieldKey.startsWith('langItems.'));
+  }, [section, sectionErrors]);
+
   const errorLangs = useMemo(() => {
     const langs = new Set<LangCd>();
-    for (const err of sectionErrors) {
+    for (const err of optionErrors) {
       if (err.lang) langs.add(err.lang);
     }
     return Array.from(langs);
-  }, [sectionErrors]);
+  }, [optionErrors]);
+
+  const itemErrorLangs = useMemo(() => {
+    const langs = new Set<LangCd>();
+    for (const err of itemSectionErrors) {
+      if (err.lang) langs.add(err.lang);
+    }
+    return Array.from(langs);
+  }, [itemSectionErrors]);
 
   const getError = useCallback(
     (fieldKey: string, lang?: LangCd | null): string | undefined => {
@@ -235,66 +251,106 @@ export function SectionEditor({
         </div>
       )}
 
-      {/* 다국어 탭 + 블록별 편집 폼 */}
-      <LangTabs
-        mode="translate"
-        activeLang={activeLang}
-        onActiveLangChange={onActiveLangChange}
-        disabled={disabled}
-        errorLangs={errorLangs}
-        onTranslate={handleTranslateCurrent}
-        translateExtra={(lang) => (
-          <Button
-            icon={<TranslationOutlined />}
-            loading={translatingAllLang === lang.code}
-            onClick={() => void handleTranslateAllClick(lang)}
-          >
-            전체 섹션 자동 번역
-          </Button>
-        )}
-        render={(lang) => {
-          const isActiveTab = lang.code === activeLang;
-          const getTabError = (
-            fieldKey: string,
-            errLang?: LangCd | null
-          ): string | undefined => {
-            // 공통 필드(이미지·링크·옵션) 오류는 현재 보이는 탭 패널에만 그려 DOM 중복을 막는다
-            if (errLang === null && !isActiveTab) {
-              return undefined;
-            }
-            return getError(fieldKey, errLang);
-          };
+      {/* 블록별 편집 폼 (bannerSlide는 섹션 공통 언어 탭·자동 번역 없이 부품 안 언어 탭만 사용 — D-45) */}
+      {section.type === 'bannerSlide' ? (
+        <SectionTabActiveContext.Provider value={true}>
+          <div className="pge-lang-pane-body">
+            <BlockEditorDispatcher
+              key={section.id}
+              section={section}
+              lang={activeLang}
+              onLangChange={onActiveLangChange}
+              publishLangs={publishLangs}
+              disabled={disabled}
+              onChange={onChangeSection}
+              allocItemId={allocItemId}
+              getError={getError}
+              errorLangs={errorLangs}
+              sectionErrors={sectionErrors}
+              errorItemIds={new Set<string>()}
+              forceExpand={forceExpand}
+            />
+          </div>
+        </SectionTabActiveContext.Provider>
+      ) : (
+        <LangTabs
+          mode="translate"
+          activeLang={activeLang}
+          onActiveLangChange={onActiveLangChange}
+          disabled={disabled}
+          errorLangs={errorLangs}
+          onTranslate={handleTranslateCurrent}
+          translateExtra={(lang) => (
+            <Button
+              icon={<TranslationOutlined />}
+              loading={translatingAllLang === lang.code}
+              onClick={() => void handleTranslateAllClick(lang)}
+            >
+              전체 섹션 자동 번역
+            </Button>
+          )}
+          render={(lang) => {
+            const isActiveTab = lang.code === activeLang;
+            const getTabError = (
+              fieldKey: string,
+              errLang?: LangCd | null
+            ): string | undefined => {
+              // 공통 필드(이미지·링크·옵션) 오류는 현재 보이는 탭 패널에만 그려 DOM 중복을 막는다
+              if (errLang === null && !isActiveTab) {
+                return undefined;
+              }
+              return getError(fieldKey, errLang);
+            };
 
-          const tabErrorItemIds = new Set<string>();
-          for (const err of sectionErrors) {
-            if (err.itemId && (err.lang === null || err.lang === lang.code)) {
-              tabErrorItemIds.add(err.itemId);
+            const tabErrorItemIds = new Set<string>();
+            for (const err of sectionErrors) {
+              if (err.itemId && (err.lang === null || err.lang === lang.code)) {
+                tabErrorItemIds.add(err.itemId);
+              }
             }
-          }
-          const showMockNotice =
-            lang.code !== 'kr' &&
-            Boolean(translatedFlags[`${section.id}:${lang.code}`]);
+            const showMockNotice =
+              lang.code !== 'kr' &&
+              Boolean(translatedFlags[`${section.id}:${lang.code}`]);
 
-          return (
-            <SectionTabActiveContext.Provider value={isActiveTab}>
-              <div className="pge-lang-pane-body">
-                {showMockNotice && <MockTranslateNotice />}
-                <BlockEditorDispatcher
-                  key={section.id}
-                  section={section}
-                  lang={lang.code}
-                  disabled={disabled}
-                  onChange={onChangeSection}
-                  allocItemId={allocItemId}
-                  getError={getTabError}
-                  errorItemIds={tabErrorItemIds}
-                  forceExpand={forceExpand}
-                />
-              </div>
-            </SectionTabActiveContext.Provider>
-          );
-        }}
-      />
+            return (
+              <SectionTabActiveContext.Provider value={isActiveTab}>
+                <div className="pge-lang-pane-body">
+                  {showMockNotice && <MockTranslateNotice />}
+                  <BlockEditorDispatcher
+                    key={section.id}
+                    section={section}
+                    lang={lang.code}
+                    disabled={disabled}
+                    onChange={onChangeSection}
+                    allocItemId={allocItemId}
+                    getError={getTabError}
+                    errorItemIds={tabErrorItemIds}
+                    forceExpand={forceExpand}
+                  />
+                </div>
+              </SectionTabActiveContext.Provider>
+            );
+          }}
+        />
+      )}
+
+      {/* [D-45 · T52] 테마여행 목록 언어별 항목 편집 (옵션 아래 LangItemList) */}
+      {section.type === 'themeList' && (
+        <ThemeListItemsEditor
+          key={`${section.id}:items`}
+          section={section}
+          lang={activeLang}
+          onLangChange={onActiveLangChange}
+          publishLangs={publishLangs}
+          disabled={disabled}
+          onChange={onChangeSection}
+          allocItemId={allocItemId}
+          getError={getError}
+          errorLangs={itemErrorLangs}
+          sectionErrors={itemSectionErrors}
+          forceExpand={forceExpand}
+        />
+      )}
     </section>
   );
 }

@@ -6,26 +6,13 @@ export type TableMetaItem = {
   label: string;
   pk: string[];
   audit: AuditMode;
-  hardDelete?: boolean;
 };
 
 /**
  * 전체 테이블 메타 정보 (순서: 메뉴 레지스트리 순서 + 메뉴 없는 테이블 끝 — Q-SYS-15)
- * 물리 삭제(hardDelete: true)는 VJ_DGT_BANNER, VJ_DGT_THEME_TRAVEL 두 테이블만 허용(D-06).
+ * 모든 테이블은 사용여부 N(소프트 삭제) 원칙을 따른다(D-45).
  */
 export const TABLE_META: Record<TableName, TableMetaItem> = {
-  VJ_DGT_BANNER: {
-    label: '메인 배너 관리',
-    pk: ['BANNERID'],
-    audit: 'full',
-    hardDelete: true,
-  },
-  VJ_DGT_THEME_TRAVEL: {
-    label: '테마여행 관리',
-    pk: ['THEMEID'],
-    audit: 'full',
-    hardDelete: true,
-  },
   VJ_DGT_EVENT: {
     label: '나우다 이벤트 관리',
     pk: ['EVENTID'],

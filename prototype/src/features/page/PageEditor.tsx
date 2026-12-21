@@ -186,6 +186,7 @@ export function PageEditor({
   const loadKey = mode === 'edit' ? `edit:${targetPageId ?? ''}` : 'create';
   const loadedKeyRef = useRef<string>(loadKey);
   const draftEpochRef = useRef<number>(0);
+  const focusNonceRef = useRef<number>(0);
   const sectionsRef = useRef<PageSection[]>(sections);
   sectionsRef.current = sections;
   const langsRef = useRef<LangCd[]>(langs);
@@ -267,24 +268,38 @@ export function PageEditor({
       innerFrameId = window.requestAnimationFrame(() => {
         const root = containerRef.current;
         if (!root) return;
-        const candidates = root.querySelectorAll<HTMLElement>('[data-error-key]');
-        let visibleMatch: HTMLElement | null = null;
-        let fallbackMatch: HTMLElement | null = null;
-        for (const el of candidates) {
-          if (el.getAttribute('data-error-key') !== domKey) continue;
-          if (!fallbackMatch) fallbackMatch = el;
-          if (el.offsetParent !== null) {
-            visibleMatch = el;
-            break;
+        const findMatch = (attr: string): HTMLElement | null => {
+          const candidates = root.querySelectorAll<HTMLElement>(`[${attr}]`);
+          let visibleMatch: HTMLElement | null = null;
+          let fallbackMatch: HTMLElement | null = null;
+          for (const el of candidates) {
+            if (el.getAttribute(attr) !== domKey) continue;
+            if (!fallbackMatch) fallbackMatch = el;
+            if (el.offsetParent !== null) {
+              visibleMatch = el;
+              break;
+            }
           }
+          return visibleMatch ?? fallbackMatch;
+        };
+
+        let targetEl = findMatch('data-error-key');
+        let focusIndex = 0;
+        if (!targetEl) {
+          targetEl = findMatch('data-error-start-key');
+          focusIndex = 0;
         }
-        const targetEl = visibleMatch ?? fallbackMatch;
+        if (!targetEl) {
+          targetEl = findMatch('data-error-end-key');
+          focusIndex = 1;
+        }
         if (!targetEl) return;
         targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        const focusable = targetEl.querySelector<HTMLElement>(
-          'input:not([disabled]):not([type="file"]):not([type="hidden"]), textarea:not([disabled]), button:not([disabled])'
+        const focusables = targetEl.querySelectorAll<HTMLElement>(
+          'input:not([disabled]):not([type="file"]):not([type="hidden"]), textarea:not([disabled]), button:not([disabled]), [role="button"][tabindex="0"]'
         );
-        focusable?.focus({ preventScroll: true });
+        const focusTarget = focusables[focusIndex] ?? focusables[0];
+        focusTarget?.focus({ preventScroll: true });
       });
     });
     return () => {
@@ -331,16 +346,18 @@ export function PageEditor({
   );
 
   const navigateToSectionError = useCallback((err: SectionFieldError) => {
+    focusNonceRef.current += 1;
+    const nonce = focusNonceRef.current;
     setSelectedSectionId(err.sectionId);
     if (err.lang) {
       setActiveLang(err.lang);
     }
     if (err.itemId) {
-      setForceExpand({ itemId: err.itemId, nonce: Date.now() });
+      setForceExpand({ itemId: err.itemId, nonce });
     }
     setErrorFocusRequest({
       domKey: makeErrorDomKey(err.sectionId, err.fieldKey, err.lang),
-      nonce: Date.now(),
+      nonce,
     });
   }, []);
 
@@ -1103,6 +1120,7 @@ export function PageEditor({
             section={selectedSection}
             sectionIndex={selectedSectionIndex}
             allSections={sections}
+            publishLangs={currentPageData.langs}
             activeLang={activeLang}
             onActiveLangChange={setActiveLang}
             disabled={!canEdit}
