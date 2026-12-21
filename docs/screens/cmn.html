@@ -19,7 +19,7 @@
   <a class="doc-brand" href="index.html">나우다 관리자 화면설계서</a>
   <span class="doc-head-sep">/</span>
   <span class="doc-head-group">공통 (CMN)</span>
-  <span class="doc-head-meta">v1.2 · 2026-12-08</span>
+  <span class="doc-head-meta">v1.3 · 2026-12-21</span>
 </header>
 
 <div class="doc-layout">
@@ -270,7 +270,7 @@
             <div class="wf-side"><span class="mk mk--tl">6</span>
               <p class="wf-side-title">NAVIGATION</p>
               <ul class="wf-nav">
-                <li class="wf-nav-group">메인페이지 관리</li>
+                <li class="wf-nav-group">메인페이지 관리 <span class="wf-tag wf-tag--xs">D-45 폐지 · T50 예정</span></li>
                 <li class="wf-nav-group is-leaf"><span class="mk mk--tl">7</span>나우다 이벤트 관리</li>
                 <li class="wf-nav-group is-open">회원 관리</li>
                 <li class="wf-nav-item is-active"><span class="mk mk--tl">8</span>발급 회원 관리<span class="wf-lock" role="img" aria-label="자물쇠"></span><span class="wf-tag wf-tag--xs">내부망</span></li>
@@ -409,7 +409,7 @@
       <tr><td><span class="mk">3</span></td><td>상단 메뉴</td><td>'나우다 관리' '시스템 관리' 두 개, 가로 메뉴. 고른 메뉴를 강조. 로그인 직후 기본 '나우다 관리'</td><td>누르면 좌측 메뉴만 그 상단 메뉴의 그룹으로 바뀝니다(탭은 열리지 않음). 조회 권한이 있는 화면이 하나도 없는 상단 메뉴는 보이지 않습니다(예: 운영자 권한 → '시스템 관리' 없음). 탭을 고르면 그 화면의 상단 메뉴가 강조됩니다</td><td><code>NWD_ROLE_MENU.READ_YN</code>, <code>NWD_ROLE.SYSTEM_YN</code>, sessionStorage <code>nowda-admin-tabs</code></td></tr>
       <tr><td><span class="mk">4</span></td><td>'내부망 · 프로토타입' 태그</td><td>고정 표시. 프로토타입은 내부망으로 간주해 개인정보 화면까지 모두 동작합니다</td><td>동작 없음. 외부망 모드 전환은 범위 밖(기획서 2.2)</td><td>-</td></tr>
       <tr><td><span class="mk">5</span></td><td>관리자 이름(권한명) ▾</td><td><code>{관리자 이름}({권한명})</code>, 예: 시스템관리자(최고관리자). 관리자 이름은 마스킹하지 않음</td><td>누르면 펼침 메뉴(㉑~㉓)</td><td><code>NWD_ADMIN.ADMIN_NAME</code>, <code>NWD_ROLE.ROLE_NAME</code></td></tr>
-      <tr><td><span class="mk">6</span></td><td>좌측 메뉴</td><td>제목 'NAVIGATION'. 고른 상단 메뉴의 그룹을 메뉴 레지스트리 순서로 보여 줌(나우다 관리: 메인페이지 관리 · 나우다 이벤트 관리 · 회원 관리 · 제휴처 관리 · 배지 관리 · 나우다 약관 관리 · 페이지 관리 · 통계(v1.2, D-44 확정 — 나우다 통계·통계 기준 설정, <a href="sta.html">sta.html</a>) · 게시판)</td><td>그룹을 누르면 펼침·접힘, 하위 메뉴를 누르면 그 탭을 열거나 이미 있으면 그 탭으로 이동. 조회 권한이 없는 메뉴는 숨기고, 하위가 모두 숨으면 그룹도 숨김. 활성 탭의 메뉴를 강조하고 그 그룹을 자동으로 펼침. 다른 그룹도 직접 펼쳐 둘 수 있고 자동으로 접지 않음(<a href="#Q-CMN-08">Q-CMN-08</a>)</td><td>메뉴 레지스트리, <code>NWD_ROLE_MENU.READ_YN</code></td></tr>
+      <tr><td><span class="mk">6</span></td><td>좌측 메뉴</td><td>제목 'NAVIGATION'. 고른 상단 메뉴의 그룹을 메뉴 레지스트리 순서로 보여 줌(<span class="badge badge--fixed">확정 D-45 · T50(예정)</span> T50 뒤에는 '메인페이지 관리' 그룹(banner·theme)이 빠져 나우다 이벤트 관리부터 시작 — 기획서 1.15 Q-PGB-07. 나우다 관리: 메인페이지 관리 · 나우다 이벤트 관리 · 회원 관리 · 제휴처 관리 · 배지 관리 · 나우다 약관 관리 · 페이지 관리 · 통계(v1.2, D-44 확정 — 나우다 통계·통계 기준 설정, <a href="sta.html">sta.html</a>) · 게시판)</td><td>그룹을 누르면 펼침·접힘, 하위 메뉴를 누르면 그 탭을 열거나 이미 있으면 그 탭으로 이동. 조회 권한이 없는 메뉴는 숨기고, 하위가 모두 숨으면 그룹도 숨김. 활성 탭의 메뉴를 강조하고 그 그룹을 자동으로 펼침. 다른 그룹도 직접 펼쳐 둘 수 있고 자동으로 접지 않음(<a href="#Q-CMN-08">Q-CMN-08</a>)</td><td>메뉴 레지스트리, <code>NWD_ROLE_MENU.READ_YN</code></td></tr>
       <tr><td><span class="mk">7</span></td><td>하위 없는 그룹</td><td>그룹 줄 자체가 메뉴(예: 나우다 이벤트 관리, 시스템 관리의 관리자 계정 관리·권한 관리·공통코드 관리·개인정보 다운로드 이력·개인정보 삭제 내역)</td><td>누르면 탭을 엶</td><td><code>MenuGroup.leaf</code></td></tr>
       <tr><td><span class="mk">8</span></td><td>개인정보 메뉴 표시</td><td>메뉴명 옆 자물쇠 아이콘 + 작은 '내부망' 태그. 대상 5개: 발급 회원 관리, 회원 인증 관리, 고향사랑 기부 포인트 신청관리, 제휴처 쿠폰 관리, 배지 획득 통계. [v0.9, D-42 확정 — T38 예정] 포인트 부여내역을 더해 6개</td><td>표시만 함. 접근은 화면별 권한으로 막음(별도 '개인정보 접근' 설정 없음, <a href="#CR-01">CR-01</a>)</td><td><code>MenuItem.privacy</code></td></tr>
       <tr><td><span class="mk">9</span></td><td>'메인' 탭</td><td>탭 바 첫 자리 고정, × 없음</td><td>누르면 <a href="#CMN-03">CMN-03</a>. '전체 탭 닫기' 뒤에도 남음. 권한과 관계없이 모두 봄</td><td>(메뉴 ID <code>home</code>, 권한 대상 아님)</td></tr>
@@ -425,7 +425,7 @@
           <li>주소 해시가 메뉴 레지스트리에 없는 ID면 '메인' 탭으로 가고 안내 메시지 <span class="msg">없는 화면입니다.</span>(<a href="#Q-CMN-13">Q-CMN-13</a>)</li>
         </ul></td><td>sessionStorage <code>nowda-admin-tabs</code>, 주소 해시</td></tr>
       <tr><td><span class="mk">11</span></td><td>탭 이동·[탭 ▾]</td><td>탭이 넘치면 좌우 이동 화살표 ‹ ›. 탭 바 오른쪽 [탭 ▾]</td><td>[탭 ▾] → ㉔ 메뉴</td><td>-</td></tr>
-      <tr><td><span class="mk">12</span></td><td>브레드크럼</td><td><code>홈 / {상단 메뉴} / {그룹} / {화면}</code>. 하위 없는 그룹은 그룹을 뺌(예: 홈 / 나우다 관리 / 나우다 이벤트 관리)</td><td>홈 아이콘을 누르면 '메인' 탭. 목록에서 같은 탭 안의 등록·수정 폼이나 로그 화면으로 바뀌면 끝에 '등록' / '수정' / '로그'를 붙임(예: 홈 / 나우다 관리 / 나우다 이벤트 관리 / 등록). 목록으로 돌아오면 뗌. MAIN-01·02(좌측 목록 + 우측 상세)와 팝업은 붙이지 않음(<a href="#Q-CMN-11">Q-CMN-11</a>). '메인' 탭이면 '홈'만(<a href="#Q-CMN-15">Q-CMN-15</a>)</td><td>메뉴 레지스트리, <code>useCrumbSuffix</code></td></tr>
+      <tr><td><span class="mk">12</span></td><td>브레드크럼</td><td><code>홈 / {상단 메뉴} / {그룹} / {화면}</code>. 하위 없는 그룹은 그룹을 뺌(예: 홈 / 나우다 관리 / 나우다 이벤트 관리)</td><td>홈 아이콘을 누르면 '메인' 탭. 목록에서 같은 탭 안의 등록·수정 폼이나 로그 화면으로 바뀌면 끝에 '등록' / '수정' / '로그'를 붙임(예: 홈 / 나우다 관리 / 나우다 이벤트 관리 / 등록). 목록으로 돌아오면 뗌. MAIN-01·02(좌측 목록 + 우측 상세, D-45로 T50에서 없어짐)와 팝업은 붙이지 않음(<a href="#Q-CMN-11">Q-CMN-11</a>). '메인' 탭이면 '홈'만(<a href="#Q-CMN-15">Q-CMN-15</a>)</td><td>메뉴 레지스트리, <code>useCrumbSuffix</code></td></tr>
       <tr><td><span class="mk">13</span></td><td>패널 제목줄</td><td>파란 제목줄(현행 CMS #2d8fd5, 흰 글자)에 화면 제목. 개인정보 화면은 제목 옆 '내부망 전용 · 개인정보' 태그. 오른쪽에 화면별 요소를 둘 수 있음</td><td>-</td><td><code>MenuItem.privacy</code></td></tr>
       <tr><td><span class="mk">14</span></td><td>검색 영역</td><td>오른쪽 정렬, 항목 사이 세로 구분선, 넘치면 줄바꿈. 항목명은 굵게. 항목은 화면 명세를 따름</td><td>선택 상자·날짜·라디오는 바꾸는 즉시, 키워드는 Enter·[검색], [×]는 지우고 바로 반영(<a href="#CR-06">CR-06</a>). 기간 빠른 선택(<a href="#CR-07">CR-07</a>). 조건이 바뀌면 1페이지로</td><td>화면별</td></tr>
       <tr><td><span class="mk">15</span></td><td>[엑셀 다운로드]</td><td>초록 버튼, 검색 영역 아래 오른쪽. 엑셀이 있는 화면에만</td><td>다운로드 권한이 없으면 버튼이 없음. 0건이면 <span class="msg">내려받을 데이터가 없습니다.</span> 개인정보 화면은 <a href="#CMN-P04">CMN-P04</a> 사유 입력 → 이력 저장 → 다운로드(<a href="#CR-15">CR-15</a>)</td><td><code>NWD_PRIVACY_LOG</code></td></tr>
@@ -511,7 +511,7 @@
             <div class="wf-side">
               <p class="wf-side-title">NAVIGATION</p>
               <ul class="wf-nav">
-                <li class="wf-nav-group">메인페이지 관리</li>
+                <li class="wf-nav-group">메인페이지 관리 <span class="wf-tag wf-tag--xs">D-45 폐지 · T50 예정</span></li>
                 <li class="wf-nav-group is-leaf">나우다 이벤트 관리</li>
                 <li class="wf-nav-group">회원 관리</li>
                 <li class="wf-nav-group">제휴처 관리</li>
@@ -599,7 +599,7 @@
   <table class="info">
     <tbody>
       <tr><th scope="row">화면 ID</th><td class="mono">CMN-P01</td><th scope="row">화면명</th><td>비짓제주 콘텐츠 검색 팝업</td></tr>
-      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MAIN-02, PTN-02, SYS-08</td></tr>
+      <tr><th scope="row">종류</th><td>팝업(공통)</td><th scope="row">메뉴 경로</th><td>없음. 띄우는 화면: MAIN-02, PTN-02, SYS-08. <span class="badge badge--fixed">확정 D-45 · T50(예정)</span> MAIN-02 대신 <a href="pge.html#PGE-02">PGE-02</a> 테마여행 목록 섹션의 [테마여행 추가]·[콘텐츠 변경](T52)</td></tr>
       <tr><th scope="row">진입 경로</th><td><a href="main-evt.html#MAIN-02">MAIN-02</a> 좌측 목록 위 [추가] · <a href="ptn.html#PTN-02">PTN-02</a> '장소 / 기본'의 [장소 검색] · <a href="sys.html#SYS-08">SYS-08</a> 견본의 열기 버튼</td><th scope="row">개인정보</th><td>아니오</td></tr>
       <tr><th scope="row">권한 칸</th><td>띄운 화면을 따름</td><th scope="row">관련 테이블</th><td><code>MOCK_VJ_CONTENTS</code> <span class="badge badge--proto">프로토타입 전용</span>(실제는 비짓제주 콘텐츠 API)</td></tr>
       <tr><th scope="row">기획서 절</th><td>4.7, 4.6(ContentSearchModal), 7.4, 7.6, 9장</td><th scope="row">구현 작업</th><td>T04</td></tr>
@@ -657,6 +657,7 @@
       <tr><td><span class="mk">6</span></td><td>[선택]</td><td>행마다 하나</td><td>누르면 그 콘텐츠를 띄운 화면에 넘기고 팝업이 닫힘.
         <ul>
           <li>MAIN-02: 우측에 신규 폼이 열리고 콘텐츠 ID와 미리보기(대표사진·콘텐츠명·분류)가 채워짐</li>
+          <li><span class="badge badge--fixed">확정 D-45 · T50(예정)</span> PGE-02 테마여행 목록 [테마여행 추가]: 지금 언어 목록 끝에 새 항목(콘텐츠 ID 채움, 타이틀 빈 칸)이 생기고 펼쳐짐. [콘텐츠 변경]: 그 항목의 콘텐츠 ID·미리보기만 바뀜(<a href="pge.html#PGE-02">PGE-02</a> 57·58)</li>
           <li>PTN-02: 썸네일·콘텐츠명·ID·주소와 [연결 해제]가 보이고, 위치 정보에 연결 콘텐츠 좌표가 안내됨</li>
           <li>SYS-08: 고른 콘텐츠 ID·이름을 표시</li>
         </ul>
@@ -674,7 +675,7 @@
     <thead><tr><th>상태</th><th>화면 동작</th></tr></thead>
     <tbody>
       <tr><td>결과 없음</td><td><span class="msg">표시할 데이터가 없습니다.</span></td></tr>
-      <tr><td>띄운 화면의 수정 권한 없음</td><td>MAIN-02 [추가]·[콘텐츠 변경], PTN-02 [장소 검색]이 숨어 팝업을 열 수 없습니다(<a href="#CR-01">CR-01</a>, <a href="#Q-CMN-18">Q-CMN-18</a>). SYS-08 견본은 조회만으로 엽니다.</td></tr>
+      <tr><td>띄운 화면의 수정 권한 없음</td><td>MAIN-02 [추가]·[콘텐츠 변경], PTN-02 [장소 검색], D-45 뒤 PGE-02 [테마여행 추가]·[콘텐츠 변경](page 수정 권한)이 숨어 팝업을 열 수 없습니다(<a href="#CR-01">CR-01</a>, <a href="#Q-CMN-18">Q-CMN-18</a>). SYS-08 견본은 조회만으로 엽니다.</td></tr>
       <tr><td>데이터 출처 <span class="badge badge--proto">프로토타입 전용</span></td><td>MOCK_VJ_CONTENTS 더미 80건(관광지 30 · 음식점 20 · 카페 10 · 쇼핑 10 · 숙박 5 · 테마여행 5)을 씁니다. 비짓제주 API를 부르지 않습니다. 2027 개발은 비짓제주 콘텐츠 API 연동(기획서 9장).</td></tr>
     </tbody>
   </table>
@@ -1070,7 +1071,7 @@
       <tr id="CR-09"><td class="mono">CR-09</td><td>목록 ↔ 폼</td><td>목록·등록/수정 폼·로그 화면은 같은 탭 안에서 바뀜. 폼의 [취소]·로그의 [닫기]는 목록으로 돌아가며 검색 조건·페이지 유지. 폼·로그 화면일 때 브레드크럼 끝에 '등록'/'수정'/'로그'(<a href="#Q-CMN-11">Q-CMN-11</a>). 저장하지 않은 입력이 있으면 돌아가기 전에 확인 창(<a href="#CR-30">CR-30</a>).</td><td>4.5</td></tr>
       <tr id="CR-10"><td class="mono">CR-10</td><td>저장 버튼 상태</td><td>기본 '저장'. 검증 실패 시 버튼 글자 '입력 확인 필요'(빨간 테두리. v0.8 확정 D-41 — 현행 CMS의 영문 'Validation..'을 한국어로, T37(예정)), 오류 입력란 빨간 테두리·안내문, 첫 오류 입력란으로 스크롤(D-15⑥). 입력을 고치면 '저장'으로. 성공 시 '설정 저장 완료'를 2초 보여 준 뒤 '저장'. 저장 뒤 폼에 머물고, 신규였으면 수정 모드로(자동 생성 ID 표시, <a href="#CR-23">CR-23</a>). 오류 문구는 <a href="#CR-21">CR-21</a>·<a href="#CR-22">CR-22</a>.</td><td>4.5</td></tr>
       <tr id="CR-11"><td class="mono">CR-11</td><td>확인 창</td><td>삭제·승인·거절·초기화처럼 되돌리기 어려운 동작은 확인 창을 거침. 확인 창·팝업 아래 버튼은 오른쪽 정렬, 주요 동작이 맨 오른쪽. 확인 창 버튼은 [취소] [확인](<a href="#Q-CMN-14">Q-CMN-14</a>).</td><td>4.5</td></tr>
-      <tr id="CR-12"><td class="mono">CR-12</td><td>삭제</td><td>기본은 사용여부 N(소프트 삭제). 실제로 지우는 것은 메인 배너·테마여행의 [삭제]뿐. '연결 해제'는 참조 값을 비움.</td><td>2.3-6, 4.5, D-06</td></tr>
+      <tr id="CR-12"><td class="mono">CR-12</td><td>삭제</td><td>기본은 사용여부 N(소프트 삭제). 실제로 지우는 것은 메인 배너·테마여행의 [삭제]뿐. '연결 해제'는 참조 값을 비움. <span class="badge badge--fixed">확정 D-45 · T50(예정)</span> 두 테이블이 없어져 실제 삭제는 없어짐 — 배너·테마여행 항목 [삭제]는 작성 중 블록 데이터 편집이고 게시 이력에 남음.</td><td>2.3-6, 4.5, D-06</td></tr>
       <tr id="CR-13"><td class="mono">CR-13</td><td>감사 컬럼</td><td>저장소가 자동으로 채움. 등록: OWNER·MODIFIER = 로그인 관리자, CREATED·CHANGED = 지금. 수정: MODIFIER·CHANGED. 회원 계열 테이블은 CREATED·CHANGED만. 화면 입력 항목이 아님.</td><td>4.5</td></tr>
       <tr id="CR-14"><td class="mono">CR-14</td><td>마스킹</td><td>이름: 2자 <code>홍*</code>, 3자 <code>홍*동</code>, 4자 이상은 첫·끝 글자만 남기고 가운데 전부 <code>*</code>, 영문 이름은 단어마다 첫 글자만(<code>Emily Carter</code> → <code>E**** C*****</code>). 연락처: <code>010-****-1234</code>. <code>-</code>나 빈 값은 그대로. 생년·성별·지역은 가리지 않음. 검색은 원래 값으로 함. 관리자 이름은 가리지 않음.</td><td>4.5</td></tr>
       <tr id="CR-15"><td class="mono">CR-15</td><td>엑셀</td><td>현재 검색 조건에 맞는 전체 행(페이지 무관)을 표와 같은 열 순서로 xlsx. 파일명 <code>{화면명}_{YYYYMMDD_HHmmss}.xlsx</code>. 개인정보는 마스킹(D-08). 0건이면 <span class="msg">내려받을 데이터가 없습니다.</span> 개인정보 화면은 <a href="#CMN-P04">CMN-P04</a> 사유 입력 → 이력 저장 → 다운로드(D-09). 다운로드 권한이 없으면 버튼이 없음.</td><td>4.5</td></tr>
@@ -1347,7 +1348,7 @@
 </div>
 
 <footer class="doc-foot">
-  나우다 관리자 화면설계서 v1.2 · 공통(CMN) · 2026-12-08 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
+  나우다 관리자 화면설계서 v1.3 · 공통(CMN) · 2026-12-21 · 기준 문서: docs/02_기획서.md, docs/01_현행기능정리.md · 화면의 모든 이름·연락처·ID는 가상의 더미 값입니다.
 </footer>
 
 </div>
