@@ -72,11 +72,15 @@ function isBlank(val: string | null | undefined): boolean {
 }
 
 /**
- * 게시 검증 (기획서 6.19·7.8절, T20 §3)
+ * 게시 검증 (기획서 6.19·7.8절, T20 §3 · D-45 T51·T52)
  * - 보이는 섹션(hidden === false)이 0개면 globalError 반환
- * - 보이는 섹션마다 게시 언어(langs)의 필수 문구, 필수 이미지·링크, 표시한 전체보기 주소 검사
+ * - 보이는 섹션마다 게시 언어(langs)의 필수 문구, 필수 이미지·링크, 표시한 전체보기 주소,
+ *   배너 슬라이드·테마여행 목록 항목 필수값 검사
  */
-export function validatePublish(data: PageData): PublishValidationResult {
+export function validatePublish(
+  data: PageData,
+  validContentIds?: ReadonlySet<string>
+): PublishValidationResult {
   const visibleSections = data.sections.filter((s) => !s.hidden);
   if (visibleSections.length === 0) {
     return {
@@ -86,6 +90,9 @@ export function validatePublish(data: PageData): PublishValidationResult {
     };
   }
 
+  const contentIdSet =
+    validContentIds ??
+    new Set(useDb.getState().tables.MOCK_VJ_CONTENTS.map((c) => c.CONTENTSID));
   const publishLangs = normalizePublishLangs(data.langs);
   const errors: PublishFieldError[] = [];
 
@@ -372,9 +379,56 @@ export function validatePublish(data: PageData): PublishValidationResult {
         }
         case 'partnerList':
         case 'eventList':
-        case 'themeList':
           pushL10nIfEmpty('title', sec.title, lang, '제목', '제목');
           break;
+        case 'themeList': {
+          pushL10nIfEmpty('title', sec.title, lang, '제목', '제목');
+          const items = normalizeLangItems(sec.langItems)[lang];
+          const langLabel = getLangInfo(lang).tab;
+          items.forEach((item, idx) => {
+            if (item.hidden) return;
+            const n = idx + 1;
+            if (isBlank(item.contentsId)) {
+              errors.push({
+                sectionId: sec.id,
+                sectionOrder,
+                blockName,
+                fieldKey: `langItems.${item.id}.contentsId`,
+                lang,
+                langLabel,
+                fieldLabel: `테마 ${n} 연결 콘텐츠`,
+                itemId: item.id,
+                message: requiredMsg('연결 콘텐츠', 'select'),
+              });
+            } else if (!contentIdSet.has(item.contentsId!)) {
+              errors.push({
+                sectionId: sec.id,
+                sectionOrder,
+                blockName,
+                fieldKey: `langItems.${item.id}.contentsId`,
+                lang,
+                langLabel,
+                fieldLabel: `테마 ${n} 연결 콘텐츠`,
+                itemId: item.id,
+                message: '콘텐츠를 찾을 수 없습니다.',
+              });
+            }
+            if (isBlank(item.title)) {
+              errors.push({
+                sectionId: sec.id,
+                sectionOrder,
+                blockName,
+                fieldKey: `langItems.${item.id}.title`,
+                lang,
+                langLabel,
+                fieldLabel: `테마 ${n} 테마 타이틀`,
+                itemId: item.id,
+                message: requiredMsg('테마 타이틀', 'input'),
+              });
+            }
+          });
+          break;
+        }
       }
     }
 

@@ -32,6 +32,7 @@ import {
   type StepCardsSection,
   type TableRow,
   type TableSection,
+  type ThemeItem,
   type ThemeListSection,
 } from '../../../data/pageSchema';
 import type { LangCd, YMD } from '../../../data/types';
@@ -40,6 +41,7 @@ import { formatMsg } from '../../../lib/messages';
 import { mockTranslate } from '../../../lib/translateMock';
 
 export const PAGE_LINK_FORMAT_MSG = '링크는 http://, https:// 또는 /로 시작해야 합니다.';
+export const YMD_PAIR_ERROR_MSG = '시작일과 종료일을 함께 입력하세요.';
 export const PAGE_IMAGE_FORMATS = ['jpg', 'png', 'webp', 'svg'] as const;
 
 export type BlockGroup = 'general' | 'data';
@@ -351,6 +353,22 @@ export function createBannerItem(id: string): BannerItem {
     startDate: null,
     endDate: null,
     linkUrl: null,
+    linkTarget: 'current',
+    hidden: false,
+  };
+}
+
+/** [D-45] 테마여행 항목 새 기본값 (R-06: 현재 탭, 숨김 아님, 기간 상시) */
+export function createThemeItem(
+  id: string,
+  contentsId: string | null = null
+): ThemeItem {
+  return {
+    id,
+    title: '',
+    contentsId,
+    startDate: null,
+    endDate: null,
     linkTarget: 'current',
     hidden: false,
   };
@@ -1052,13 +1070,74 @@ export function validateSectionForSave(section: PageSection): SectionFieldError[
         checkLinkField(errors, sid, 'more.url', section.more.url);
       }
       break;
-    case 'themeList':
+    case 'themeList': {
       checkL10nBytes(errors, sid, 'title', section.title, 200);
       checkIntRange(errors, sid, 'count', '표시 개수', section.count, 4, 20, false);
       if (section.more.show) {
         checkLinkField(errors, sid, 'more.url', section.more.url);
       }
+      const li = normalizeLangItems(section.langItems);
+      for (const langInfo of LANGS) {
+        const lang = langInfo.code;
+        for (const item of li[lang]) {
+          if (item.title && byteLength(item.title) > 200) {
+            errors.push({
+              sectionId: sid,
+              fieldKey: `langItems.${item.id}.title`,
+              lang,
+              itemId: item.id,
+              message: byteLimitErrorMsg(200),
+            });
+          }
+          const startValid = !item.startDate || isValidYmdString(item.startDate);
+          const endValid = !item.endDate || isValidYmdString(item.endDate);
+          if (!startValid) {
+            errors.push({
+              sectionId: sid,
+              fieldKey: `langItems.${item.id}.startDate`,
+              lang,
+              itemId: item.id,
+              message: formatMsg('노출 시작일', '올바른 날짜 형식'),
+            });
+          }
+          if (!endValid) {
+            errors.push({
+              sectionId: sid,
+              fieldKey: `langItems.${item.id}.endDate`,
+              lang,
+              itemId: item.id,
+              message: formatMsg('노출 종료일', '올바른 날짜 형식'),
+            });
+          }
+          const hasStart = Boolean(item.startDate);
+          const hasEnd = Boolean(item.endDate);
+          if (hasStart !== hasEnd) {
+            errors.push({
+              sectionId: sid,
+              fieldKey: `langItems.${item.id}.period`,
+              lang,
+              itemId: item.id,
+              message: YMD_PAIR_ERROR_MSG,
+            });
+          } else if (
+            item.startDate &&
+            item.endDate &&
+            startValid &&
+            endValid &&
+            isYmdRangeReversed(item.startDate, item.endDate)
+          ) {
+            errors.push({
+              sectionId: sid,
+              fieldKey: `langItems.${item.id}.period`,
+              lang,
+              itemId: item.id,
+              message: YMD_ORDER_ERROR_MSG,
+            });
+          }
+        }
+      }
       break;
+    }
   }
 
   return errors;

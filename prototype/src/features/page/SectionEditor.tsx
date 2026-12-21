@@ -6,14 +6,10 @@ import { useTabsStore } from '../../app/tabsStore';
 import { getMessageApi, getModalApi } from '../../app/unsaved';
 import { LangTabs, MockTranslateNotice } from '../../components/LangTabs';
 import { useDb } from '../../data/db';
-import {
-  normalizeLangItems,
-  type PageSection,
-  type SectionBackground,
-} from '../../data/pageSchema';
+import type { PageSection, SectionBackground } from '../../data/pageSchema';
 import { pageBlockData } from '../../data/selectors';
 import type { LangCd } from '../../data/types';
-import { getLangInfo, LANGS, type LangInfo } from '../../lib/langs';
+import { getLangInfo, type LangInfo } from '../../lib/langs';
 import {
   BLOCK_DEFS,
   isDataBlock,
@@ -22,6 +18,7 @@ import {
   type SectionFieldError,
 } from './blocks/defs';
 import { BlockEditorDispatcher } from './blocks/editors';
+import { ThemeListItemsEditor } from './blocks/editors/ThemeListEditor';
 import { SectionTabActiveContext } from './blocks/fields';
 
 export type SectionEditorProps = {
@@ -96,22 +93,31 @@ export function SectionEditor({
     return pageBlockData(tables, section, activeLang).length;
   }, [tables, section, activeLang]);
 
-  // 테마여행 목록은 T52에서 LangItemList로 교체할 때까지 건수 요약 줄 유지 (배너 슬라이드는 T51에서 항목 편집 적용)
-  const langItemSummary = useMemo(() => {
-    if (!section || section.type !== 'themeList') {
-      return null;
-    }
-    const li = normalizeLangItems<unknown>(section.langItems);
-    return LANGS.map((l) => `${l.tab} ${li[l.code].length}`).join(' · ');
-  }, [section]);
+  const optionErrors = useMemo(() => {
+    if (!section || section.type !== 'themeList') return sectionErrors;
+    return sectionErrors.filter((e) => !e.fieldKey.startsWith('langItems.'));
+  }, [section, sectionErrors]);
+
+  const itemSectionErrors = useMemo(() => {
+    if (!section || section.type !== 'themeList') return [];
+    return sectionErrors.filter((e) => e.fieldKey.startsWith('langItems.'));
+  }, [section, sectionErrors]);
 
   const errorLangs = useMemo(() => {
     const langs = new Set<LangCd>();
-    for (const err of sectionErrors) {
+    for (const err of optionErrors) {
       if (err.lang) langs.add(err.lang);
     }
     return Array.from(langs);
-  }, [sectionErrors]);
+  }, [optionErrors]);
+
+  const itemErrorLangs = useMemo(() => {
+    const langs = new Set<LangCd>();
+    for (const err of itemSectionErrors) {
+      if (err.lang) langs.add(err.lang);
+    }
+    return Array.from(langs);
+  }, [itemSectionErrors]);
 
   const getError = useCallback(
     (fieldKey: string, lang?: LangCd | null): string | undefined => {
@@ -328,11 +334,22 @@ export function SectionEditor({
         />
       )}
 
-      {/* 배너 슬라이드·테마여행 목록 언어별 항목 건수 요약 (항목 편집 UI는 T51·T52) */}
-      {langItemSummary && (
-        <div className="pge-lang-items-summary">
-          언어별 항목: {langItemSummary}
-        </div>
+      {/* [D-45 · T52] 테마여행 목록 언어별 항목 편집 (옵션 아래 LangItemList) */}
+      {section.type === 'themeList' && (
+        <ThemeListItemsEditor
+          key={`${section.id}:items`}
+          section={section}
+          lang={activeLang}
+          onLangChange={onActiveLangChange}
+          publishLangs={publishLangs}
+          disabled={disabled}
+          onChange={onChangeSection}
+          allocItemId={allocItemId}
+          getError={getError}
+          errorLangs={itemErrorLangs}
+          sectionErrors={itemSectionErrors}
+          forceExpand={forceExpand}
+        />
       )}
     </section>
   );
