@@ -13,7 +13,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TASK="${1:-}"
 REVIEW="${2:-}"
-MODEL="${NOWDA_IMPL_MODEL:-Gemini 4 Neon (XHigh)}"
+MODEL="${NOWDA_IMPL_MODEL:-Gemini Neon (XHigh)}"
 RESUME="${NOWDA_IMPL_RESUME:-}"
 
 if [ -z "$TASK" ] || [ ! -f "$ROOT/$TASK" ]; then

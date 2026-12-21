@@ -12,7 +12,7 @@
 | 역할 | 담당 | 실행 방법 |
 | --- | --- | --- |
 | 기획 | Claude Opus, 노력 수준 high | `.claude/agents/nowda-planner.md` 에이전트 |
-| 구현 | 안티그래비티(Gemini 4 Neon XHigh) — 2026-12-07 한도 초기화로 사용자 결정에 따라 다시 맡음(12-05~12-07은 Claude Sonnet) | `scripts/implement.sh`. Claude `.claude/agents/nowda-implementer.md` 에이전트는 예비 |
+| 구현 | 안티그래비티(Gemini Neon XHigh) — 2026-12-07 한도 초기화로 사용자 결정에 따라 다시 맡음(12-05~12-07은 Claude Sonnet) | `scripts/implement.sh`. Claude `.claude/agents/nowda-implementer.md` 에이전트는 예비 |
 | 검증·동작 테스트 | Claude Opus, 노력 수준 high | `.claude/agents/nowda-verifier.md` 에이전트 |
 | 조율 | 메인 Claude 세션 | 순서 관리, 사용자 보고, git 기록 |
 
