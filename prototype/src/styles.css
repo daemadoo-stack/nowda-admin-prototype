@@ -2077,110 +2077,7 @@ body,
   max-width: 100%;
 }
 
-/* ───────── MAIN-01 메인 배너 · MAIN-02 테마여행 (좌측 카드 목록 + 우측 상세) ───────── */
-.split-list-layout {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.split-list-pane {
-  flex: 0 0 42%;
-  min-width: 0;
-  background: #ffffff;
-  border: 1px solid #e5e9f0;
-  border-radius: 4px;
-  padding: 12px 10px;
-}
-
-.split-detail-pane {
-  flex: 1 1 58%;
-  min-width: 0;
-  background: #ffffff;
-  border: 1px solid #e5e9f0;
-  border-radius: 4px;
-  padding: 16px;
-}
-
-.split-list-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.split-list-total {
-  margin-bottom: 8px;
-  font-size: 13px;
-  color: #374151;
-}
-
-.split-list-total strong {
-  color: #111827;
-  font-weight: 700;
-}
-
-.split-list-pane .sortable-row {
-  gap: 4px;
-  padding: 8px 6px;
-}
-
-.split-list-pane .sortable-controls {
-  gap: 2px;
-}
-
-.split-list-pane .sortable-controls .ant-btn-sm {
-  padding-inline: 5px;
-  min-width: 22px;
-}
-
-.split-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  min-width: 0;
-}
-
-.split-card-info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.split-card-head {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.split-card-title {
-  font-weight: 600;
-  color: #1f2937;
-  line-height: 1.4;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-
-.split-card-meta {
-  font-size: 11.5px;
-  color: #6b7280;
-  line-height: 1.4;
-  white-space: normal;
-  word-break: keep-all;
-}
-
-.split-card-action {
-  flex-shrink: 0;
-}
-
-.split-card-action .ant-btn-sm {
-  padding-inline: 6px;
-}
-
+/* ───────── 공용 상세 빈 상태 · 연결 콘텐츠 미리보기 (STA-02·PGE-02) ───────── */
 .split-detail-empty {
   min-height: 240px;
   display: flex;
@@ -2193,29 +2090,6 @@ body,
   background: #f8fafc;
   border: 1px dashed #cbd5e1;
   border-radius: 4px;
-}
-
-.split-detail-title {
-  margin: 0 0 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e5e9f0;
-  font-size: 15px;
-  font-weight: 700;
-  color: #1f2937;
-}
-
-.split-detail-pane .record-id-label {
-  width: 150px;
-}
-
-.split-detail-pane .sys-form-th {
-  width: 150px;
-  flex: 0 0 150px;
-}
-
-.split-input-sm {
-  width: 150px !important;
-  max-width: 100%;
 }
 
 .split-input-content-id {

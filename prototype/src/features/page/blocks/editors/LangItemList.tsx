@@ -340,6 +340,7 @@ function LangItemPane<T extends LangItemBase>({
               {langInfo.name} <strong>{summary.total}</strong>건 · 노출 중{' '}
               {summary.active} · 예정 {summary.scheduled} · 종료 {summary.ended}{' '}
               · 숨김 {summary.hidden}
+              {requirePeriod ? ` · 기간 없음 ${summary.noPeriod}` : null}
             </div>
 
             <DndContext

@@ -496,7 +496,7 @@
             <div class="wf-row"><div class="wf-th">자동 넘김</div><div class="wf-td"><span class="wf-radio is-on">예</span><span class="wf-radio">아니오</span><span class="wf-help">넘김 간격</span><span class="wf-input w-80">5</span><span class="wf-help">초(3~10)</span></div></div>
           </div>
           <div class="wf-langtabs"><span class="mk mk--tl">48</span><span class="is-active">KO (5)</span><span>EN (3)</span><span>JP (2)</span><span>ZH_CN (2)</span><span>ZH_TW (2)</span></div>
-          <p class="wf-total"><span class="mk mk--in">49</span>한국어 <b>5</b>건 · 노출 중 2 · 예정 1 · 종료 1 · 숨김 1</p>
+          <p class="wf-total"><span class="mk mk--in">49</span>한국어 <b>5</b>건 · 노출 중 2 · 예정 1 · 종료 1 · 숨김 1 · 기간 없음 0</p>
           <div class="wf-v"><span class="mk mk--tl">50</span>
             <div class="wf-box wf-v">
               <div class="wf-h wf-between"><span><span class="wf-handle">☰</span> 배너 1 · 나우다 관광증 발급 안내 <span class="wf-tag wf-tag--y"><span class="mk mk--in">51</span>노출 중</span> <span class="wf-help">2026.11.11 ~ 2027.03.21</span></span><span class="wf-h"><span class="wf-btn wf-btn--icon">↑</span><span class="wf-btn wf-btn--icon">↓</span><span class="wf-btn wf-btn--sm"><span class="mk mk--tl">52</span>숨김</span><span class="wf-btn wf-btn--sm"><span class="mk mk--tl">53</span>삭제</span></span></div>
@@ -613,7 +613,7 @@
       <tr><td><span class="mk">46</span></td><td><span class="badge badge--fixed">확정 D-45</span> 배너 슬라이드 머리</td><td>머리 설명이 그림처럼 바뀜. '배경' 행 없음(지금 그대로). 데이터 안내 상자(㉖)·'지금 조건에 맞는 데이터'(㉗)·'데이터' 태그 없음. 섹션 목록 제목은 <code>배너 {n}건</code>(국문 목록 건수, 숨김 포함)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">47</span></td><td>표시 옵션(언어 공통)</td><td>최대 개수(비우면 전체, 1~10)·자동 넘김·넘김 간격 3~10초 — 지금 그대로. 테마여행 목록은 제목(L10n)·표시 개수 4~20·전체보기 링크</td><td>-</td><td><code>maxCount</code>, <code>autoplay</code>, <code>intervalSec</code></td></tr>
       <tr><td><span class="mk">48</span></td><td>항목 언어 탭</td><td>KO·EN·JP·ZH_CN·ZH_TW + 그 언어 항목 수 <code>(n)</code>. 게시 언어가 아니면 '(게시 안 함)'(59). 오류 탭 빨간 점. 배너 슬라이드는 섹션 공통 언어 탭(⑰)·자동 번역(㉙)이 없음 — 테마여행 목록은 섹션 제목만 번역</td><td>탭을 바꿔도 입력이 남음</td><td><code>langItems</code>(7.8)</td></tr>
-      <tr><td><span class="mk">49</span></td><td>상태 요약 줄</td><td><code>{언어} n건 · 노출 중 a · 예정 b · 종료 c · 숨김 d</code>(오늘 = 브라우저 날짜). 검색·필터·등록일 없음(<a href="#Q-PGB-08">Q-PGB-08</a>)</td><td>-</td><td>-</td></tr>
+      <tr><td><span class="mk">49</span></td><td>상태 요약 줄</td><td><code>{언어} n건 · 노출 중 a · 예정 b · 종료 c · 숨김 d</code>(오늘 = 브라우저 날짜). 배너는 끝에 <code> · 기간 없음 e</code>를 0이어도 붙임(T53). 검색·필터·등록일 없음(<a href="#Q-PGB-08">Q-PGB-08</a>)</td><td>-</td><td>-</td></tr>
       <tr><td><span class="mk">50</span></td><td>항목 상자 목록</td><td>카드 목록(⑲)과 같은 접는 상자. 머리: ☰, <code>배너 n</code>(테마는 <code>테마 n</code>), 배너명(비면 '(제목 없음)'), 상태 태그, 기간, ↑↓, [숨김]/[보이기], [삭제]. 처음에는 모두 접힘. 순서 변경은 그 언어 목록 안에서만. 숨긴 항목은 흐리게</td><td>끌기·↑↓로 순서 변경(D-15②)</td><td>배열 순서(옛 <code>SORT_ORDER</code>)</td></tr>
       <tr><td><span class="mk">51</span></td><td>상태 태그</td><td>숨김(회색) → 기간 없음(빨강, 배너만 — 게시 때 오류) → 예정(파랑) → 종료(회색) → 노출 중(초록). 테마여행은 기간이 없으면 '상시'(초록)</td><td>-</td><td><code>hidden</code>, <code>startDate</code>, <code>endDate</code></td></tr>
       <tr><td><span class="mk">52</span></td><td>항목 [숨김]/[보이기]</td><td>aria-label '배너 숨기기'/'배너 보이기'(테마는 '테마여행 …'), 수정 권한. 옛 사용여부 N</td><td>바로 바뀜. 숨긴 항목은 미리보기·사용자 페이지에 없고 게시 검증도 안 함</td><td><code>hidden</code></td></tr>
